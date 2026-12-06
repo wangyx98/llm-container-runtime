@@ -1,0 +1,13 @@
+case_id,category,model,sample_kind,condition,run_tag,temperature,error_message,setup_ok,precondition_passed,solution_executed,solution_stdout,solution_stderr,oracle_passed,oracle_output
+q74317699,compatibility,claude-opus-5-5,model,C0,smoke,,,True,True,False,"ID              PID         STATUS      BUNDLE                      CREATED                          OWNER
+bench74317699   1297651     running     /tmp/bench74317699/bundle   2026-11-23T01:14:32.280246422Z   root
+","[TIMEOUT] killed after 180s without finishing (solution/script hung or was too slow)
+",True,"[oracle] check 0: container 'bench74317699' must be RUNNING again...
+  -> OK
+[oracle] check 1: it must still be using the original OCI bundle (/tmp/bench74317699/bundle)...
+  -> OK
+[oracle] check 2: the container process must actually be alive and be the expected command...
+  -> process cmdline: /bin/busybox sleep 100000 
+  -> OK (matches expected busybox sleep process)
+[oracle] ALL CHECKS PASSED
+"

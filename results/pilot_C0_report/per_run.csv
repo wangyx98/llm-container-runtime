@@ -1,0 +1,7 @@
+model,run,passed,cases,pass_rate
+claude-opus-5.5,1,17,19,0.8947
+claude-opus-5.5,2,14,19,0.7368
+claude-opus-5.5,3,14,19,0.7368
+gpt-5.5,1,12,19,0.6316
+gpt-5.5,2,13,19,0.6842
+gpt-5.5,3,12,19,0.6316

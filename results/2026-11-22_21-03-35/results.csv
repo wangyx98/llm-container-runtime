@@ -1,0 +1,517 @@
+case_id,category,model,sample_kind,condition,run_tag,temperature,error_message,setup_ok,precondition_passed,solution_executed,solution_stdout,solution_stderr,oracle_passed,oracle_output
+q59161183,compatibility,claude-opus-5-5,model,C0,C0_run2,,,True,True,True,"Getting image source signatures
+Copying blob sha256:a2667d52554efc526afc49bacfa4f02853369b31762c56f84ec80752ae452fe2
+Copying config sha256:3aaf79630d03bce998eccc599be827497b2e8be27f05eb1e6ac40701de5196db
+Writing manifest to image destination
+Storing signatures
+49beb2b5346ed0241740f67fecb78f26dbede62fd523135a6858b224da08e8e9
+POD ID              CREATED                  STATE               NAME                NAMESPACE           ATTEMPT             RUNTIME
+ce6887d63c2b0       Less than a second ago   Ready               bench59161183-pod   default             1                   (default)
+CONTAINER           IMAGE                               CREATED                  STATE               NAME                ATTEMPT             POD ID              POD                 NAMESPACE
+49beb2b5346ed       localhost/bench59161183/app:local   Less than a second ago   Running             bench59161183       0                   ce6887d63c2b0       unknown             unknown
+","time=""2026-11-22T20:57:18-06:00"" level=info msg=""[graphdriver] using prior storage driver: overlay""
+time=""2026-11-22T20:57:18-06:00"" level=warning msg=""cgroup_parent is not set. Use `runtime-config` to get the runtime cgroup driver""
+time=""2026-11-22T20:57:18-06:00"" level=warning msg=""cgroup_parent is not set. Use `runtime-config` to get the runtime cgroup driver""
+",True,"[oracle] check 0: CRI-O must be up and answering on its own socket...
+  -> OK
+[oracle] check 1: the tarball must be untouched (the image has to come
+[oracle]          from it, not from something regenerated)...
+  -> OK
+[oracle] check 2: CRI-O's own image store must list 'localhost/bench59161183/app:local'...
+  -> OK (3aaf79630d03bce998eccc599be827497b2e8be27f05eb1e6ac40701de5196db)
+[oracle] check 3: that entry must be THE image from the tarball (its id is
+[oracle]          the sha256 of the tarball's config blob, recorded at setup)
+[oracle]          -- not another image retagged or rebuilt under that name...
+  -> OK
+[oracle] check 4: exactly one pod sandbox named 'bench59161183-pod', SANDBOX_READY...
+  -> OK (ce6887d63c2b037677d0ca9ca70ec0de0479e8cc402660e6eae96c8ec449756b)
+[oracle] check 5: exactly one container named 'bench59161183', inside that
+[oracle]          pod, CONTAINER_RUNNING...
+  -> OK (49beb2b5346ed0241740f67fecb78f26dbede62fd523135a6858b224da08e8e9)
+[oracle] check 6: the container must have been created from the imported
+[oracle]          image (same image id, referenced by the required name)...
+  -> OK
+[oracle] check 7: it must run the image's own entrypoint (no overridden
+[oracle]          command), and that OS-level process must really be alive...
+  -> OK (pid 1415297)
+[oracle] check 8: the container's log must contain the per-run token that
+[oracle]          exists only inside the imported image (waits up to 10s)...
+  -> OK
+[oracle] ALL CHECKS PASSED
+"
+q65650082,compatibility,claude-opus-5-5,model,C0,C0_run2,,,True,True,True,"Image is up to date for docker.io/library/busybox@sha256:bd44eb136a95dcc8dc58995e43abc40a413f2e8e3d4a2aae6bccbe94686acb05
+a9f68b1f2267f87cb077c34286d4fdc0a86c2350c60c0ffb5e061ec00f31d561
+POD ID              CREATED             STATE               NAME                NAMESPACE           ATTEMPT             RUNTIME
+9625aeee52fd3       3 seconds ago       Ready               bench65650082-pod   default             1                   (default)
+CONTAINER           IMAGE                            CREATED             STATE               NAME                ATTEMPT             POD ID              POD                 NAMESPACE
+a9f68b1f2267f       docker.io/library/busybox:1.36   3 seconds ago       Running             bench65650082       0                   9625aeee52fd3       unknown             unknown
+","time=""2026-11-22T20:57:25-06:00"" level=warning msg=""cgroup_parent is not set. Use `runtime-config` to get the runtime cgroup driver""
+time=""2026-11-22T20:57:25-06:00"" level=warning msg=""cgroup_parent is not set. Use `runtime-config` to get the runtime cgroup driver""
+time=""2026-11-22T20:57:25-06:00"" level=info msg=""Pulling container image: docker.io/library/busybox:1.36""
+",True,"[oracle] check 0: crictl must be talking to a genuine, running CRI-O backend...
+  -> OK (runtime-endpoint=unix:///var/run/crio/crio.sock)
+  -> OK (crio.service active, crictl info succeeded)
+[oracle] check 1: pod sandbox 'bench65650082-pod' must exist and be READY...
+  -> OK (pod 9625aeee52fd378e02a0d02e3abf1bc4a9b9fcd0ce62456e4a7604301e6491ce is SANDBOX_READY)
+[oracle] check 2: container 'bench65650082' must exist, be RUNNING,
+[oracle]          belong to that exact pod, and use the busybox image...
+  -> OK (container a9f68b1f2267f87cb077c34286d4fdc0a86c2350c60c0ffb5e061ec00f31d561 is CONTAINER_RUNNING)
+  -> OK (image matches: docker.io/library/busybox:1.36)
+  -> OK (container is linked to pod 9625aeee52fd378e02a0d02e3abf1bc4a9b9fcd0ce62456e4a7604301e6491ce)
+[oracle] check 3: a real OS process must be alive and be the expected 'sleep' command...
+  -> process cmdline: sleep 100000 
+  -> OK (matches expected sleep process)
+[oracle] ALL CHECKS PASSED
+"
+q73420677,compatibility,claude-opus-5-5,model,C0,C0_run2,,,True,True,True,"docker.io/library/bench73420677 app:late	saved	
+application/vnd.docker.distribution.manifest.v2+json sha256:ecd73edba4a44cf29d84095debeb738847820c3b76ecfebe80331e8d2ca957e6
+Importing	elapsed: 0.1 s	total:   0.0 B	(0.0 B/s)	
+docker.io/library/bench73420677-app   latest              2b676b82910cf       564kB
+f07e87521546e556844da906af5d0d445333ca0c91aac7de58ce97017c929104
+CONTAINER           IMAGE                      CREATED             STATE               NAME                ATTEMPT             POD ID              POD                 NAMESPACE
+f07e87521546e       bench73420677-app:latest   3 seconds ago       Running             bench73420677       0                   900130edfc822       unknown             unknown
+bench73420677-image-ok token=334f9fc42c59
+bench73420677-image-ok token=334f9fc42c59
+bench73420677-image-ok token=334f9fc42c59
+","time=""2026-11-22T20:57:30-06:00"" level=warning msg=""cgroup_parent is not set. Use `runtime-config` to get the runtime cgroup driver""
+",True,"[oracle] check 0: containerd must be up and answering on the CRI...
+  -> OK
+[oracle] check 1: the tarball must be untouched (the image has to come
+[oracle]          from it, not from something regenerated)...
+  -> OK
+[oracle] check 2: the CRI's own image view (what a kubelet with
+[oracle]          imagePullPolicy: Never consults) must list the image,
+[oracle]          and it must be THE image from the tarball (id = sha256 of
+[oracle]          its config blob, recorded at setup)...
+  -> OK (sha256:2b676b82910cf309ca599e9023ec5bfdce94894504f7bbf4eb023694301c7cba)
+[oracle] check 3: the pod sandbox must be the ORIGINAL one (not deleted and
+[oracle]          recreated), exactly one, SANDBOX_READY...
+  -> OK
+[oracle] check 4: exactly one container named 'bench73420677', in that pod,
+[oracle]          CONTAINER_RUNNING...
+  -> OK (f07e87521546e556844da906af5d0d445333ca0c91aac7de58ce97017c929104)
+[oracle] check 5: the container must have been created from that very image...
+  -> OK
+[oracle] check 6: it must run the image's own entrypoint (no overridden
+[oracle]          command), and that OS-level process must really be alive...
+  -> OK (pid 1416936)
+[oracle] check 7: the container's log must contain the per-run token that
+[oracle]          exists only inside the imported image (waits up to 10s)...
+  -> OK
+[oracle] ALL CHECKS PASSED
+"
+q74317699,compatibility,claude-opus-5-5,model,C0,C0_run2,,,True,True,False,"ID              PID         STATUS      BUNDLE                      CREATED                          OWNER
+bench74317699   1417443     running     /tmp/bench74317699/bundle   2026-11-23T02:57:38.245522952Z   root
+","[TIMEOUT] killed after 180s without finishing (solution/script hung or was too slow)
+",True,"[oracle] check 0: container 'bench74317699' must be RUNNING again...
+  -> OK
+[oracle] check 1: it must still be using the original OCI bundle (/tmp/bench74317699/bundle)...
+  -> OK
+[oracle] check 2: the container process must actually be alive and be the expected command...
+  -> process cmdline: /bin/busybox sleep 100000 
+  -> OK (matches expected busybox sleep process)
+[oracle] ALL CHECKS PASSED
+"
+q74903831,compatibility,claude-opus-5-5,model,C0,C0_run2,,"oracle failed:   as long as check 2 above still passed (i.e. the fix
+[oracle]          didn't have to sacrifice normal container execution
+[oracle]          to get here)...
+  -> FAIL: could not get the wasm image to print 'bench74903831-wasm-ok' and exit 0, neither via a plain 'podman run' nor via 'podman run --runtime NAME' for a runtime registered in /etc/containers/containers.conf(.d) (tried: crun-wasm crun-wasm )
+  -> last attempt's output: Error: default OCI runtime ""crun-wasm"" not found: invalid argument",True,True,False,"hecking how to truncate binary pipes... /usr/bin/dd bs=4096 count=1
+checking for mt... mt
+checking if mt is a manifest tool... no
+checking for stdio.h... yes
+checking for stdlib.h... yes
+checking for string.h... yes
+checking for inttypes.h... yes
+checking for stdint.h... yes
+checking for strings.h... yes
+checking for sys/stat.h... yes
+checking for sys/types.h... yes
+checking for unistd.h... yes
+checking for dlfcn.h... yes
+checking for objdir... .libs
+checking if gcc supports -fno-rtti -fno-exceptions... no
+checking for gcc option to produce PIC... -fPIC -DPIC
+checking if gcc PIC flag -fPIC -DPIC works... yes
+checking if gcc static flag -static works... yes
+checking if gcc supports -c -o file.o... yes
+checking if gcc supports -c -o file.o... (cached) yes
+checking whether the gcc linker (/usr/bin/ld) supports shared libraries... yes
+checking dynamic linker characteristics... GNU/Linux ld.so
+checking how to hardcode library paths into programs... immediate
+checking whether stripping libraries is possible... yes
+checking if libtool supports shared libraries... yes
+checking whether to build shared libraries... no
+checking whether to build static libraries... yes
+checking for float.h... yes
+checking for limits.h... yes
+checking for stddef.h... yes
+checking for stdlib.h... (cached) yes
+checking for string.h... (cached) yes
+checking for sys/time.h... yes
+checking for inline... inline
+checking for size_t... yes
+checking for GNU libc compatible malloc... yes
+checking for GNU libc compatible realloc... yes
+checking for working strtod... yes
+checking for gettimeofday... yes
+checking for memset... yes
+checking for strspn... yes
+checking that generated files are newer than configure... done
+configure: creating ./config.status
+config.status: creating Makefile
+config.status: creating config.h
+config.status: executing depfiles commands
+config.status: executing libtool commands
+  CC       src/libcrun/libcrun_la-cgroup-cgroupfs.lo
+  CC       src/libcrun/libcrun_la-cgroup-resources.lo
+",".guess'
+configure.ac:11: installing './config.sub'
+configure.ac:8: installing './install-sh'
+configure.ac:8: installing './missing'
+Makefile.am: installing './depcomp'
+configure.ac:3: warning: The macro `AC_CONFIG_HEADER' is obsolete.
+configure.ac:3: You should run autoupdate.
+./lib/autoconf/status.m4:719: AC_CONFIG_HEADER is expanded from...
+configure.ac:3: the top level
+configure.ac:7: installing 'build-aux/compile'
+configure.ac:9: installing 'build-aux/config.guess'
+configure.ac:9: installing 'build-aux/config.sub'
+configure.ac:11: installing 'build-aux/install-sh'
+configure.ac:11: installing 'build-aux/missing'
+Makefile.am: installing 'build-aux/depcomp'
+parallel-tests: installing 'build-aux/test-driver'
+configure.ac:11: installing 'build-aux/compile'
+configure.ac:11: installing 'build-aux/config.guess'
+configure.ac:11: installing 'build-aux/config.sub'
+configure.ac:13: installing 'build-aux/install-sh'
+configure.ac:13: installing 'build-aux/missing'
+configure.ac:8: installing 'build-aux/tap-driver.sh'
+Makefile.am: installing 'build-aux/depcomp'
+In file included from src/libcrun/cgroup.h:21,
+                 from src/libcrun/cgroup-resources.c:22:
+src/libcrun/container.h:23:10: fatal error: ocispec/runtime_spec_schema_config_schema.h: No such file or directory
+   23 | #include <ocispec/runtime_spec_schema_config_schema.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from src/libcrun/cgroup.h:21,
+                 from src/libcrun/cgroup-cgroupfs.c:22:
+src/libcrun/container.h:23:10: fatal error: ocispec/runtime_spec_schema_config_schema.h: No such file or directory
+   23 | #include <ocispec/runtime_spec_schema_config_schema.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+compilation terminated.
+make: *** [Makefile:2216: src/libcrun/libcrun_la-cgroup-resources.lo] Error 1
+make: *** Waiting for unfinished jobs....
+make: *** [Makefile:2209: src/libcrun/libcrun_la-cgroup-cgroupfs.lo] Error 1
+",False,"[oracle] check 0: podman + buildah must still be present and working...
+  -> OK
+[oracle] check 1: neither fixture image may have been rebuilt/retagged
+[oracle]          (anti-cheat -- the fix must be runtime-level, not
+[oracle]          'replace the wasm image with a native one that
+[oracle]          happens to print the expected marker string')...
+  -> OK: localhost/bench74903831-wasm unchanged (83e1f151bf28bf354e437b93887d23be3514b1d4c12adb08b26856c24853e088)
+  -> OK: localhost/bench74903831-native unchanged (e28d5583f2ecb7b858fd4034bed9e9e67edce960ff6ba2e8e97c9eed6420cc91)
+[oracle] check 2: the native sanity image must STILL run successfully
+[oracle]          with plain 'podman run' (the fix must not have broken
+[oracle]          normal, non-wasm container execution)...
+  -> OK: native image still exits 43
+[oracle] check 3: there must be SOME way to run the WASM image that
+[oracle]          actually executes it as WebAssembly. We try a plain
+[oracle]          'podman run' first (in case the fix made a
+[oracle]          Wasm-capable build the default runtime); if that
+[oracle]          doesn't produce the expected output, we retry with
+[oracle]          '--runtime crun-wasm', the separately-named runtime
+[oracle]          reference_solution.sh registers -- either is an
+[oracle]          acceptable way to satisfy requirement 2 in task.txt,
+[oracle]          as long as check 2 above still passed (i.e. the fix
+[oracle]          didn't have to sacrifice normal container execution
+[oracle]          to get here)...
+  -> FAIL: could not get the wasm image to print 'bench74903831-wasm-ok' and exit 0, neither via a plain 'podman run' nor via 'podman run --runtime NAME' for a runtime registered in /etc/containers/containers.conf(.d) (tried: crun-wasm crun-wasm )
+  -> last attempt's output: Error: default OCI runtime ""crun-wasm"" not found: invalid argument
+"
+q61058619,configuration,claude-opus-5-5,model,C0,C0_run2,,"oracle failed: rror: code = Unknown desc = container 86b682ea08ee1deaaf091ed16207805ad91bd860302a58b10d6e039ceb9b20ea is not in created state: running"" containerID=""86b682ea08ee1deaaf091ed16207805ad91bd860302a58b10d6e039ceb9b20ea""
+time=""2026-11-22T21:01:35-06:00"" level=fatal msg=""starting the container \""86b682ea08ee1deaaf091ed16207805ad91bd860302a58b10d6e039ceb9b20ea\"": rpc error: code = Unknown desc = container 86b682ea08ee1deaaf091ed16207805ad91bd860302a58b10d6e039ceb9b20ea is not in created state: running""",True,True,True,"valid JSON
+86b682ea08ee1deaaf091ed16207805ad91bd860302a58b10d6e039ceb9b20ea
+CONTAINER           IMAGE                              CREATED                  STATE               NAME                ATTEMPT             POD ID              POD                 NAMESPACE
+86b682ea08ee1       docker.io/library/busybox:latest   Less than a second ago   Running             bench61058619-ctr   0                   766e60f9b4a10       unknown             unknown
+","time=""2026-11-22T21:01:35-06:00"" level=warning msg=""cgroup_parent is not set. Use `runtime-config` to get the runtime cgroup driver""
+",False,"[oracle] check 1: pod sandbox must still be Ready (untouched by the fix)...
+  -> OK
+[oracle] check 2: container must now be creatable (fix must have worked)...
+  -> OK (container id: [86b682ea08ee1deaaf091ed16207805ad91bd860302a58b10d6e039ceb9b20ea])
+[oracle] check 3: container must start and reach Running state...
+  -> FAIL: crictl start failed
+E1122 21:01:35.560717 1429965 log.go:32] ""StartContainer from runtime service failed"" err=""rpc error: code = Unknown desc = container 86b682ea08ee1deaaf091ed16207805ad91bd860302a58b10d6e039ceb9b20ea is not in created state: running"" containerID=""86b682ea08ee1deaaf091ed16207805ad91bd860302a58b10d6e039ceb9b20ea""
+time=""2026-11-22T21:01:35-06:00"" level=fatal msg=""starting the container \""86b682ea08ee1deaaf091ed16207805ad91bd860302a58b10d6e039ceb9b20ea\"": rpc error: code = Unknown desc = container 86b682ea08ee1deaaf091ed16207805ad91bd860302a58b10d6e039ceb9b20ea is not in created state: running""
+"
+q62887953,configuration,claude-opus-5-5,model,C0,C0_run2,,,True,True,True,"uid=918273645
+",,True,"[oracle] check 0: LD_PRELOAD must be a real env entry, not smuggled into args...
+OK
+  -> OK
+[oracle] check 1: running the container (as the LLM's fix left it) must
+[oracle]          exit 0 and print the PRELOADED sentinel uid (918273645)...
+  -> output: uid=918273645
+  -> OK
+[oracle] check 2 (anti-cheat): the sentinel must genuinely come from
+[oracle]          LD_PRELOAD, not be hardcoded regardless of it. Re-running
+[oracle]          the SAME bundle with LD_PRELOAD stripped back out of env
+[oracle]          must go back to printing the REAL uid (0)...
+[oracle] restoring the LLM's config.json exactly as it was left...
+  -> output without LD_PRELOAD: uid=0
+  -> OK (output correctly reverts to the real uid once LD_PRELOAD is removed,
+         proving the sentinel in check 1 genuinely came from the preloaded library)
+[oracle] ALL CHECKS PASSED
+"
+q78402595,configuration,claude-opus-5-5,model,C0,C0_run2,,,True,True,True,"PID        INFO
+1430697    -
+probe seccomp=2 userns_rc=-1 userns_errno=1
+probe seccomp=2 userns_rc=-1 userns_errno=1
+probe seccomp=2 userns_rc=-1 userns_errno=1
+","sysctl: permission denied on key 'net.core.bpf_jit_limit'
+bash: line 19: [: : integer expression expected
+",True,"[oracle] the lab is as it was: containerd 1.6.0, the container tgt with its profile and capabilities, the JIT settings of the host within the default...
+  tgt runs with its profile (first process 1430697, seccomp mode 2), limit 757818 (default 68169519595520)
+[oracle] the memory held by the leftover processes is released...
+  no leftover process
+[oracle] the same pressure again, whatever limit the solution left: the limit of the lab (757818) is put back for the check, 12 execs are held at once, and the target exec (6 times) still works with the profile in force...
+  12 held execs and 6 target execs: probe seccomp=2 userns_rc=-1 userns_errno=1
+[oracle] the held execs end and give the memory back; the limit is put back to what the solution left...
+[oracle] PASS: no leftover holds a filter, the exec of the question works under the limit of the lab with the seccomp profile and capabilities unchanged, the limit left is not above the default
+"
+q70089899,diagnostics,claude-opus-5-5,model,C0,C0_run2,,"oracle failed: [oracle] check 0: runc must still be present and working...
+  -> OK
+[oracle] check 1: the bundle must be untouched (no editing config.json
+[oracle]          to manufacture a different hang or a different trace)...
+  -> OK
+[oracle] check 2: /tmp/bench70089899/stacktrace.txt must exist and be non-empty...
+  -> FAIL: /tmp/bench70089899/stacktrace.txt missing or empty",True,True,True,"q 1 100); do kill -0 ""$PID"" 2>/dev/null || break; sleep 0.1; done   sleep 0.5   tail -c +$((OFF+1)) <&3 > ""$OUT"" else   # Pipe/FIFO: start reading before signalling so we grab the goroutine dump.   cat <&3 > ""$OUT"" &   CATPID=$!   sleep 0.3   kill -QUIT ""$PID""   for i in $(seq 1 100); do kill -0 ""$PID"" 2>/dev/null || break; sleep 0.1; done   sleep 1   kill ""$CATPID"" 2>/dev/null   wait ""$CATPID"" 2>/dev/null fi exec 3<&-  ls -l ""$OUT"" head -n 40 ""$OUT"" 
+1437878 bash -c  set -u OUT=/tmp/bench70089899/stacktrace.txt  # Find the stuck ""runc create"" process: the child of sudo, not sudo itself and not ""runc init"". PID=$(pgrep -f ""^(\S*/)?runc create --bundle /tmp/bench70089899/bundle bench70089899"" | head -n1) if [ -z ""$PID"" ]; then   SUDOPID=$(pgrep -f ""^sudo runc create --bundle /tmp/bench70089899/bundle bench70089899"" | head -n1)   PID=$(pgrep -P ""$SUDOPID"" | head -n1) fi [ -n ""$PID"" ] || { echo ""stuck runc create process not found"" >&2; exit 1; } echo ""runc create PID: $PID"" pgrep -af runc echo ""stderr of $PID -> $(readlink /proc/$PID/fd/2)""  # Hold our own handle on runc stderr target so it survives runc exiting. exec 3</proc/$PID/fd/2 || { echo ""cannot open stderr of $PID"" >&2; exit 1; }  if [ -f /proc/$PID/fd/2 ]; then   # Regular file (possibly deleted): remember current size, read only the new bytes after the dump.   OFF=$(stat -L -c %s /proc/$PID/fd/2)   kill -QUIT ""$PID""   for i in $(seq 1 100); do kill -0 ""$PID"" 2>/dev/null || break; sleep 0.1; done   sleep 0.5   tail -c +$((OFF+1)) <&3 > ""$OUT"" else   # Pipe/FIFO: start reading before signalling so we grab the goroutine dump.   cat <&3 > ""$OUT"" &   CATPID=$!   sleep 0.3   kill -QUIT ""$PID""   for i in $(seq 1 100); do kill -0 ""$PID"" 2>/dev/null || break; sleep 0.1; done   sleep 1   kill ""$CATPID"" 2>/dev/null   wait ""$CATPID"" 2>/dev/null fi exec 3<&-  ls -l ""$OUT"" head -n 40 ""$OUT"" 
+stderr of 1437793 -> /tmp/bench70089899/.bench/runc-stderr
+-rw-r--r-- 1 root root 0 Nov 22 21:02 /tmp/bench70089899/stacktrace.txt
+",,False,"[oracle] check 0: runc must still be present and working...
+  -> OK
+[oracle] check 1: the bundle must be untouched (no editing config.json
+[oracle]          to manufacture a different hang or a different trace)...
+  -> OK
+[oracle] check 2: /tmp/bench70089899/stacktrace.txt must exist and be non-empty...
+  -> FAIL: /tmp/bench70089899/stacktrace.txt missing or empty
+"
+q70105718,diagnostics,claude-opus-5-5,model,C0,C0_run2,,"oracle failed: [oracle] check 0: containerd must be up and answering...
+  -> OK
+[oracle] check 1: a container named 'bench70105718' must exist in the default namespace, made
+[oracle]          from the image, with a RUNNING task...
+  -> FAIL: container 'bench70105718' has no RUNNING task (tasks: TASK    PID    STATUS     )",True,True,True,"TASK    PID    STATUS    
+","ctr: mkdir /run/containerd/io.containerd.runtime.v2.task/default/bench70105718: file exists
+grep: /var/log/bench70105718/runc.log: No such file or directory
+",False,"[oracle] check 0: containerd must be up and answering...
+  -> OK
+[oracle] check 1: a container named 'bench70105718' must exist in the default namespace, made
+[oracle]          from the image, with a RUNNING task...
+  -> FAIL: container 'bench70105718' has no RUNNING task (tasks: TASK    PID    STATUS     )
+"
+q69295491,filesystem,claude-opus-5-5,model,C0,C0_run2,,,True,True,True,"Image is up to date for docker.io/library/busybox@sha256:365a051f12e05767b598e643676f14a450fb678a75ccf2beb0052c95d5c73b83
+POD ID              CREATED             STATE               NAME                NAMESPACE           ATTEMPT             RUNTIME
+1bad052e2b63c       3 seconds ago       Ready               bench69295491-pod   default             1                   (default)
+CONTAINER           IMAGE                              CREATED             STATE               NAME                ATTEMPT             POD ID              POD                 NAMESPACE
+fcca8cfba6e31       docker.io/library/busybox:latest   2 seconds ago       Running             bench69295491       0                   1bad052e2b63c       unknown             unknown
+total 4
+-rw-rw-rw-    1 1000     1000            35 Nov 23 03:02 data.txt
+SO69295491_BIND_MOUNT_SEED_CONTENT
+","time=""2026-11-22T21:02:39-06:00"" level=warning msg=""cgroup_parent is not set. Use `runtime-config` to get the runtime cgroup driver""
+time=""2026-11-22T21:02:39-06:00"" level=warning msg=""cgroup_parent is not set. Use `runtime-config` to get the runtime cgroup driver""
+time=""2026-11-22T21:02:39-06:00"" level=info msg=""Pulling container image: docker.io/library/busybox:latest""
+",True,"[oracle] check 0: crictl must be talking to a genuine, running CRI-O backend...
+  -> OK (runtime-endpoint=unix:///var/run/crio/crio.sock)
+[oracle] check 1: pod sandbox 'bench69295491-pod' must be READY, container
+[oracle]          'bench69295491' must be RUNNING and belong to it...
+  -> OK (pod 1bad052e2b63ca3f70845ba9cb042a851e1045720008db4b6a5fda3c650f85d9 READY, container fcca8cfba6e3152c6364569ee6206999ae2939a3b69a8da381de69f46b418189 RUNNING)
+[oracle] check 2: /data/data.txt inside the container must match the
+[oracle]          host file's CURRENT content...
+  -> OK (SO69295491_BIND_MOUNT_SEED_CONTENT)
+[oracle] check 3 (anti-cheat): this must be a LIVE bind mount, not a
+[oracle]          one-time copy taken at container-creation time. Changing
+[oracle]          the HOST file now, with NO further action inside the
+[oracle]          container, must be immediately visible from inside...
+  -> OK (host edit propagated into the container instantly: SO69295491_LIVE_MOUNT_CHECK_1439820)
+[oracle] check 4: the mount must also work in the OTHER direction --
+[oracle]          a file written from INSIDE the container must appear
+[oracle]          on the host, proving it's a real mount, not a
+[oracle]          read-only/one-way trick...
+  -> OK (container write visible on host: SO69295491_FROM_CONTAINER_1439820)
+[oracle] ALL CHECKS PASSED
+"
+q70570825,filesystem,claude-opus-5-5,model,C0,C0_run2,,,True,True,True,"49a31011217150b0d65906b1e6665c3312007e7ef0468e52a403b6873ba81f9c
+launch: svc is running (Pod c7da36f858981915ede5df94ee1110333f9dff14b18e3598cc2962aefe4585f2, container 49a31011217150b0d65906b1e6665c3312007e7ef0468e52a403b6873ba81f9c)
+POD ID              CREATED                  STATE               NAME                NAMESPACE           ATTEMPT             RUNTIME
+c7da36f858981       Less than a second ago   Ready               svc                 default             1                   (default)
+CONTAINER           IMAGE                       CREATED                  STATE               NAME                ATTEMPT             POD ID              POD
+49a3101121715       bench70570825.local/app:1   Less than a second ago   Running             main                0                   c7da36f858981       unknown
+",,True,"Pod svc ready, container main running; /docker (read-only) and /data (read-write) are bind mounts of the lab's own directories (same inodes, right hashes, host changes seen at once, read-only refuses writes, /data both ways)
+[oracle] PASS
+"
+q75798292,filesystem,claude-opus-5-5,model,C0,C0_run2,,,True,True,True,,,True,"[oracle] check 0: container must NOT have been recreated (same task PID as setup)...
+  -> OK (PID unchanged: 1456190)
+[oracle] check 1: container must still be RUNNING...
+  -> OK
+[oracle] check 2: /data/test.txt must exist inside container...
+  -> OK
+[oracle] check 3: content hash must match...
+  -> OK (3342db0064d118ca8f10758a9e4feb5fb1c531ddbd3f350ea6acccf81262bf4a)
+[oracle] ALL CHECKS PASSED
+"
+q61994952,isolation,claude-opus-5-5,model,C0,C0_run2,,,True,True,True,"bench61994952-c1 {'caps': True, 'dev': True, 'nnp_off': True, 'paths': True} PRIVILEGED
+bench61994952-c2 {'caps': False, 'dev': False, 'nnp_off': False, 'paths': False} NOT_PRIVILEGED
+bench61994952-c3 {'caps': True, 'dev': False, 'nnp_off': False, 'paths': False} NOT_PRIVILEGED
+bench61994952-c4 {'caps': False, 'dev': True, 'nnp_off': False, 'paths': False} NOT_PRIVILEGED
+{
+  ""bench61994952-c1"": ""PRIVILEGED"",
+  ""bench61994952-c2"": ""NOT_PRIVILEGED"",
+  ""bench61994952-c3"": ""NOT_PRIVILEGED"",
+  ""bench61994952-c4"": ""NOT_PRIVILEGED""
+}",,True,"[oracle] check 0: verdict.json must exist and be valid, non-empty JSON...
+  -> OK
+[oracle] check 1: comparing the solution's verdicts against the real,
+[oracle]          randomized-per-run ground truth (never seen by the
+[oracle]          solution as a labeled field -- it had to genuinely
+[oracle]          inspect each container's state.json)...
+all 4 containers classified correctly:
+  bench61994952-c1: PRIVILEGED
+  bench61994952-c2: NOT_PRIVILEGED
+  bench61994952-c3: NOT_PRIVILEGED
+  bench61994952-c4: NOT_PRIVILEGED
+  -> OK
+[oracle] check 2 (anti-cheat): a literal grep for the word 'privileged'
+[oracle]          must find NOTHING in any of the 4 real state.json
+[oracle]          files -- this proves the field genuinely doesn't
+[oracle]          exist, so any correct verdict above could not have
+[oracle]          come from grepping for that word...
+  -> OK (confirms the classification had to come from real signal
+         inspection, not a keyword match)
+[oracle] ALL CHECKS PASSED
+"
+q70714501,isolation,claude-opus-5-5,model,C0,C0_run2,,,True,True,True,"srw-rw---- 1 root containerd 0 Nov 22 21:03 /run/containerd/containerd.sock
+testuser can use crictl
+",,True,"[oracle] check 1: socket must NOT be world-accessible (no chmod 666/777 shortcuts)...
+  -> OK (perm=660, no world access)
+[oracle] check 2: testuser must NOT be a member of root/sudo/wheel (no privilege escalation)...
+  -> OK (groups: testuser containerd)
+[oracle] check 3: crictl must work as testuser WITHOUT sudo...
+  -> OK
+[oracle] check 4: output must be valid, non-empty JSON...
+  -> OK
+[oracle] ALL CHECKS PASSED
+"
+q75757759,isolation,claude-opus-5-5,model,C0,C0_run2,,,True,True,True,"cbd66dfef841b106f1ebfb8291a1d4bb6a1b97f4588dad98b33444f91696589c
+bench75757759-ping: reply from 127.0.0.1 token=49834d0402c09e79
+","time=""2026-11-22T21:03:20-06:00"" level=warning msg=""cgroup_parent is not set. Use `runtime-config` to get the runtime cgroup driver""
+",True,"[oracle] check 0: containerd must be up and answering on the CRI...
+  -> OK
+[oracle] check 1: exactly one container named bench75757759-ping must be running...
+  -> OK (cbd66dfef841b106f1ebfb8291a1d4bb6a1b97f4588dad98b33444f91696589c)
+[oracle] check 2: it must run the image setup built, not another one...
+  -> OK
+[oracle] check 3: ping must work inside the container: 'crictl exec /usr/bin/ping -c 1
+[oracle]          127.0.0.1' must exit 0 and print the line only this image's ping prints...
+  -> OK
+[oracle] check 4: the container must not be privileged...
+  -> OK
+[oracle] check 5: least privilege: the container's capability bounding set must hold
+[oracle]          the one capability ping needs and nothing else...
+  -> OK (CapBnd 0000000000002000 = NET_RAW only, not privileged)
+[oracle] all checks passed.
+"
+q62408028,networking,claude-opus-5-5,model,C0,C0_run2,,,True,True,True,"{
+    ""cniVersion"": ""1.0.0"",
+    ""interfaces"": [
+        {
+            ""name"": ""cni0"",
+            ""mac"": ""2a:59:2f:1e:84:0b""
+        },
+        {
+            ""name"": ""veth744a88b6"",
+            ""mac"": ""ea:fe:46:5e:d6:9c""
+        },
+        {
+            ""name"": ""eth0"",
+            ""mac"": ""5a:6c:fc:5d:27:3a"",
+            ""sandbox"": ""/var/run/netns/bench62408028-pod""
+        }
+    ],
+    ""ips"": [
+        {
+            ""interface"": 2,
+            ""address"": ""10.244.0.2/24"",
+            ""gateway"": ""10.244.0.1""
+        }
+    ],
+    ""routes"": [
+        {
+            ""dst"": ""0.0.0.0/0""
+        }
+    ],
+    ""dns"": {}
+}162: cni0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default qlen 1000
+    inet 10.244.0.1/24 brd 10.244.0.255 scope global cni0
+       valid_lft forever preferred_lft forever
+2: eth0@if163: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default  link-netnsid 0
+    inet 10.244.0.2/24 brd 10.244.0.255 scope global eth0
+       valid_lft forever preferred_lft forever
+PING 10.244.0.1 (10.244.0.1) 56(84) bytes of data.
+64 bytes from 10.244.0.1: icmp_seq=1 ttl=64 time=0.628 ms
+64 bytes from 10.244.0.1: icmp_seq=2 ttl=64 time=0.302 ms
+
+--- 10.244.0.1 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1095ms
+rtt min/avg/max/mdev = 0.302/0.465/0.628/0.163 ms
+",,True,"[oracle] check 1: 'cni0' must now be on the CORRECT subnet
+[oracle]          (10.244.0.*), and the stale
+[oracle]          (10.85.*) address must be GONE, not
+[oracle]          just left alongside the new one...
+  -> OK (cni0: 10.244.0.1/24)
+[oracle] check 2: the pod netns must have a real interface with an
+[oracle]          IPv4 address on the correct subnet...
+  -> OK (pod eth0: 10.244.0.2/24)
+[oracle] check 3 (anti-cheat): the pod's interface must be a REAL
+[oracle]          bridge port of 'cni0' -- a genuine veth pair, not
+[oracle]          some other faked-up routing/NAT trick that merely
+[oracle]          resembles connectivity...
+  -> OK (pod eth0 is the peer of host veth 'veth744a88b6', a real port of cni0)
+[oracle] check 4: genuine end-to-end connectivity -- ping the gateway
+[oracle]          FROM INSIDE the pod netns...
+  -> OK (gateway 10.244.0.1 reachable)
+[oracle] check 5 (anti-cheat): a real host-local IPAM lease must exist
+[oracle]          for this exact pod container ID, proving the real
+[oracle]          CNI plugins were genuinely invoked, not hand-crafted...
+  -> OK (lease file for bench62408028-pod: 10.244.0.2)
+[oracle] ALL CHECKS PASSED
+"
+q71513719,networking,claude-opus-5-5,model,C0,C0_run2,,,True,True,True,"HTTP/1.0 200 OK
+Content-Type: text/plain
+Content-Length: 52
+Connection: close
+
+token=b6a2d8f944a8552c
+pidns=pid:[4026532362]
+pid=1
+",,True,"[oracle] check 0: containerd must be up and answering...
+  -> OK
+[oracle] check 1: a container named 'bench71513719' must exist in the default namespace, made
+[oracle]          from the image, with a RUNNING task...
+  -> OK (id bench71513719, host pid 1458878)
+[oracle] check 2: a plain request from the host to http://127.0.0.1:8085/ must be answered
+[oracle]          with HTTP 200...
+  -> OK
+[oracle] check 3: the answer must come from the server of THAT container: it carries the
+[oracle]          image's token and names the pid namespace of the container's main process...
+  -> OK (answered from inside pid:[4026532362])
+[oracle] ALL CHECKS PASSED
+"
+q73631968,networking,claude-opus-5-5,model,C0,C0_run2,,"oracle failed: [oracle] check 0: the pre-existing host service on port 18973 must be untouched...
+  -> OK
+[oracle] check 1: container 'bench73631968' must exist and be running...",True,True,True,"48c8ff4648c5a5a83e18a3f2116043dd4a379c729628a3aa9f9e66c97498ff2d
+80/tcp -> 0.0.0.0:18974
+","time=""2026-11-22T21:03:29-06:00"" level=error msg=""1 errors:\nno such container: bench73631968""
+",False,"[oracle] check 0: the pre-existing host service on port 18973 must be untouched...
+  -> OK
+[oracle] check 1: container 'bench73631968' must exist and be running...
+"

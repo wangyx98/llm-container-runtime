@@ -1,0 +1,20 @@
+[
+  {
+    "case_id": "q74317699",
+    "category": "compatibility",
+    "model": "claude-opus-5-5",
+    "provider": "anthropic",
+    "generated_at": "2026-11-23T01:12:51+00:00",
+    "condition": "C0",
+    "privilege_note": true,
+    "tag": "smoke",
+    "temperature": null,
+    "temperature_requested": 0.7,
+    "max_tokens": 4096,
+    "snapshot_sha256": null,
+    "code": "sudo runc delete bench74317699 || sudo runc delete --force bench74317699\nsudo runc run --bundle /tmp/bench74317699/bundle --detach bench74317699\nsudo runc list",
+    "code_was_fenced": true,
+    "finish_reason": "end_turn",
+    "raw_response": "```bash\nsudo runc delete bench74317699 || sudo runc delete --force bench74317699\nsudo runc run --bundle /tmp/bench74317699/bundle --detach bench74317699\nsudo runc list\n```"
+  }
+]

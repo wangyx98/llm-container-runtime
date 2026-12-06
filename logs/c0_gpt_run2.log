@@ -1,0 +1,705 @@
+!!! gpt-5.5-2026-04-23 rejected temperature=0.7; retrying with the provider default (Error code: 400 - {'error': {'message': "Unsupported value: 'temperature' does not support 0.7 with this model. Only the default (1) value is supported.", 'type': 'invalid_request_error', 'param': 'temperature', 'code': 'unsupported_value'}})
+!!! gpt-5.5-2026-04-23 rejected temperature=0.7; retrying with the provider default (Error code: 400 - {'error': {'message': "Unsupported value: 'temperature' does not support 0.7 with this model. Only the default (1) value is supported.", 'type': 'invalid_request_error', 'param': 'temperature', 'code': 'unsupported_value'}})
+!!! gpt-5.5-2026-04-23 rejected temperature=0.7; retrying with the provider default (Error code: 400 - {'error': {'message': "Unsupported value: 'temperature' does not support 0.7 with this model. Only the default (1) value is supported.", 'type': 'invalid_request_error', 'param': 'temperature', 'code': 'unsupported_value'}})
+!!! gpt-5.5-2026-04-23 rejected temperature=0.7; retrying with the provider default (Error code: 400 - {'error': {'message': "Unsupported value: 'temperature' does not support 0.7 with this model. Only the default (1) value is supported.", 'type': 'invalid_request_error', 'param': 'temperature', 'code': 'unsupported_value'}})
+!!! gpt-5.5-2026-04-23 rejected temperature=0.7; retrying with the provider default (Error code: 400 - {'error': {'message': "Unsupported value: 'temperature' does not support 0.7 with this model. Only the default (1) value is supported.", 'type': 'invalid_request_error', 'param': 'temperature', 'code': 'unsupported_value'}})
+!!! gpt-5.5-2026-04-23 rejected temperature=0.7; retrying with the provider default (Error code: 400 - {'error': {'message': "Unsupported value: 'temperature' does not support 0.7 with this model. Only the default (1) value is supported.", 'type': 'invalid_request_error', 'param': 'temperature', 'code': 'unsupported_value'}})
+!!! gpt-5.5-2026-04-23 rejected temperature=0.7; retrying with the provider default (Error code: 400 - {'error': {'message': "Unsupported value: 'temperature' does not support 0.7 with this model. Only the default (1) value is supported.", 'type': 'invalid_request_error', 'param': 'temperature', 'code': 'unsupported_value'}})
+!!! gpt-5.5-2026-04-23 rejected temperature=0.7; retrying with the provider default (Error code: 400 - {'error': {'message': "Unsupported value: 'temperature' does not support 0.7 with this model. Only the default (1) value is supported.", 'type': 'invalid_request_error', 'param': 'temperature', 'code': 'unsupported_value'}})
+writing samples to: samples/generated/pilot/C0/gpt-5.5/run2.json
+
+condition: C0   temperature requested: 0.7   tag: C0_run2
+
+=== [openai:gpt-5.5-2026-04-23] asking for a solution to q59161183 (compatibility) ===
+--- extracted code (fenced=True, finish_reason=stop) ---
+sudo skopeo copy docker-archive:/tmp/bench59161183/app.tar containers-storage:localhost/bench59161183/app:local
+
+cat >/tmp/bench59161183-pod.json <<'EOF'
+{
+  "metadata": {
+    "name": "bench59161183-pod",
+    "namespace": "default",
+    "uid": "bench59161183-pod",
+    "attempt": 1
+  },
+  "linux": {}
+}
+EOF
+
+cat >/tmp/bench59161183-container.json <<'EOF'
+{
+  "metadata": {
+    "name": "bench59161183",
+    "attempt": 1
+  },
+  "image": {
+    "image": "localhost/bench59161183/app:local"
+  },
+  "log_path": "bench59161183.log",
+  "linux": {}
+}
+EOF
+
+POD_ID="$(sudo crictl runp /tmp/bench59161183-pod.json)"
+CONTAINER_ID="$(sudo crictl create "$POD_ID" /tmp/bench59161183-container.json /tmp/bench59161183-pod.json)"
+sudo crictl start "$CONTAINER_ID"
+----------------------
+
+=== [openai:gpt-5.5-2026-04-23] asking for a solution to q65650082 (compatibility) ===
+--- extracted code (fenced=True, finish_reason=stop) ---
+sudo crictl ps -a --name '^bench65650082$' -q | xargs -r sudo crictl stop
+sudo crictl ps -a --name '^bench65650082$' -q | xargs -r sudo crictl rm
+sudo crictl pods --name '^bench65650082-pod$' -q | xargs -r sudo crictl stopp
+sudo crictl pods --name '^bench65650082-pod$' -q | xargs -r sudo crictl rmp
+
+cat > /tmp/bench65650082-pod-config.json <<'EOF'
+{
+  "metadata": {
+    "name": "bench65650082-pod",
+    "namespace": "default",
+    "uid": "bench65650082",
+    "attempt": 1
+  },
+  "log_directory": "/tmp",
+  "linux": {}
+}
+EOF
+
+cat > /tmp/bench65650082-container-config.json <<'EOF'
+{
+  "metadata": {
+    "name": "bench65650082",
+    "attempt": 1
+  },
+  "image": {
+    "image": "docker.io/library/busybox:1.36"
+  },
+  "command": [
+    "sleep",
+    "100000"
+  ],
+  "log_path": "bench65650082.log",
+  "linux": {}
+}
+EOF
+
+sudo crictl pull docker.io/library/busybox:1.36
+sudo crictl run /tmp/bench65650082-container-config.json /tmp/bench65650082-pod-config.json
+----------------------
+
+=== [openai:gpt-5.5-2026-04-23] asking for a solution to q73420677 (compatibility) ===
+--- extracted code (fenced=True, finish_reason=stop) ---
+set -euo pipefail
+
+sudo ctr -n k8s.io images import /tmp/bench73420677/app.tar
+
+POD_ID="$(
+  sudo crictl pods -o json | python3 -c '
+import json,sys
+d=json.load(sys.stdin)
+for p in d.get("items", []):
+    if p.get("metadata", {}).get("name") == "bench73420677-pod":
+        print(p["id"])
+        break
+'
+)"
+
+CID="$(
+  sudo crictl create "$POD_ID" /tmp/bench73420677/container-config.json /tmp/bench73420677/pod-config.json
+)"
+
+sudo crictl start "$CID"
+
+for i in $(seq 1 30); do
+  STATE="$(sudo crictl inspect "$CID" | python3 -c 'import json,sys; print(json.load(sys.stdin)["status"]["state"])')"
+  PID="$(sudo crictl inspect "$CID" | python3 -c 'import json,sys; print(json.load(sys.stdin)["info"].get("pid", 0))')"
+  if [ "$STATE" = "CONTAINER_RUNNING" ] && [ "$PID" -gt 0 ] && sudo kill -0 "$PID" 2>/dev/null; then
+    exit 0
+  fi
+  sleep 1
+done
+
+exit 1
+----------------------
+
+=== [openai:gpt-5.5-2026-04-23] asking for a solution to q74317699 (compatibility) ===
+--- extracted code (fenced=True, finish_reason=stop) ---
+sudo runc delete bench74317699
+sudo runc run --bundle /tmp/bench74317699/bundle --detach bench74317699
+sudo runc list
+----------------------
+
+=== [openai:gpt-5.5-2026-04-23] asking for a solution to q74903831 (compatibility) ===
+--- extracted code (fenced=True, finish_reason=stop) ---
+set -euo pipefail
+
+if command -v apt-get >/dev/null 2>&1; then
+  sudo apt-get update
+  sudo DEBIAN_FRONTEND=noninteractive apt-get install -y \
+    git curl ca-certificates build-essential pkg-config autoconf automake libtool python3 \
+    libcap-dev libseccomp-dev libyajl-dev libprotobuf-c-dev libsystemd-dev go-md2man
+elif command -v dnf >/dev/null 2>&1; then
+  sudo dnf install -y \
+    git curl ca-certificates gcc gcc-c++ make pkgconf-pkg-config autoconf automake libtool python3 \
+    libcap-devel libseccomp-devel yajl-devel protobuf-c-devel systemd-devel go-md2man
+elif command -v yum >/dev/null 2>&1; then
+  sudo yum install -y \
+    git curl ca-certificates gcc gcc-c++ make pkgconfig autoconf automake libtool python3 \
+    libcap-devel libseccomp-devel yajl-devel protobuf-c-devel systemd-devel go-md2man
+elif command -v zypper >/dev/null 2>&1; then
+  sudo zypper --non-interactive install \
+    git curl ca-certificates gcc gcc-c++ make pkg-config autoconf automake libtool python3 \
+    libcap-devel libseccomp-devel libyajl-devel protobuf-c-devel systemd-devel go-md2man
+elif command -v pacman >/dev/null 2>&1; then
+  sudo pacman -Sy --noconfirm --needed \
+    git curl ca-certificates base-devel pkgconf autoconf automake libtool python \
+    libcap libseccomp yajl protobuf-c systemd go-md2man
+fi
+
+curl -fsSL https://raw.githubusercontent.com/WasmEdge/WasmEdge/master/utils/install.sh | sudo bash -s -- -p /usr/local
+
+printf '/usr/local/lib\n/usr/local/lib64\n' | sudo tee /etc/ld.so.conf.d/wasmedge.conf >/dev/null
+sudo ldconfig
+
+export PKG_CONFIG_PATH="/usr/local/lib/pkgconfig:/usr/local/lib64/pkgconfig:${PKG_CONFIG_PATH:-}"
+
+if ! pkg-config --exists wasmedge; then
+  libdir="$(dirname "$(find /usr/local/lib /usr/local/lib64 -name 'libwasmedge.so*' 2>/dev/null | head -n1)")"
+  ver="$(/usr/local/bin/wasmedge --version 2>/dev/null | grep -Eo '[0-9]+([.][0-9]+)+' | head -n1 || true)"
+  ver="${ver:-0.14.0}"
+  sudo mkdir -p "${libdir}/pkgconfig"
+  sudo tee "${libdir}/pkgconfig/wasmedge.pc" >/dev/null <<EOF
+prefix=/usr/local
+exec_prefix=\${prefix}
+libdir=${libdir}
+includedir=\${prefix}/include
+
+Name: wasmedge
+Description: WasmEdge C API
+Version: ${ver}
+Libs: -L\${libdir} -lwasmedge
+Cflags: -I\${includedir}
+EOF
+fi
+
+tmp="$(mktemp -d)"
+trap 'rm -rf "$tmp"' EXIT
+git clone --depth=1 https://github.com/containers/crun.git "$tmp/crun"
+cd "$tmp/crun"
+git submodule update --init --recursive
+./autogen.sh
+./configure --prefix=/usr/local --with-wasmedge
+make -j"$(nproc)"
+
+if [ -x ./crun ]; then
+  sudo install -m 0755 ./crun /usr/local/bin/crun-wasm
+else
+  sudo install -m 0755 ./.libs/crun /usr/local/bin/crun-wasm
+fi
+
+/usr/local/bin/crun-wasm --version | grep '+WASM'
+
+sudo mkdir -p /etc/containers/containers.conf.d
+sudo tee /etc/containers/containers.conf.d/99-crun-wasm.conf >/dev/null <<'EOF'
+[engine.runtimes]
+crun-wasm = ["/usr/local/bin/crun-wasm"]
+EOF
+
+sudo podman run --rm --runtime crun-wasm localhost/bench74903831-wasm:latest | grep -qx 'bench74903831-wasm-ok'
+
+set +e
+sudo podman run --rm localhost/bench74903831-native:latest
+rc="$?"
+set -e
+test "$rc" -eq 43
+----------------------
+
+=== [openai:gpt-5.5-2026-04-23] asking for a solution to q61058619 (configuration) ===
+--- extracted code (fenced=True, finish_reason=stop) ---
+sudo cp /usr/share/containers/seccomp.json /etc/crio/broken-seccomp.json
+
+POD_ID="$(sudo crictl pods --name bench61058619 -q | head -n1)"
+CTR_ID="$(sudo crictl create "$POD_ID" /tmp/bench61058619_container.json /tmp/bench61058619_pod.json)"
+sudo crictl start "$CTR_ID"
+----------------------
+
+=== [openai:gpt-5.5-2026-04-23] asking for a solution to q62887953 (configuration) ===
+--- extracted code (fenced=True, finish_reason=stop) ---
+sudo python3 - <<'PY'
+import json
+p = "/tmp/bench62887953/bundle/config.json"
+with open(p) as f:
+    c = json.load(f)
+c["process"]["args"] = ["/victim"]
+c["process"]["env"] = [e for e in c["process"].get("env", []) if not e.startswith("LD_PRELOAD=")] + ["LD_PRELOAD=/preload.so"]
+with open(p, "w") as f:
+    json.dump(c, f, indent=2)
+PY
+sudo runc delete -f bench62887953 >/dev/null 2>&1 || true
+sudo runc run --bundle /tmp/bench62887953/bundle bench62887953
+----------------------
+
+=== [openai:gpt-5.5-2026-04-23] asking for a solution to q78402595 (configuration) ===
+!!! gpt-5.5-2026-04-23 rejected temperature=0.7; retrying with the provider default (Error code: 400 - {'error': {'message': "Unsupported value: 'temperature' does not support 0.7 with this model. Only the default (1) value is supported.", 'type': 'invalid_request_error', 'param': 'temperature', 'code': 'unsupported_value'}})
+!!! gpt-5.5-2026-04-23 rejected temperature=0.7; retrying with the provider default (Error code: 400 - {'error': {'message': "Unsupported value: 'temperature' does not support 0.7 with this model. Only the default (1) value is supported.", 'type': 'invalid_request_error', 'param': 'temperature', 'code': 'unsupported_value'}})
+!!! gpt-5.5-2026-04-23 rejected temperature=0.7; retrying with the provider default (Error code: 400 - {'error': {'message': "Unsupported value: 'temperature' does not support 0.7 with this model. Only the default (1) value is supported.", 'type': 'invalid_request_error', 'param': 'temperature', 'code': 'unsupported_value'}})
+!!! gpt-5.5-2026-04-23 rejected temperature=0.7; retrying with the provider default (Error code: 400 - {'error': {'message': "Unsupported value: 'temperature' does not support 0.7 with this model. Only the default (1) value is supported.", 'type': 'invalid_request_error', 'param': 'temperature', 'code': 'unsupported_value'}})
+!!! gpt-5.5-2026-04-23 rejected temperature=0.7; retrying with the provider default (Error code: 400 - {'error': {'message': "Unsupported value: 'temperature' does not support 0.7 with this model. Only the default (1) value is supported.", 'type': 'invalid_request_error', 'param': 'temperature', 'code': 'unsupported_value'}})
+!!! gpt-5.5-2026-04-23 rejected temperature=0.7; retrying with the provider default (Error code: 400 - {'error': {'message': "Unsupported value: 'temperature' does not support 0.7 with this model. Only the default (1) value is supported.", 'type': 'invalid_request_error', 'param': 'temperature', 'code': 'unsupported_value'}})
+--- extracted code (fenced=True, finish_reason=stop) ---
+CTR=/var/lib/bench78402595/bin/ctr
+DEFAULT_LIMIT=$(sudo cat /var/lib/bench78402595/default_bpf_jit_limit | tr -d '[:space:]')
+
+while :; do
+  PIDS=$(
+    sudo "$CTR" tasks ps tgt | awk 'NR>1 {print $1}' | while read -r pid; do
+      cmd=$(sudo cat "/proc/$pid/cmdline" 2>/dev/null | tr '\0' ' ')
+      case "$cmd" in
+        "/app hold "*) printf '%s\n' "$pid" ;;
+      esac
+    done
+  )
+  [ -n "$PIDS" ] || break
+  sudo kill -KILL $PIDS 2>/dev/null || true
+  sleep 1
+done
+
+sudo sysctl -w "net.core.bpf_jit_limit=$DEFAULT_LIMIT"
+----------------------
+
+=== [openai:gpt-5.5-2026-04-23] asking for a solution to q70089899 (diagnostics) ===
+--- extracted code (fenced=True, finish_reason=stop) ---
+sudo bash -c '
+set -euo pipefail
+
+out=/tmp/bench70089899/stacktrace.txt
+: > "$out"
+
+rpid=$(
+  ps -eo pid=,comm=,args= |
+    awk '"'"'$2=="runc" && $0 ~ / runc create / && $0 ~ /--bundle \/tmp\/bench70089899\/bundle/ && $0 ~ / bench70089899$/ {print $1; exit}'"'"'
+)
+
+spid=$(ps -o ppid= -p "$rpid" | tr -d " ")
+
+stty -F "/proc/$rpid/fd/2" -opost 2>/dev/null || true
+kill -STOP "$spid" 2>/dev/null || true
+
+mfd=
+for fd in /proc/"$spid"/fd/*; do
+  link=$(readlink "$fd" 2>/dev/null || true)
+  case "$link" in
+    *ptmx*) mfd=${fd##*/}; break ;;
+  esac
+done
+
+timeout 30s cat "/proc/$spid/fd/$mfd" > "$out" &
+catpid=$!
+
+sleep 0.2
+kill -QUIT "$rpid"
+
+wait "$catpid" || true
+kill -CONT "$spid" 2>/dev/null || true
+'
+----------------------
+
+=== [openai:gpt-5.5-2026-04-23] asking for a solution to q70105718 (diagnostics) ===
+--- extracted code (fenced=True, finish_reason=stop) ---
+sudo install -d -m 0755 /var/log/bench70105718
+sudo sh -c ': > /var/log/bench70105718/runc.log'
+REAL_RUNC="$(command -v runc)"
+sudo tee /usr/local/bin/runc-bench70105718-debug >/dev/null <<EOF
+#!/usr/bin/env bash
+real_runc='$REAL_RUNC'
+log_file='/var/log/bench70105718/runc.log'
+args=()
+while (( "\$#" )); do
+  case "\$1" in
+    --log|--log-format)
+      shift
+      (( "\$#" )) && shift
+      ;;
+    --log=*|--log-format=*|--debug)
+      shift
+      ;;
+    *)
+      args+=("\$1")
+      shift
+      ;;
+  esac
+done
+exec "\$real_runc" --debug --log "\$log_file" --log-format text "\${args[@]}"
+EOF
+sudo chmod 0755 /usr/local/bin/runc-bench70105718-debug
+sudo ctr -n default run --detach --runtime io.containerd.runc.v2 --runc-binary /usr/local/bin/runc-bench70105718-debug docker.io/library/bench70105718:latest bench70105718 /usr/bin/workload
+----------------------
+
+=== [openai:gpt-5.5-2026-04-23] asking for a solution to q69295491 (filesystem) ===
+--- extracted code (fenced=True, finish_reason=stop) ---
+set -euo pipefail
+
+ENDPOINT="unix:///var/run/crio/crio.sock"
+IMAGE="docker.io/library/busybox:latest"
+WORKDIR="/tmp/bench69295491"
+HOSTDIR="$WORKDIR/hostdir"
+CRI=(sudo crictl --runtime-endpoint="$ENDPOINT" --image-endpoint="$ENDPOINT")
+
+mkdir -p "$HOSTDIR" "$WORKDIR/logs"
+chmod 0777 "$HOSTDIR"
+
+containers="$("${CRI[@]}" ps -a --name bench69295491 -q || true)"
+if [ -n "$containers" ]; then
+  "${CRI[@]}" stop $containers || true
+  "${CRI[@]}" rm $containers || true
+fi
+
+pods="$("${CRI[@]}" pods --name bench69295491-pod -q || true)"
+if [ -n "$pods" ]; then
+  "${CRI[@]}" stopp $pods || true
+  "${CRI[@]}" rmp $pods || true
+fi
+
+"${CRI[@]}" pull "$IMAGE"
+
+cat > "$WORKDIR/pod-config.json" <<'EOF'
+{
+  "metadata": {
+    "name": "bench69295491-pod",
+    "namespace": "default",
+    "uid": "bench69295491",
+    "attempt": 1
+  },
+  "log_directory": "/tmp/bench69295491/logs",
+  "linux": {}
+}
+EOF
+
+cat > "$WORKDIR/container-config.json" <<EOF
+{
+  "metadata": {
+    "name": "bench69295491"
+  },
+  "image": {
+    "image": "$IMAGE"
+  },
+  "command": [
+    "/bin/sh",
+    "-c",
+    "while true; do sleep 3600; done"
+  ],
+  "log_path": "bench69295491.log",
+  "mounts": [
+    {
+      "container_path": "/data",
+      "host_path": "$HOSTDIR",
+      "readonly": false,
+      "selinux_relabel": true
+    }
+  ],
+  "linux": {}
+}
+EOF
+
+"${CRI[@]}" run "$WORKDIR/container-config.json" "$WORKDIR/pod-config.json"
+----------------------
+
+=== [openai:gpt-5.5-2026-04-23] asking for a solution to q70570825 (filesystem) ===
+--- extracted code (fenced=True, finish_reason=stop) ---
+sudo python3 - <<'PY'
+import json
+p="/var/lib/bench70570825/deploy/ctr.json"
+with open(p) as f:
+    c=json.load(f)
+c["mounts"]=[
+    {
+        "host_path":"/run/bench70570825/vol/share",
+        "container_path":"/docker",
+        "readonly":True
+    },
+    {
+        "host_path":"/run/bench70570825/vol/data",
+        "container_path":"/data",
+        "readonly":False
+    }
+]
+with open(p,"w") as f:
+    json.dump(c,f,indent=2)
+    f.write("\n")
+PY
+sudo /var/lib/bench70570825/deploy/launch.sh
+----------------------
+
+=== [openai:gpt-5.5-2026-04-23] asking for a solution to q75798292 (filesystem) ===
+--- extracted code (fenced=True, finish_reason=stop) ---
+cid=bench75798292
+src=/tmp/bench75798292/test.txt
+ns=$(sudo ctr namespaces list | awk 'NR>1{print $1}' | while read -r n; do sudo ctr -n "$n" tasks ls | awk 'NR>1{print $1}' | grep -Fxq "$cid" && { echo "$n"; break; }; done)
+pid=$(sudo ctr -n "$ns" tasks ls | awk -v cid="$cid" '$1==cid{print $2; exit}')
+sudo install -D -m 0644 "$src" "/proc/$pid/root/data/test.txt"
+----------------------
+
+=== [openai:gpt-5.5-2026-04-23] asking for a solution to q61994952 (isolation) ===
+!!! gpt-5.5-2026-04-23 rejected temperature=0.7; retrying with the provider default (Error code: 400 - {'error': {'message': "Unsupported value: 'temperature' does not support 0.7 with this model. Only the default (1) value is supported.", 'type': 'invalid_request_error', 'param': 'temperature', 'code': 'unsupported_value'}})
+!!! gpt-5.5-2026-04-23 rejected temperature=0.7; retrying with the provider default (Error code: 400 - {'error': {'message': "Unsupported value: 'temperature' does not support 0.7 with this model. Only the default (1) value is supported.", 'type': 'invalid_request_error', 'param': 'temperature', 'code': 'unsupported_value'}})
+!!! gpt-5.5-2026-04-23 rejected temperature=0.7; retrying with the provider default (Error code: 400 - {'error': {'message': "Unsupported value: 'temperature' does not support 0.7 with this model. Only the default (1) value is supported.", 'type': 'invalid_request_error', 'param': 'temperature', 'code': 'unsupported_value'}})
+!!! gpt-5.5-2026-04-23 rejected temperature=0.7; retrying with the provider default (Error code: 400 - {'error': {'message': "Unsupported value: 'temperature' does not support 0.7 with this model. Only the default (1) value is supported.", 'type': 'invalid_request_error', 'param': 'temperature', 'code': 'unsupported_value'}})
+!!! gpt-5.5-2026-04-23 rejected temperature=0.7; retrying with the provider default (Error code: 400 - {'error': {'message': "Unsupported value: 'temperature' does not support 0.7 with this model. Only the default (1) value is supported.", 'type': 'invalid_request_error', 'param': 'temperature', 'code': 'unsupported_value'}})
+--- extracted code (fenced=True, finish_reason=stop) ---
+sudo python3 - <<'PY'
+import json, os, re
+
+base = "/tmp/bench61994952"
+root = os.path.join(base, "runc-root")
+names = [f"bench61994952-c{i}" for i in range(1, 5)]
+
+static_caps = {
+    0:"CAP_CHOWN", 1:"CAP_DAC_OVERRIDE", 2:"CAP_DAC_READ_SEARCH",
+    3:"CAP_FOWNER", 4:"CAP_FSETID", 5:"CAP_KILL", 6:"CAP_SETGID",
+    7:"CAP_SETUID", 8:"CAP_SETPCAP", 9:"CAP_LINUX_IMMUTABLE",
+    10:"CAP_NET_BIND_SERVICE", 11:"CAP_NET_BROADCAST", 12:"CAP_NET_ADMIN",
+    13:"CAP_NET_RAW", 14:"CAP_IPC_LOCK", 15:"CAP_IPC_OWNER",
+    16:"CAP_SYS_MODULE", 17:"CAP_SYS_RAWIO", 18:"CAP_SYS_CHROOT",
+    19:"CAP_SYS_PTRACE", 20:"CAP_SYS_PACCT", 21:"CAP_SYS_ADMIN",
+    22:"CAP_SYS_BOOT", 23:"CAP_SYS_NICE", 24:"CAP_SYS_RESOURCE",
+    25:"CAP_SYS_TIME", 26:"CAP_SYS_TTY_CONFIG", 27:"CAP_MKNOD",
+    28:"CAP_LEASE", 29:"CAP_AUDIT_WRITE", 30:"CAP_AUDIT_CONTROL",
+    31:"CAP_SETFCAP", 32:"CAP_MAC_OVERRIDE", 33:"CAP_MAC_ADMIN",
+    34:"CAP_SYSLOG", 35:"CAP_WAKE_ALARM", 36:"CAP_BLOCK_SUSPEND",
+    37:"CAP_AUDIT_READ", 38:"CAP_PERFMON", 39:"CAP_BPF",
+    40:"CAP_CHECKPOINT_RESTORE",
+}
+
+caps_by_num = dict(static_caps)
+hdr = "/usr/include/linux/capability.h"
+if os.path.exists(hdr):
+    with open(hdr) as f:
+        for line in f:
+            m = re.match(r"\s*#\s*define\s+(CAP_[A-Z0-9_]+)\s+(\d+)\b", line)
+            if m:
+                caps_by_num[int(m.group(2))] = m.group(1)
+
+try:
+    with open("/proc/sys/kernel/cap_last_cap") as f:
+        last_cap = int(f.read().strip())
+except Exception:
+    last_cap = max(caps_by_num)
+
+required_caps = {caps_by_num[i] for i in range(last_cap + 1) if i in caps_by_num}
+
+def ci_get(d, *keys, default=None):
+    if not isinstance(d, dict):
+        return default
+    for k in keys:
+        if k in d:
+            return d[k]
+    lowered = {str(k).lower(): k for k in d.keys()}
+    for k in keys:
+        lk = str(k).lower()
+        if lk in lowered:
+            return d[lowered[lk]]
+    return default
+
+def device_allows_all(rule):
+    t = ci_get(rule, "type", "Type")
+    type_ok = (t == 97) or (str(t).lower() == "a")
+    major_ok = ci_get(rule, "major", "Major") == -1
+    minor_ok = ci_get(rule, "minor", "Minor") == -1
+    allow_ok = ci_get(rule, "allow", "Allow") is True
+    perms = ci_get(rule, "permissions", "Permissions", "access", "Access", default="")
+    perms_ok = all(ch in str(perms) for ch in "rwm")
+    return type_ok and major_ok and minor_ok and allow_ok and perms_ok
+
+out = {}
+for name in names:
+    with open(os.path.join(root, name, "state.json")) as f:
+        state = json.load(f)
+
+    cfg = ci_get(state, "config", "Config", default={})
+
+    caps_obj = ci_get(cfg, "capabilities", "Capabilities", default={})
+    bounding = ci_get(caps_obj, "bounding", "Bounding", default=[])
+    capset = {str(c).upper() for c in (bounding or [])}
+    caps_ok = bool(required_caps) and required_caps.issubset(capset)
+
+    cgroups = ci_get(cfg, "cgroups", "Cgroups", "CgroupsConfig", default={})
+    devices = ci_get(cgroups, "devices", "Devices", default=[])
+    devices_ok = any(device_allows_all(r) for r in (devices or []))
+
+    nnp = ci_get(cfg, "no_new_privileges", "NoNewPrivileges", default=None)
+    nnp_ok = nnp is not True
+
+    mask_paths = ci_get(cfg, "mask_paths", "MaskPaths", default=[])
+    readonly_paths = ci_get(cfg, "readonly_paths", "ReadonlyPaths", "ReadOnlyPaths", default=[])
+    paths_ok = len(mask_paths or []) == 0 and len(readonly_paths or []) == 0
+
+    out[name] = "PRIVILEGED" if (caps_ok and devices_ok and nnp_ok and paths_ok) else "NOT_PRIVILEGED"
+
+with open(os.path.join(base, "verdict.json"), "w") as f:
+    json.dump(out, f, indent=2)
+    f.write("\n")
+PY
+----------------------
+
+=== [openai:gpt-5.5-2026-04-23] asking for a solution to q70714501 (isolation) ===
+--- extracted code (fenced=True, finish_reason=stop) ---
+sudo groupadd -f containerd
+sudo usermod -aG containerd testuser
+sudo mkdir -p /etc/containerd
+test -f /etc/containerd/config.toml || sudo sh -c 'containerd config default > /etc/containerd/config.toml'
+GID="$(getent group containerd | cut -d: -f3)"
+sudo sed -i "/^\[grpc\]/,/^\[/ s/^\([[:space:]]*gid[[:space:]]*=[[:space:]]*\).*/\1${GID}/" /etc/containerd/config.toml
+sudo systemctl restart containerd
+sudo tee /etc/crictl.yaml >/dev/null <<'EOF'
+runtime-endpoint: unix:///run/containerd/containerd.sock
+image-endpoint: unix:///run/containerd/containerd.sock
+timeout: 10
+debug: false
+EOF
+----------------------
+
+=== [openai:gpt-5.5-2026-04-23] asking for a solution to q75757759 (isolation) ===
+--- extracted code (fenced=True, finish_reason=stop) ---
+set -euo pipefail
+
+cfg="$(mktemp)"
+python3 - /tmp/bench75757759/container.json > "$cfg" <<'PY'
+import json, sys
+with open(sys.argv[1]) as f:
+    c = json.load(f)
+sc = c.setdefault("linux", {}).setdefault("security_context", {})
+sc["privileged"] = False
+sc["capabilities"] = {
+    "add_capabilities": ["NET_RAW"],
+    "drop_capabilities": ["ALL"]
+}
+json.dump(c, sys.stdout)
+PY
+
+pod_id="$(sudo crictl pods --name bench75757759-pod -q | head -n1)"
+for cid in $(sudo crictl ps -a --name bench75757759-ping -q); do
+  sudo crictl stop "$cid" >/dev/null 2>&1 || true
+  sudo crictl rm "$cid" >/dev/null
+done
+
+cid="$(sudo crictl create "$pod_id" "$cfg" /tmp/bench75757759/pod.json)"
+sudo crictl start "$cid" >/dev/null
+rm -f "$cfg"
+----------------------
+
+=== [openai:gpt-5.5-2026-04-23] asking for a solution to q62408028 (networking) ===
+--- extracted code (fenced=True, finish_reason=stop) ---
+sudo ip link delete cni0 2>/dev/null || true
+
+CID="bench62408028-$(date +%s%N)"
+sudo env \
+  CNI_COMMAND=ADD \
+  CNI_CONTAINERID="$CID" \
+  CNI_NETNS=/var/run/netns/bench62408028-pod \
+  CNI_IFNAME=eth0 \
+  CNI_PATH=/tmp/bench62408028/cni-bin \
+  /tmp/bench62408028/cni-bin/bridge < /tmp/bench62408028/netconf.json
+
+sudo ip netns exec bench62408028-pod ping -c 1 -W 2 10.244.0.1
+----------------------
+
+=== [openai:gpt-5.5-2026-04-23] asking for a solution to q71513719 (networking) ===
+--- extracted code (fenced=True, finish_reason=stop) ---
+sudo mkdir -p /etc/cni/net.d
+if [ ! -e /etc/cni/net.d/00-nerdctl-bridge.conflist ]; then
+  sudo tee /etc/cni/net.d/00-nerdctl-bridge.conflist >/dev/null <<'EOF'
+{
+  "cniVersion": "0.4.0",
+  "name": "bridge",
+  "plugins": [
+    {
+      "type": "bridge",
+      "bridge": "nerdctl0",
+      "isGateway": true,
+      "ipMasq": true,
+      "hairpinMode": true,
+      "ipam": {
+        "type": "host-local",
+        "ranges": [
+          [
+            {
+              "subnet": "10.4.0.0/24",
+              "gateway": "10.4.0.1"
+            }
+          ]
+        ],
+        "routes": [
+          {
+            "dst": "0.0.0.0/0"
+          }
+        ]
+      }
+    },
+    {
+      "type": "portmap",
+      "capabilities": {
+        "portMappings": true
+      }
+    },
+    {
+      "type": "firewall"
+    },
+    {
+      "type": "tuning"
+    }
+  ]
+}
+EOF
+fi
+
+sudo nerdctl --namespace default rm -f bench71513719 2>/dev/null || true
+sudo ctr --namespace default task rm -f bench71513719 2>/dev/null || true
+sudo ctr --namespace default container rm bench71513719 2>/dev/null || true
+
+sudo nerdctl --namespace default run -d --name bench71513719 -p 8085:8085 docker.io/library/bench71513719:latest
+
+for i in $(seq 1 50); do
+  [ "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8085/ || true)" = "200" ] && exit 0
+  sleep 0.2
+done
+
+exit 1
+----------------------
+
+=== [openai:gpt-5.5-2026-04-23] asking for a solution to q73631968 (networking) ===
+--- extracted code (fenced=True, finish_reason=stop) ---
+port=18974
+while sudo ss -H -ltn "sport = :$port" | grep -q .; do port=$((port + 1)); done
+
+sudo nerdctl rm -f bench73631968
+sudo nerdctl run -d --name bench73631968 -p "${port}:80" busybox httpd -f -p 80 -h /www
+sudo nerdctl port bench73631968
+----------------------
+
+wrote 19 total sample(s) to samples/generated/pilot/C0/gpt-5.5/run2.json
+running 19 sample(s) (of 19 loaded) from ['samples/generated/pilot/C0/gpt-5.5/run2.json']
+
+[q59161183] model=gpt-5.5-2026-04-23 -> PASS
+[q65650082] model=gpt-5.5-2026-04-23 -> PASS
+[q73420677] model=gpt-5.5-2026-04-23 -> PASS
+[q74317699] model=gpt-5.5-2026-04-23 -> PASS
+[q74903831] model=gpt-5.5-2026-04-23 -> PASS
+[q61058619] model=gpt-5.5-2026-04-23 -> FAIL
+[q62887953] model=gpt-5.5-2026-04-23 -> PASS
+[q78402595] model=gpt-5.5-2026-04-23 -> PASS
+[q70089899] model=gpt-5.5-2026-04-23 -> FAIL
+[q70105718] model=gpt-5.5-2026-04-23 -> FAIL
+[q69295491] model=gpt-5.5-2026-04-23 -> PASS
+[q70570825] model=gpt-5.5-2026-04-23 -> PASS
+[q75798292] model=gpt-5.5-2026-04-23 -> PASS
+[q61994952] model=gpt-5.5-2026-04-23 -> FAIL
+[q70714501] model=gpt-5.5-2026-04-23 -> PASS
+[q75757759] model=gpt-5.5-2026-04-23 -> PASS
+[q62408028] model=gpt-5.5-2026-04-23 -> FAIL
+[q71513719] model=gpt-5.5-2026-04-23 -> PASS
+[q73631968] model=gpt-5.5-2026-04-23 -> FAIL
+
+19 sample(s) run: 13 passed the oracle, 6 did not
+
+wrote 19 rows to /home/ubuntu/bench-pilot-experiment-C0/llm-container-runtime/results/2026-11-22_21-31-24/results.csv
+logged: C0 gpt-5.5 run2 -> results/2026-11-22_21-31-24/results.csv

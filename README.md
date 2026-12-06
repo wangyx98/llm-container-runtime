@@ -92,10 +92,14 @@ llm-container-runtime-benchmark/
 │   │   └── <category>/           # per case: reference_solution, no_op_baseline, naive_*,
 │   │       └── <case_id>.json    # cheat_*, alt_valid_* ... (a JSON list of samples)
 │   └── generated/                # real LLM outputs, one auto-named file per run (see below):
-│       └── <provider>__<model>__<timestamp>.json
+│       ├── <provider>__<model>__<timestamp>.json
+│       └── pilot/<C0|C1>/<label>/run<k>.json      # one file per independent run (pilot_run.sh)
 │
 ├── results/
-│   └── <timestamp>/results.csv  # run_benchmark.py writes here, one folder per run
+│   ├── <timestamp>/results.csv  # run_benchmark.py writes here, one folder per run
+│   └── manifest.tsv             # pilot_run.sh: condition, label, run number, results.csv path
+│
+├── snapshots/C1/                 # <case_id>.txt environment snapshots (make_snapshots.py)
 │
 ├── requirements.txt
 ├── generate_llm_samples.py       # calls a real LLM API (Claude/GPT/HF/OpenAI-compatible) on
@@ -106,6 +110,12 @@ llm-container-runtime-benchmark/
 │                                  # samples/fixtures/<category>/<case_id>.json (verifies itself)
 ├── compute_pass_at_1.py          # results.csv -> per-model pass@1 table (real models only),
 │                                  # or --fixtures: do the hand-written samples behave as named?
+├── compute_pass_at_3.py          # several results.csv (one per independent run) -> pass@1 and
+│   compute_pass_at_5.py          # pass@k per model; _5 / _10 are the same script with k = 5 / 10
+│   compute_pass_at_10.py
+├── env_snapshot.py               # condition C1: read-only environment probes (generic part)
+├── make_snapshots.py             # condition C1: one snapshot per case -> snapshots/C1/<case_id>.txt
+├── pilot_run.sh                  # one pilot run: generate -> run_benchmark -> results/manifest.tsv
 ├── run_benchmark.py              # top-level driver: loads config + samples, calls the
 │                                  # right test_suites module, writes timestamped results
 └── run_single_case.py            # run the full 5-stage lifecycle for ONE case only,
@@ -385,6 +395,66 @@ attached to the sample through cleanup → setup → precondition →
   "model not supported by this provider" style error, try
   `--hf-provider hf-inference` explicitly or check the model's page on
   huggingface.co for which Inference Providers currently serve it.
+
+## Controlled experiments: temperature, repeated runs, environment snapshot (C1)
+
+The pilot compares prompt conditions on a fixed set of cases:
+
+| Condition | Prompt |
+|---|---|
+| C0 | the case's `task.txt` only (what `generate_llm_samples.py` has always sent) |
+| C1 | C0 + a read-only snapshot of the machine the commands will run on |
+
+The snapshot is collected once, before generation, and is identical for every model and
+every run. It is input, not interaction: the model never touches the machine.
+
+### Fixed temperature and run labels
+
+```bash
+python3 generate_llm_samples.py --provider anthropic --model <model-id> \
+    --cases q74317699,q65650082 --temperature 0.7 --tag C0_run1 --out samples/generated/pilot/C0/claude/run1.json
+```
+
+- `--temperature T` is sent to the API. Without it the provider default applies and
+  pass@1 is not comparable across models. If a model rejects the parameter, the call is
+  retried without it and the sample records `"temperature": null` (what was requested is in
+  `"temperature_requested"`).
+- `--tag LABEL` is stored in every sample (and in the default file name). It never changes
+  `model`, so `compute_pass_at_*.py` still group by model.
+- `--cases a,b,c` runs a subset of cases (next to `--case` and `--all`).
+- `--snapshot-dir snapshots/C1` selects condition C1. A missing snapshot is an error, never a silent C0.
+- Each sample also records `condition`, `max_tokens` and `snapshot_sha256`; `results.csv` gets
+  `condition`, `run_tag` and `temperature` columns.
+
+### Repeated runs and pass@k
+
+The `compute_pass_at_{3,5,10}.py` scripts treat **every results.csv as one independent run**:
+the same `model` in several files means several samples. So one run = one sample file + one
+`run_benchmark.py` call. (`--generated` keeps only the latest sample per case and model, so do not
+use it for this.)
+
+```bash
+./pilot_run.sh C0 anthropic <model-id> claude-opus-5.5 1      # run 1
+./pilot_run.sh C0 anthropic <model-id> claude-opus-5.5 2      # run 2 ... and so on
+python3 compute_pass_at_3.py $(awk -F'\t' '$1=="C0"{print $4}' results/manifest.tsv) --strict
+```
+
+Conditions are compared by passing the results.csv files of each condition separately
+(`$1=="C0"` vs `$1=="C1"`); the scripts group by model only.
+
+### Environment snapshot (C1)
+
+```bash
+python3 make_snapshots.py --cases q74317699 --verify --print    # inspect one first
+python3 make_snapshots.py --cases <the pilot cases>
+```
+
+For each case: `cleanup → setup → precondition → snapshot → cleanup` (no solution, no oracle).
+The snapshot is `env_snapshot.py`'s generic part (who the commands run as, host, installed tool
+versions) plus the case's optional `snapshot_probe.sh` (runtime state of that case). Rules for a probe:
+read-only; print facts, not advice; never print what `oracle.sh` checks for or the fix. Volatile values
+(timestamps, pids) are normalised, `--verify` collects twice and requires identical text, and a snapshot
+that repeats a line of `oracle.sh` / `reference_solution.sh` is refused. Read every snapshot before using it.
 
 ## Requirements
 

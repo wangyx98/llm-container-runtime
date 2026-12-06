@@ -85,6 +85,7 @@ Then run that file's samples through the normal harness:
 """
 
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -105,11 +106,12 @@ def slugify_model(model: str) -> str:
     return re.sub(r"[^A-Za-z0-9._-]+", "_", model).strip("_")
 
 
-def default_out_path(provider: str, model: str, run_timestamp: str) -> Path:
+def default_out_path(provider: str, model: str, run_timestamp: str, tag: str = "") -> Path:
     """samples/generated/<provider>__<model-slug>__<timestamp>.json --
     one file per run, so nothing ever gets silently overwritten by a
     later run of a different (or the same) model."""
-    return GENERATED_DIR / f"{provider}__{slugify_model(model)}__{run_timestamp}.json"
+    tag_part = f"__{slugify_model(tag)}" if tag else ""
+    return GENERATED_DIR / f"{provider}__{slugify_model(model)}{tag_part}__{run_timestamp}.json"
 
 PROMPT_TEMPLATE = """You are given a real-world container runtime problem reported \
 on Stack Overflow. Read the task below and respond with ONLY the shell \
@@ -120,6 +122,79 @@ explain your reasoning and do not add any commentary outside the code block.
 {task}
 --- END TASK ---
 """
+
+# C1 = C0 + a read-only snapshot of the machine the commands will run on.
+# The first part is byte-for-byte the C0 prompt; only the block below is appended,
+# so C0 vs C1 differ by the snapshot and nothing else.
+SNAPSHOT_BLOCK = """
+--- ENVIRONMENT SNAPSHOT ---
+The following was collected, read-only, from the machine where your commands will \
+run, right before they run. It describes the machine's current state; it is not \
+part of the task text.
+{snapshot}
+--- END ENVIRONMENT SNAPSHOT ---
+"""
+
+
+# Optional, identical for every model and condition (see docs/task_authoring_checklist.md,
+# failure mode 2): the harness runs as a normal user with passwordless sudo, and a model that
+# drops `sudo` fails for a reason unrelated to the runtime problem being tested.
+PRIVILEGE_NOTE = ("The current user has passwordless sudo. Unless stated otherwise, assume "
+                  "container-runtime commands need `sudo`.\n")
+
+
+def build_prompt(task_text: str, snapshot_text: str | None, privilege_note: bool = False) -> str:
+    prompt = PROMPT_TEMPLATE.format(task=task_text)
+    if privilege_note:
+        prompt = prompt.replace("\n--- TASK ---\n", "\n" + PRIVILEGE_NOTE + "\n--- TASK ---\n", 1)
+    if snapshot_text is not None:
+        prompt += SNAPSHOT_BLOCK.format(snapshot=snapshot_text.rstrip("\n"))
+    return prompt
+
+
+def load_snapshot(snapshot_dir: Path | None, case_id: str) -> tuple[str | None, str | None]:
+    """-> (snapshot text, sha256) or (None, None) when no --snapshot-dir was given.
+    With --snapshot-dir a MISSING snapshot is an error (never silently fall back to C0)."""
+    if snapshot_dir is None:
+        return None, None
+    path = snapshot_dir / f"{case_id}.txt"
+    if not path.exists():
+        raise FileNotFoundError(f"no snapshot for {case_id}: {path} (run make_snapshots.py first)")
+    text = path.read_text(encoding="utf-8")
+    return text, hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
+
+
+def with_temperature(create_fn, kwargs: dict, args):
+    """Call create_fn(**kwargs), adding temperature when --temperature was given.
+    Some reasoning models only accept their default temperature; if the API rejects the
+    parameter, retry once without it. args.temperature_applied records what was really
+    used (None = the provider default), and ends up in the sample as "temperature"."""
+    args.temperature_applied = None
+    if args.temperature is None:
+        return create_fn(**kwargs)
+    try:
+        resp = create_fn(**kwargs, temperature=args.temperature)
+        args.temperature_applied = args.temperature
+        return resp
+    except Exception as exc:
+        if "temperature" not in str(exc).lower():
+            raise
+        print(f"!!! {args.model} rejected temperature={args.temperature}; retrying with the "
+              f"provider default ({exc})", file=sys.stderr)
+        return create_fn(**kwargs)
+
+
+def openai_style_create(client, kwargs: dict, args):
+    """chat.completions.create with temperature handling, and with max_tokens swapped for
+    max_completion_tokens when the model rejects max_tokens (newer reasoning models do)."""
+    def create(**kw):
+        try:
+            return client.chat.completions.create(max_tokens=args.max_tokens, **kw)
+        except Exception as exc:
+            if "max_tokens" in str(exc) and "max_completion_tokens" in str(exc):
+                return client.chat.completions.create(max_completion_tokens=args.max_tokens, **kw)
+            raise
+    return with_temperature(create, kwargs, args)
 
 
 def find_all_case_ids():
@@ -147,11 +222,11 @@ def call_anthropic(model: str, prompt: str, args) -> tuple[str, str | None]:
     import anthropic  # pip install anthropic
 
     client = anthropic.Anthropic()
-    resp = client.messages.create(
+    resp = with_temperature(client.messages.create, dict(
         model=model,
         max_tokens=args.max_tokens,
         messages=[{"role": "user", "content": prompt}],
-    )
+    ), args)
     text = "".join(block.text for block in resp.content if block.type == "text")
     # Anthropic's own stop_reason is already "end_turn" / "max_tokens" / etc.
     finish_reason = "length" if resp.stop_reason == "max_tokens" else resp.stop_reason
@@ -163,11 +238,10 @@ def call_openai(model: str, prompt: str, args) -> tuple[str, str | None]:
     from openai import OpenAI  # pip install openai
 
     client = OpenAI()
-    resp = client.chat.completions.create(
+    resp = openai_style_create(client, dict(
         model=model,
-        max_tokens=args.max_tokens,
         messages=[{"role": "user", "content": prompt}],
-    )
+    ), args)
     choice = resp.choices[0]
     return choice.message.content or "", choice.finish_reason
 
@@ -187,10 +261,10 @@ def call_huggingface(model: str, prompt: str, args) -> tuple[str, str | None]:
         raise RuntimeError(f"environment variable {token_env} is not set")
 
     client = InferenceClient(model=model, token=token, provider=args.hf_provider or "auto")
-    resp = client.chat_completion(
+    resp = with_temperature(client.chat_completion, dict(
         messages=[{"role": "user", "content": prompt}],
         max_tokens=args.max_tokens,
-    )
+    ), args)
     choice = resp.choices[0]
     return choice.message.content or "", getattr(choice, "finish_reason", None)
 
@@ -210,11 +284,10 @@ def call_openai_compatible(model: str, prompt: str, args) -> tuple[str, str | No
     api_key = os.environ.get(key_env, "not-needed")  # some local servers don't check it
 
     client = OpenAI(base_url=args.base_url, api_key=api_key)
-    resp = client.chat.completions.create(
+    resp = openai_style_create(client, dict(
         model=model,
-        max_tokens=args.max_tokens,
         messages=[{"role": "user", "content": prompt}],
-    )
+    ), args)
     choice = resp.choices[0]
     return choice.message.content or "", choice.finish_reason
 
@@ -257,6 +330,9 @@ def main():
                          help="model name/id, e.g. claude-sonnet-4-5, gpt-4o, "
                               "Qwen/Qwen2.5-Coder-32B-Instruct")
     parser.add_argument("--case", default=None, help="run a single case_id, e.g. q74317699")
+    parser.add_argument("--cases", default=None,
+                         help="comma-separated case_id(s) to run, e.g. q74317699,q65650082 "
+                              "(a subset without looping over --case)")
     parser.add_argument("--all", action="store_true", help="run every case found under cases/")
     parser.add_argument("--exclude", default=None,
                          help="comma-separated case_id(s) to skip when using --all, e.g. "
@@ -287,18 +363,41 @@ def main():
     parser.add_argument("--hf-token-env", default=None,
                          help="(--provider huggingface only) env var holding the HF token "
                               "(default: HF_TOKEN)")
+    parser.add_argument("--temperature", type=float, default=None,
+                         help="sampling temperature sent to the API (default: not sent, so the "
+                              "provider's own default applies). Fix it for every model and write "
+                              "it in the paper. If a model rejects the parameter the call is "
+                              "retried without it and the sample records \"temperature\": null.")
+    parser.add_argument("--tag", default="",
+                         help="free-text run label, e.g. C0_run1. Stored in every sample as "
+                              "\"tag\" and added to the default file name; it never changes "
+                              "the \"model\" field, so pass@k scripts still group by model.")
+    parser.add_argument("--privilege-note", action="store_true",
+                         help="add one fixed sentence to the prompt saying the user has passwordless "
+                              "sudo and container-runtime commands need it. Use it for every model "
+                              "and condition of an experiment or for none; recorded in the samples.")
+    parser.add_argument("--snapshot-dir", default=None,
+                         help="condition C1: directory holding <case_id>.txt environment "
+                              "snapshots (made by make_snapshots.py). The snapshot is appended "
+                              "to the prompt. Without it the prompt is plain C0.")
     parser.add_argument("--sleep", type=float, default=0.0,
                          help="seconds to sleep between calls, to stay under provider rate limits")
     args = parser.parse_args()
 
-    if not args.case and not args.all:
-        parser.error("pass --case <id> or --all")
+    if not args.case and not args.cases and not args.all:
+        parser.error("pass --case <id>, --cases <id,id,...> or --all")
 
     all_cases = find_all_case_ids()
     if args.case:
         targets = [(cat, cid) for cat, cid in all_cases if cid == args.case]
         if not targets:
             parser.error(f"case_id '{args.case}' not found under {CASES_DIR}")
+    elif args.cases:
+        wanted = [c.strip() for c in args.cases.split(",") if c.strip()]
+        unknown = [c for c in wanted if c not in {cid for _, cid in all_cases}]
+        if unknown:
+            parser.error(f"case_id(s) not found under {CASES_DIR}: {unknown}")
+        targets = [(cat, cid) for cat, cid in all_cases if cid in set(wanted)]
     else:
         targets = all_cases
 
@@ -314,18 +413,27 @@ def main():
             print(f"skipping {len(skipped)} excluded case(s): {skipped}\n")
 
     run_timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
-    out_path = Path(args.out) if args.out else default_out_path(args.provider, args.model, run_timestamp)
+    out_path = Path(args.out) if args.out else default_out_path(args.provider, args.model, run_timestamp, args.tag)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     samples = load_existing_samples(out_path)
     print(f"writing samples to: {out_path}\n")
 
     call_fn = PROVIDERS[args.provider]
     failures = []
+    snapshot_dir = Path(args.snapshot_dir) if args.snapshot_dir else None
+    condition = "C1" if snapshot_dir else "C0"
+    print(f"condition: {condition}   temperature requested: {args.temperature}   tag: {args.tag or '-'}\n")
 
     for i, (category, case_id) in enumerate(targets):
         task_path = CASES_DIR / category / case_id / "task.txt"
         task_text = task_path.read_text(encoding="utf-8")
-        prompt = PROMPT_TEMPLATE.format(task=task_text)
+        try:
+            snapshot_text, snapshot_sha = load_snapshot(snapshot_dir, case_id)
+        except FileNotFoundError as exc:
+            print(f"!!! {exc}\n", file=sys.stderr)
+            failures.append((case_id, str(exc)))
+            continue
+        prompt = build_prompt(task_text, snapshot_text, args.privilege_note)
 
         print(f"=== [{args.provider}:{args.model}] asking for a solution to {case_id} ({category}) ===")
         try:
@@ -362,6 +470,13 @@ def main():
             "model": args.model,
             "provider": args.provider,
             "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "condition": condition,
+            "privilege_note": args.privilege_note,
+            "tag": args.tag,
+            "temperature": getattr(args, "temperature_applied", None),
+            "temperature_requested": args.temperature,
+            "max_tokens": args.max_tokens,
+            "snapshot_sha256": snapshot_sha,
             "code": code,
             "code_was_fenced": was_fenced,
             "finish_reason": finish_reason,

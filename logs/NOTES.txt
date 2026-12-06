@@ -1,0 +1,1 @@
+gpt run3: 21:41 run hit 429 (credits) for q71513719,q73631968; completed manually 22:2x (2 cases generated + harnessed separately, merged to results/2026-11-22_gpt_run3_merged)

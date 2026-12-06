@@ -1,0 +1,3 @@
+model,cases,runs_min,runs_max,pass@1,pass@3,cases_used@3,unsolved_cases
+claude-opus-5-5,19,3,3,0.7895,0.8947,19,q61058619;q73631968
+gpt-5.5-2026-04-23,19,3,3,0.6491,0.7368,19,q61058619;q62408028;q70089899;q70105718;q73631968

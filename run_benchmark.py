@@ -77,6 +77,9 @@ def run_all(samples: list[dict], cfg: dict) -> list[dict]:
             "category": category,
             "model": model,
             "sample_kind": sample_kind,
+            "condition": sample.get("condition"),
+            "run_tag": sample.get("tag"),
+            "temperature": sample.get("temperature"),
             "error_message": error_message,
             **cases,
         }
