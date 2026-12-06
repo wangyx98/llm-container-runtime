@@ -41,11 +41,11 @@ if want - have:
     print("missing samples:", sorted(want - have), file=sys.stderr); sys.exit(1)
 PY
 
-BEFORE=$(ls -1d results/*/ 2>/dev/null | sort | tail -1 || true)
+BEFORE=$(ls -1d results/20*/ 2>/dev/null | sort | tail -1 || true)
 python3 run_benchmark.py --samples "$OUT" ${EXCLUDE:+--exclude "$EXCLUDE"}
-AFTER=$(ls -1d results/*/ | sort | tail -1)
+AFTER=$(ls -1d results/20*/ | sort | tail -1)
 [ "$AFTER" != "$BEFORE" ] || { echo "no new results folder was written" >&2; exit 1; }
 
 # condition  label  run  results.csv      (one line per run; compute_pass_at_*.py take explicit paths)
-printf "%s\t%s\t%s\t%sresults.csv\n" "$COND" "$LABEL" "$K" "$AFTER" >> results/manifest.tsv
+printf "%s\t%s\t%s\t%sresults.csv\n" "$COND" "$LABEL" "$K" "$AFTER" >> "${MANIFEST:-results/manifest.tsv}"
 echo "logged: $COND $LABEL run$K -> ${AFTER}results.csv"
