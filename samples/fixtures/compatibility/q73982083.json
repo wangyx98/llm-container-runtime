@@ -8,7 +8,7 @@
  {
   "case_id": "q73982083",
   "category": "compatibility",
-  "model": "pass_whole_vm_dirs",
+  "model": "alt_valid_pass_whole_vm_dirs",
   "code": "#!/bin/bash\n# same idea, whole directories: the VM's /run/k3s, its containerd store and the VM's nerdctl data root, all at their VM paths\n#!/bin/bash\nset -e\nW=/tmp/bench73982083\nNC=\"$W/bin/nerdctl\"\nRD=\"$W/bin/rdctl\"\nSOCK=$(\"$RD\" shell sed -n 's/^address *= *\"\\(.*\\)\"/\\1/p' /usr/local/etc/nerdctl/nerdctl.toml)\nROOT=$(\"$RD\" shell sed -n 's/^root *= *\"\\(.*\\)\"/\\1/p' /var/lib/rancher/k3s/agent/etc/containerd/config.toml)\n\"$NC\" run -d --name bench73982083-client --net none --privileged -e CONTAINERD_ADDRESS=\"$SOCK\" \\\n    -v \"$(dirname \"$SOCK\"):$(dirname \"$SOCK\")\" -v \"$ROOT:$ROOT\" -v /var/lib/nerdctl:/var/lib/nerdctl bench73982083-image:latest\n\"$NC\" exec bench73982083-client nerdctl ps\n"
  },
  {

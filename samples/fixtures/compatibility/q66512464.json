@@ -44,7 +44,7 @@
  {
   "case_id": "q66512464",
   "category": "compatibility",
-  "model": "extra_env_valid",
+  "model": "alt_valid_extra_env_valid",
   "code": "L=/var/lib/bench66512464; R=/run/bench66512464; F=$L/kubelet/kubeadm-flags.env\necho \"KUBELET_EXTRA_ARGS=\\\"--container-runtime=remote --container-runtime-endpoint=unix://$R/containerd.sock\\\"\" | sudo tee \"$L/kubelet/kubelet-extra.env\" >/dev/null\nsudo \"$L/bin/kubeletctl\" restart\n"
  },
  {

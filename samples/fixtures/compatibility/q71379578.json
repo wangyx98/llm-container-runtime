@@ -8,7 +8,7 @@
  {
   "case_id": "q71379578",
   "category": "compatibility",
-  "model": "pass_override_bridge_address",
+  "model": "alt_valid_pass_override_bridge_address",
   "code": "#!/bin/bash\n# the node has more than one address; the address of the Docker bridge of the node works as well\n#!/bin/bash\nset -e\nW=/tmp/bench71379578\nADDR=$(\"$W/bin/node-run\" ip -4 -o addr show dev bench71br | awk '{print $4}' | cut -d/ -f1)\n[ -n \"$ADDR\" ]\necho \"TESTCONTAINERS_HOST_OVERRIDE=$ADDR\" >> \"$W/home/job.env\"\n\"$W/bin/run-test\"\n"
  },
  {

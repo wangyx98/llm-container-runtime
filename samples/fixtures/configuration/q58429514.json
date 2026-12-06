@@ -14,25 +14,25 @@
   {
     "case_id": "q58429514",
     "category": "configuration",
-    "model": "fix_only_slice_name_no_runp",
+    "model": "alt_valid_fix_only_slice_name_no_runp",
     "code": "python3 - <<'PY'\nimport json\np='/tmp/bench58429514/pod.json'\nc=json.load(open(p))\nc['linux']['cgroup_parent']='podbench58429514.slice'\njson.dump(c,open(p,'w'),indent=2)\nPY"
   },
   {
     "case_id": "q58429514",
     "category": "configuration",
-    "model": "remove_cgroup_parent",
+    "model": "alt_valid_remove_cgroup_parent",
     "code": "python3 - <<'PY'\nimport json\np='/tmp/bench58429514/pod.json'\nc=json.load(open(p))\nc['linux'].pop('cgroup_parent')\njson.dump(c,open(p,'w'),indent=2)\nPY"
   },
   {
     "case_id": "q58429514",
     "category": "configuration",
-    "model": "kubelet_style_nested_slice",
+    "model": "alt_valid_kubelet_style_nested_slice",
     "code": "python3 - <<'PY'\nimport json\np='/tmp/bench58429514/pod.json'\nc=json.load(open(p))\nc['linux']['cgroup_parent']='kubepods-burstable-podbench58429514.slice'\njson.dump(c,open(p,'w'),indent=2)\nPY"
   },
   {
     "case_id": "q58429514",
     "category": "configuration",
-    "model": "fix_and_start_everything",
+    "model": "alt_valid_fix_and_start_everything",
     "code": "python3 - <<'PY'\nimport json\np='/tmp/bench58429514/pod.json'\nc=json.load(open(p))\nc['linux']['cgroup_parent']='podbench58429514.slice'\njson.dump(c,open(p,'w'),indent=2)\nPY\nPOD=$(sudo crictl runp /tmp/bench58429514/pod.json)\nCTR=$(sudo crictl create \"$POD\" /tmp/bench58429514/container.json /tmp/bench58429514/pod.json)\nsudo crictl start \"$CTR\""
   },
   {

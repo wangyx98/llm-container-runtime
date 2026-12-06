@@ -8,13 +8,13 @@
  {
   "case_id": "q76980610",
   "category": "compatibility",
-  "model": "pass_other_socket_and_properties",
+  "model": "alt_valid_pass_other_socket_and_properties",
   "code": "#!/bin/bash\n# dockerd on a socket of its own; Testcontainers is told where it is through the job's HOME (the proxy keeps docker.sock)\n#!/bin/bash\nset -e\nW=/tmp/bench76980610\nNR=\"$W/bin/node-run\"\n\"$NR\" sh -c 'setsid -f dockerd --containerd /run/containerd/containerd.sock --host unix:///run/ci-docker.sock --pidfile /run/dockerd.pid >/tmp/bench76980610/dockerd.log 2>&1 </dev/null'\nfor _ in $(seq 1 60); do \"$NR\" docker -H unix:///run/ci-docker.sock version >/dev/null 2>&1 && break; sleep 1; done\necho \"docker.host=unix:///run/ci-docker.sock\" > \"$W/home/.testcontainers.properties\"\n\"$W/bin/run-test\"\n"
  },
  {
   "case_id": "q76980610",
   "category": "compatibility",
-  "model": "pass_containerd_namespace",
+  "model": "alt_valid_pass_containerd_namespace",
   "code": "#!/bin/bash\n# dockerd behind the proxy, with its containers in a containerd namespace of its own\n#!/bin/bash\nset -e\nW=/tmp/bench76980610\nNR=\"$W/bin/node-run\"\n\"$NR\" sh -c 'setsid -f dockerd --containerd /run/containerd/containerd.sock --containerd-namespace ci --containerd-plugins-namespace ci-plugins --host unix:///run/docker.raw.sock --pidfile /run/dockerd.pid >/tmp/bench76980610/dockerd.log 2>&1 </dev/null'\nfor _ in $(seq 1 60); do \"$NR\" docker -H unix:///var/run/docker.sock version >/dev/null 2>&1 && break; sleep 1; done\n\"$W/bin/run-test\"\n"
  },
  {

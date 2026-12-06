@@ -8,7 +8,7 @@
   {
     "case_id": "q76534717",
     "category": "compatibility",
-    "model": "variant_h_flag_and_summary_lines",
+    "model": "alt_valid_variant_h_flag_and_summary_lines",
     "code": "#!/bin/bash\nset -e\nW=/tmp/bench76534717\ncat > $W/list.sh <<'LEOF'\n#!/bin/bash\ncd /tmp/bench76534717/proto\nsudo /tmp/bench76534717/bin/grpcurl -plaintext -unix -import-path . -proto containers.proto \\\n    -H 'containerd-namespace: k8s.io' -d '{}' /run/bench76534717/containerd.sock \\\n    containerd.services.containers.v1.Containers/List > /tmp/bench76534717/.list.json.$$\npython3 - /tmp/bench76534717/.list.json.$$ <<'PEOF'\nimport json, sys\nfor c in json.load(open(sys.argv[1])).get('containers', []):\n    print(c['id'], json.dumps(c.get('labels', {}), sort_keys=True))\nPEOF\nrm -f /tmp/bench76534717/.list.json.$$\nLEOF\nchmod +x $W/list.sh\n$W/list.sh\n"
   },
   {
