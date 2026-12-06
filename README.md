@@ -97,9 +97,13 @@ llm-container-runtime-benchmark/
 │
 ├── results/
 │   ├── <timestamp>/results.csv  # run_benchmark.py writes here, one folder per run
-│   └── manifest.tsv             # pilot_run.sh: condition, label, run number, results.csv path
+│   ├── manifest.tsv             # pilot_run.sh: condition, label, run number, results.csv path
+│   └── pilot_<COND>_report/     # summarize_pilot.py / analyze_passes.py output
 │
 ├── snapshots/C1/                 # <case_id>.txt environment snapshots (make_snapshots.py)
+├── docs/
+│   ├── task_authoring_checklist.md
+│   └── pilot_C0_failure_summary.md   # failure causes of the C0 pilot (E/K/R/O + validity flag B)
 │
 ├── requirements.txt
 ├── generate_llm_samples.py       # calls a real LLM API (Claude/GPT/HF/OpenAI-compatible) on
@@ -116,6 +120,8 @@ llm-container-runtime-benchmark/
 ├── env_snapshot.py               # condition C1: read-only environment probes (generic part)
 ├── make_snapshots.py             # condition C1: one snapshot per case -> snapshots/C1/<case_id>.txt
 ├── pilot_run.sh                  # one pilot run: generate -> run_benchmark -> results/manifest.tsv
+├── summarize_pilot.py            # manifest + results -> results/pilot_<COND>_report/ (tables, failures.csv)
+├── analyze_passes.py             # screening metrics for the passing samples -> pass_analysis.csv
 ├── run_benchmark.py              # top-level driver: loads config + samples, calls the
 │                                  # right test_suites module, writes timestamped results
 └── run_single_case.py            # run the full 5-stage lifecycle for ONE case only,
@@ -396,51 +402,99 @@ attached to the sample through cleanup → setup → precondition →
   `--hf-provider hf-inference` explicitly or check the model's page on
   huggingface.co for which Inference Providers currently serve it.
 
-## Controlled experiments: temperature, repeated runs, environment snapshot (C1)
+## Pilot experiment: C0 baseline, repeated runs, C1 environment snapshot
 
-The pilot compares prompt conditions on a fixed set of cases:
+The pilot checks how well LLM-generated shell solutions pass the executable oracles, and what
+extra prompt information changes. It is deliberately small, so every number below carries a
+confidence interval and the failures are read case by case (see "Reading the results").
+
+**Pilot scope (C0 baseline)**
+
+| Item | Value |
+|---|---|
+| Cases | 19 (see `CASES` in `pilot_run.sh`); `q72392812` is excluded because it is x86_64-only and the VM is arm64 |
+| Models | `gpt-5.5-2026-04-23` (OpenAI) and `claude-opus-5-5` (Anthropic) |
+| Samples | 3 independent runs per model and case, no iteration, no feedback from the harness |
+| Metric | pass@1 and pass@3 (unbiased estimator), bootstrap 95 % CI over cases |
+| Harness | `--strict`: a sample counts only if `setup_ok` and `precondition_passed` are also true |
 
 | Condition | Prompt |
 |---|---|
-| C0 | the case's `task.txt` only (what `generate_llm_samples.py` has always sent) |
-| C1 | C0 + a read-only snapshot of the machine the commands will run on |
+| C0 | the case's `task.txt` plus one fixed sentence stating that the user has passwordless `sudo` (`--privilege-note`) |
+| C1 | C0 + a read-only snapshot of the machine the commands will run on (`snapshots/C1/<case_id>.txt`) |
 
-The snapshot is collected once, before generation, and is identical for every model and
-every run. It is input, not interaction: the model never touches the machine.
+The snapshot is collected once, before generation, and is identical for every model and every run.
+It is input, not interaction: the model never touches the machine.
 
-### Fixed temperature and run labels
+### Temperature and generation settings
 
 ```bash
 python3 generate_llm_samples.py --provider anthropic --model <model-id> \
-    --cases q74317699,q65650082 --temperature 0.7 --tag C0_run1 --out samples/generated/pilot/C0/claude/run1.json
+    --cases q74317699,q65650082 --temperature 0.7 --tag C0_run1 --privilege-note \
+    --out samples/generated/pilot/C0/claude-opus-5.5/run1.json
 ```
 
-- `--temperature T` is sent to the API. Without it the provider default applies and
-  pass@1 is not comparable across models. If a model rejects the parameter, the call is
-  retried without it and the sample records `"temperature": null` (what was requested is in
-  `"temperature_requested"`).
-- `--tag LABEL` is stored in every sample (and in the default file name). It never changes
-  `model`, so `compute_pass_at_*.py` still group by model.
-- `--cases a,b,c` runs a subset of cases (next to `--case` and `--all`).
+- `--temperature T` is sent to the API. If a model rejects the parameter, the call is retried
+  without it and the sample records `"temperature": null` (the requested value stays in
+  `"temperature_requested"`). **In the pilot, temperature could not be set for either model, so
+  both ran at the provider default.** GPT-5.5 accepts only its default value. For Claude Opus 5.5
+  the Python SDK in use (`anthropic` 2.12.0) has no `temperature` parameter in `Messages.create()`,
+  and a direct API call that sends `temperature` returns `invalid_request_error: temperature is
+  deprecated for this model`. State this when reporting results; the recorded `temperature` column
+  of `results.csv` shows what was applied (`null` = provider default). Controlled-temperature
+  comparisons need models that accept the parameter.
+- `--tag LABEL` is stored in every sample. It never changes `model`, so `compute_pass_at_*.py`
+  still group by model.
+- `--cases a,b,c` runs a subset of cases (next to `--case` and `--all`); `--exclude` removes cases.
+- `--privilege-note` adds the passwordless-`sudo` sentence to the prompt (the C0 definition above).
 - `--snapshot-dir snapshots/C1` selects condition C1. A missing snapshot is an error, never a silent C0.
-- Each sample also records `condition`, `max_tokens` and `snapshot_sha256`; `results.csv` gets
-  `condition`, `run_tag` and `temperature` columns.
+- `--max-tokens N` (default 2048). OpenAI reasoning models bill reasoning tokens as output tokens,
+  so a small limit can cut a response off (`finish_reason: length`, an empty sample). The pilot
+  used `--max-tokens 8192` for GPT-5.5; raise it for the full experiment.
+- Each sample also records `condition`, `privilege_note`, `max_tokens`, `snapshot_sha256`;
+  `results.csv` gets `condition`, `run_tag` and `temperature` columns.
+- A failed generation is only printed (exit code 0). Before running the harness, check that every
+  case is present in the sample file.
 
-### Repeated runs and pass@k
+### Storage of repeated runs
 
-The `compute_pass_at_{3,5,10}.py` scripts treat **every results.csv as one independent run**:
-the same `model` in several files means several samples. So one run = one sample file + one
-`run_benchmark.py` call. (`--generated` keeps only the latest sample per case and model, so do not
-use it for this.)
+One run = one sample file + one `run_benchmark.py` call + one `results.csv`:
+
+```
+samples/generated/pilot/<C0|C1>/<label>/run<k>.json     # samples of run k
+results/<timestamp>/results.csv                         # harness result of that run
+results/manifest.tsv                                    # condition <TAB> label <TAB> run <TAB> results.csv path
+```
+
+`<label>` only names the folder; the `model` field inside the samples stays the exact model id,
+which is what pass@k groups by. `compute_pass_at_{3,5,10}.py` treat **every `results.csv` as one
+independent run**, so the same model in several files means several samples. (`--generated` keeps
+only the latest sample per case and model, so do not use it for repeated runs.)
+
+### Running the pilot
 
 ```bash
-./pilot_run.sh C0 anthropic <model-id> claude-opus-5.5 1      # run 1
-./pilot_run.sh C0 anthropic <model-id> claude-opus-5.5 2      # run 2 ... and so on
+# one run: generate -> run_benchmark -> append to results/manifest.tsv
+./pilot_run.sh C0 openai    gpt-5.5-2026-04-23 gpt-5.5         1 --max-tokens 8192
+./pilot_run.sh C0 anthropic claude-opus-5-5    claude-opus-5.5 1
+# repeat with run numbers 2 and 3
+
 python3 compute_pass_at_3.py $(awk -F'\t' '$1=="C0"{print $4}' results/manifest.tsv) --strict
 ```
 
-Conditions are compared by passing the results.csv files of each condition separately
-(`$1=="C0"` vs `$1=="C1"`); the scripts group by model only.
+`pilot_run.sh <C0|C1> <provider> <model-id> <label> <run> [extra generate args]` reads these
+environment variables: `TEMP` (default 0.7), `CASES` (comma list, default the 19 pilot cases),
+`EXCLUDE` (comma list), `PRIVILEGE_NOTE` (default 1; set 0 to leave the sentence out).
+
+Practical rules learned in the pilot:
+
+- Never run two harness processes at once: the cases use fixed container names and `/tmp` directories.
+- Start long runs inside `tmux` (detach with Ctrl-b d) so they survive a closed terminal.
+- A solution that starts a container with `runc run --detach` (or similar) without redirecting
+  its output keeps the harness pipes open until the 180 s timeout, although the container survives
+  and the oracle can still pass. The `no_exec_but_pass` column below counts such samples.
+- Conditions are compared by passing the `results.csv` files of each condition separately
+  (`$1=="C0"` vs `$1=="C1"`); the scripts group by model only.
 
 ### Environment snapshot (C1)
 
@@ -449,12 +503,62 @@ python3 make_snapshots.py --cases q74317699 --verify --print    # inspect one fi
 python3 make_snapshots.py --cases <the pilot cases>
 ```
 
-For each case: `cleanup → setup → precondition → snapshot → cleanup` (no solution, no oracle).
+For each case: `cleanup -> setup -> precondition -> snapshot -> cleanup` (no solution, no oracle).
 The snapshot is `env_snapshot.py`'s generic part (who the commands run as, host, installed tool
-versions) plus the case's optional `snapshot_probe.sh` (runtime state of that case). Rules for a probe:
-read-only; print facts, not advice; never print what `oracle.sh` checks for or the fix. Volatile values
-(timestamps, pids) are normalised, `--verify` collects twice and requires identical text, and a snapshot
-that repeats a line of `oracle.sh` / `reference_solution.sh` is refused. Read every snapshot before using it.
+versions) plus the case's optional `snapshot_probe.sh` (runtime state of that case, for example
+`cases/compatibility/q74317699/snapshot_probe.sh`). Rules for a probe: read-only; print facts, not
+advice; never print what `oracle.sh` checks for or the fix. Volatile values (timestamps, pids) are
+normalised, `--verify` collects twice and requires identical text, and a snapshot that repeats a
+line of `oracle.sh` / `reference_solution.sh` is refused. Read every snapshot before using it.
+
+### Reading the results
+
+```bash
+python3 summarize_pilot.py                # condition C0 (--cond C1, --no-strict also available)
+python3 analyze_passes.py --cond C0       # why do the passing samples pass?
+```
+
+`summarize_pilot.py` reads `results/manifest.tsv` and writes `results/pilot_<COND>_report/`:
+
+| File | Content |
+|---|---|
+| `report.md` | pass@1 / pass@3 per model with bootstrap CI, per category, per case, failure stages |
+| `per_run.csv` | pass count per (model, run) |
+| `per_case.csv` | one row per case: category, results of every run and model |
+| `failures.csv` | one row per failed sample: automatic reason, first failing oracle check, last stderr line, the model's code, and an empty `manual_label` column |
+
+The "automatic reason" is only the stage at which a sample failed. The failure **factor** is
+assigned by hand in `manual_label`, using orthogonal labels: E (runtime state missing), K (static
+knowledge wrong), R (reasoning error), O (output not executable, including truncation), plus a
+separate validity flag B for benchmark artifacts (oracle design, under-specified task, flaky
+harness) that must not be counted as a model failure.
+
+`analyze_passes.py` is a screening tool for the *passing* samples; it writes
+`results/pilot_<COND>_report/pass_analysis.csv`:
+
+| Column | Meaning |
+|---|---|
+| `pass` | passed / total samples of the case (all models and runs together) |
+| `info_cov` | share of the literals in the solutions (paths, names, ports) that already appear in `task.txt`; high = the task hands over the answer |
+| `ref_sim` | overlap of tool/subcommand pairs and `--flags` with `reference_solution.sh`; low but passing = another valid approach, read it |
+| `runs_agree` | average pairwise similarity of the passing solutions; blank with fewer than 2 passing samples |
+| `no_exec_but_pass` | passing samples whose solution did not finish cleanly (timeout, error) |
+
+These columns only say which samples to read first; they do not explain a success by themselves.
+Read a few passing solutions of every case, especially those with high `pass` and low `info_cov`.
+
+### Pilot C0 results (19 cases, 3 runs per model, strict)
+
+| Model | pass@1 [95 % CI] | pass@3 [95 % CI] | passes per run (of 19) |
+|---|---|---|---|
+| Claude Opus 5.5 | 78.9 % [61.4, 93.0] | 89.5 % [73.7, 100.0] | 17 / 14 / 14 |
+| GPT-5.5 | 64.9 % [45.6, 84.2] | 73.7 % [52.6, 89.5] | 12 / 13 / 12 |
+
+Treat these as provisional: the failure analysis in
+[`docs/pilot_C0_failure_summary.md`](docs/pilot_C0_failure_summary.md) flags at least two cases
+(`q61058619`, `q62408028`) whose failures are probably caused by the oracle or the task text and not
+by the models. After fixing them, the saved samples can be re-run through the harness without
+calling the models again.
 
 ## Requirements
 
