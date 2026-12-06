@@ -98,6 +98,20 @@ if command -v ctr >/dev/null 2>&1 && [ -S "$SOCK" ] && sudo ctr version >/dev/nu
     done
 fi
 
+# 2b. leftovers in containerd's state directories. A container whose creation failed or was
+#     killed can leave its bundle directory behind, sometimes with its rootfs still mounted;
+#     containerd then refuses to create a container with the same id ("mkdir ...: file exists"),
+#     and nothing removes it once the container is gone from containerd's metadata. The mount is
+#     taken off first. Only removed when no shim process still serves this id.
+if ! pgrep -f -- "-id $CASE_ID( |\$)" >/dev/null 2>&1; then
+    for base in /run/containerd/io.containerd.runtime.v2.task /var/lib/containerd/io.containerd.runtime.v2.task; do
+        for d in $(sudo sh -c "ls -d $base/*/$CASE_ID $base/*/$CASE_ID-precheck 2>/dev/null"); do
+            sudo umount -R -l "$d/rootfs" >/dev/null 2>&1 || true
+            sudo rm -rf "$d" 2>/dev/null || true
+        done
+    done
+fi
+
 # 3. the log directory, when setup.sh created it
 if [ -f "$STATE_DIR/log_dir_created" ]; then
     echo "[cleanup] removing the log directory $LOG_DIR created by setup..."
