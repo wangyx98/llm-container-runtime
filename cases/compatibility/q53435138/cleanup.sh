@@ -76,7 +76,8 @@ done
 for d in $(sudo find /sys/fs/cgroup -maxdepth 3 -depth -type d \( -name k8s.io -o -name docker \) 2>/dev/null); do sudo rmdir "$d" 2>/dev/null; done   # the parents the runtimes made (rmdir: only while nothing is in them)
 
 echo "[cleanup] removing what the kubelet put on the host outside the node (pod logs, its device-plugin and certificate directories, a dockershim socket)..."
-sudo rm -rf /var/log/pods/*"$CASE_ID"* /var/log/containers/*"$CASE_ID"*
+sudo find /var/log/pods -mindepth 1 -maxdepth 1 -name "*${CASE_ID}*" -exec rm -rf {} + 2>/dev/null || true
+sudo find /var/log/containers -maxdepth 1 -name "*${CASE_ID}*" -delete 2>/dev/null || true
 sudo rmdir /var/log/pods /var/log/containers 2>/dev/null
 sudo rm -f /var/lib/kubelet/device-plugins/kubelet.sock /var/lib/kubelet/device-plugins/DEPRECATION
 sudo rmdir /var/lib/kubelet/device-plugins /var/lib/kubelet/pki /var/lib/kubelet 2>/dev/null
