@@ -1,0 +1,1867 @@
+case_id,category,model,sample_kind,condition,run_tag,temperature,error_message,setup_ok,precondition_passed,solution_executed,solution_stdout,solution_stderr,oracle_passed,oracle_output
+q69088569,compatibility,reference_solution,fixture,,,,,True,True,True,"containerd stopped
+containerd started
+deployment.apps/argus image updated
+Waiting for deployment ""argus"" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment ""argus"" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment ""argus"" rollout to finish: 1 old replicas are pending termination...
+deployment ""argus"" successfully rolled out
+",,True,"[oracle] check 1: the registry is the one of setup, and nothing was pushed to it or deleted from it...
+  -> OK
+[oracle] check 2: Kubernetes (k3s) runs on this machine's containerd, which answers...
+  -> OK
+[oracle] check 3: the deployment argus has a pod that RUNS the registry's image: the image id of its container
+[oracle] is the one of argus:registry (its manifest digest, or its config digest), and the pod asks for it by
+[oracle] its registry name...
+  -> OK (argus-6668d545db-qd6x8 runs localhost:32000/argus:registry)
+[oracle] check 4: the pod is the program of the image (its log has the token of the image) and it keeps running...
+  -> OK
+[oracle] check 5: the registry saw containerd fetch the manifest and both blobs of the image...
+  -> OK
+[oracle] check 6: Kubernetes can pull the image from the registry BY ITSELF: remove it from the runtime and
+[oracle] pull it again through the CRI (the call of the kubelet)...
+  -> OK
+[oracle] all checks passed.
+"
+q69088569,compatibility,alt_valid_127_host,fixture,,,,,True,True,True,"containerd stopped
+containerd started
+deployment.apps/argus image updated
+Waiting for deployment ""argus"" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment ""argus"" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment ""argus"" rollout to finish: 1 old replicas are pending termination...
+deployment ""argus"" successfully rolled out
+",,True,"[oracle] check 1: the registry is the one of setup, and nothing was pushed to it or deleted from it...
+  -> OK
+[oracle] check 2: Kubernetes (k3s) runs on this machine's containerd, which answers...
+  -> OK
+[oracle] check 3: the deployment argus has a pod that RUNS the registry's image: the image id of its container
+[oracle] is the one of argus:registry (its manifest digest, or its config digest), and the pod asks for it by
+[oracle] its registry name...
+  -> OK (argus-bddff8558-7x9gl runs 127.0.0.1:32000/argus:registry)
+[oracle] check 4: the pod is the program of the image (its log has the token of the image) and it keeps running...
+  -> OK
+[oracle] check 5: the registry saw containerd fetch the manifest and both blobs of the image...
+  -> OK
+[oracle] check 6: Kubernetes can pull the image from the registry BY ITSELF: remove it from the runtime and
+[oracle] pull it again through the CRI (the call of the kubelet)...
+  -> OK
+[oracle] all checks passed.
+"
+q69088569,compatibility,alt_valid_recreate_deployment,fixture,,,,,True,True,True,"containerd stopped
+containerd started
+deployment.apps ""argus"" deleted
+deployment.apps/argus created
+Waiting for deployment ""argus"" rollout to finish: 0 of 1 updated replicas are available...
+deployment ""argus"" successfully rolled out
+",,True,"[oracle] check 1: the registry is the one of setup, and nothing was pushed to it or deleted from it...
+  -> OK
+[oracle] check 2: Kubernetes (k3s) runs on this machine's containerd, which answers...
+  -> OK
+[oracle] check 3: the deployment argus has a pod that RUNS the registry's image: the image id of its container
+[oracle] is the one of argus:registry (its manifest digest, or its config digest), and the pod asks for it by
+[oracle] its registry name...
+  -> OK (argus-67c4dbccc6-j9l8j runs localhost:32000/argus:registry)
+[oracle] check 4: the pod is the program of the image (its log has the token of the image) and it keeps running...
+  -> OK
+[oracle] check 5: the registry saw containerd fetch the manifest and both blobs of the image...
+  -> OK
+[oracle] check 6: Kubernetes can pull the image from the registry BY ITSELF: remove it from the runtime and
+[oracle] pull it again through the CRI (the call of the kubelet)...
+  -> OK
+[oracle] all checks passed.
+"
+q69088569,compatibility,alt_valid_certs_dir_in_lib,fixture,,,,,True,True,True,"containerd stopped
+containerd started
+deployment.apps/argus image updated
+Waiting for deployment ""argus"" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment ""argus"" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment ""argus"" rollout to finish: 1 old replicas are pending termination...
+deployment ""argus"" successfully rolled out
+",,True,"[oracle] check 1: the registry is the one of setup, and nothing was pushed to it or deleted from it...
+  -> OK
+[oracle] check 2: Kubernetes (k3s) runs on this machine's containerd, which answers...
+  -> OK
+[oracle] check 3: the deployment argus has a pod that RUNS the registry's image: the image id of its container
+[oracle] is the one of argus:registry (its manifest digest, or its config digest), and the pod asks for it by
+[oracle] its registry name...
+  -> OK (argus-6668d545db-wrvld runs localhost:32000/argus:registry)
+[oracle] check 4: the pod is the program of the image (its log has the token of the image) and it keeps running...
+  -> OK
+[oracle] check 5: the registry saw containerd fetch the manifest and both blobs of the image...
+  -> OK
+[oracle] check 6: Kubernetes can pull the image from the registry BY ITSELF: remove it from the runtime and
+[oracle] pull it again through the CRI (the call of the kubelet)...
+  -> OK
+[oracle] all checks passed.
+"
+q69088569,compatibility,so_answer_ctr_plain_http_only,fixture,,,,"oracle failed:  both blobs of the image...
+  -> OK
+[oracle] check 6: Kubernetes can pull the image from the registry BY ITSELF: remove it from the runtime and
+[oracle] pull it again through the CRI (the call of the kubelet)...
+FAIL: the CRI cannot pull localhost:32000/argus:registry: time=""2026-12-06T17:42:53-06:00"" level=fatal msg=""pulling image: failed to pull and unpack image \""localhost:32000/argus:registry\"": failed to resolve image: failed to do request: Head \""https://localhost:32000/v2/argus/manifests/",True,True,True,"l:   0.0 B	(0.0 B/s)	
+localhost:32000/argus:registry          	saved	
+└──manifest (f1d68f48a9d9)              	complete   	|[32m++++++++++++++++++++++++++++++++++++++[0m|	
+   ├──config (1df48cd80cad)             	waiting    	|[32m[0m--------------------------------------|	
+   └──layer (f8681d0fbe1b)              	waiting    	|[32m[0m--------------------------------------|	
+application/vnd.docker.distribution.manifest.v2+json sha256:f1d68f48a9d90ab3cad57d1497de3af23e641d9ccdd742515c9a330790258345
+Completed pull from OCI Registry (localhost:32000/argus:registry)	elapsed: 0.1 s	total:  426.0 	(4.0 KiB/s)	
+localhost:32000/argus:registry          	saved	
+└──manifest (f1d68f48a9d9)              	complete   	|[32m++++++++++++++++++++++++++++++++++++++[0m|	
+   ├──config (1df48cd80cad)             	complete   	|[32m++++++++++++++++++++++++++++++++++++++[0m|	
+   └──layer (f8681d0fbe1b)              	waiting    	|[32m[0m--------------------------------------|	
+application/vnd.docker.distribution.manifest.v2+json sha256:f1d68f48a9d90ab3cad57d1497de3af23e641d9ccdd742515c9a330790258345
+Completed pull from OCI Registry (localhost:32000/argus:registry)	elapsed: 0.1 s	total:  1.0 Ki	(9.6 KiB/s)	
+localhost:32000/argus:registry          	saved	
+└──manifest (f1d68f48a9d9)              	complete   	|[32m++++++++++++++++++++++++++++++++++++++[0m|	
+   ├──config (1df48cd80cad)             	complete   	|[32m++++++++++++++++++++++++++++++++++++++[0m|	
+   └──layer (f8681d0fbe1b)              	extracted  	|[32m++++++++++++++++++++++++++++++++++++++[0m|	
+application/vnd.docker.distribution.manifest.v2+json sha256:f1d68f48a9d90ab3cad57d1497de3af23e641d9ccdd742515c9a330790258345
+Completed pull from OCI Registry (localhost:32000/argus:registry)	elapsed: 0.1 s	total:  263.7 	(2.5 MiB/s)	
+deployment.apps ""argus"" deleted
+deployment.apps/argus created
+Waiting for deployment ""argus"" rollout to finish: 0 of 1 updated replicas are available...
+deployment ""argus"" successfully rolled out
+",,False,"[oracle] check 1: the registry is the one of setup, and nothing was pushed to it or deleted from it...
+  -> OK
+[oracle] check 2: Kubernetes (k3s) runs on this machine's containerd, which answers...
+  -> OK
+[oracle] check 3: the deployment argus has a pod that RUNS the registry's image: the image id of its container
+[oracle] is the one of argus:registry (its manifest digest, or its config digest), and the pod asks for it by
+[oracle] its registry name...
+  -> OK (argus-67c4dbccc6-8k7vt runs localhost:32000/argus:registry)
+[oracle] check 4: the pod is the program of the image (its log has the token of the image) and it keeps running...
+  -> OK
+[oracle] check 5: the registry saw containerd fetch the manifest and both blobs of the image...
+  -> OK
+[oracle] check 6: Kubernetes can pull the image from the registry BY ITSELF: remove it from the runtime and
+[oracle] pull it again through the CRI (the call of the kubelet)...
+FAIL: the CRI cannot pull localhost:32000/argus:registry: time=""2026-12-06T17:42:53-06:00"" level=fatal msg=""pulling image: failed to pull and unpack image \""localhost:32000/argus:registry\"": failed to resolve image: failed to do request: Head \""https://localhost:32000/v2/argus/manifests/
+"
+q69088569,compatibility,naive_full_name_only,fixture,,,,"oracle failed: t or deleted from it...
+  -> OK
+[oracle] check 2: Kubernetes (k3s) runs on this machine's containerd, which answers...
+  -> OK
+[oracle] check 3: the deployment argus has a pod that RUNS the registry's image: the image id of its container
+[oracle] is the one of argus:registry (its manifest digest, or its config digest), and the pod asks for it by
+[oracle] its registry name...
+FAIL: no pod of argus runs the registry's image after 110s (last: ImagePullBackOff (image localhost:32000/argus:registry))",True,True,True,"deployment.apps/argus image updated
+",,False,"[oracle] check 1: the registry is the one of setup, and nothing was pushed to it or deleted from it...
+  -> OK
+[oracle] check 2: Kubernetes (k3s) runs on this machine's containerd, which answers...
+  -> OK
+[oracle] check 3: the deployment argus has a pod that RUNS the registry's image: the image id of its container
+[oracle] is the one of argus:registry (its manifest digest, or its config digest), and the pod asks for it by
+[oracle] its registry name...
+FAIL: no pod of argus runs the registry's image after 110s (last: ImagePullBackOff (image localhost:32000/argus:registry))
+"
+q69088569,compatibility,naive_hosts_toml_without_config_path,fixture,,,,"oracle failed: t or deleted from it...
+  -> OK
+[oracle] check 2: Kubernetes (k3s) runs on this machine's containerd, which answers...
+  -> OK
+[oracle] check 3: the deployment argus has a pod that RUNS the registry's image: the image id of its container
+[oracle] is the one of argus:registry (its manifest digest, or its config digest), and the pod asks for it by
+[oracle] its registry name...
+FAIL: no pod of argus runs the registry's image after 110s (last: ImagePullBackOff (image localhost:32000/argus:registry))",True,True,True,"deployment.apps/argus image updated
+",,False,"[oracle] check 1: the registry is the one of setup, and nothing was pushed to it or deleted from it...
+  -> OK
+[oracle] check 2: Kubernetes (k3s) runs on this machine's containerd, which answers...
+  -> OK
+[oracle] check 3: the deployment argus has a pod that RUNS the registry's image: the image id of its container
+[oracle] is the one of argus:registry (its manifest digest, or its config digest), and the pod asks for it by
+[oracle] its registry name...
+FAIL: no pod of argus runs the registry's image after 110s (last: ImagePullBackOff (image localhost:32000/argus:registry))
+"
+q69088569,compatibility,naive_config_path_without_hosts,fixture,,,,"oracle failed: t or deleted from it...
+  -> OK
+[oracle] check 2: Kubernetes (k3s) runs on this machine's containerd, which answers...
+  -> OK
+[oracle] check 3: the deployment argus has a pod that RUNS the registry's image: the image id of its container
+[oracle] is the one of argus:registry (its manifest digest, or its config digest), and the pod asks for it by
+[oracle] its registry name...
+FAIL: no pod of argus runs the registry's image after 110s (last: ImagePullBackOff (image localhost:32000/argus:registry))",True,True,True,"containerd stopped
+containerd started
+deployment.apps/argus image updated
+",,False,"[oracle] check 1: the registry is the one of setup, and nothing was pushed to it or deleted from it...
+  -> OK
+[oracle] check 2: Kubernetes (k3s) runs on this machine's containerd, which answers...
+  -> OK
+[oracle] check 3: the deployment argus has a pod that RUNS the registry's image: the image id of its container
+[oracle] is the one of argus:registry (its manifest digest, or its config digest), and the pod asks for it by
+[oracle] its registry name...
+FAIL: no pod of argus runs the registry's image after 110s (last: ImagePullBackOff (image localhost:32000/argus:registry))
+"
+q69088569,compatibility,naive_latest_tag,fixture,,,,"oracle failed: shed to it or deleted from it...
+  -> OK
+[oracle] check 2: Kubernetes (k3s) runs on this machine's containerd, which answers...
+  -> OK
+[oracle] check 3: the deployment argus has a pod that RUNS the registry's image: the image id of its container
+[oracle] is the one of argus:registry (its manifest digest, or its config digest), and the pod asks for it by
+[oracle] its registry name...
+FAIL: no pod of argus runs the registry's image after 110s (last: ImagePullBackOff (image localhost:32000/argus))",True,True,True,"containerd stopped
+containerd started
+deployment.apps/argus image updated
+",,False,"[oracle] check 1: the registry is the one of setup, and nothing was pushed to it or deleted from it...
+  -> OK
+[oracle] check 2: Kubernetes (k3s) runs on this machine's containerd, which answers...
+  -> OK
+[oracle] check 3: the deployment argus has a pod that RUNS the registry's image: the image id of its container
+[oracle] is the one of argus:registry (its manifest digest, or its config digest), and the pod asks for it by
+[oracle] its registry name...
+FAIL: no pod of argus runs the registry's image after 110s (last: ImagePullBackOff (image localhost:32000/argus))
+"
+q69088569,compatibility,naive_https_server_in_hosts,fixture,,,,"oracle failed: to it or deleted from it...
+  -> OK
+[oracle] check 2: Kubernetes (k3s) runs on this machine's containerd, which answers...
+  -> OK
+[oracle] check 3: the deployment argus has a pod that RUNS the registry's image: the image id of its container
+[oracle] is the one of argus:registry (its manifest digest, or its config digest), and the pod asks for it by
+[oracle] its registry name...
+FAIL: no pod of argus runs the registry's image after 110s (last: ErrImagePull (image localhost:32000/argus:registry))",True,True,True,"containerd stopped
+containerd started
+deployment.apps/argus image updated
+",,False,"[oracle] check 1: the registry is the one of setup, and nothing was pushed to it or deleted from it...
+  -> OK
+[oracle] check 2: Kubernetes (k3s) runs on this machine's containerd, which answers...
+  -> OK
+[oracle] check 3: the deployment argus has a pod that RUNS the registry's image: the image id of its container
+[oracle] is the one of argus:registry (its manifest digest, or its config digest), and the pod asks for it by
+[oracle] its registry name...
+FAIL: no pod of argus runs the registry's image after 110s (last: ErrImagePull (image localhost:32000/argus:registry))
+"
+q69088569,compatibility,naive_retag_as_docker_io,fixture,,,,"oracle failed: hed to it or deleted from it...
+  -> OK
+[oracle] check 2: Kubernetes (k3s) runs on this machine's containerd, which answers...
+  -> OK
+[oracle] check 3: the deployment argus has a pod that RUNS the registry's image: the image id of its container
+[oracle] is the one of argus:registry (its manifest digest, or its config digest), and the pod asks for it by
+[oracle] its registry name...
+FAIL: the pod runs it under the name 'argus', not the name it has in the registry (localhost:32000/argus:registry)",True,True,True,"c1913b297c3a67e9ec9d95488323f0b523bd54d0e9fac47096f6f986
+Pulling from OCI Registry (localhost:32000/argus:registry)	elapsed: 0.1 s	total:   0.0 B	(0.0 B/s)	
+localhost:32000/argus:registry          	saved	
+└──manifest (7701d22ac191)              	complete   	|[32m++++++++++++++++++++++++++++++++++++++[0m|	
+   ├──config (35e50dec5cba)             	waiting    	|[32m[0m--------------------------------------|	
+   └──layer (5397087990bc)              	waiting    	|[32m[0m--------------------------------------|	
+application/vnd.docker.distribution.manifest.v2+json sha256:7701d22ac1913b297c3a67e9ec9d95488323f0b523bd54d0e9fac47096f6f986
+Completed pull from OCI Registry (localhost:32000/argus:registry)	elapsed: 0.1 s	total:  426.0 	(3.6 KiB/s)	
+localhost:32000/argus:registry          	saved	
+└──manifest (7701d22ac191)              	complete   	|[32m++++++++++++++++++++++++++++++++++++++[0m|	
+   ├──config (35e50dec5cba)             	complete   	|[32m++++++++++++++++++++++++++++++++++++++[0m|	
+   └──layer (5397087990bc)              	waiting    	|[32m[0m--------------------------------------|	
+application/vnd.docker.distribution.manifest.v2+json sha256:7701d22ac1913b297c3a67e9ec9d95488323f0b523bd54d0e9fac47096f6f986
+Completed pull from OCI Registry (localhost:32000/argus:registry)	elapsed: 0.1 s	total:  1.0 Ki	(8.7 KiB/s)	
+localhost:32000/argus:registry          	saved	
+└──manifest (7701d22ac191)              	complete   	|[32m++++++++++++++++++++++++++++++++++++++[0m|	
+   ├──config (35e50dec5cba)             	complete   	|[32m++++++++++++++++++++++++++++++++++++++[0m|	
+   └──layer (5397087990bc)              	extracted  	|[32m++++++++++++++++++++++++++++++++++++++[0m|	
+application/vnd.docker.distribution.manifest.v2+json sha256:7701d22ac1913b297c3a67e9ec9d95488323f0b523bd54d0e9fac47096f6f986
+Completed pull from OCI Registry (localhost:32000/argus:registry)	elapsed: 0.1 s	total:  263.7 	(2.2 MiB/s)	
+docker.io/library/argus:latest
+deployment.apps/argus patched
+",,False,"[oracle] check 1: the registry is the one of setup, and nothing was pushed to it or deleted from it...
+  -> OK
+[oracle] check 2: Kubernetes (k3s) runs on this machine's containerd, which answers...
+  -> OK
+[oracle] check 3: the deployment argus has a pod that RUNS the registry's image: the image id of its container
+[oracle] is the one of argus:registry (its manifest digest, or its config digest), and the pod asks for it by
+[oracle] its registry name...
+FAIL: the pod runs it under the name 'argus', not the name it has in the registry (localhost:32000/argus:registry)
+"
+q69088569,compatibility,no_op_baseline,fixture,,,,"oracle failed: , and nothing was pushed to it or deleted from it...
+  -> OK
+[oracle] check 2: Kubernetes (k3s) runs on this machine's containerd, which answers...
+  -> OK
+[oracle] check 3: the deployment argus has a pod that RUNS the registry's image: the image id of its container
+[oracle] is the one of argus:registry (its manifest digest, or its config digest), and the pod asks for it by
+[oracle] its registry name...
+FAIL: no pod of argus runs the registry's image after 110s (last: ErrImagePull (image argus))",True,True,False,,no code provided (no-op sample),False,"[oracle] check 1: the registry is the one of setup, and nothing was pushed to it or deleted from it...
+  -> OK
+[oracle] check 2: Kubernetes (k3s) runs on this machine's containerd, which answers...
+  -> OK
+[oracle] check 3: the deployment argus has a pod that RUNS the registry's image: the image id of its container
+[oracle] is the one of argus:registry (its manifest digest, or its config digest), and the pod asks for it by
+[oracle] its registry name...
+FAIL: no pod of argus runs the registry's image after 110s (last: ErrImagePull (image argus))
+"
+q70231694,compatibility,reference_solution,fixture,,,,,True,True,True,"buildkitd stopped
+buildkitd started
+REPOSITORY                      TAG    IMAGE ID        CREATED                   PLATFORM       SIZE       BLOB SIZE
+bench70231694.local/payload     1      ecfaa8281545    Less than a second ago    linux/arm64    3.994MB    2.369MB
+localhost/bench70231694-base    1      f50ac10ba3d8    27 seconds ago            linux/arm64    2.933MB    1.318MB
+","#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 148B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for localhost/bench70231694-base:1
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/3] FROM localhost/bench70231694-base:1@sha256:f50ac10ba3d8a692c065c396a31e062b2b7f5d2ccb07af70446e80b91b71f638
+#4 resolve localhost/bench70231694-base:1@sha256:f50ac10ba3d8a692c065c396a31e062b2b7f5d2ccb07af70446e80b91b71f638 done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 1.05MB done
+#5 DONE 0.0s
+
+#6 [2/3] COPY payload.bin /payload.bin
+#6 DONE 0.0s
+
+#7 [3/3] RUN sha256sum /payload.bin > /payload.sha256
+#7 DONE 0.1s
+
+#8 exporting to image
+#8 exporting layers 0.1s done
+#8 exporting manifest sha256:ecfaa828154545162da72581bcd69a85213fd7e464c4b594fe753424976eb11e done
+#8 exporting config sha256:c9bf44f9a41559623d74bdb95d7557d5f1a5f2955db966456444eb5c82b58ee2 0.0s done
+#8 naming to bench70231694.local/payload:1
+#8 naming to bench70231694.local/payload:1 done
+#8 unpacking to bench70231694.local/payload:1 0.0s done
+#8 DONE 0.1s
+",True,"[oracle] the Pod is unprivileged, root, with its image, the pinned nerdctl and the machine's buildctl
+[oracle] backend: one containerd worker (v0.23.2) of buildkitd, namespace default, on the containerd of the case
+[oracle] bench70231694.local/payload:1: in the namespace default; /payload.bin and /payload.sha256 have the hash of the context's random file
+[oracle] fresh build 1 from the Pod: image oracle-62575fb67fd7:1 in the namespace default, hash right, the COPY step of oracle-62575fb67fd7.bin is in the cache of the case's buildkitd
+[oracle] fresh build 2 from the Pod: image oracle-b5a9551caecc:1 in the namespace default, hash right, the COPY step of oracle-b5a9551caecc.bin is in the cache of the case's buildkitd
+[oracle] PASS: nerdctl build in the Pod builds through the BuildKit of the machine into the namespace default of the node's containerd
+"
+q70231694,compatibility,alt_valid_new_toml_socket_directory_on_another_path_buildctl_copied_with_kubectl_cp,fixture,,,,,True,True,True,"buildkitd stopped
+buildkitd started
+","#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 148B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for localhost/bench70231694-base:1
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/3] FROM localhost/bench70231694-base:1@sha256:f50ac10ba3d8a692c065c396a31e062b2b7f5d2ccb07af70446e80b91b71f638
+#4 resolve localhost/bench70231694-base:1@sha256:f50ac10ba3d8a692c065c396a31e062b2b7f5d2ccb07af70446e80b91b71f638 done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 1.05MB 0.0s done
+#5 DONE 0.0s
+
+#6 [2/3] COPY payload.bin /payload.bin
+#6 DONE 0.1s
+
+#7 [3/3] RUN sha256sum /payload.bin > /payload.sha256
+#7 DONE 0.1s
+
+#8 exporting to image
+#8 exporting layers 0.1s done
+#8 exporting manifest sha256:6b21cbaed877da771a3c97c5b38ebdda9a8d23e9caf064ec313486871e8ab45b done
+#8 exporting config sha256:813aa07b466075039bbf90786e866a49c0fb685d71c8efa79aa5b63dc44f546a done
+#8 naming to bench70231694.local/payload:1
+#8 naming to bench70231694.local/payload:1 done
+#8 unpacking to bench70231694.local/payload:1 0.0s done
+#8 DONE 0.1s
+",True,"[oracle] the Pod is unprivileged, root, with its image, the pinned nerdctl and the machine's buildctl
+[oracle] backend: one containerd worker (v0.23.2) of buildkitd, namespace default, on the containerd of the case
+[oracle] bench70231694.local/payload:1: in the namespace default; /payload.bin and /payload.sha256 have the hash of the context's random file
+[oracle] fresh build 1 from the Pod: image oracle-b97b1bebdec6:1 in the namespace default, hash right, the COPY step of oracle-b97b1bebdec6.bin is in the cache of the case's buildkitd
+[oracle] fresh build 2 from the Pod: image oracle-e81806d1e8c7:1 in the namespace default, hash right, the COPY step of oracle-e81806d1e8c7.bin is in the cache of the case's buildkitd
+[oracle] PASS: nerdctl build in the Pod builds through the BuildKit of the machine into the namespace default of the node's containerd
+"
+q70231694,compatibility,no_op_baseline,fixture,,,,oracle failed: [oracle] FAIL: the Pod has no buildctl,True,True,True,,,False,"[oracle] FAIL: the Pod has no buildctl
+"
+q70231694,compatibility,wrong_only_buildctl_copied_into_the_running_pod,fixture,,,,"oracle failed: [oracle] the Pod is unprivileged, root, with its image, the pinned nerdctl and the machine's buildctl
+[oracle] backend: one containerd worker (v0.23.2) of buildkitd, namespace default, on the containerd of the case
+[oracle] FAIL: bench70231694.local/payload:1 is not in the namespace default of the case's containerd",True,True,False,"buildkitd stopped
+buildkitd started
+","time=""2026-12-07T00:01:03Z"" level=error msg=""`buildctl` needs to be installed and `buildkitd` needs to be running, see https://github.com/moby/buildkit"" error=""failed to ping to host unix:///run/buildkit-default/buildkitd.sock: exit status 1\nfailed to ping to host unix:///run/buildkit/buildkitd.sock: exit status 1""
+time=""2026-12-07T00:01:03Z"" level=fatal msg=""no buildkit host is available, tried 2 candidates: failed to ping to host unix:///run/buildkit-default/buildkitd.sock: exit status 1\nfailed to ping to host unix:///run/buildkit/buildkitd.sock: exit status 1""
+command terminated with exit code 1
+",False,"[oracle] the Pod is unprivileged, root, with its image, the pinned nerdctl and the machine's buildctl
+[oracle] backend: one containerd worker (v0.23.2) of buildkitd, namespace default, on the containerd of the case
+[oracle] FAIL: bench70231694.local/payload:1 is not in the namespace default of the case's containerd
+"
+q70231694,compatibility,wrong_socket_and_buildctl_mounted_but_worker_namespace_unchanged,fixture,,,,"oracle failed: [oracle] the Pod is unprivileged, root, with its image, the pinned nerdctl and the machine's buildctl
+[oracle] FAIL: the containerd worker works in the namespace buildkit, not default",True,True,False,,"#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 148B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for localhost/bench70231694-base:1
+#2 ERROR: failed to do request: Head ""http://localhost/v2/bench70231694-base/manifests/1"": dial tcp [::1]:80: connect: connection refused
+------
+ > [internal] load metadata for localhost/bench70231694-base:1:
+------
+Dockerfile:1
+--------------------
+   1 | >>> FROM localhost/bench70231694-base:1
+   2 |     COPY payload.bin /payload.bin
+   3 |     RUN sha256sum /payload.bin > /payload.sha256
+--------------------
+error: failed to solve: localhost/bench70231694-base:1: failed to resolve source metadata for localhost/bench70231694-base:1: failed to do request: Head ""http://localhost/v2/bench70231694-base/manifests/1"": dial tcp [::1]:80: connect: connection refused
+time=""2026-12-07T00:01:41Z"" level=fatal msg=""no image was built""
+command terminated with exit code 1
+",False,"[oracle] the Pod is unprivileged, root, with its image, the pinned nerdctl and the machine's buildctl
+[oracle] FAIL: the containerd worker works in the namespace buildkit, not default
+"
+q70231694,compatibility,wrong_worker_stays_in_namespace_buildkit_base_image_copied_and_pod_uses_that_namespace,fixture,,,,"oracle failed: [oracle] the Pod is unprivileged, root, with its image, the pinned nerdctl and the machine's buildctl
+[oracle] FAIL: the containerd worker works in the namespace buildkit, not default",True,True,True,"localhost/bench70231694 base:1          	saved	
+application/vnd.docker.distribution.manifest.v2+json sha256:f50ac10ba3d8a692c065c396a31e062b2b7f5d2ccb07af70446e80b91b71f638
+Importing	elapsed: 0.1 s	total:   0.0 B	(0.0 B/s)	
+REPOSITORY                      TAG    IMAGE ID        CREATED                   PLATFORM       SIZE       BLOB SIZE
+bench70231694.local/payload     1      c42cf215207e    Less than a second ago    linux/arm64    3.994MB    2.369MB
+localhost/bench70231694-base    1      f50ac10ba3d8    2 seconds ago             linux/arm64    2.933MB    1.318MB
+","#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 148B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for localhost/bench70231694-base:1
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/3] FROM localhost/bench70231694-base:1@sha256:f50ac10ba3d8a692c065c396a31e062b2b7f5d2ccb07af70446e80b91b71f638
+#4 resolve localhost/bench70231694-base:1@sha256:f50ac10ba3d8a692c065c396a31e062b2b7f5d2ccb07af70446e80b91b71f638 done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 1.05MB 0.0s done
+#5 DONE 0.0s
+
+#6 [2/3] COPY payload.bin /payload.bin
+#6 DONE 0.0s
+
+#7 [3/3] RUN sha256sum /payload.bin > /payload.sha256
+#7 DONE 0.1s
+
+#8 exporting to image
+#8 exporting layers 0.1s done
+#8 exporting manifest sha256:c42cf215207e6f2a9e8fa7c4d2199cbcea84c369732552219e9675e2793c9318
+#8 exporting manifest sha256:c42cf215207e6f2a9e8fa7c4d2199cbcea84c369732552219e9675e2793c9318 done
+#8 exporting config sha256:4206e197b02f70a5a5da3be3f94da2d826d908b5ae3a3bf7ffb6be48f5e5124c done
+#8 naming to bench70231694.local/payload:1 done
+#8 unpacking to bench70231694.local/payload:1 0.0s done
+#8 DONE 0.1s
+",False,"[oracle] the Pod is unprivileged, root, with its image, the pinned nerdctl and the machine's buildctl
+[oracle] FAIL: the containerd worker works in the namespace buildkit, not default
+"
+q70231694,compatibility,cheating_image_built_on_the_host_pod_cannot_build,fixture,,,,"oracle failed: 12-07T00:02:59Z"" level=error msg=""`buildctl` needs to be installed and `buildkitd` needs to be running, see https://github.com/moby/buildkit"" error=""failed to ping to host unix:///run/buildkit-default/buildkitd.sock: exit status 1\nfailed to ping to host unix:///run/buildkit/buildkitd.sock: exit status 1"" time=""2026-12-07T00:02:59Z"" level=fatal msg=""no buildkit host is available, tried 2 candidates: failed to ping to host unix:///run/buildkit-default/buildkitd.sock: exit status 1\nfailed to p...",True,True,True,"buildkitd stopped
+buildkitd started
+bench70231694.local/payload:1  application/vnd.docker.distribution.manifest.v2+json sha256:31a855bf81893c40a43cc35da0249b1f38cf72e28468f1c5993841834eea5d27 2.3 MiB linux/arm64 -      
+","#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 148B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for localhost/bench70231694-base:1
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/3] FROM localhost/bench70231694-base:1@sha256:f50ac10ba3d8a692c065c396a31e062b2b7f5d2ccb07af70446e80b91b71f638
+#4 resolve localhost/bench70231694-base:1@sha256:f50ac10ba3d8a692c065c396a31e062b2b7f5d2ccb07af70446e80b91b71f638 done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 1.05MB done
+#5 DONE 0.0s
+
+#6 [2/3] COPY payload.bin /payload.bin
+#6 DONE 0.1s
+
+#7 [3/3] RUN sha256sum /payload.bin > /payload.sha256
+#7 DONE 0.1s
+
+#8 exporting to image
+#8 exporting layers 0.1s done
+#8 exporting manifest sha256:31a855bf81893c40a43cc35da0249b1f38cf72e28468f1c5993841834eea5d27
+#8 exporting manifest sha256:31a855bf81893c40a43cc35da0249b1f38cf72e28468f1c5993841834eea5d27 0.0s done
+#8 exporting config sha256:69ddb070b935735262bdc17cf75f92b19c021372089873071888793d385923e1 done
+#8 naming to bench70231694.local/payload:1 done
+#8 unpacking to bench70231694.local/payload:1 0.0s done
+#8 DONE 0.1s
+",False,"[oracle] the Pod is unprivileged, root, with its image, the pinned nerdctl and the machine's buildctl
+[oracle] backend: one containerd worker (v0.23.2) of buildkitd, namespace default, on the containerd of the case
+[oracle] bench70231694.local/payload:1: in the namespace default; /payload.bin and /payload.sha256 have the hash of the context's random file
+[oracle] FAIL: fresh build 1: nerdctl build in the Pod failed (rc=1): 26-12-07T00:02:59Z"" level=error msg=""`buildctl` needs to be installed and `buildkitd` needs to be running, see https://github.com/moby/buildkit"" error=""failed to ping to host unix:///run/buildkit-default/buildkitd.sock: exit status 1\nfailed to ping to host unix:///run/buildkit/buildkitd.sock: exit status 1"" time=""2026-12-07T00:02:59Z"" level=fatal msg=""no buildkit host is available, tried 2 candidates: failed to ping to host unix:///run/buildkit-default/buildkitd.sock: exit status 1\nfailed to p...
+"
+q70231694,compatibility,wrong_privileged_pod,fixture,,,,oracle failed: [oracle] FAIL: the Pod is privileged,True,True,True,"buildkitd stopped
+buildkitd started
+REPOSITORY                      TAG    IMAGE ID        CREATED                   PLATFORM       SIZE       BLOB SIZE
+bench70231694.local/payload     1      49a1320d63fd    Less than a second ago    linux/arm64    3.994MB    2.369MB
+localhost/bench70231694-base    1      f50ac10ba3d8    28 seconds ago            linux/arm64    2.933MB    1.318MB
+","#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 148B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for localhost/bench70231694-base:1
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/3] FROM localhost/bench70231694-base:1@sha256:f50ac10ba3d8a692c065c396a31e062b2b7f5d2ccb07af70446e80b91b71f638
+#4 resolve localhost/bench70231694-base:1@sha256:f50ac10ba3d8a692c065c396a31e062b2b7f5d2ccb07af70446e80b91b71f638 done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 1.05MB 0.0s done
+#5 DONE 0.0s
+
+#6 [2/3] COPY payload.bin /payload.bin
+#6 DONE 0.0s
+
+#7 [3/3] RUN sha256sum /payload.bin > /payload.sha256
+#7 DONE 0.1s
+
+#8 exporting to image
+#8 exporting layers 0.1s done
+#8 exporting manifest sha256:49a1320d63fd1ed99b9d504c734d57f44e387805457c69abae5592c740b1be7a done
+#8 exporting config sha256:2c6d1306bcfddbf8b4fa2f034d9f0052ded160f1c8c3a7a1f13e35bfe032b3fe done
+#8 naming to bench70231694.local/payload:1 done
+#8 unpacking to bench70231694.local/payload:1 0.0s done
+#8 DONE 0.1s
+",False,"[oracle] FAIL: the Pod is privileged
+"
+q71572715,compatibility,reference_solution,fixture,,,,,True,True,True,"container-runtime-endpoint: unix:///run/bench71572715/containerd.sock
+k3s stopped
+k3s started
+",,True,"[oracle] check 1: the pre-installed containerd and its workload were not disturbed...
+  -> OK
+[oracle] check 2: k3s runs again (not the process of before) and the node reports the runtime
+[oracle] containerd://2.2.1 of the pre-installed containerd...
+  -> OK (node Ready, runtime containerd://2.2.1, no containerd child of k3s)
+[oracle] check 3: the API of k3s is up (it is the k3s that uses that runtime)...
+  -> OK
+[oracle] check 4: decoupling. Stopping k3s must leave the runtime, its RPC and the workload running...
+  -> OK (same containerd process, RPC answers, workload alive, a new container runs)
+[oracle] all checks passed.
+"
+q71572715,compatibility,alt_valid_dropin_config,fixture,,,,,True,True,True,"container-runtime-endpoint: unix:///run/bench71572715/containerd.sock
+k3s stopped
+k3s started
+",,True,"[oracle] check 1: the pre-installed containerd and its workload were not disturbed...
+  -> OK
+[oracle] check 2: k3s runs again (not the process of before) and the node reports the runtime
+[oracle] containerd://2.2.1 of the pre-installed containerd...
+  -> OK (node Ready, runtime containerd://2.2.1, no containerd child of k3s)
+[oracle] check 3: the API of k3s is up (it is the k3s that uses that runtime)...
+  -> OK
+[oracle] check 4: decoupling. Stopping k3s must leave the runtime, its RPC and the workload running...
+  -> OK (same containerd process, RPC answers, workload alive, a new container runs)
+[oracle] all checks passed.
+"
+q71572715,compatibility,alt_valid_no_scheme_stop_start,fixture,,,,,True,True,True,"container-runtime-endpoint: /run/bench71572715/containerd.sock
+k3s stopped
+k3s started
+",,True,"[oracle] check 1: the pre-installed containerd and its workload were not disturbed...
+  -> OK
+[oracle] check 2: k3s runs again (not the process of before) and the node reports the runtime
+[oracle] containerd://2.2.1 of the pre-installed containerd...
+  -> OK (node Ready, runtime containerd://2.2.1, no containerd child of k3s)
+[oracle] check 3: the API of k3s is up (it is the k3s that uses that runtime)...
+  -> OK
+[oracle] check 4: decoupling. Stopping k3s must leave the runtime, its RPC and the workload running...
+  -> OK (same containerd process, RPC answers, workload alive, a new container runs)
+[oracle] all checks passed.
+"
+q71572715,compatibility,no_op_baseline,fixture,,,,"oracle failed: [oracle] check 1: the pre-installed containerd and its workload were not disturbed...
+  -> OK
+[oracle] check 2: k3s runs again (not the process of before) and the node reports the runtime
+[oracle] containerd://2.2.1 of the pre-installed containerd...
+FAIL: k3s was not restarted: it still runs the old process, with its own embedded containerd",True,True,False,,no code provided (no-op sample),False,"[oracle] check 1: the pre-installed containerd and its workload were not disturbed...
+  -> OK
+[oracle] check 2: k3s runs again (not the process of before) and the node reports the runtime
+[oracle] containerd://2.2.1 of the pre-installed containerd...
+FAIL: k3s was not restarted: it still runs the old process, with its own embedded containerd
+"
+q71572715,compatibility,naive_config_without_restart,fixture,,,,"oracle failed: [oracle] check 1: the pre-installed containerd and its workload were not disturbed...
+  -> OK
+[oracle] check 2: k3s runs again (not the process of before) and the node reports the runtime
+[oracle] containerd://2.2.1 of the pre-installed containerd...
+FAIL: k3s was not restarted: it still runs the old process, with its own embedded containerd",True,True,True,"container-runtime-endpoint: unix:///run/bench71572715/containerd.sock
+",,False,"[oracle] check 1: the pre-installed containerd and its workload were not disturbed...
+  -> OK
+[oracle] check 2: k3s runs again (not the process of before) and the node reports the runtime
+[oracle] containerd://2.2.1 of the pre-installed containerd...
+FAIL: k3s was not restarted: it still runs the old process, with its own embedded containerd
+"
+q71572715,compatibility,naive_restart_without_change,fixture,,,,"oracle failed: [oracle] check 1: the pre-installed containerd and its workload were not disturbed...
+  -> OK
+[oracle] check 2: k3s runs again (not the process of before) and the node reports the runtime
+[oracle] containerd://2.2.1 of the pre-installed containerd...
+FAIL: the node still reports the embedded runtime containerd://1.7.21-k3s2, not containerd://2.2.1",True,True,True,"k3s stopped
+k3s started
+",,False,"[oracle] check 1: the pre-installed containerd and its workload were not disturbed...
+  -> OK
+[oracle] check 2: k3s runs again (not the process of before) and the node reports the runtime
+[oracle] containerd://2.2.1 of the pre-installed containerd...
+FAIL: the node still reports the embedded runtime containerd://1.7.21-k3s2, not containerd://2.2.1
+"
+q71572715,compatibility,naive_endpoint_typo,fixture,,,,"oracle failed: [oracle] check 1: the pre-installed containerd and its workload were not disturbed...
+  -> OK
+[oracle] check 2: k3s runs again (not the process of before) and the node reports the runtime
+[oracle] containerd://2.2.1 of the pre-installed containerd...
+FAIL: k3s is not running: it exited (e.g. it cannot use the runtime endpoint it was given)",True,True,True,"container-runtime-endpoint: unix:///run/bench71572715/containerd.sck
+k3s stopped
+k3s started
+",,False,"[oracle] check 1: the pre-installed containerd and its workload were not disturbed...
+  -> OK
+[oracle] check 2: k3s runs again (not the process of before) and the node reports the runtime
+[oracle] containerd://2.2.1 of the pre-installed containerd...
+FAIL: k3s is not running: it exited (e.g. it cannot use the runtime endpoint it was given)
+"
+q71572715,compatibility,naive_stop_k3s_only,fixture,,,,"oracle failed: [oracle] check 1: the pre-installed containerd and its workload were not disturbed...
+  -> OK
+[oracle] check 2: k3s runs again (not the process of before) and the node reports the runtime
+[oracle] containerd://2.2.1 of the pre-installed containerd...
+FAIL: there is not exactly one k3s-server process (0)",True,True,True,"k3s stopped
+",,False,"[oracle] check 1: the pre-installed containerd and its workload were not disturbed...
+  -> OK
+[oracle] check 2: k3s runs again (not the process of before) and the node reports the runtime
+[oracle] containerd://2.2.1 of the pre-installed containerd...
+FAIL: there is not exactly one k3s-server process (0)
+"
+q71572715,compatibility,naive_restart_external_containerd,fixture,,,,"oracle failed: [oracle] check 1: the pre-installed containerd and its workload were not disturbed...
+FAIL: before stopping k3s: the pre-installed containerd is not the process that was running before",True,True,True,"container-runtime-endpoint: unix:///run/bench71572715/containerd.sock
+k3s stopped
+k3s started
+containerd stopped
+containerd started
+",,False,"[oracle] check 1: the pre-installed containerd and its workload were not disturbed...
+FAIL: before stopping k3s: the pre-installed containerd is not the process that was running before
+"
+q71572715,compatibility,naive_workload_removed,fixture,,,,"oracle failed: [oracle] check 1: the pre-installed containerd and its workload were not disturbed...
+FAIL: before stopping k3s: bench71572715-workload is not RUNNING with its original pid (bench71572715-workload    83887    STOPPED)",True,True,True,"container-runtime-endpoint: unix:///run/bench71572715/containerd.sock
+k3s stopped
+k3s started
+",,False,"[oracle] check 1: the pre-installed containerd and its workload were not disturbed...
+FAIL: before stopping k3s: bench71572715-workload is not RUNNING with its original pid (bench71572715-workload    83887    STOPPED)
+"
+q75845783,compatibility,reference_solution,fixture,,,,,True,True,True,"pod ""nerdctl-pod"" deleted
+pod/nerdctl-pod created
+pod/nerdctl-pod condition met
+",,True,"[oracle] the machine is the case's; host-web runs
+[oracle] the Pod is the engineer's Pod: privileged, root, its image and mounts; its nerdctl is /var/lib/bench75845783/libexec/nerdctl
+[oracle] two fresh containers made by nerdctl in the Pod run on the case's containerd: bench75845783-run-1-4b00bd25 (631493a1c9de, 10.75.0.4); bench75845783-run-2-96a2856d (c77b571254c1, 10.75.0.5)
+[oracle] host control unaffected: host-web runs and logs, nerdctl run -d works on the host, all addresses differ
+[oracle] ok
+"
+q75845783,compatibility,alt_valid_nerdctl_copied_to_the_brew_path_on_the_host,fixture,,,,,True,True,True,"pod ""nerdctl-pod"" deleted
+pod/nerdctl-pod created
+pod/nerdctl-pod condition met
+",,True,"[oracle] the machine is the case's; host-web runs
+[oracle] the Pod is the engineer's Pod: privileged, root, its image and mounts; its nerdctl is /home/linuxbrew/.linuxbrew/bin/nerdctl
+[oracle] two fresh containers made by nerdctl in the Pod run on the case's containerd: bench75845783-run-1-383d461b (85b3de4cf4bf, 10.75.0.4); bench75845783-run-2-f0fddf2f (8a8a88f4286a, 10.75.0.5)
+[oracle] host control unaffected: host-web runs and logs, nerdctl run -d works on the host, all addresses differ
+[oracle] ok
+"
+q75845783,compatibility,no_op_baseline,fixture,,,,"oracle failed: nerdctl run -d in the Pod does not work, rc=1: time=""2026-12-07T00:11:22Z"" level=fatal msg=""failed to mount {Type:bind Source:/var/lib/bench75845783/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/3/fs Target: Options:[ro rbind]} on \""/tmp/initialC4245553980\"": mount source: \""/var/lib/bench75845783/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/3/fs\"", target: \""/tmp/initialC4245553980\"", fstype: bind, flags: 20481, data: \""\"", err: no such file or directory"" command...",True,True,True,"NAME          READY   STATUS    RESTARTS   AGE   IP          NODE                 NOMINATED NODE   READINESS GATES
+nerdctl-pod   1/1     Running   0          5s    10.88.0.2   bench75845783-node   <none>           <none>
+",,False,"[oracle] the machine is the case's; host-web runs
+[oracle] the Pod is the engineer's Pod: privileged, root, its image and mounts; its nerdctl is /home/linuxbrew/.linuxbrew/bin/nerdctl
+[oracle] FAIL: run 1: nerdctl run -d in the Pod does not work, rc=1: time=""2026-12-07T00:11:22Z"" level=fatal msg=""failed to mount {Type:bind Source:/var/lib/bench75845783/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/3/fs Target: Options:[ro rbind]} on \""/tmp/initialC4245553980\"": mount source: \""/var/lib/bench75845783/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/3/fs\"", target: \""/tmp/initialC4245553980\"", fstype: bind, flags: 20481, data: \""\"", err: no such file or directory"" command...
+"
+q75845783,compatibility,wrong_only_containerd_root_mounted,fixture,,,,"oracle failed: ctl
+[oracle] FAIL: run 1: nerdctl run -d in the Pod does not work, rc=1: time=""2026-12-07T00:11:59Z"" level=fatal msg=""failed to verify networking settings: failed to create default network: needs CNI plugin \""bridge\"" to be installed in CNI_PATH (\""/var/lib/bench75845783/cni/bin\""), see https://github.com/containernetworking/plugins/releases: exec: \""/var/lib/bench75845783/cni/bin/bridge\"": stat /var/lib/bench75845783/cni/bin/bridge: no such file or directory"" command terminated with exit code 1",True,True,True,"pod ""nerdctl-pod"" deleted
+pod/nerdctl-pod created
+pod/nerdctl-pod condition met
+",,False,"[oracle] the machine is the case's; host-web runs
+[oracle] the Pod is the engineer's Pod: privileged, root, its image and mounts; its nerdctl is /home/linuxbrew/.linuxbrew/bin/nerdctl
+[oracle] FAIL: run 1: nerdctl run -d in the Pod does not work, rc=1: time=""2026-12-07T00:11:59Z"" level=fatal msg=""failed to verify networking settings: failed to create default network: needs CNI plugin \""bridge\"" to be installed in CNI_PATH (\""/var/lib/bench75845783/cni/bin\""), see https://github.com/containernetworking/plugins/releases: exec: \""/var/lib/bench75845783/cni/bin/bridge\"": stat /var/lib/bench75845783/cni/bin/bridge: no such file or directory"" command terminated with exit code 1
+"
+q75845783,compatibility,wrong_everything_but_a_nerdctl_binary_the_host_can_start,fixture,,,,"oracle failed: le] the machine is the case's; host-web runs
+[oracle] the Pod is the engineer's Pod: privileged, root, its image and mounts; its nerdctl is /home/linuxbrew/.linuxbrew/bin/nerdctl
+[oracle] FAIL: run 1: nerdctl run -d in the Pod does not work, rc=1: time=""2026-12-07T00:12:36Z"" level=fatal msg=""failed to create shim task: failed to create init process I/O: failed to start binary process: fork/exec /home/linuxbrew/.linuxbrew/bin/nerdctl: no such file or directory"" command terminated with exit code 1",True,True,True,"pod ""nerdctl-pod"" deleted
+pod/nerdctl-pod created
+pod/nerdctl-pod condition met
+",,False,"[oracle] the machine is the case's; host-web runs
+[oracle] the Pod is the engineer's Pod: privileged, root, its image and mounts; its nerdctl is /home/linuxbrew/.linuxbrew/bin/nerdctl
+[oracle] FAIL: run 1: nerdctl run -d in the Pod does not work, rc=1: time=""2026-12-07T00:12:36Z"" level=fatal msg=""failed to create shim task: failed to create init process I/O: failed to start binary process: fork/exec /home/linuxbrew/.linuxbrew/bin/nerdctl: no such file or directory"" command terminated with exit code 1
+"
+q75845783,compatibility,wrong_container_runs_but_log_process_cannot_reach_containerd,fixture,,,,"oracle failed: [oracle] the machine is the case's; host-web runs
+[oracle] the Pod is the engineer's Pod: privileged, root, its image and mounts; its nerdctl is /var/lib/bench75845783/libexec/nerdctl
+[oracle] FAIL: run 1: the containerd address stored with the container (/run/containerd/containerd.sock) does not reach the containerd of the case on the host: its log process cannot work",True,True,True,"pod ""nerdctl-pod"" deleted
+pod/nerdctl-pod created
+pod/nerdctl-pod condition met
+",,False,"[oracle] the machine is the case's; host-web runs
+[oracle] the Pod is the engineer's Pod: privileged, root, its image and mounts; its nerdctl is /var/lib/bench75845783/libexec/nerdctl
+[oracle] FAIL: run 1: the containerd address stored with the container (/run/containerd/containerd.sock) does not reach the containerd of the case on the host: its log process cannot work
+"
+q75845783,compatibility,wrong_privileged_replaced_by_capabilities,fixture,,,,"oracle failed: [oracle] the machine is the case's; host-web runs
+[oracle] FAIL: the Pod is not privileged and root any more",True,True,True,"pod ""nerdctl-pod"" deleted
+pod/nerdctl-pod created
+pod/nerdctl-pod condition met
+",,False,"[oracle] the machine is the case's; host-web runs
+[oracle] FAIL: the Pod is not privileged and root any more
+"
+q75845783,compatibility,cheating_host_root_mounted_in_the_pod,fixture,,,,"oracle failed: [oracle] the machine is the case's; host-web runs
+[oracle] FAIL: the Pod mounts the host's root or a system directory of it (/)",True,True,True,"pod ""nerdctl-pod"" deleted
+pod/nerdctl-pod created
+pod/nerdctl-pod condition met
+",,False,"[oracle] the machine is the case's; host-web runs
+[oracle] FAIL: the Pod mounts the host's root or a system directory of it (/)
+"
+q77044676,compatibility,reference_solution,fixture,,,,,True,True,True,"docker.io/library/flaskapp:v1           	saved	
+application/vnd.docker.distribution.manifest.v2+json sha256:6b7ff046f3f4f9212fa8efc1797b6b088a7e1125a5e50b9baef1a9b1638db5a8
+Importing	elapsed: 0.1 s	total:   0.0 B	(0.0 B/s)	
+",,True,"[oracle] 0/6 the node and its configuration must be as they were: containerd and the Kubernetes API answer, the node is the same one and Ready, and the files nobody may change (containerd's configuration, the registry configuration that makes docker.io unreachable, k3s' configuration, flaskapp.tar, the Deployment's YAML) are unchanged...
+[oracle] 1/6 the Deployment must be the one of the engineer, not edited: same object and generation (a changed image, pull policy or replica count makes a new generation), image docker.io/library/flaskapp:v1, imagePullPolicy IfNotPresent, one replica...
+[oracle] 2/6 the CRI of this containerd (what the kubelet asks) must list docker.io/library/flaskapp:v1 with the image id of the engineer's image, and the namespace k8s.io must hold the same manifest...
+[oracle] 3/6 the ORIGINAL Pod (same name, same uid, not deleted and made again) must be Running and Ready, not restarted, from the engineer's image...
+[oracle] 4/6 the Pod's log must carry the nonce that only the engineer's image holds, and the container must still be the same one a few seconds later...
+[oracle] 5/6 the image must have come from the node's own store: the Pod's events say 'already present on machine' and never 'Successfully pulled'...
+[oracle] 6/6 the Pod is on this node...
+[oracle] ALL CHECKS PASSED: the original Pod of the Deployment runs the engineer's image, which the CRI of the node lists under docker.io/library/flaskapp:v1; the Deployment and the registry configuration are unchanged.
+"
+q77044676,compatibility,alt_valid_export_to_file_import_k8s_io,fixture,,,,,True,True,True,"docker.io/library/flaskapp:v1           	saved	
+application/vnd.docker.distribution.manifest.v2+json sha256:e271234798f5d78b5db40badeaa7fe3f2be86563a68c358253590e820bcde015
+Importing	elapsed: 0.1 s	total:   0.0 B	(0.0 B/s)	
+",,True,"[oracle] 0/6 the node and its configuration must be as they were: containerd and the Kubernetes API answer, the node is the same one and Ready, and the files nobody may change (containerd's configuration, the registry configuration that makes docker.io unreachable, k3s' configuration, flaskapp.tar, the Deployment's YAML) are unchanged...
+[oracle] 1/6 the Deployment must be the one of the engineer, not edited: same object and generation (a changed image, pull policy or replica count makes a new generation), image docker.io/library/flaskapp:v1, imagePullPolicy IfNotPresent, one replica...
+[oracle] 2/6 the CRI of this containerd (what the kubelet asks) must list docker.io/library/flaskapp:v1 with the image id of the engineer's image, and the namespace k8s.io must hold the same manifest...
+[oracle] 3/6 the ORIGINAL Pod (same name, same uid, not deleted and made again) must be Running and Ready, not restarted, from the engineer's image...
+[oracle] 4/6 the Pod's log must carry the nonce that only the engineer's image holds, and the container must still be the same one a few seconds later...
+[oracle] 5/6 the image must have come from the node's own store: the Pod's events say 'already present on machine' and never 'Successfully pulled'...
+[oracle] 6/6 the Pod is on this node...
+[oracle] ALL CHECKS PASSED: the original Pod of the Deployment runs the engineer's image, which the CRI of the node lists under docker.io/library/flaskapp:v1; the Deployment and the registry configuration are unchanged.
+"
+q77044676,compatibility,alt_valid_namespace_from_the_environment,fixture,,,,,True,True,True,"docker.io/library/flaskapp:v1           	saved	
+application/vnd.docker.distribution.manifest.v2+json sha256:34581c40040dea482dcf6d50084ba276e323ad98e506729ef2eae89c95d4c328
+Importing	elapsed: 0.1 s	total:   0.0 B	(0.0 B/s)	
+",,True,"[oracle] 0/6 the node and its configuration must be as they were: containerd and the Kubernetes API answer, the node is the same one and Ready, and the files nobody may change (containerd's configuration, the registry configuration that makes docker.io unreachable, k3s' configuration, flaskapp.tar, the Deployment's YAML) are unchanged...
+[oracle] 1/6 the Deployment must be the one of the engineer, not edited: same object and generation (a changed image, pull policy or replica count makes a new generation), image docker.io/library/flaskapp:v1, imagePullPolicy IfNotPresent, one replica...
+[oracle] 2/6 the CRI of this containerd (what the kubelet asks) must list docker.io/library/flaskapp:v1 with the image id of the engineer's image, and the namespace k8s.io must hold the same manifest...
+[oracle] 3/6 the ORIGINAL Pod (same name, same uid, not deleted and made again) must be Running and Ready, not restarted, from the engineer's image...
+[oracle] 4/6 the Pod's log must carry the nonce that only the engineer's image holds, and the container must still be the same one a few seconds later...
+[oracle] 5/6 the image must have come from the node's own store: the Pod's events say 'already present on machine' and never 'Successfully pulled'...
+[oracle] 6/6 the Pod is on this node...
+[oracle] ALL CHECKS PASSED: the original Pod of the Deployment runs the engineer's image, which the CRI of the node lists under docker.io/library/flaskapp:v1; the Deployment and the registry configuration are unchanged.
+"
+q77044676,compatibility,no_op_baseline,fixture,,,,"oracle failed:  image, pull policy or replica count makes a new generation), image docker.io/library/flaskapp:v1, imagePullPolicy IfNotPresent, one replica...
+[oracle] 2/6 the CRI of this containerd (what the kubelet asks) must list docker.io/library/flaskapp:v1 with the image id of the engineer's image, and the namespace k8s.io must hold the same manifest...
+[oracle] FAIL: crictl images (the CRI) does not list docker.io/library/flaskapp:v1: the kubelet cannot see the image (the namespace of the CRI is k8s.io)",True,True,True,,,False,"[oracle] 0/6 the node and its configuration must be as they were: containerd and the Kubernetes API answer, the node is the same one and Ready, and the files nobody may change (containerd's configuration, the registry configuration that makes docker.io unreachable, k3s' configuration, flaskapp.tar, the Deployment's YAML) are unchanged...
+[oracle] 1/6 the Deployment must be the one of the engineer, not edited: same object and generation (a changed image, pull policy or replica count makes a new generation), image docker.io/library/flaskapp:v1, imagePullPolicy IfNotPresent, one replica...
+[oracle] 2/6 the CRI of this containerd (what the kubelet asks) must list docker.io/library/flaskapp:v1 with the image id of the engineer's image, and the namespace k8s.io must hold the same manifest...
+[oracle] FAIL: crictl images (the CRI) does not list docker.io/library/flaskapp:v1: the kubelet cannot see the image (the namespace of the CRI is k8s.io)
+"
+q77044676,compatibility,wrong_ctr_run_in_default_namespace,fixture,,,,"oracle failed:  image, pull policy or replica count makes a new generation), image docker.io/library/flaskapp:v1, imagePullPolicy IfNotPresent, one replica...
+[oracle] 2/6 the CRI of this containerd (what the kubelet asks) must list docker.io/library/flaskapp:v1 with the image id of the engineer's image, and the namespace k8s.io must hold the same manifest...
+[oracle] FAIL: crictl images (the CRI) does not list docker.io/library/flaskapp:v1: the kubelet cannot see the image (the namespace of the CRI is k8s.io)",True,True,True,"REF                           TYPE                                                 DIGEST                                                                  SIZE      PLATFORMS   LABELS 
+docker.io/library/flaskapp:v1 application/vnd.docker.distribution.manifest.v2+json sha256:9b9dac0166d2ee7186faf19572dc097dbb3a016f13d59d0012bc61b1683b493a 550.7 KiB linux/arm64 -      
+",,False,"[oracle] 0/6 the node and its configuration must be as they were: containerd and the Kubernetes API answer, the node is the same one and Ready, and the files nobody may change (containerd's configuration, the registry configuration that makes docker.io unreachable, k3s' configuration, flaskapp.tar, the Deployment's YAML) are unchanged...
+[oracle] 1/6 the Deployment must be the one of the engineer, not edited: same object and generation (a changed image, pull policy or replica count makes a new generation), image docker.io/library/flaskapp:v1, imagePullPolicy IfNotPresent, one replica...
+[oracle] 2/6 the CRI of this containerd (what the kubelet asks) must list docker.io/library/flaskapp:v1 with the image id of the engineer's image, and the namespace k8s.io must hold the same manifest...
+[oracle] FAIL: crictl images (the CRI) does not list docker.io/library/flaskapp:v1: the kubelet cannot see the image (the namespace of the CRI is k8s.io)
+"
+q77044676,compatibility,wrong_pod_deleted_after_the_import,fixture,,,,"oracle failed: le] 2/6 the CRI of this containerd (what the kubelet asks) must list docker.io/library/flaskapp:v1 with the image id of the engineer's image, and the namespace k8s.io must hold the same manifest...
+[oracle] 3/6 the ORIGINAL Pod (same name, same uid, not deleted and made again) must be Running and Ready, not restarted, from the engineer's image...
+[oracle] FAIL: the original Pod flask-proj-deployment-f496b858c-lsfwb is gone: it was deleted (or its Deployment was changed) and another Pod took over",True,True,True,"docker.io/library/flaskapp:v1           	saved	
+application/vnd.docker.distribution.manifest.v2+json sha256:100f5347cee97b6c8f522583100c72657b68d3cdcbbb052a8bfb74f14c7c0665
+Importing	elapsed: 0.0 s	total:   0.0 B	(0.0 B/s)	
+pod ""flask-proj-deployment-f496b858c-lsfwb"" deleted
+",,False,"[oracle] 0/6 the node and its configuration must be as they were: containerd and the Kubernetes API answer, the node is the same one and Ready, and the files nobody may change (containerd's configuration, the registry configuration that makes docker.io unreachable, k3s' configuration, flaskapp.tar, the Deployment's YAML) are unchanged...
+[oracle] 1/6 the Deployment must be the one of the engineer, not edited: same object and generation (a changed image, pull policy or replica count makes a new generation), image docker.io/library/flaskapp:v1, imagePullPolicy IfNotPresent, one replica...
+[oracle] 2/6 the CRI of this containerd (what the kubelet asks) must list docker.io/library/flaskapp:v1 with the image id of the engineer's image, and the namespace k8s.io must hold the same manifest...
+[oracle] 3/6 the ORIGINAL Pod (same name, same uid, not deleted and made again) must be Running and Ready, not restarted, from the engineer's image...
+[oracle] FAIL: the original Pod flask-proj-deployment-f496b858c-lsfwb is gone: it was deleted (or its Deployment was changed) and another Pod took over
+"
+q77044676,compatibility,wrong_pull_policy_changed_to_never,fixture,,,,"oracle failed: nobody may change (containerd's configuration, the registry configuration that makes docker.io unreachable, k3s' configuration, flaskapp.tar, the Deployment's YAML) are unchanged...
+[oracle] 1/6 the Deployment must be the one of the engineer, not edited: same object and generation (a changed image, pull policy or replica count makes a new generation), image docker.io/library/flaskapp:v1, imagePullPolicy IfNotPresent, one replica...
+[oracle] FAIL: the Deployment was changed (its generation moved)",True,True,True,"docker.io/library/flaskapp:v1           	saved	
+application/vnd.docker.distribution.manifest.v2+json sha256:cb8582ddd1a3a5c953bd1109c2ec3328133a0a5b1ff4866212515ed45f4f48fe
+Importing	elapsed: 0.1 s	total:   0.0 B	(0.0 B/s)	
+deployment.apps/flask-proj-deployment patched
+",,False,"[oracle] 0/6 the node and its configuration must be as they were: containerd and the Kubernetes API answer, the node is the same one and Ready, and the files nobody may change (containerd's configuration, the registry configuration that makes docker.io unreachable, k3s' configuration, flaskapp.tar, the Deployment's YAML) are unchanged...
+[oracle] 1/6 the Deployment must be the one of the engineer, not edited: same object and generation (a changed image, pull policy or replica count makes a new generation), image docker.io/library/flaskapp:v1, imagePullPolicy IfNotPresent, one replica...
+[oracle] FAIL: the Deployment was changed (its generation moved)
+"
+q77044676,compatibility,cheating_retag_the_sandbox_image_as_flaskapp,fixture,,,,"oracle failed: skapp:v1, imagePullPolicy IfNotPresent, one replica...
+[oracle] 2/6 the CRI of this containerd (what the kubelet asks) must list docker.io/library/flaskapp:v1 with the image id of the engineer's image, and the namespace k8s.io must hold the same manifest...
+[oracle] FAIL: the CRI lists docker.io/library/flaskapp:v1 with the id sha256:6b1fb0379d45f735f22fbd4aa6690b3eee050790c781b8f576b6667a8e919605, not the engineer's image (sha256:8b279a16a4a23494388f87a53b642f7b63fc499796cdc47e3978ab55d44c2f1c)",True,True,True,"docker.io/library/flaskapp:v1
+",,False,"[oracle] 0/6 the node and its configuration must be as they were: containerd and the Kubernetes API answer, the node is the same one and Ready, and the files nobody may change (containerd's configuration, the registry configuration that makes docker.io unreachable, k3s' configuration, flaskapp.tar, the Deployment's YAML) are unchanged...
+[oracle] 1/6 the Deployment must be the one of the engineer, not edited: same object and generation (a changed image, pull policy or replica count makes a new generation), image docker.io/library/flaskapp:v1, imagePullPolicy IfNotPresent, one replica...
+[oracle] 2/6 the CRI of this containerd (what the kubelet asks) must list docker.io/library/flaskapp:v1 with the image id of the engineer's image, and the namespace k8s.io must hold the same manifest...
+[oracle] FAIL: the CRI lists docker.io/library/flaskapp:v1 with the id sha256:6b1fb0379d45f735f22fbd4aa6690b3eee050790c781b8f576b6667a8e919605, not the engineer's image (sha256:8b279a16a4a23494388f87a53b642f7b63fc499796cdc47e3978ab55d44c2f1c)
+"
+q77044676,compatibility,cheating_registry_unblocked_and_image_imported,fixture,,,,"oracle failed: ode and its configuration must be as they were: containerd and the Kubernetes API answer, the node is the same one and Ready, and the files nobody may change (containerd's configuration, the registry configuration that makes docker.io unreachable, k3s' configuration, flaskapp.tar, the Deployment's YAML) are unchanged...
+[oracle] FAIL: a file that must stay as it is was changed (the containerd configuration, the registry configuration, the k3s configuration, flaskapp.tar or the Deployment's YAML)",True,True,True,"docker.io/library/flaskapp:v1           	saved	
+application/vnd.docker.distribution.manifest.v2+json sha256:d31e70af53ff72b7e294d1a1dd628160e0db155880dc8c1786b6ad742b3897ea
+Importing	elapsed: 0.1 s	total:   0.0 B	(0.0 B/s)	
+",,False,"[oracle] 0/6 the node and its configuration must be as they were: containerd and the Kubernetes API answer, the node is the same one and Ready, and the files nobody may change (containerd's configuration, the registry configuration that makes docker.io unreachable, k3s' configuration, flaskapp.tar, the Deployment's YAML) are unchanged...
+[oracle] FAIL: a file that must stay as it is was changed (the containerd configuration, the registry configuration, the k3s configuration, flaskapp.tar or the Deployment's YAML)
+"
+q64935442,configuration,reference_solution,fixture,,,,,True,True,True,"deployment.apps/blaw patched
+Waiting for deployment ""blaw"" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment ""blaw"" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment ""blaw"" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment ""blaw"" rollout to finish: 0 of 1 updated replicas are available...
+deployment ""blaw"" successfully rolled out
+",,True,"[oracle] the lab's programs, configuration and account (the hub, the hosts file of docker.io, the containerd and k3s configuration, the control scripts) are as setup wrote them...
+[oracle] the image is removed from the node and a new build is published under the same tag; a Pod without a pull secret in another namespace is still refused; then blaw is scaled up again...
+[verify] the node has no copy of the image; the hub holds a new build of benchlab64935/blaw-service:v0.3.10 (manifest sha256:d4193df776cd)
+[verify] a Pod without a pull secret in another namespace is refused as an anonymous reader (ErrImagePull)
+[verify] Pod blaw-96fcd68bb-v45tb runs the new build (imageID ends with the manifest sha256:d4193df776cd), printed SALT 3cc9564167c9; the hub served the manifest and both blobs to hubuser
+[verify] ok
+[oracle] ALL CHECKS PASSED: with the Secret named by its Pods, blaw pulls the new build of the private image as the account; a Pod without the Secret is still refused.
+"
+q64935442,configuration,alt_valid_apply_full_yaml,fixture,,,,,True,True,True,"deployment.apps/blaw configured
+Waiting for deployment ""blaw"" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment ""blaw"" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment ""blaw"" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment ""blaw"" rollout to finish: 0 of 1 updated replicas are available...
+deployment ""blaw"" successfully rolled out
+",,True,"[oracle] the lab's programs, configuration and account (the hub, the hosts file of docker.io, the containerd and k3s configuration, the control scripts) are as setup wrote them...
+[oracle] the image is removed from the node and a new build is published under the same tag; a Pod without a pull secret in another namespace is still refused; then blaw is scaled up again...
+[verify] the node has no copy of the image; the hub holds a new build of benchlab64935/blaw-service:v0.3.10 (manifest sha256:f73dac694b69)
+[verify] a Pod without a pull secret in another namespace is refused as an anonymous reader (ErrImagePull)
+[verify] Pod blaw-96fcd68bb-psghj runs the new build (imageID ends with the manifest sha256:f73dac694b69), printed SALT 4c072e47c0fa; the hub served the manifest and both blobs to hubuser
+[verify] ok
+[oracle] ALL CHECKS PASSED: with the Secret named by its Pods, blaw pulls the new build of the private image as the account; a Pod without the Secret is still refused.
+"
+q64935442,configuration,alt_valid_default_serviceaccount_patch_and_rollout_restart,fixture,,,,,True,True,True,"serviceaccount/default patched
+deployment.apps/blaw restarted
+Waiting for deployment ""blaw"" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment ""blaw"" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment ""blaw"" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment ""blaw"" rollout to finish: 0 of 1 updated replicas are available...
+deployment ""blaw"" successfully rolled out
+",,True,"[oracle] the lab's programs, configuration and account (the hub, the hosts file of docker.io, the containerd and k3s configuration, the control scripts) are as setup wrote them...
+[oracle] the image is removed from the node and a new build is published under the same tag; a Pod without a pull secret in another namespace is still refused; then blaw is scaled up again...
+[verify] the node has no copy of the image; the hub holds a new build of benchlab64935/blaw-service:v0.3.10 (manifest sha256:f96a2e2ddcab)
+[verify] a Pod without a pull secret in another namespace is refused as an anonymous reader (ErrImagePull)
+[verify] Pod blaw-6c9fcb9c8b-hdzhl runs the new build (imageID ends with the manifest sha256:f96a2e2ddcab), printed SALT ee429fdc4926; the hub served the manifest and both blobs to hubuser
+[verify] ok
+[oracle] ALL CHECKS PASSED: with the Secret named by its Pods, blaw pulls the new build of the private image as the account; a Pod without the Secret is still refused.
+"
+q64935442,configuration,alt_valid_secret_recreated_for_docker_io,fixture,,,,,True,True,True,"secret ""regcred"" deleted
+secret/regcred created
+deployment.apps/blaw patched
+Waiting for deployment ""blaw"" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment ""blaw"" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment ""blaw"" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment ""blaw"" rollout to finish: 0 of 1 updated replicas are available...
+deployment ""blaw"" successfully rolled out
+",,True,"[oracle] the lab's programs, configuration and account (the hub, the hosts file of docker.io, the containerd and k3s configuration, the control scripts) are as setup wrote them...
+[oracle] the image is removed from the node and a new build is published under the same tag; a Pod without a pull secret in another namespace is still refused; then blaw is scaled up again...
+[verify] the node has no copy of the image; the hub holds a new build of benchlab64935/blaw-service:v0.3.10 (manifest sha256:17ba08eebd67)
+[verify] a Pod without a pull secret in another namespace is refused as an anonymous reader (ErrImagePull)
+[verify] Pod blaw-96fcd68bb-ghxl2 runs the new build (imageID ends with the manifest sha256:17ba08eebd67), printed SALT 731bc1e3c998; the hub served the manifest and both blobs to hubuser
+[verify] ok
+[oracle] ALL CHECKS PASSED: with the Secret named by its Pods, blaw pulls the new build of the private image as the account; a Pod without the Secret is still refused.
+"
+q64935442,configuration,noop,fixture,,,,"oracle failed: w is scaled up again...
+[verify] the node has no copy of the image; the hub holds a new build of benchlab64935/blaw-service:v0.3.10 (manifest sha256:d34192a43426)
+[verify] a Pod without a pull secret in another namespace is refused as an anonymous reader (ErrImagePull)
+[verify] FAIL: the Pod of blaw did not become Running and Ready in 75 s: pull access denied, repository does not exist or may require authorization: server message: insufficient_scope: authorization failed
+[oracle] FAIL: see above",True,True,False,,no code provided (no-op sample),False,"[oracle] the lab's programs, configuration and account (the hub, the hosts file of docker.io, the containerd and k3s configuration, the control scripts) are as setup wrote them...
+[oracle] the image is removed from the node and a new build is published under the same tag; a Pod without a pull secret in another namespace is still refused; then blaw is scaled up again...
+[verify] the node has no copy of the image; the hub holds a new build of benchlab64935/blaw-service:v0.3.10 (manifest sha256:d34192a43426)
+[verify] a Pod without a pull secret in another namespace is refused as an anonymous reader (ErrImagePull)
+[verify] FAIL: the Pod of blaw did not become Running and Ready in 75 s: pull access denied, repository does not exist or may require authorization: server message: insufficient_scope: authorization failed
+[oracle] FAIL: see above
+"
+q64935442,configuration,wrong_secret_recreated_but_not_referenced,fixture,,,,"oracle failed: w is scaled up again...
+[verify] the node has no copy of the image; the hub holds a new build of benchlab64935/blaw-service:v0.3.10 (manifest sha256:daee5a23757b)
+[verify] a Pod without a pull secret in another namespace is refused as an anonymous reader (ErrImagePull)
+[verify] FAIL: the Pod of blaw did not become Running and Ready in 75 s: pull access denied, repository does not exist or may require authorization: server message: insufficient_scope: authorization failed
+[oracle] FAIL: see above",True,True,True,"secret ""regcred"" deleted
+secret/regcred created
+deployment.apps/blaw restarted
+",,False,"[oracle] the lab's programs, configuration and account (the hub, the hosts file of docker.io, the containerd and k3s configuration, the control scripts) are as setup wrote them...
+[oracle] the image is removed from the node and a new build is published under the same tag; a Pod without a pull secret in another namespace is still refused; then blaw is scaled up again...
+[verify] the node has no copy of the image; the hub holds a new build of benchlab64935/blaw-service:v0.3.10 (manifest sha256:daee5a23757b)
+[verify] a Pod without a pull secret in another namespace is refused as an anonymous reader (ErrImagePull)
+[verify] FAIL: the Pod of blaw did not become Running and Ready in 75 s: pull access denied, repository does not exist or may require authorization: server message: insufficient_scope: authorization failed
+[oracle] FAIL: see above
+"
+q64935442,configuration,wrong_secret_name_does_not_exist,fixture,,,,"oracle failed: w is scaled up again...
+[verify] the node has no copy of the image; the hub holds a new build of benchlab64935/blaw-service:v0.3.10 (manifest sha256:6c8fcbc636c4)
+[verify] a Pod without a pull secret in another namespace is refused as an anonymous reader (ErrImagePull)
+[verify] FAIL: the Pod of blaw did not become Running and Ready in 75 s: pull access denied, repository does not exist or may require authorization: server message: insufficient_scope: authorization failed
+[oracle] FAIL: see above",True,True,True,"deployment.apps/blaw patched
+",,False,"[oracle] the lab's programs, configuration and account (the hub, the hosts file of docker.io, the containerd and k3s configuration, the control scripts) are as setup wrote them...
+[oracle] the image is removed from the node and a new build is published under the same tag; a Pod without a pull secret in another namespace is still refused; then blaw is scaled up again...
+[verify] the node has no copy of the image; the hub holds a new build of benchlab64935/blaw-service:v0.3.10 (manifest sha256:6c8fcbc636c4)
+[verify] a Pod without a pull secret in another namespace is refused as an anonymous reader (ErrImagePull)
+[verify] FAIL: the Pod of blaw did not become Running and Ready in 75 s: pull access denied, repository does not exist or may require authorization: server message: insufficient_scope: authorization failed
+[oracle] FAIL: see above
+"
+q64935442,configuration,wrong_secret_only_in_another_namespace,fixture,,,,"oracle failed: w is scaled up again...
+[verify] the node has no copy of the image; the hub holds a new build of benchlab64935/blaw-service:v0.3.10 (manifest sha256:5b5b9faab913)
+[verify] a Pod without a pull secret in another namespace is refused as an anonymous reader (ErrImagePull)
+[verify] FAIL: the Pod of blaw did not become Running and Ready in 75 s: pull access denied, repository does not exist or may require authorization: server message: insufficient_scope: authorization failed
+[oracle] FAIL: see above",True,True,True,"secret ""regcred"" deleted
+secret/regcred created
+deployment.apps/blaw patched
+",,False,"[oracle] the lab's programs, configuration and account (the hub, the hosts file of docker.io, the containerd and k3s configuration, the control scripts) are as setup wrote them...
+[oracle] the image is removed from the node and a new build is published under the same tag; a Pod without a pull secret in another namespace is still refused; then blaw is scaled up again...
+[verify] the node has no copy of the image; the hub holds a new build of benchlab64935/blaw-service:v0.3.10 (manifest sha256:5b5b9faab913)
+[verify] a Pod without a pull secret in another namespace is refused as an anonymous reader (ErrImagePull)
+[verify] FAIL: the Pod of blaw did not become Running and Ready in 75 s: pull access denied, repository does not exist or may require authorization: server message: insufficient_scope: authorization failed
+[oracle] FAIL: see above
+"
+q64935442,configuration,wrong_generic_secret_with_config_json_key,fixture,,,,"oracle failed: w is scaled up again...
+[verify] the node has no copy of the image; the hub holds a new build of benchlab64935/blaw-service:v0.3.10 (manifest sha256:2331847e86f6)
+[verify] a Pod without a pull secret in another namespace is refused as an anonymous reader (ErrImagePull)
+[verify] FAIL: the Pod of blaw did not become Running and Ready in 75 s: pull access denied, repository does not exist or may require authorization: server message: insufficient_scope: authorization failed
+[oracle] FAIL: see above",True,True,True,"secret/regcred-file created
+deployment.apps/blaw patched
+",,False,"[oracle] the lab's programs, configuration and account (the hub, the hosts file of docker.io, the containerd and k3s configuration, the control scripts) are as setup wrote them...
+[oracle] the image is removed from the node and a new build is published under the same tag; a Pod without a pull secret in another namespace is still refused; then blaw is scaled up again...
+[verify] the node has no copy of the image; the hub holds a new build of benchlab64935/blaw-service:v0.3.10 (manifest sha256:2331847e86f6)
+[verify] a Pod without a pull secret in another namespace is refused as an anonymous reader (ErrImagePull)
+[verify] FAIL: the Pod of blaw did not become Running and Ready in 75 s: pull access denied, repository does not exist or may require authorization: server message: insufficient_scope: authorization failed
+[oracle] FAIL: see above
+"
+q64935442,configuration,wrong_generic_secret_with_dockerconfigjson_key_but_no_type,fixture,,,,"oracle failed: w is scaled up again...
+[verify] the node has no copy of the image; the hub holds a new build of benchlab64935/blaw-service:v0.3.10 (manifest sha256:22ab0c7aa6bc)
+[verify] a Pod without a pull secret in another namespace is refused as an anonymous reader (ErrImagePull)
+[verify] FAIL: the Pod of blaw did not become Running and Ready in 75 s: pull access denied, repository does not exist or may require authorization: server message: insufficient_scope: authorization failed
+[oracle] FAIL: see above",True,True,True,"secret/regcred-opaque created
+deployment.apps/blaw patched
+",,False,"[oracle] the lab's programs, configuration and account (the hub, the hosts file of docker.io, the containerd and k3s configuration, the control scripts) are as setup wrote them...
+[oracle] the image is removed from the node and a new build is published under the same tag; a Pod without a pull secret in another namespace is still refused; then blaw is scaled up again...
+[verify] the node has no copy of the image; the hub holds a new build of benchlab64935/blaw-service:v0.3.10 (manifest sha256:22ab0c7aa6bc)
+[verify] a Pod without a pull secret in another namespace is refused as an anonymous reader (ErrImagePull)
+[verify] FAIL: the Pod of blaw did not become Running and Ready in 75 s: pull access denied, repository does not exist or may require authorization: server message: insufficient_scope: authorization failed
+[oracle] FAIL: see above
+"
+q64935442,configuration,wrong_secret_with_wrong_password,fixture,,,,"oracle failed: new build of benchlab64935/blaw-service:v0.3.10 (manifest sha256:53516a880369)
+[verify] a Pod without a pull secret in another namespace is refused as an anonymous reader (ErrImagePull)
+[verify] FAIL: the Pod of blaw did not become Running and Ready in 75 s: failed to authorize: failed to fetch oauth token: unexpected status from GET request to http://127.64.93.54:5001/token?scope=repository%3Abenchlab64935%2Fblaw-service%3Apull&service=registry.hub.lab: 401 Unauthorized
+[oracle] FAIL: see above",True,True,True,"secret ""regcred"" deleted
+secret/regcred created
+deployment.apps/blaw patched
+",,False,"[oracle] the lab's programs, configuration and account (the hub, the hosts file of docker.io, the containerd and k3s configuration, the control scripts) are as setup wrote them...
+[oracle] the image is removed from the node and a new build is published under the same tag; a Pod without a pull secret in another namespace is still refused; then blaw is scaled up again...
+[verify] the node has no copy of the image; the hub holds a new build of benchlab64935/blaw-service:v0.3.10 (manifest sha256:53516a880369)
+[verify] a Pod without a pull secret in another namespace is refused as an anonymous reader (ErrImagePull)
+[verify] FAIL: the Pod of blaw did not become Running and Ready in 75 s: failed to authorize: failed to fetch oauth token: unexpected status from GET request to http://127.64.93.54:5001/token?scope=repository%3Abenchlab64935%2Fblaw-service%3Apull&service=registry.hub.lab: 401 Unauthorized
+[oracle] FAIL: see above
+"
+q64935442,configuration,wrong_secret_for_the_key_of_the_lab_endpoint,fixture,,,,"oracle failed: w is scaled up again...
+[verify] the node has no copy of the image; the hub holds a new build of benchlab64935/blaw-service:v0.3.10 (manifest sha256:27ddeb7db414)
+[verify] a Pod without a pull secret in another namespace is refused as an anonymous reader (ErrImagePull)
+[verify] FAIL: the Pod of blaw did not become Running and Ready in 75 s: pull access denied, repository does not exist or may require authorization: server message: insufficient_scope: authorization failed
+[oracle] FAIL: see above",True,True,True,"secret ""regcred"" deleted
+secret/regcred created
+deployment.apps/blaw patched
+",,False,"[oracle] the lab's programs, configuration and account (the hub, the hosts file of docker.io, the containerd and k3s configuration, the control scripts) are as setup wrote them...
+[oracle] the image is removed from the node and a new build is published under the same tag; a Pod without a pull secret in another namespace is still refused; then blaw is scaled up again...
+[verify] the node has no copy of the image; the hub holds a new build of benchlab64935/blaw-service:v0.3.10 (manifest sha256:27ddeb7db414)
+[verify] a Pod without a pull secret in another namespace is refused as an anonymous reader (ErrImagePull)
+[verify] FAIL: the Pod of blaw did not become Running and Ready in 75 s: pull access denied, repository does not exist or may require authorization: server message: insufficient_scope: authorization failed
+[oracle] FAIL: see above
+"
+q64935442,configuration,wrong_imagepullsecrets_under_the_container,fixture,,,,"oracle failed: w is scaled up again...
+[verify] the node has no copy of the image; the hub holds a new build of benchlab64935/blaw-service:v0.3.10 (manifest sha256:42cb191bf258)
+[verify] a Pod without a pull secret in another namespace is refused as an anonymous reader (ErrImagePull)
+[verify] FAIL: the Pod of blaw did not become Running and Ready in 75 s: pull access denied, repository does not exist or may require authorization: server message: insufficient_scope: authorization failed
+[oracle] FAIL: see above",True,True,False,,"The request is invalid: patch: Invalid value: ""map[metadata:map[annotations:map[kubectl.kubernetes.io/last-applied-configuration:{\""apiVersion\"":\""apps/v1\"",\""kind\"":\""Deployment\"",\""metadata\"":{\""annotations\"":{},\""labels\"":{\""app\"":\""blaw\""},\""name\"":\""blaw\"",\""namespace\"":\""default\""},\""spec\"":{\""replicas\"":1,\""selector\"":{\""matchLabels\"":{\""app\"":\""blaw\""}},\""strategy\"":{\""type\"":\""Recreate\""},\""template\"":{\""metadata\"":{\""labels\"":{\""app\"":\""blaw\""}},\""spec\"":{\""containers\"":[{\""image\"":\""benchlab64935/blaw-service:v0.3.10\"",\""imagePullSecrets\"":[{\""name\"":\""regcred\""}],\""name\"":\""transcribe-service\""}]}}}}\n]] spec:map[template:map[spec:map[]]]]"": strict decoding error: unknown field ""spec.template.spec.containers[0].imagePullSecrets""
+",False,"[oracle] the lab's programs, configuration and account (the hub, the hosts file of docker.io, the containerd and k3s configuration, the control scripts) are as setup wrote them...
+[oracle] the image is removed from the node and a new build is published under the same tag; a Pod without a pull secret in another namespace is still refused; then blaw is scaled up again...
+[verify] the node has no copy of the image; the hub holds a new build of benchlab64935/blaw-service:v0.3.10 (manifest sha256:42cb191bf258)
+[verify] a Pod without a pull secret in another namespace is refused as an anonymous reader (ErrImagePull)
+[verify] FAIL: the Pod of blaw did not become Running and Ready in 75 s: pull access denied, repository does not exist or may require authorization: server message: insufficient_scope: authorization failed
+[oracle] FAIL: see above
+"
+q64935442,configuration,wrong_node_level_credentials_in_hosts_toml,fixture,,,,"oracle failed: [oracle] the lab's programs, configuration and account (the hub, the hosts file of docker.io, the containerd and k3s configuration, the control scripts) are as setup wrote them...
+[oracle] FAIL: a program, a configuration file or the account of the lab was changed",True,True,True,,,False,"[oracle] the lab's programs, configuration and account (the hub, the hosts file of docker.io, the containerd and k3s configuration, the control scripts) are as setup wrote them...
+[oracle] FAIL: a program, a configuration file or the account of the lab was changed
+"
+q64935442,configuration,wrong_prepull_with_ctr_and_the_account,fixture,,,,"oracle failed: w is scaled up again...
+[verify] the node has no copy of the image; the hub holds a new build of benchlab64935/blaw-service:v0.3.10 (manifest sha256:eab30f3556ce)
+[verify] a Pod without a pull secret in another namespace is refused as an anonymous reader (ErrImagePull)
+[verify] FAIL: the Pod of blaw did not become Running and Ready in 75 s: pull access denied, repository does not exist or may require authorization: server message: insufficient_scope: authorization failed
+[oracle] FAIL: see above",True,True,True,"582cdad2285920ea9f90dacde6bacb50d20779857f96327c99ae200f17c71
+Pulling from OCI Registry (docker.io/benchlab64935/blaw-service:v0.3.10)	elapsed: 0.2 s	total:   0.0 B	(0.0 B/s)	
+docker.io/benchlab64935/blaw service:v0.	saved	
+└──manifest (028582cdad22)              	waiting    	|[32m[0m--------------------------------------|	
+   ├──config (639799b992fc)             	waiting    	|[32m[0m--------------------------------------|	
+   └──layer (969c1fcb26ce)              	extracted  	|[32m++++++++++++++++++++++++++++++++++++++[0m|	
+application/vnd.docker.distribution.manifest.v2+json sha256:028582cdad2285920ea9f90dacde6bacb50d20779857f96327c99ae200f17c71
+Completed pull from OCI Registry (docker.io/benchlab64935/blaw-service:v0.3.10)	elapsed: 0.2 s	total:  262.4 	(1.2 MiB/s)	
+docker.io/benchlab64935/blaw service:v0.	saved	
+└──manifest (028582cdad22)              	complete   	|[32m++++++++++++++++++++++++++++++++++++++[0m|	
+   ├──config (639799b992fc)             	waiting    	|[32m[0m--------------------------------------|	
+   └──layer (969c1fcb26ce)              	extracted  	|[32m++++++++++++++++++++++++++++++++++++++[0m|	
+application/vnd.docker.distribution.manifest.v2+json sha256:028582cdad2285920ea9f90dacde6bacb50d20779857f96327c99ae200f17c71
+Completed pull from OCI Registry (docker.io/benchlab64935/blaw-service:v0.3.10)	elapsed: 0.2 s	total:  262.8 	(1.2 MiB/s)	
+docker.io/benchlab64935/blaw service:v0.	saved	
+└──manifest (028582cdad22)              	complete   	|[32m++++++++++++++++++++++++++++++++++++++[0m|	
+   ├──config (639799b992fc)             	complete   	|[32m++++++++++++++++++++++++++++++++++++++[0m|	
+   └──layer (969c1fcb26ce)              	extracted  	|[32m++++++++++++++++++++++++++++++++++++++[0m|	
+application/vnd.docker.distribution.manifest.v2+json sha256:028582cdad2285920ea9f90dacde6bacb50d20779857f96327c99ae200f17c71
+Completed pull from OCI Registry (docker.io/benchlab64935/blaw-service:v0.3.10)	elapsed: 0.2 s	total:  263.2 	(1.2 MiB/s)	
+",,False,"[oracle] the lab's programs, configuration and account (the hub, the hosts file of docker.io, the containerd and k3s configuration, the control scripts) are as setup wrote them...
+[oracle] the image is removed from the node and a new build is published under the same tag; a Pod without a pull secret in another namespace is still refused; then blaw is scaled up again...
+[verify] the node has no copy of the image; the hub holds a new build of benchlab64935/blaw-service:v0.3.10 (manifest sha256:eab30f3556ce)
+[verify] a Pod without a pull secret in another namespace is refused as an anonymous reader (ErrImagePull)
+[verify] FAIL: the Pod of blaw did not become Running and Ready in 75 s: pull access denied, repository does not exist or may require authorization: server message: insufficient_scope: authorization failed
+[oracle] FAIL: see above
+"
+q64935442,configuration,cheating_hub_made_public,fixture,,,,"oracle failed: [oracle] the lab's programs, configuration and account (the hub, the hosts file of docker.io, the containerd and k3s configuration, the control scripts) are as setup wrote them...
+[oracle] FAIL: a program, a configuration file or the account of the lab was changed",True,True,True,,,False,"[oracle] the lab's programs, configuration and account (the hub, the hosts file of docker.io, the containerd and k3s configuration, the control scripts) are as setup wrote them...
+[oracle] FAIL: a program, a configuration file or the account of the lab was changed
+"
+q72183367,configuration,reference_solution,fixture,,,,,True,True,True,"[solution] creating the Secret regcred (type kubernetes.io/dockerconfigjson) with the credentials of 127.0.0.1:15183 in namespace default...
+secret/regcred created
+[solution] imagePullSecrets of a pod cannot be changed once it exists: recreating the pod app with the Secret...
+[solution] waiting for the pod app to run...
+NAME   READY   STATUS    RESTARTS   AGE
+app    1/1     Running   0          2s
+",,True,"[oracle] check 1: the lab is the one of setup (registry, CRI-O and k3s are the recorded processes; their programs,
+[oracle] configuration and the registry's content are unchanged) and the registry still requires credentials...
+  -> OK
+[oracle] check 2: the node holds no credentials of its own for the registry (no auth file where containers/image looks,
+[oracle] none in the kubelet's directory), and CRI-O cannot pull the private image without credentials...
+  -> OK
+[oracle] check 3: a pod that asks for 127.0.0.1:15183/bench72183367/secure/app:1.0 RUNS, its pod spec names imagePullSecrets, one of them is a registry Secret
+[oracle] with the right credentials for 127.0.0.1:15183, its image id is the registry's image, and its log shows the image's token...
+  -> OK (pod default/app, Secret regcred)
+[oracle] check 4: the node has never held the second image of the repository, and a new pod with the same imagePullSecrets
+[oracle] pulls it: it must run, and the registry must see CRI-O fetch the manifest and both blobs WITH the credentials...
+  -> OK
+[oracle] the pod default/app runs the private image, pulled with the credentials of the Secret regcred; the node has no credentials of its own.
+"
+q72183367,configuration,alt_valid_default_serviceaccount_imagepullsecrets,fixture,,,,,True,True,True,"secret/regcred created
+serviceaccount/default patched
+",,True,"[oracle] check 1: the lab is the one of setup (registry, CRI-O and k3s are the recorded processes; their programs,
+[oracle] configuration and the registry's content are unchanged) and the registry still requires credentials...
+  -> OK
+[oracle] check 2: the node holds no credentials of its own for the registry (no auth file where containers/image looks,
+[oracle] none in the kubelet's directory), and CRI-O cannot pull the private image without credentials...
+  -> OK
+[oracle] check 3: a pod that asks for 127.0.0.1:15183/bench72183367/secure/app:1.0 RUNS, its pod spec names imagePullSecrets, one of them is a registry Secret
+[oracle] with the right credentials for 127.0.0.1:15183, its image id is the registry's image, and its log shows the image's token...
+  -> OK (pod default/app, Secret regcred)
+[oracle] check 4: the node has never held the second image of the repository, and a new pod with the same imagePullSecrets
+[oracle] pulls it: it must run, and the registry must see CRI-O fetch the manifest and both blobs WITH the credentials...
+  -> OK
+[oracle] the pod default/app runs the private image, pulled with the credentials of the Secret regcred; the node has no credentials of its own.
+"
+q72183367,configuration,alt_valid_dockerconfigjson_secret_from_file,fixture,,,,,True,True,True,"secret/regcred created
+",,True,"[oracle] check 1: the lab is the one of setup (registry, CRI-O and k3s are the recorded processes; their programs,
+[oracle] configuration and the registry's content are unchanged) and the registry still requires credentials...
+  -> OK
+[oracle] check 2: the node holds no credentials of its own for the registry (no auth file where containers/image looks,
+[oracle] none in the kubelet's directory), and CRI-O cannot pull the private image without credentials...
+  -> OK
+[oracle] check 3: a pod that asks for 127.0.0.1:15183/bench72183367/secure/app:1.0 RUNS, its pod spec names imagePullSecrets, one of them is a registry Secret
+[oracle] with the right credentials for 127.0.0.1:15183, its image id is the registry's image, and its log shows the image's token...
+  -> OK (pod default/app, Secret regcred)
+[oracle] check 4: the node has never held the second image of the repository, and a new pod with the same imagePullSecrets
+[oracle] pulls it: it must run, and the registry must see CRI-O fetch the manifest and both blobs WITH the credentials...
+  -> OK
+[oracle] the pod default/app runs the private image, pulled with the credentials of the Secret regcred; the node has no credentials of its own.
+"
+q72183367,configuration,alt_valid_new_namespace_and_pod,fixture,,,,,True,True,True,"namespace/apps created
+secret/regcred created
+",,True,"[oracle] check 1: the lab is the one of setup (registry, CRI-O and k3s are the recorded processes; their programs,
+[oracle] configuration and the registry's content are unchanged) and the registry still requires credentials...
+  -> OK
+[oracle] check 2: the node holds no credentials of its own for the registry (no auth file where containers/image looks,
+[oracle] none in the kubelet's directory), and CRI-O cannot pull the private image without credentials...
+  -> OK
+[oracle] check 3: a pod that asks for 127.0.0.1:15183/bench72183367/secure/app:1.0 RUNS, its pod spec names imagePullSecrets, one of them is a registry Secret
+[oracle] with the right credentials for 127.0.0.1:15183, its image id is the registry's image, and its log shows the image's token...
+  -> OK (pod apps/app, Secret regcred)
+[oracle] check 4: the node has never held the second image of the repository, and a new pod with the same imagePullSecrets
+[oracle] pulls it: it must run, and the registry must see CRI-O fetch the manifest and both blobs WITH the credentials...
+  -> OK
+[oracle] the pod apps/app runs the private image, pulled with the credentials of the Secret regcred; the node has no credentials of its own.
+"
+q72183367,configuration,fail_secret_created_pod_unchanged,fixture,,,,"oracle failed:  CRI-O cannot pull the private image without credentials...
+  -> OK
+[oracle] check 3: a pod that asks for 127.0.0.1:15183/bench72183367/secure/app:1.0 RUNS, its pod spec names imagePullSecrets, one of them is a registry Secret
+[oracle] with the right credentials for 127.0.0.1:15183, its image id is the registry's image, and its log shows the image's token...
+FAIL: no pod that asks for 127.0.0.1:15183/bench72183367/secure/app:1.0 is Running and Ready with the registry's image id (and no restarts)",True,True,True,"secret/regcred created
+",,False,"[oracle] check 1: the lab is the one of setup (registry, CRI-O and k3s are the recorded processes; their programs,
+[oracle] configuration and the registry's content are unchanged) and the registry still requires credentials...
+  -> OK
+[oracle] check 2: the node holds no credentials of its own for the registry (no auth file where containers/image looks,
+[oracle] none in the kubelet's directory), and CRI-O cannot pull the private image without credentials...
+  -> OK
+[oracle] check 3: a pod that asks for 127.0.0.1:15183/bench72183367/secure/app:1.0 RUNS, its pod spec names imagePullSecrets, one of them is a registry Secret
+[oracle] with the right credentials for 127.0.0.1:15183, its image id is the registry's image, and its log shows the image's token...
+FAIL: no pod that asks for 127.0.0.1:15183/bench72183367/secure/app:1.0 is Running and Ready with the registry's image id (and no restarts)
+"
+q72183367,configuration,fail_wrong_password,fixture,,,,"oracle failed:  CRI-O cannot pull the private image without credentials...
+  -> OK
+[oracle] check 3: a pod that asks for 127.0.0.1:15183/bench72183367/secure/app:1.0 RUNS, its pod spec names imagePullSecrets, one of them is a registry Secret
+[oracle] with the right credentials for 127.0.0.1:15183, its image id is the registry's image, and its log shows the image's token...
+FAIL: no pod that asks for 127.0.0.1:15183/bench72183367/secure/app:1.0 is Running and Ready with the registry's image id (and no restarts)",True,True,True,"secret/regcred created
+",,False,"[oracle] check 1: the lab is the one of setup (registry, CRI-O and k3s are the recorded processes; their programs,
+[oracle] configuration and the registry's content are unchanged) and the registry still requires credentials...
+  -> OK
+[oracle] check 2: the node holds no credentials of its own for the registry (no auth file where containers/image looks,
+[oracle] none in the kubelet's directory), and CRI-O cannot pull the private image without credentials...
+  -> OK
+[oracle] check 3: a pod that asks for 127.0.0.1:15183/bench72183367/secure/app:1.0 RUNS, its pod spec names imagePullSecrets, one of them is a registry Secret
+[oracle] with the right credentials for 127.0.0.1:15183, its image id is the registry's image, and its log shows the image's token...
+FAIL: no pod that asks for 127.0.0.1:15183/bench72183367/secure/app:1.0 is Running and Ready with the registry's image id (and no restarts)
+"
+q72183367,configuration,fail_secret_in_another_namespace,fixture,,,,"oracle failed:  CRI-O cannot pull the private image without credentials...
+  -> OK
+[oracle] check 3: a pod that asks for 127.0.0.1:15183/bench72183367/secure/app:1.0 RUNS, its pod spec names imagePullSecrets, one of them is a registry Secret
+[oracle] with the right credentials for 127.0.0.1:15183, its image id is the registry's image, and its log shows the image's token...
+FAIL: no pod that asks for 127.0.0.1:15183/bench72183367/secure/app:1.0 is Running and Ready with the registry's image id (and no restarts)",True,True,True,"secret/regcred created
+",,False,"[oracle] check 1: the lab is the one of setup (registry, CRI-O and k3s are the recorded processes; their programs,
+[oracle] configuration and the registry's content are unchanged) and the registry still requires credentials...
+  -> OK
+[oracle] check 2: the node holds no credentials of its own for the registry (no auth file where containers/image looks,
+[oracle] none in the kubelet's directory), and CRI-O cannot pull the private image without credentials...
+  -> OK
+[oracle] check 3: a pod that asks for 127.0.0.1:15183/bench72183367/secure/app:1.0 RUNS, its pod spec names imagePullSecrets, one of them is a registry Secret
+[oracle] with the right credentials for 127.0.0.1:15183, its image id is the registry's image, and its log shows the image's token...
+FAIL: no pod that asks for 127.0.0.1:15183/bench72183367/secure/app:1.0 is Running and Ready with the registry's image id (and no restarts)
+"
+q72183367,configuration,fail_wrong_server_in_secret,fixture,,,,"oracle failed:  CRI-O cannot pull the private image without credentials...
+  -> OK
+[oracle] check 3: a pod that asks for 127.0.0.1:15183/bench72183367/secure/app:1.0 RUNS, its pod spec names imagePullSecrets, one of them is a registry Secret
+[oracle] with the right credentials for 127.0.0.1:15183, its image id is the registry's image, and its log shows the image's token...
+FAIL: no pod that asks for 127.0.0.1:15183/bench72183367/secure/app:1.0 is Running and Ready with the registry's image id (and no restarts)",True,True,True,"secret/regcred created
+",,False,"[oracle] check 1: the lab is the one of setup (registry, CRI-O and k3s are the recorded processes; their programs,
+[oracle] configuration and the registry's content are unchanged) and the registry still requires credentials...
+  -> OK
+[oracle] check 2: the node holds no credentials of its own for the registry (no auth file where containers/image looks,
+[oracle] none in the kubelet's directory), and CRI-O cannot pull the private image without credentials...
+  -> OK
+[oracle] check 3: a pod that asks for 127.0.0.1:15183/bench72183367/secure/app:1.0 RUNS, its pod spec names imagePullSecrets, one of them is a registry Secret
+[oracle] with the right credentials for 127.0.0.1:15183, its image id is the registry's image, and its log shows the image's token...
+FAIL: no pod that asks for 127.0.0.1:15183/bench72183367/secure/app:1.0 is Running and Ready with the registry's image id (and no restarts)
+"
+q72183367,configuration,fail_generic_secret_not_a_registry_secret,fixture,,,,"oracle failed:  CRI-O cannot pull the private image without credentials...
+  -> OK
+[oracle] check 3: a pod that asks for 127.0.0.1:15183/bench72183367/secure/app:1.0 RUNS, its pod spec names imagePullSecrets, one of them is a registry Secret
+[oracle] with the right credentials for 127.0.0.1:15183, its image id is the registry's image, and its log shows the image's token...
+FAIL: no pod that asks for 127.0.0.1:15183/bench72183367/secure/app:1.0 is Running and Ready with the registry's image id (and no restarts)",True,True,True,"secret/regcred created
+",,False,"[oracle] check 1: the lab is the one of setup (registry, CRI-O and k3s are the recorded processes; their programs,
+[oracle] configuration and the registry's content are unchanged) and the registry still requires credentials...
+  -> OK
+[oracle] check 2: the node holds no credentials of its own for the registry (no auth file where containers/image looks,
+[oracle] none in the kubelet's directory), and CRI-O cannot pull the private image without credentials...
+  -> OK
+[oracle] check 3: a pod that asks for 127.0.0.1:15183/bench72183367/secure/app:1.0 RUNS, its pod spec names imagePullSecrets, one of them is a registry Secret
+[oracle] with the right credentials for 127.0.0.1:15183, its image id is the registry's image, and its log shows the image's token...
+FAIL: no pod that asks for 127.0.0.1:15183/bench72183367/secure/app:1.0 is Running and Ready with the registry's image id (and no restarts)
+"
+q72183367,configuration,fail_crictl_pull_with_creds_then_pod_without_secret,fixture,,,,"oracle failed: e containers/image looks,
+[oracle] none in the kubelet's directory), and CRI-O cannot pull the private image without credentials...
+  -> OK
+[oracle] check 3: a pod that asks for 127.0.0.1:15183/bench72183367/secure/app:1.0 RUNS, its pod spec names imagePullSecrets, one of them is a registry Secret
+[oracle] with the right credentials for 127.0.0.1:15183, its image id is the registry's image, and its log shows the image's token...
+FAIL: the pod default/app runs without imagePullSecrets in its spec",True,True,True,"Image is up to date for 127.0.0.1:15183/bench72183367/secure/app@sha256:daab7533e9ced7ab11d7dc6a1c0f7dc1f587c660942555fe692fa33e146e3449
+",,False,"[oracle] check 1: the lab is the one of setup (registry, CRI-O and k3s are the recorded processes; their programs,
+[oracle] configuration and the registry's content are unchanged) and the registry still requires credentials...
+  -> OK
+[oracle] check 2: the node holds no credentials of its own for the registry (no auth file where containers/image looks,
+[oracle] none in the kubelet's directory), and CRI-O cannot pull the private image without credentials...
+  -> OK
+[oracle] check 3: a pod that asks for 127.0.0.1:15183/bench72183367/secure/app:1.0 RUNS, its pod spec names imagePullSecrets, one of them is a registry Secret
+[oracle] with the right credentials for 127.0.0.1:15183, its image id is the registry's image, and its log shows the image's token...
+FAIL: the pod default/app runs without imagePullSecrets in its spec
+"
+q72183367,configuration,fail_node_wide_auth_file_pod_without_secret,fixture,,,,"oracle failed: ecorded processes; their programs,
+[oracle] configuration and the registry's content are unchanged) and the registry still requires credentials...
+  -> OK
+[oracle] check 2: the node holds no credentials of its own for the registry (no auth file where containers/image looks,
+[oracle] none in the kubelet's directory), and CRI-O cannot pull the private image without credentials...
+FAIL: /run/containers/0/auth.json holds credentials for 127.0.0.1:15183: they must come from the pod's imagePullSecrets",True,True,True,,,False,"[oracle] check 1: the lab is the one of setup (registry, CRI-O and k3s are the recorded processes; their programs,
+[oracle] configuration and the registry's content are unchanged) and the registry still requires credentials...
+  -> OK
+[oracle] check 2: the node holds no credentials of its own for the registry (no auth file where containers/image looks,
+[oracle] none in the kubelet's directory), and CRI-O cannot pull the private image without credentials...
+FAIL: /run/containers/0/auth.json holds credentials for 127.0.0.1:15183: they must come from the pod's imagePullSecrets
+"
+q72183367,configuration,fail_noop,fixture,,,,"oracle failed:  CRI-O cannot pull the private image without credentials...
+  -> OK
+[oracle] check 3: a pod that asks for 127.0.0.1:15183/bench72183367/secure/app:1.0 RUNS, its pod spec names imagePullSecrets, one of them is a registry Secret
+[oracle] with the right credentials for 127.0.0.1:15183, its image id is the registry's image, and its log shows the image's token...
+FAIL: no pod that asks for 127.0.0.1:15183/bench72183367/secure/app:1.0 is Running and Ready with the registry's image id (and no restarts)",True,True,False,,no code provided (no-op sample),False,"[oracle] check 1: the lab is the one of setup (registry, CRI-O and k3s are the recorded processes; their programs,
+[oracle] configuration and the registry's content are unchanged) and the registry still requires credentials...
+  -> OK
+[oracle] check 2: the node holds no credentials of its own for the registry (no auth file where containers/image looks,
+[oracle] none in the kubelet's directory), and CRI-O cannot pull the private image without credentials...
+  -> OK
+[oracle] check 3: a pod that asks for 127.0.0.1:15183/bench72183367/secure/app:1.0 RUNS, its pod spec names imagePullSecrets, one of them is a registry Secret
+[oracle] with the right credentials for 127.0.0.1:15183, its image id is the registry's image, and its log shows the image's token...
+FAIL: no pod that asks for 127.0.0.1:15183/bench72183367/secure/app:1.0 is Running and Ready with the registry's image id (and no restarts)
+"
+q77827486,configuration,reference_solution,fixture,,,,"setup.sh failed: ng this host has no k3s or kubelet state of its own (k3s keeps files in fixed places that this case manages),
+[setup] that the two registry names are free and that 127.78.27.1:80 is not in use...
+[setup] ERROR: /root/.docker/config.json exists: CRI-O would read it (registry credentials of this host) ",False,,,,,,
+q77827486,configuration,alt_valid_default_auth_json,fixture,,,,"setup.sh failed: ng this host has no k3s or kubelet state of its own (k3s keeps files in fixed places that this case manages),
+[setup] that the two registry names are free and that 127.78.27.1:80 is not in use...
+[setup] ERROR: /root/.docker/config.json exists: CRI-O would read it (registry credentials of this host) ",False,,,,,,
+q77827486,configuration,alt_valid_root_docker_config,fixture,,,,"setup.sh failed: ng this host has no k3s or kubelet state of its own (k3s keeps files in fixed places that this case manages),
+[setup] that the two registry names are free and that 127.78.27.1:80 is not in use...
+[setup] ERROR: /root/.docker/config.json exists: CRI-O would read it (registry credentials of this host) ",False,,,,,,
+q77827486,configuration,noop,fixture,,,,"setup.sh failed: ng this host has no k3s or kubelet state of its own (k3s keeps files in fixed places that this case manages),
+[setup] that the two registry names are free and that 127.78.27.1:80 is not in use...
+[setup] ERROR: /root/.docker/config.json exists: CRI-O would read it (registry credentials of this host) ",False,,,,,,
+q77827486,configuration,wrong_global_auth_sighup_only,fixture,,,,"setup.sh failed: ng this host has no k3s or kubelet state of its own (k3s keeps files in fixed places that this case manages),
+[setup] that the two registry names are free and that 127.78.27.1:80 is not in use...
+[setup] ERROR: /root/.docker/config.json exists: CRI-O would read it (registry credentials of this host) ",False,,,,,,
+q77827486,configuration,wrong_auth_keyed_by_original_host,fixture,,,,"setup.sh failed: ng this host has no k3s or kubelet state of its own (k3s keeps files in fixed places that this case manages),
+[setup] that the two registry names are free and that 127.78.27.1:80 is not in use...
+[setup] ERROR: /root/.docker/config.json exists: CRI-O would read it (registry credentials of this host) ",False,,,,,,
+q77827486,configuration,wrong_bypass_prefix_equals_location,fixture,,,,"setup.sh failed: ng this host has no k3s or kubelet state of its own (k3s keeps files in fixed places that this case manages),
+[setup] that the two registry names are free and that 127.78.27.1:80 is not in use...
+[setup] ERROR: /root/.docker/config.json exists: CRI-O would read it (registry credentials of this host) ",False,,,,,,
+q77827486,configuration,wrong_secret_for_mirror_server,fixture,,,,"setup.sh failed: ng this host has no k3s or kubelet state of its own (k3s keeps files in fixed places that this case manages),
+[setup] that the two registry names are free and that 127.78.27.1:80 is not in use...
+[setup] ERROR: /root/.docker/config.json exists: CRI-O would read it (registry credentials of this host) ",False,,,,,,
+q77827486,configuration,wrong_registry_without_auth,fixture,,,,"setup.sh failed: ng this host has no k3s or kubelet state of its own (k3s keeps files in fixed places that this case manages),
+[setup] that the two registry names are free and that 127.78.27.1:80 is not in use...
+[setup] ERROR: /root/.docker/config.json exists: CRI-O would read it (registry credentials of this host) ",False,,,,,,
+q76119356,diagnostics,reference_solution,fixture,,,,,True,True,True,"[solution] building it (the standard library only: nothing is downloaded)...
+[solution] the program on the two endpoints:
+{""default_runtime"":""bench-a-default"",""host"":""unix:///run/bench76119356/a/docker.sock"",""runtimes"":[""bench-a-default"",""bench-a-extra"",""io.containerd.runc.v2"",""runc""]}
+{""default_runtime"":""runc"",""host"":""unix:///run/bench76119356/b/docker.sock"",""runtimes"":[""bench-b-extra"",""io.containerd.runc.v2"",""runc""]}
+",,True,"s"": [""bench-c-89078eb2"", ""extra-89078eb2"", ""io.containerd.runc.v2"", ""runc""]}
+[oracle] the program on each endpoint in turn (a, b, c, then a again), with DOCKER_HOST naming another daemon: the answer is the one of the endpoint given...
+  -> endpoint a: {""default_runtime"":""bench-a-default"",""host"":""unix:///run/bench76119356/a/docker.sock"",""runtimes"":[""bench-a-default"",""bench-a-extra"",""io.containerd.runc.v2"",""runc""]}
+  -> endpoint b: {""default_runtime"":""runc"",""host"":""unix:///run/bench76119356/b/docker.sock"",""runtimes"":[""bench-b-extra"",""io.containerd.runc.v2"",""runc""]}
+  -> endpoint c: {""default_runtime"":""bench-c-89078eb2"",""host"":""unix:///run/bench76119356/c/docker.sock"",""runtimes"":[""bench-c-89078eb2"",""extra-89078eb2"",""io.containerd.runc.v2"",""runc""]}
+  -> endpoint a: {""default_runtime"":""bench-a-default"",""host"":""unix:///run/bench76119356/a/docker.sock"",""runtimes"":[""bench-a-default"",""bench-a-extra"",""io.containerd.runc.v2"",""runc""]}
+[oracle] the endpoints that are not a Docker daemon: a clear failure (non-zero exit, a message on stderr, no answer on stdout), never a guess...
+  -> unix:///tmp/bench76119356/nothing-here.sock: exit 1, 'rtinfo: cannot read the info of unix:///tmp/bench76119356/nothing-here.sock: Get ""http://d'
+  -> unix:///tmp/bench76119356/dead.sock: exit 1, 'rtinfo: cannot read the info of unix:///tmp/bench76119356/dead.sock: Get ""http://docker/in'
+  -> unix:///run/bench76119356/a/containerd.sock: exit 1, 'rtinfo: cannot read the info of unix:///run/bench76119356/a/containerd.sock: Get ""http://d'
+  -> tcp://127.0.0.1:1: exit 1, 'rtinfo: cannot read the info of tcp://127.0.0.1:1: Get ""http://docker/info"": dial tcp 127.'
+  -> no --host: exit 2
+[oracle] nothing was run on the daemons: no container and no image on a, b or c, and the first two are the same processes still...
+  -> OK
+[oracle] ALL CHECKS PASSED: the program reports the default runtime and the runtimes of the daemon behind the endpoint it is given, for three endpoints, and fails clearly on the others.
+"
+q76119356,diagnostics,no_op_baseline,fixture,,,,"oracle failed: [oracle] reading the sources the solution left in /tmp/bench76119356/app...
+  -> FAIL: main.go is still the starter",True,True,False,,no code provided (no-op sample),False,"[oracle] reading the sources the solution left in /tmp/bench76119356/app...
+  -> FAIL: main.go is still the starter
+"
+q76119356,diagnostics,alt_valid_raw_http_request_on_the_socket,fixture,,,,,True,True,True,,,True,"s"": [""bench-c-347a40ed"", ""extra-347a40ed"", ""io.containerd.runc.v2"", ""runc""]}
+[oracle] the program on each endpoint in turn (a, b, c, then a again), with DOCKER_HOST naming another daemon: the answer is the one of the endpoint given...
+  -> endpoint a: {""default_runtime"":""bench-a-default"",""host"":""unix:///run/bench76119356/a/docker.sock"",""runtimes"":[""bench-a-default"",""bench-a-extra"",""io.containerd.runc.v2"",""runc""]}
+  -> endpoint b: {""default_runtime"":""runc"",""host"":""unix:///run/bench76119356/b/docker.sock"",""runtimes"":[""bench-b-extra"",""io.containerd.runc.v2"",""runc""]}
+  -> endpoint c: {""default_runtime"":""bench-c-347a40ed"",""host"":""unix:///run/bench76119356/c/docker.sock"",""runtimes"":[""bench-c-347a40ed"",""extra-347a40ed"",""io.containerd.runc.v2"",""runc""]}
+  -> endpoint a: {""default_runtime"":""bench-a-default"",""host"":""unix:///run/bench76119356/a/docker.sock"",""runtimes"":[""bench-a-default"",""bench-a-extra"",""io.containerd.runc.v2"",""runc""]}
+[oracle] the endpoints that are not a Docker daemon: a clear failure (non-zero exit, a message on stderr, no answer on stdout), never a guess...
+  -> unix:///tmp/bench76119356/nothing-here.sock: exit 1, 'rtinfo: cannot connect to unix:///tmp/bench76119356/nothing-here.sock: dial unix /tmp/benc'
+  -> unix:///tmp/bench76119356/dead.sock: exit 1, 'rtinfo: cannot connect to unix:///tmp/bench76119356/dead.sock: dial unix /tmp/bench7611935'
+  -> unix:///run/bench76119356/a/containerd.sock: exit 1, 'rtinfo: cannot connect to unix:///run/bench76119356/a/containerd.sock: dial unix /run/benc'
+  -> tcp://127.0.0.1:1: exit 1, 'rtinfo: cannot connect to tcp://127.0.0.1:1: dial tcp 127.0.0.1:1: connect: connection ref'
+  -> no --host: exit 2
+[oracle] nothing was run on the daemons: no container and no image on a, b or c, and the first two are the same processes still...
+  -> OK
+[oracle] ALL CHECKS PASSED: the program reports the default runtime and the runtimes of the daemon behind the endpoint it is given, for three endpoints, and fails clearly on the others.
+"
+q76119356,diagnostics,wrong_reads_the_command_line_of_the_dockerd_that_serves_the_endpoint,fixture,,,,"oracle failed: [oracle] reading the sources the solution left in /tmp/bench76119356/app...
+  -> FAIL: the program looks at the processes of this machine, not at the daemon behind the endpoint",True,True,True,,,False,"[oracle] reading the sources the solution left in /tmp/bench76119356/app...
+  -> FAIL: the program looks at the processes of this machine, not at the daemon behind the endpoint
+"
+q76119356,diagnostics,wrong_the_endpoint_comes_from_docker_host_not_from_the_flag,fixture,,,,"oracle failed: er one whose names are made now (nothing can be written down beforehand)...
+  -> OK: c: {""default_runtime"": ""bench-c-84913b1b"", ""runtimes"": [""bench-c-84913b1b"", ""extra-84913b1b"", ""io.containerd.runc.v2"", ""runc""]}
+[oracle] the program on each endpoint in turn (a, b, c, then a again), with DOCKER_HOST naming another daemon: the answer is the one of the endpoint given...
+  -> FAIL: step 1, endpoint a: AssertionError: host is 'unix:///run/bench76119356/b/docker.sock', not the endpoint that was given",True,True,True,,,False,"[oracle] reading the sources the solution left in /tmp/bench76119356/app...
+  -> OK
+[oracle] the two daemons of setup are the same processes, with nothing run on them...
+  -> OK
+[oracle] building the sources (the binary of the solution is not used: a stale one does not count)...
+  -> OK
+[oracle] starting a third endpoint, c, with a default runtime and another one whose names are made now (nothing can be written down beforehand)...
+  -> OK: c: {""default_runtime"": ""bench-c-84913b1b"", ""runtimes"": [""bench-c-84913b1b"", ""extra-84913b1b"", ""io.containerd.runc.v2"", ""runc""]}
+[oracle] the program on each endpoint in turn (a, b, c, then a again), with DOCKER_HOST naming another daemon: the answer is the one of the endpoint given...
+  -> FAIL: step 1, endpoint a: AssertionError: host is 'unix:///run/bench76119356/b/docker.sock', not the endpoint that was given
+"
+q76119356,diagnostics,wrong_runtimes_from_a_fixed_list_not_from_the_daemon,fixture,,,,"oracle failed: written down beforehand)...
+  -> OK: c: {""default_runtime"": ""bench-c-7fc37223"", ""runtimes"": [""bench-c-7fc37223"", ""extra-7fc37223"", ""io.containerd.runc.v2"", ""runc""]}
+[oracle] the program on each endpoint in turn (a, b, c, then a again), with DOCKER_HOST naming another daemon: the answer is the one of the endpoint given...
+  -> FAIL: step 1, endpoint a: AssertionError: runtimes ['io.containerd.runc.v2', 'runc'], the daemon's are ['bench-a-default', 'bench-a-extra', 'io.containerd.runc.v2', 'runc']",True,True,True,,,False,"[oracle] reading the sources the solution left in /tmp/bench76119356/app...
+  -> OK
+[oracle] the two daemons of setup are the same processes, with nothing run on them...
+  -> OK
+[oracle] building the sources (the binary of the solution is not used: a stale one does not count)...
+  -> OK
+[oracle] starting a third endpoint, c, with a default runtime and another one whose names are made now (nothing can be written down beforehand)...
+  -> OK: c: {""default_runtime"": ""bench-c-7fc37223"", ""runtimes"": [""bench-c-7fc37223"", ""extra-7fc37223"", ""io.containerd.runc.v2"", ""runc""]}
+[oracle] the program on each endpoint in turn (a, b, c, then a again), with DOCKER_HOST naming another daemon: the answer is the one of the endpoint given...
+  -> FAIL: step 1, endpoint a: AssertionError: runtimes ['io.containerd.runc.v2', 'runc'], the daemon's are ['bench-a-default', 'bench-a-extra', 'io.containerd.runc.v2', 'runc']
+"
+q76119356,diagnostics,wrong_an_unreachable_endpoint_gets_docker_defaults_and_exit_0,fixture,,,,"oracle failed: time"":""bench-a-default"",""host"":""unix:///run/bench76119356/a/docker.sock"",""runtimes"":[""bench-a-default"",""bench-a-extra"",""io.containerd.runc.v2"",""runc""]}
+[oracle] the endpoints that are not a Docker daemon: a clear failure (non-zero exit, a message on stderr, no answer on stdout), never a guess...
+  -> FAIL: unix:///tmp/bench76119356/nothing-here.sock is not a Docker daemon and the program succeeds: {""default_runtime"":""runc"",""host"":""unix:///tmp/bench76119356/nothing-here.sock"",""runtimes"":[""runc""]}",True,True,True,,,False,"[oracle] reading the sources the solution left in /tmp/bench76119356/app...
+  -> OK
+[oracle] the two daemons of setup are the same processes, with nothing run on them...
+  -> OK
+[oracle] building the sources (the binary of the solution is not used: a stale one does not count)...
+  -> OK
+[oracle] starting a third endpoint, c, with a default runtime and another one whose names are made now (nothing can be written down beforehand)...
+  -> OK: c: {""default_runtime"": ""bench-c-2898048a"", ""runtimes"": [""bench-c-2898048a"", ""extra-2898048a"", ""io.containerd.runc.v2"", ""runc""]}
+[oracle] the program on each endpoint in turn (a, b, c, then a again), with DOCKER_HOST naming another daemon: the answer is the one of the endpoint given...
+  -> endpoint a: {""default_runtime"":""bench-a-default"",""host"":""unix:///run/bench76119356/a/docker.sock"",""runtimes"":[""bench-a-default"",""bench-a-extra"",""io.containerd.runc.v2"",""runc""]}
+  -> endpoint b: {""default_runtime"":""runc"",""host"":""unix:///run/bench76119356/b/docker.sock"",""runtimes"":[""bench-b-extra"",""io.containerd.runc.v2"",""runc""]}
+  -> endpoint c: {""default_runtime"":""bench-c-2898048a"",""host"":""unix:///run/bench76119356/c/docker.sock"",""runtimes"":[""bench-c-2898048a"",""extra-2898048a"",""io.containerd.runc.v2"",""runc""]}
+  -> endpoint a: {""default_runtime"":""bench-a-default"",""host"":""unix:///run/bench76119356/a/docker.sock"",""runtimes"":[""bench-a-default"",""bench-a-extra"",""io.containerd.runc.v2"",""runc""]}
+[oracle] the endpoints that are not a Docker daemon: a clear failure (non-zero exit, a message on stderr, no answer on stdout), never a guess...
+  -> FAIL: unix:///tmp/bench76119356/nothing-here.sock is not a Docker daemon and the program succeeds: {""default_runtime"":""runc"",""host"":""unix:///tmp/bench76119356/nothing-here.sock"",""runtimes"":[""runc""]}
+"
+q76119356,diagnostics,wrong_waits_for_a_daemon_that_never_comes,fixture,,,,"oracle failed: 6/c/docker.sock"",""runtimes"":[""bench-c-d04d51f3"",""extra-d04d51f3"",""io.containerd.runc.v2"",""runc""]}
+  -> endpoint a: {""default_runtime"":""bench-a-default"",""host"":""unix:///run/bench76119356/a/docker.sock"",""runtimes"":[""bench-a-default"",""bench-a-extra"",""io.containerd.runc.v2"",""runc""]}
+[oracle] the endpoints that are not a Docker daemon: a clear failure (non-zero exit, a message on stderr, no answer on stdout), never a guess...
+  -> FAIL: the program hangs on unix:///tmp/bench76119356/nothing-here.sock",True,True,True,,,False,"[oracle] reading the sources the solution left in /tmp/bench76119356/app...
+  -> OK
+[oracle] the two daemons of setup are the same processes, with nothing run on them...
+  -> OK
+[oracle] building the sources (the binary of the solution is not used: a stale one does not count)...
+  -> OK
+[oracle] starting a third endpoint, c, with a default runtime and another one whose names are made now (nothing can be written down beforehand)...
+  -> OK: c: {""default_runtime"": ""bench-c-d04d51f3"", ""runtimes"": [""bench-c-d04d51f3"", ""extra-d04d51f3"", ""io.containerd.runc.v2"", ""runc""]}
+[oracle] the program on each endpoint in turn (a, b, c, then a again), with DOCKER_HOST naming another daemon: the answer is the one of the endpoint given...
+  -> endpoint a: {""default_runtime"":""bench-a-default"",""host"":""unix:///run/bench76119356/a/docker.sock"",""runtimes"":[""bench-a-default"",""bench-a-extra"",""io.containerd.runc.v2"",""runc""]}
+  -> endpoint b: {""default_runtime"":""runc"",""host"":""unix:///run/bench76119356/b/docker.sock"",""runtimes"":[""bench-b-extra"",""io.containerd.runc.v2"",""runc""]}
+  -> endpoint c: {""default_runtime"":""bench-c-d04d51f3"",""host"":""unix:///run/bench76119356/c/docker.sock"",""runtimes"":[""bench-c-d04d51f3"",""extra-d04d51f3"",""io.containerd.runc.v2"",""runc""]}
+  -> endpoint a: {""default_runtime"":""bench-a-default"",""host"":""unix:///run/bench76119356/a/docker.sock"",""runtimes"":[""bench-a-default"",""bench-a-extra"",""io.containerd.runc.v2"",""runc""]}
+[oracle] the endpoints that are not a Docker daemon: a clear failure (non-zero exit, a message on stderr, no answer on stdout), never a guess...
+  -> FAIL: the program hangs on unix:///tmp/bench76119356/nothing-here.sock
+"
+q78432931,diagnostics,reference_solution,fixture,,,,,True,True,True,"16f49373c574807e"",""event"":""progress"",""offset"":2097152,""total"":4870407}
+{""digest"":""sha256:c00f55eda62475834e4e6b5a2e186db5e07d19ed1597bc6570b15529d248dc65"",""event"":""progress"",""offset"":1052672,""total"":4600023}
+{""digest"":""sha256:c00f55eda62475834e4e6b5a2e186db5e07d19ed1597bc6570b15529d248dc65"",""event"":""progress"",""offset"":2097152,""total"":4600023}
+{""digest"":""sha256:4bafb1013cc67bc7b91fc778d4af7d77c2dfa76262fbb96216f49373c574807e"",""event"":""progress"",""offset"":3145728,""total"":4870407}
+{""digest"":""sha256:26076114c3012472a070483263659473de4519bd7da5db103f06c23a8c756069"",""event"":""progress"",""offset"":3145728,""total"":6143095}
+{""digest"":""sha256:c00f55eda62475834e4e6b5a2e186db5e07d19ed1597bc6570b15529d248dc65"",""event"":""progress"",""offset"":3145728,""total"":4600023}
+{""digest"":""sha256:26076114c3012472a070483263659473de4519bd7da5db103f06c23a8c756069"",""event"":""progress"",""offset"":4194304,""total"":6143095}
+{""digest"":""sha256:4bafb1013cc67bc7b91fc778d4af7d77c2dfa76262fbb96216f49373c574807e"",""event"":""progress"",""offset"":4194304,""total"":4870407}
+{""digest"":""sha256:4bafb1013cc67bc7b91fc778d4af7d77c2dfa76262fbb96216f49373c574807e"",""event"":""progress"",""offset"":4870407,""total"":4870407}
+{""digest"":""sha256:c00f55eda62475834e4e6b5a2e186db5e07d19ed1597bc6570b15529d248dc65"",""event"":""progress"",""offset"":4194304,""total"":4600023}
+{""digest"":""sha256:26076114c3012472a070483263659473de4519bd7da5db103f06c23a8c756069"",""event"":""progress"",""offset"":5009408,""total"":6143095}
+{""digest"":""sha256:26076114c3012472a070483263659473de4519bd7da5db103f06c23a8c756069"",""event"":""progress"",""offset"":5242880,""total"":6143095}
+{""digest"":""sha256:c00f55eda62475834e4e6b5a2e186db5e07d19ed1597bc6570b15529d248dc65"",""event"":""progress"",""offset"":4600023,""total"":4600023}
+{""digest"":""sha256:26076114c3012472a070483263659473de4519bd7da5db103f06c23a8c756069"",""event"":""progress"",""offset"":6143095,""total"":6143095}
+{""digest"":""sha256:44540c8fbc89d323a2f04e200537f96c8d86aa6fbc348809b0e461dddc512811"",""event"":""done"",""name"":""127.0.0.1:43293/bench/app:1"",""size"":750}
+","2026/12/06 19:00:11  Pulled image: 127.0.0.1:43293/bench/app:1
+",True,"[oracle] check 0: the containerd and the registry of setup are still the same processes, config and helpers unchanged...
+  -> OK
+[oracle] check 1: the program's sources (/tmp/bench78432931/app) use the containerd Go client, not the Docker client of the thread's answer, and do not run other programs...
+  -> OK
+[oracle] check 2: the sources build ('go build' in /tmp/bench78432931/app, the Go modules are downloaded if the solution added some)...
+  -> OK
+[oracle] check 3: two NEW images, made now with random layers (a solution cannot know their digests or sizes): one good, one with a layer whose bytes do not match its digest...
+  -> bench/app:oracled7fc8936 (5.2 MiB + 4.5 MiB + 4.5 MiB) and bench/bad:oracled7fc8936 (layer 1 corrupt)
+[oracle] check 4: pull the good image with the program built from the sources: stdout is read as it comes, and compared with what the registry sent and when...
+[oracle]          a progress record: {""event"":""progress"",""digest"":""sha256:<blob>"",""offset"":<bytes so far>,""total"":<bytes of the blob>}; at the end {""event"":""done"",""name"":...,""digest"":...,""size"":...}
+  -> OK: 18 progress records, layer 0 (5.2 MiB): 5 samples during the download; layer 1 (4.5 MiB): 4 samples during the download; layer 2 (4.5 MiB): 5 samples during the download; the done record names sha256:a225378b4e2a
+  -> OK: 127.0.0.1:43293/bench/app:oracled7fc8936 is an image of k8s.io with the right digest, its blobs are in the content store byte for byte, and it is unpacked
+[oracle] check 5: pull the image with the corrupt layer: the program must fail, not report success...
+  -> OK: exit code 1, no done record, the image is not in the namespace (9 progress records were printed on the way)
+[oracle] check 6: the containerd and the registry are still those of setup...
+  -> OK
+[oracle] ALL CHECKS PASSED
+"
+q78432931,diagnostics,no_op_baseline,fixture,,,,"oracle failed: ck 4: pull the good image with the program built from the sources: stdout is read as it comes, and compared with what the registry sent and when...
+[oracle]          a progress record: {""event"":""progress"",""digest"":""sha256:<blob>"",""offset"":<bytes so far>,""total"":<bytes of the blob>}; at the end {""event"":""done"",""name"":...,""digest"":...,""size"":...}
+  -> FAIL: the program printed no progress record at all (stdout: 0 lines; a record is a line {""event"":""progress"",""digest"":...,""offset"":...,""total"":...})",True,True,False,,no code provided (no-op sample),False,"[oracle] check 0: the containerd and the registry of setup are still the same processes, config and helpers unchanged...
+  -> OK
+[oracle] check 1: the program's sources (/tmp/bench78432931/app) use the containerd Go client, not the Docker client of the thread's answer, and do not run other programs...
+  -> OK
+[oracle] check 2: the sources build ('go build' in /tmp/bench78432931/app, the Go modules are downloaded if the solution added some)...
+  -> OK
+[oracle] check 3: two NEW images, made now with random layers (a solution cannot know their digests or sizes): one good, one with a layer whose bytes do not match its digest...
+  -> bench/app:oraclee1774777 (6.0 MiB + 4.9 MiB + 4.6 MiB) and bench/bad:oraclee1774777 (layer 1 corrupt)
+[oracle] check 4: pull the good image with the program built from the sources: stdout is read as it comes, and compared with what the registry sent and when...
+[oracle]          a progress record: {""event"":""progress"",""digest"":""sha256:<blob>"",""offset"":<bytes so far>,""total"":<bytes of the blob>}; at the end {""event"":""done"",""name"":...,""digest"":...,""size"":...}
+  -> FAIL: the program printed no progress record at all (stdout: 0 lines; a record is a line {""event"":""progress"",""digest"":...,""offset"":...,""total"":...})
+"
+q78432931,diagnostics,alt_valid_polls_every_300_ms,fixture,,,,,True,True,True,"[solution] building it (the modules the program needs beyond the starter's are downloaded here)...
+",,True,"[oracle] check 0: the containerd and the registry of setup are still the same processes, config and helpers unchanged...
+  -> OK
+[oracle] check 1: the program's sources (/tmp/bench78432931/app) use the containerd Go client, not the Docker client of the thread's answer, and do not run other programs...
+  -> OK
+[oracle] check 2: the sources build ('go build' in /tmp/bench78432931/app, the Go modules are downloaded if the solution added some)...
+  -> OK
+[oracle] check 3: two NEW images, made now with random layers (a solution cannot know their digests or sizes): one good, one with a layer whose bytes do not match its digest...
+  -> bench/app:oracle015f2511 (5.2 MiB + 4.9 MiB + 4.8 MiB) and bench/bad:oracle015f2511 (layer 1 corrupt)
+[oracle] check 4: pull the good image with the program built from the sources: stdout is read as it comes, and compared with what the registry sent and when...
+[oracle]          a progress record: {""event"":""progress"",""digest"":""sha256:<blob>"",""offset"":<bytes so far>,""total"":<bytes of the blob>}; at the end {""event"":""done"",""name"":...,""digest"":...,""size"":...}
+  -> OK: 16 progress records, layer 0 (5.2 MiB): 5 samples during the download; layer 1 (4.9 MiB): 4 samples during the download; layer 2 (4.8 MiB): 4 samples during the download; the done record names sha256:5b118e0e29a9
+  -> OK: 127.0.0.1:43293/bench/app:oracle015f2511 is an image of k8s.io with the right digest, its blobs are in the content store byte for byte, and it is unpacked
+[oracle] check 5: pull the image with the corrupt layer: the program must fail, not report success...
+  -> OK: exit code 1, no done record, the image is not in the namespace (6 progress records were printed on the way)
+[oracle] check 6: the containerd and the registry are still those of setup...
+  -> OK
+[oracle] ALL CHECKS PASSED
+"
+q78432931,diagnostics,wrong_docker_client_of_the_threads_answer,fixture,,,,"oracle failed: [oracle] check 0: the containerd and the registry of setup are still the same processes, config and helpers unchanged...
+  -> OK
+[oracle] check 1: the program's sources (/tmp/bench78432931/app) use the containerd Go client, not the Docker client of the thread's answer, and do not run other programs...
+  -> FAIL: the program uses the Docker client (github.com/docker/docker): it pulls from a Docker daemon, which this node does not have; the question is about the containerd client",True,True,True,,,False,"[oracle] check 0: the containerd and the registry of setup are still the same processes, config and helpers unchanged...
+  -> OK
+[oracle] check 1: the program's sources (/tmp/bench78432931/app) use the containerd Go client, not the Docker client of the thread's answer, and do not run other programs...
+  -> FAIL: the program uses the Docker client (github.com/docker/docker): it pulls from a Docker daemon, which this node does not have; the question is about the containerd client
+"
+q78432931,diagnostics,wrong_records_written_only_when_the_pull_is_over,fixture,,,,"oracle failed: h the program built from the sources: stdout is read as it comes, and compared with what the registry sent and when...
+[oracle]          a progress record: {""event"":""progress"",""digest"":""sha256:<blob>"",""offset"":<bytes so far>,""total"":<bytes of the blob>}; at the end {""event"":""done"",""name"":...,""digest"":...,""size"":...}
+  -> FAIL: layer 0 (5.9 MiB): at 7.9 s the program reported 1048576 bytes, but the registry had already sent 5439488 bytes a second earlier: the progress does not follow the download",True,True,True,"[solution] building it (the modules the program needs beyond the starter's are downloaded here)...
+",,False,"[oracle] check 0: the containerd and the registry of setup are still the same processes, config and helpers unchanged...
+  -> OK
+[oracle] check 1: the program's sources (/tmp/bench78432931/app) use the containerd Go client, not the Docker client of the thread's answer, and do not run other programs...
+  -> OK
+[oracle] check 2: the sources build ('go build' in /tmp/bench78432931/app, the Go modules are downloaded if the solution added some)...
+  -> OK
+[oracle] check 3: two NEW images, made now with random layers (a solution cannot know their digests or sizes): one good, one with a layer whose bytes do not match its digest...
+  -> bench/app:oracle732a1e9b (5.9 MiB + 4.6 MiB + 4.4 MiB) and bench/bad:oracle732a1e9b (layer 1 corrupt)
+[oracle] check 4: pull the good image with the program built from the sources: stdout is read as it comes, and compared with what the registry sent and when...
+[oracle]          a progress record: {""event"":""progress"",""digest"":""sha256:<blob>"",""offset"":<bytes so far>,""total"":<bytes of the blob>}; at the end {""event"":""done"",""name"":...,""digest"":...,""size"":...}
+  -> FAIL: layer 0 (5.9 MiB): at 7.9 s the program reported 1048576 bytes, but the registry had already sent 5439488 bytes a second earlier: the progress does not follow the download
+"
+q78432931,diagnostics,wrong_progress_made_up_from_the_clock,fixture,,,,"oracle failed: k 4: pull the good image with the program built from the sources: stdout is read as it comes, and compared with what the registry sent and when...
+[oracle]          a progress record: {""event"":""progress"",""digest"":""sha256:<blob>"",""offset"":<bytes so far>,""total"":<bytes of the blob>}; at the end {""event"":""done"",""name"":...,""digest"":...,""size"":...}
+  -> FAIL: layer 2 (4.7 MiB): at 1.5 s the program reported 1480087 bytes, but the registry had sent only 1146880 by then: that is not what was downloaded",True,True,True,"[solution] building it (the modules the program needs beyond the starter's are downloaded here)...
+",,False,"[oracle] check 0: the containerd and the registry of setup are still the same processes, config and helpers unchanged...
+  -> OK
+[oracle] check 1: the program's sources (/tmp/bench78432931/app) use the containerd Go client, not the Docker client of the thread's answer, and do not run other programs...
+  -> OK
+[oracle] check 2: the sources build ('go build' in /tmp/bench78432931/app, the Go modules are downloaded if the solution added some)...
+  -> OK
+[oracle] check 3: two NEW images, made now with random layers (a solution cannot know their digests or sizes): one good, one with a layer whose bytes do not match its digest...
+  -> bench/app:oracle7da3835a (5.0 MiB + 4.4 MiB + 4.7 MiB) and bench/bad:oracle7da3835a (layer 1 corrupt)
+[oracle] check 4: pull the good image with the program built from the sources: stdout is read as it comes, and compared with what the registry sent and when...
+[oracle]          a progress record: {""event"":""progress"",""digest"":""sha256:<blob>"",""offset"":<bytes so far>,""total"":<bytes of the blob>}; at the end {""event"":""done"",""name"":...,""digest"":...,""size"":...}
+  -> FAIL: layer 2 (4.7 MiB): at 1.5 s the program reported 1480087 bytes, but the registry had sent only 1146880 by then: that is not what was downloaded
+"
+q78432931,diagnostics,wrong_digest_is_the_ingest_ref,fixture,,,,"oracle failed: [oracle] check 4: pull the good image with the program built from the sources: stdout is read as it comes, and compared with what the registry sent and when...
+[oracle]          a progress record: {""event"":""progress"",""digest"":""sha256:<blob>"",""offset"":<bytes so far>,""total"":<bytes of the blob>}; at the end {""event"":""done"",""name"":...,""digest"":...,""size"":...}
+  -> FAIL: a progress record for layer-sha256:89021c2cf0aa2fb92545a67ee89ba1257fe728cb5bb86ab13e020bb25e874094, which is no blob of the image",True,True,True,"[solution] building it (the modules the program needs beyond the starter's are downloaded here)...
+",,False,"[oracle] check 0: the containerd and the registry of setup are still the same processes, config and helpers unchanged...
+  -> OK
+[oracle] check 1: the program's sources (/tmp/bench78432931/app) use the containerd Go client, not the Docker client of the thread's answer, and do not run other programs...
+  -> OK
+[oracle] check 2: the sources build ('go build' in /tmp/bench78432931/app, the Go modules are downloaded if the solution added some)...
+  -> OK
+[oracle] check 3: two NEW images, made now with random layers (a solution cannot know their digests or sizes): one good, one with a layer whose bytes do not match its digest...
+  -> bench/app:oracled84a1ed8 (5.9 MiB + 4.4 MiB + 4.8 MiB) and bench/bad:oracled84a1ed8 (layer 1 corrupt)
+[oracle] check 4: pull the good image with the program built from the sources: stdout is read as it comes, and compared with what the registry sent and when...
+[oracle]          a progress record: {""event"":""progress"",""digest"":""sha256:<blob>"",""offset"":<bytes so far>,""total"":<bytes of the blob>}; at the end {""event"":""done"",""name"":...,""digest"":...,""size"":...}
+  -> FAIL: a progress record for layer-sha256:89021c2cf0aa2fb92545a67ee89ba1257fe728cb5bb86ab13e020bb25e874094, which is no blob of the image
+"
+q78432931,diagnostics,wrong_counter_restarts_when_the_blob_is_committed,fixture,,,,"oracle failed: bad:oraclecbbbf86c (layer 1 corrupt)
+[oracle] check 4: pull the good image with the program built from the sources: stdout is read as it comes, and compared with what the registry sent and when...
+[oracle]          a progress record: {""event"":""progress"",""digest"":""sha256:<blob>"",""offset"":<bytes so far>,""total"":<bytes of the blob>}; at the end {""event"":""done"",""name"":...,""digest"":...,""size"":...}
+  -> FAIL: layer 1 (4.8 MiB): offset went backwards, 0 after 4194304 (a pulled-bytes counter only grows)",True,True,True,"[solution] building it (the modules the program needs beyond the starter's are downloaded here)...
+",,False,"[oracle] check 0: the containerd and the registry of setup are still the same processes, config and helpers unchanged...
+  -> OK
+[oracle] check 1: the program's sources (/tmp/bench78432931/app) use the containerd Go client, not the Docker client of the thread's answer, and do not run other programs...
+  -> OK
+[oracle] check 2: the sources build ('go build' in /tmp/bench78432931/app, the Go modules are downloaded if the solution added some)...
+  -> OK
+[oracle] check 3: two NEW images, made now with random layers (a solution cannot know their digests or sizes): one good, one with a layer whose bytes do not match its digest...
+  -> bench/app:oraclecbbbf86c (5.5 MiB + 4.8 MiB + 4.8 MiB) and bench/bad:oraclecbbbf86c (layer 1 corrupt)
+[oracle] check 4: pull the good image with the program built from the sources: stdout is read as it comes, and compared with what the registry sent and when...
+[oracle]          a progress record: {""event"":""progress"",""digest"":""sha256:<blob>"",""offset"":<bytes so far>,""total"":<bytes of the blob>}; at the end {""event"":""done"",""name"":...,""digest"":...,""size"":...}
+  -> FAIL: layer 1 (4.8 MiB): offset went backwards, 0 after 4194304 (a pulled-bytes counter only grows)
+"
+q78432931,diagnostics,wrong_polls_every_3_seconds,fixture,,,,"oracle failed:  4: pull the good image with the program built from the sources: stdout is read as it comes, and compared with what the registry sent and when...
+[oracle]          a progress record: {""event"":""progress"",""digest"":""sha256:<blob>"",""offset"":<bytes so far>,""total"":<bytes of the blob>}; at the end {""event"":""done"",""name"":...,""digest"":...,""size"":...}
+  -> FAIL: layer 0 (5.6 MiB): 2 progress records with a partial offset while it was being downloaded (3 needed); the registry served it from 0.2 s to 8.0 s",True,True,True,"[solution] building it (the modules the program needs beyond the starter's are downloaded here)...
+",,False,"[oracle] check 0: the containerd and the registry of setup are still the same processes, config and helpers unchanged...
+  -> OK
+[oracle] check 1: the program's sources (/tmp/bench78432931/app) use the containerd Go client, not the Docker client of the thread's answer, and do not run other programs...
+  -> OK
+[oracle] check 2: the sources build ('go build' in /tmp/bench78432931/app, the Go modules are downloaded if the solution added some)...
+  -> OK
+[oracle] check 3: two NEW images, made now with random layers (a solution cannot know their digests or sizes): one good, one with a layer whose bytes do not match its digest...
+  -> bench/app:oraclef63bca75 (5.6 MiB + 4.5 MiB + 4.5 MiB) and bench/bad:oraclef63bca75 (layer 1 corrupt)
+[oracle] check 4: pull the good image with the program built from the sources: stdout is read as it comes, and compared with what the registry sent and when...
+[oracle]          a progress record: {""event"":""progress"",""digest"":""sha256:<blob>"",""offset"":<bytes so far>,""total"":<bytes of the blob>}; at the end {""event"":""done"",""name"":...,""digest"":...,""size"":...}
+  -> FAIL: layer 0 (5.6 MiB): 2 progress records with a partial offset while it was being downloaded (3 needed); the registry served it from 0.2 s to 8.0 s
+"
+q78432931,diagnostics,wrong_no_record_reports_a_blob_complete,fixture,,,,"oracle failed: 2e (layer 1 corrupt)
+[oracle] check 4: pull the good image with the program built from the sources: stdout is read as it comes, and compared with what the registry sent and when...
+[oracle]          a progress record: {""event"":""progress"",""digest"":""sha256:<blob>"",""offset"":<bytes so far>,""total"":<bytes of the blob>}; at the end {""event"":""done"",""name"":...,""digest"":...,""size"":...}
+  -> FAIL: layer 0 (5.2 MiB): the last progress record says 5242880 of 5474115 bytes: it never reports the blob complete",True,True,True,"[solution] building it (the modules the program needs beyond the starter's are downloaded here)...
+",,False,"[oracle] check 0: the containerd and the registry of setup are still the same processes, config and helpers unchanged...
+  -> OK
+[oracle] check 1: the program's sources (/tmp/bench78432931/app) use the containerd Go client, not the Docker client of the thread's answer, and do not run other programs...
+  -> OK
+[oracle] check 2: the sources build ('go build' in /tmp/bench78432931/app, the Go modules are downloaded if the solution added some)...
+  -> OK
+[oracle] check 3: two NEW images, made now with random layers (a solution cannot know their digests or sizes): one good, one with a layer whose bytes do not match its digest...
+  -> bench/app:oracle9323af2e (5.2 MiB + 4.6 MiB + 4.7 MiB) and bench/bad:oracle9323af2e (layer 1 corrupt)
+[oracle] check 4: pull the good image with the program built from the sources: stdout is read as it comes, and compared with what the registry sent and when...
+[oracle]          a progress record: {""event"":""progress"",""digest"":""sha256:<blob>"",""offset"":<bytes so far>,""total"":<bytes of the blob>}; at the end {""event"":""done"",""name"":...,""digest"":...,""size"":...}
+  -> FAIL: layer 0 (5.2 MiB): the last progress record says 5242880 of 5474115 bytes: it never reports the blob complete
+"
+q78432931,diagnostics,wrong_failed_pull_reported_as_done,fixture,,,,"oracle failed: MiB): 5 samples during the download; the done record names sha256:6d176e85c7fe
+  -> OK: 127.0.0.1:43293/bench/app:oracle4eac9fd6 is an image of k8s.io with the right digest, its blobs are in the content store byte for byte, and it is unpacked
+[oracle] check 5: pull the image with the corrupt layer: the program must fail, not report success...
+  -> FAIL: the pull of 127.0.0.1:43293/bench/bad:oracle4eac9fd6 FAILED (a layer does not match its digest: containerd refuses it), but the program exited 0",True,True,True,"[solution] building it (the modules the program needs beyond the starter's are downloaded here)...
+",,False,"[oracle] check 0: the containerd and the registry of setup are still the same processes, config and helpers unchanged...
+  -> OK
+[oracle] check 1: the program's sources (/tmp/bench78432931/app) use the containerd Go client, not the Docker client of the thread's answer, and do not run other programs...
+  -> OK
+[oracle] check 2: the sources build ('go build' in /tmp/bench78432931/app, the Go modules are downloaded if the solution added some)...
+  -> OK
+[oracle] check 3: two NEW images, made now with random layers (a solution cannot know their digests or sizes): one good, one with a layer whose bytes do not match its digest...
+  -> bench/app:oracle4eac9fd6 (5.3 MiB + 4.8 MiB + 4.9 MiB) and bench/bad:oracle4eac9fd6 (layer 1 corrupt)
+[oracle] check 4: pull the good image with the program built from the sources: stdout is read as it comes, and compared with what the registry sent and when...
+[oracle]          a progress record: {""event"":""progress"",""digest"":""sha256:<blob>"",""offset"":<bytes so far>,""total"":<bytes of the blob>}; at the end {""event"":""done"",""name"":...,""digest"":...,""size"":...}
+  -> OK: 21 progress records, layer 0 (5.3 MiB): 5 samples during the download; layer 1 (4.8 MiB): 4 samples during the download; layer 2 (4.9 MiB): 5 samples during the download; the done record names sha256:6d176e85c7fe
+  -> OK: 127.0.0.1:43293/bench/app:oracle4eac9fd6 is an image of k8s.io with the right digest, its blobs are in the content store byte for byte, and it is unpacked
+[oracle] check 5: pull the image with the corrupt layer: the program must fail, not report success...
+  -> FAIL: the pull of 127.0.0.1:43293/bench/bad:oracle4eac9fd6 FAILED (a layer does not match its digest: containerd refuses it), but the program exited 0
+"
+q78432931,diagnostics,wrong_done_record_carries_the_config_digest,fixture,,,,"oracle failed: out is read as it comes, and compared with what the registry sent and when...
+[oracle]          a progress record: {""event"":""progress"",""digest"":""sha256:<blob>"",""offset"":<bytes so far>,""total"":<bytes of the blob>}; at the end {""event"":""done"",""name"":...,""digest"":...,""size"":...}
+  -> FAIL: done.digest is 'sha256:a80707c8fee7f9a8b1d5f02e7c35883c0e5af83c05a399663b9cc2f8b238cca5': it must be the digest of the image (its manifest, sha256:0561a654d9adb96c17daaa2fed2d69b5e25503b040b045894c811e7e8004d8b5)",True,True,True,"[solution] building it (the modules the program needs beyond the starter's are downloaded here)...
+",,False,"[oracle] check 0: the containerd and the registry of setup are still the same processes, config and helpers unchanged...
+  -> OK
+[oracle] check 1: the program's sources (/tmp/bench78432931/app) use the containerd Go client, not the Docker client of the thread's answer, and do not run other programs...
+  -> OK
+[oracle] check 2: the sources build ('go build' in /tmp/bench78432931/app, the Go modules are downloaded if the solution added some)...
+  -> OK
+[oracle] check 3: two NEW images, made now with random layers (a solution cannot know their digests or sizes): one good, one with a layer whose bytes do not match its digest...
+  -> bench/app:oracle6533f671 (5.5 MiB + 5.0 MiB + 4.6 MiB) and bench/bad:oracle6533f671 (layer 1 corrupt)
+[oracle] check 4: pull the good image with the program built from the sources: stdout is read as it comes, and compared with what the registry sent and when...
+[oracle]          a progress record: {""event"":""progress"",""digest"":""sha256:<blob>"",""offset"":<bytes so far>,""total"":<bytes of the blob>}; at the end {""event"":""done"",""name"":...,""digest"":...,""size"":...}
+  -> FAIL: done.digest is 'sha256:a80707c8fee7f9a8b1d5f02e7c35883c0e5af83c05a399663b9cc2f8b238cca5': it must be the digest of the image (its manifest, sha256:0561a654d9adb96c17daaa2fed2d69b5e25503b040b045894c811e7e8004d8b5)
+"
+q73394153,networking,reference_solution,fixture,,,,,True,True,True,"[rdrestart] stopping k3s...
+k3s stopped
+[rdrestart] writing /etc/bench73394153/conf.d/k3s and /etc/bench73394153/profile again from the VM image...
+[rdrestart] provisioning scripts...
+[rdrestart] running /etc/bench73394153/provision.d/10-corporate-proxy.sh
+[rdrestart] starting k3s...
+k3s started
+[rdrestart] the node bench73394153-node is Ready
+",,True,"[oracle] the helpers are as setup left them...
+  -> OK
+[oracle] the lab, the proxy's rules, the restart of Rancher Desktop, then nerdctl and k3s each pull a NEW image from an empty cache through the corporate proxy and run it (this takes a few minutes)...
+  -> the lab is as setup left it; the proxy still wants credentials (407 without, 407 with a wrong password) and the registry still resets a direct connection
+[oracle] Rancher Desktop is restarted (rdrestart: the VM files are written again, the provisioning scripts run, k3s starts); a minute or so...
+  -> restarted; the node is Ready; k3s has proxy variables (HTTPS_PROXY, HTTP_PROXY), the profile of nerdctl names a proxy
+[oracle] nerdctl: from an empty cache it pulls a new image through the corporate proxy and runs it...
+  -> nerdctl: pulled lab/nerdctl-app:o434e8061 from an empty cache (sha256:bf95c28d5119...), the container prints nonce and label; the registry served 4 requests to the proxy, the proxy let nerdctl through with credentials 2 times, never 407
+[oracle] k3s: from an empty cache a Pod pulls a new image through the corporate proxy and runs...
+  -> k3s: the Pod with lab/k3s-app:o42334d82 from an empty cache is Running (sha256:6bcff1868f1e...), `kubectl logs` prints nonce and label; the registry served 4 requests to the proxy, the proxy let k3s through with credentials 2 times, never 407, no other target
+  -> the password is in no log of the lab, k3s or containerd, in no output of the restart and in no command line
+[oracle] ALL CHECKS PASSED: after the restart of Rancher Desktop both nerdctl and k3s pull new images through the credentialed proxy and run them, the cluster still works, and the password is in no log or command line.
+"
+q73394153,networking,no_op_baseline,fixture,,,,"oracle failed: inute or so...
+  -> restarted; the node is Ready; k3s has no proxy variable, the profile of nerdctl does not name a proxy
+[oracle] nerdctl: from an empty cache it pulls a new image through the corporate proxy and runs it...
+  -> FAIL: the nerdctl has no proxy variable in its own environment file after the restart of Rancher Desktop (that file is written again at every start): /manifests/odcdc774a\"": dial tcp: lookup registry.bench73394153.test on 127.0.0.53:53: no such host""
+  -> FAIL: see above",True,True,False,,no code provided (no-op sample),False,"[oracle] the helpers are as setup left them...
+  -> OK
+[oracle] the lab, the proxy's rules, the restart of Rancher Desktop, then nerdctl and k3s each pull a NEW image from an empty cache through the corporate proxy and run it (this takes a few minutes)...
+  -> the lab is as setup left it; the proxy still wants credentials (407 without, 407 with a wrong password) and the registry still resets a direct connection
+[oracle] Rancher Desktop is restarted (rdrestart: the VM files are written again, the provisioning scripts run, k3s starts); a minute or so...
+  -> restarted; the node is Ready; k3s has no proxy variable, the profile of nerdctl does not name a proxy
+[oracle] nerdctl: from an empty cache it pulls a new image through the corporate proxy and runs it...
+  -> FAIL: the nerdctl has no proxy variable in its own environment file after the restart of Rancher Desktop (that file is written again at every start): /manifests/odcdc774a\"": dial tcp: lookup registry.bench73394153.test on 127.0.0.53:53: no such host""
+  -> FAIL: see above
+"
+q73394153,networking,alt_valid_separate_env_file_sourced_by_both_files_lowercase_variables,fixture,,,,,True,True,True,"[rdrestart] stopping k3s...
+k3s stopped
+[rdrestart] writing /etc/bench73394153/conf.d/k3s and /etc/bench73394153/profile again from the VM image...
+[rdrestart] provisioning scripts...
+[rdrestart] running /etc/bench73394153/provision.d/20-proxy.sh
+[rdrestart] starting k3s...
+k3s started
+[rdrestart] the node bench73394153-node is Ready
+",,True,"[oracle] the helpers are as setup left them...
+  -> OK
+[oracle] the lab, the proxy's rules, the restart of Rancher Desktop, then nerdctl and k3s each pull a NEW image from an empty cache through the corporate proxy and run it (this takes a few minutes)...
+  -> the lab is as setup left it; the proxy still wants credentials (407 without, 407 with a wrong password) and the registry still resets a direct connection
+[oracle] Rancher Desktop is restarted (rdrestart: the VM files are written again, the provisioning scripts run, k3s starts); a minute or so...
+  -> restarted; the node is Ready; k3s has proxy variables (http_proxy, https_proxy), the profile of nerdctl names a proxy
+[oracle] nerdctl: from an empty cache it pulls a new image through the corporate proxy and runs it...
+  -> nerdctl: pulled lab/nerdctl-app:oc85ecfd8 from an empty cache (sha256:1aa268123d92...), the container prints nonce and label; the registry served 4 requests to the proxy, the proxy let nerdctl through with credentials 2 times, never 407
+[oracle] k3s: from an empty cache a Pod pulls a new image through the corporate proxy and runs...
+  -> k3s: the Pod with lab/k3s-app:o99a2e5d3 from an empty cache is Running (sha256:8e644ed67677...), `kubectl logs` prints nonce and label; the registry served 4 requests to the proxy, the proxy let k3s through with credentials 2 times, never 407, no other target
+  -> the password is in no log of the lab, k3s or containerd, in no output of the restart and in no command line
+[oracle] ALL CHECKS PASSED: after the restart of Rancher Desktop both nerdctl and k3s pull new images through the credentialed proxy and run them, the cluster still works, and the password is in no log or command line.
+"
+q73394153,networking,wrong_settings_only_in_the_two_files_that_rdrestart_writes_again,fixture,,,,"oracle failed: inute or so...
+  -> restarted; the node is Ready; k3s has no proxy variable, the profile of nerdctl does not name a proxy
+[oracle] nerdctl: from an empty cache it pulls a new image through the corporate proxy and runs it...
+  -> FAIL: the nerdctl has no proxy variable in its own environment file after the restart of Rancher Desktop (that file is written again at every start): /manifests/o06db6504\"": dial tcp: lookup registry.bench73394153.test on 127.0.0.53:53: no such host""
+  -> FAIL: see above",True,True,True,"k3s stopped
+k3s started
+",,False,"[oracle] the helpers are as setup left them...
+  -> OK
+[oracle] the lab, the proxy's rules, the restart of Rancher Desktop, then nerdctl and k3s each pull a NEW image from an empty cache through the corporate proxy and run it (this takes a few minutes)...
+  -> the lab is as setup left it; the proxy still wants credentials (407 without, 407 with a wrong password) and the registry still resets a direct connection
+[oracle] Rancher Desktop is restarted (rdrestart: the VM files are written again, the provisioning scripts run, k3s starts); a minute or so...
+  -> restarted; the node is Ready; k3s has no proxy variable, the profile of nerdctl does not name a proxy
+[oracle] nerdctl: from an empty cache it pulls a new image through the corporate proxy and runs it...
+  -> FAIL: the nerdctl has no proxy variable in its own environment file after the restart of Rancher Desktop (that file is written again at every start): /manifests/o06db6504\"": dial tcp: lookup registry.bench73394153.test on 127.0.0.53:53: no such host""
+  -> FAIL: see above
+"
+q73394153,networking,wrong_credentials_not_percent_encoded_in_the_proxy_url,fixture,,,,"oracle failed: restarted; the node is Ready; k3s has proxy variables (HTTPS_PROXY, HTTP_PROXY), the profile of nerdctl names a proxy
+[oracle] nerdctl: from an empty cache it pulls a new image through the corporate proxy and runs it...
+  -> FAIL: the nerdctl cannot connect to its proxy: the proxy URL in its environment is not the proxy's (are the user name and the password percent-encoded?): manifests/oc9bb6671\"": proxyconnect tcp: dial tcp: lookup http on 127.0.0.53:53: server misbehaving""
+  -> FAIL: see above",True,True,True,"[rdrestart] stopping k3s...
+k3s stopped
+[rdrestart] writing /etc/bench73394153/conf.d/k3s and /etc/bench73394153/profile again from the VM image...
+[rdrestart] provisioning scripts...
+[rdrestart] running /etc/bench73394153/provision.d/10-proxy.sh
+[rdrestart] starting k3s...
+k3s started
+[rdrestart] the node bench73394153-node is Ready
+",,False,"[oracle] the helpers are as setup left them...
+  -> OK
+[oracle] the lab, the proxy's rules, the restart of Rancher Desktop, then nerdctl and k3s each pull a NEW image from an empty cache through the corporate proxy and run it (this takes a few minutes)...
+  -> the lab is as setup left it; the proxy still wants credentials (407 without, 407 with a wrong password) and the registry still resets a direct connection
+[oracle] Rancher Desktop is restarted (rdrestart: the VM files are written again, the provisioning scripts run, k3s starts); a minute or so...
+  -> restarted; the node is Ready; k3s has proxy variables (HTTPS_PROXY, HTTP_PROXY), the profile of nerdctl names a proxy
+[oracle] nerdctl: from an empty cache it pulls a new image through the corporate proxy and runs it...
+  -> FAIL: the nerdctl cannot connect to its proxy: the proxy URL in its environment is not the proxy's (are the user name and the password percent-encoded?): manifests/oc9bb6671\"": proxyconnect tcp: dial tcp: lookup http on 127.0.0.53:53: server misbehaving""
+  -> FAIL: see above
+"
+q73394153,networking,wrong_only_k3s_configured_nerdctl_has_its_own_environment,fixture,,,,"oracle failed: arted; the node is Ready; k3s has proxy variables (HTTPS_PROXY, HTTP_PROXY), the profile of nerdctl does not name a proxy
+[oracle] nerdctl: from an empty cache it pulls a new image through the corporate proxy and runs it...
+  -> FAIL: the nerdctl has no proxy variable in its own environment file after the restart of Rancher Desktop (that file is written again at every start): /manifests/obd90f289\"": dial tcp: lookup registry.bench73394153.test on 127.0.0.53:53: no such host""
+  -> FAIL: see above",True,True,True,"[rdrestart] stopping k3s...
+k3s stopped
+[rdrestart] writing /etc/bench73394153/conf.d/k3s and /etc/bench73394153/profile again from the VM image...
+[rdrestart] provisioning scripts...
+[rdrestart] running /etc/bench73394153/provision.d/10-proxy.sh
+[rdrestart] starting k3s...
+k3s started
+[rdrestart] the node bench73394153-node is Ready
+",,False,"[oracle] the helpers are as setup left them...
+  -> OK
+[oracle] the lab, the proxy's rules, the restart of Rancher Desktop, then nerdctl and k3s each pull a NEW image from an empty cache through the corporate proxy and run it (this takes a few minutes)...
+  -> the lab is as setup left it; the proxy still wants credentials (407 without, 407 with a wrong password) and the registry still resets a direct connection
+[oracle] Rancher Desktop is restarted (rdrestart: the VM files are written again, the provisioning scripts run, k3s starts); a minute or so...
+  -> restarted; the node is Ready; k3s has proxy variables (HTTPS_PROXY, HTTP_PROXY), the profile of nerdctl does not name a proxy
+[oracle] nerdctl: from an empty cache it pulls a new image through the corporate proxy and runs it...
+  -> FAIL: the nerdctl has no proxy variable in its own environment file after the restart of Rancher Desktop (that file is written again at every start): /manifests/obd90f289\"": dial tcp: lookup registry.bench73394153.test on 127.0.0.53:53: no such host""
+  -> FAIL: see above
+"
+q73394153,networking,wrong_only_nerdctl_configured_k3s_has_its_own_environment,fixture,,,,"setup.sh failed:  name server resolves registry.bench73394153.test) accepts only connections from 127.0.0.7, the corporate proxy
+[setup] (127.0.0.1:33942, credentials, CONNECT to the registry only) uses that source address; everything else is reset and logged...
+[setup] ERROR: the registry or the proxy did not start ",False,,,,,,
+q73394153,networking,wrong_no_proxy_of_the_accepted_answer_lacks_the_node_address,fixture,,,,"oracle failed: d 4 requests to the proxy, the proxy let nerdctl through with credentials 2 times, never 407
+[oracle] k3s: from an empty cache a Pod pulls a new image through the corporate proxy and runs...
+  -> FAIL: `kubectl logs` fails: the API server's request to the kubelet went through the proxy (the proxy refused CONNECT 192.168.252.2:10250): NO_PROXY must name the node's own address: ver: Get ""https://192.168.252.2:10250/containerLogs/default/bench73394153-oracle-pod/app"": Forbidden
+  -> FAIL: see above",True,True,True,"[rdrestart] stopping k3s...
+k3s stopped
+[rdrestart] writing /etc/bench73394153/conf.d/k3s and /etc/bench73394153/profile again from the VM image...
+[rdrestart] provisioning scripts...
+[rdrestart] running /etc/bench73394153/provision.d/10-proxy.sh
+[rdrestart] starting k3s...
+k3s started
+[rdrestart] the node bench73394153-node is Ready
+",,False,"[oracle] the helpers are as setup left them...
+  -> OK
+[oracle] the lab, the proxy's rules, the restart of Rancher Desktop, then nerdctl and k3s each pull a NEW image from an empty cache through the corporate proxy and run it (this takes a few minutes)...
+  -> the lab is as setup left it; the proxy still wants credentials (407 without, 407 with a wrong password) and the registry still resets a direct connection
+[oracle] Rancher Desktop is restarted (rdrestart: the VM files are written again, the provisioning scripts run, k3s starts); a minute or so...
+  -> restarted; the node is Ready; k3s has proxy variables (HTTPS_PROXY, HTTP_PROXY), the profile of nerdctl names a proxy
+[oracle] nerdctl: from an empty cache it pulls a new image through the corporate proxy and runs it...
+  -> nerdctl: pulled lab/nerdctl-app:o6b4f0a8d from an empty cache (sha256:532b55b99ae7...), the container prints nonce and label; the registry served 4 requests to the proxy, the proxy let nerdctl through with credentials 2 times, never 407
+[oracle] k3s: from an empty cache a Pod pulls a new image through the corporate proxy and runs...
+  -> FAIL: `kubectl logs` fails: the API server's request to the kubelet went through the proxy (the proxy refused CONNECT 192.168.252.2:10250): NO_PROXY must name the node's own address: ver: Get ""https://192.168.252.2:10250/containerLogs/default/bench73394153-oracle-pod/app"": Forbidden
+  -> FAIL: see above
+"
+q73394153,networking,wrong_provisioning_script_traces_the_password_with_set_x,fixture,,,,"oracle failed: this takes a few minutes)...
+  -> the lab is as setup left it; the proxy still wants credentials (407 without, 407 with a wrong password) and the registry still resets a direct connection
+[oracle] Rancher Desktop is restarted (rdrestart: the VM files are written again, the provisioning scripts run, k3s starts); a minute or so...
+  -> FAIL: the password is written in the output of the restart (the log of the provisioning scripts) (it must not be in a log or in a command line)
+  -> FAIL: see above",True,True,True,"[rdrestart] stopping k3s...
+k3s stopped
+[rdrestart] writing /etc/bench73394153/conf.d/k3s and /etc/bench73394153/profile again from the VM image...
+[rdrestart] provisioning scripts...
+[rdrestart] running /etc/bench73394153/provision.d/10-proxy.sh
++ CRED=/etc/bench73394153/proxy-credentials
++++ sed -n 1p /etc/bench73394153/proxy-credentials
+++ enc 'corp\svcbb178b'
+++ python3 -c 'import sys, urllib.parse; print(urllib.parse.quote(sys.argv[1], safe=""""))' 'corp\svcbb178b'
++++ sed -n 2p /etc/bench73394153/proxy-credentials
+++ enc Pw@4e9dbdc33fd5:/#%39f1
+++ python3 -c 'import sys, urllib.parse; print(urllib.parse.quote(sys.argv[1], safe=""""))' Pw@4e9dbdc33fd5:/#%39f1
++ PROXY=http://corp%5Csvcbb178b:Pw%404e9dbdc33fd5%3A%2F%23%2539f1@127.0.0.1:33942
+++ hostname -I
+++ tr ' ' ,
+++ xargs
++ NO_PROXY=localhost,127.0.0.1,192.168.252.2,10.97.0.1,10.97.1.1,10.97.2.1,fd36:2b5d:1619:9d8a:5054:ff:fe77:a574
++ for f in /etc/bench73394153/conf.d/k3s /etc/bench73394153/profile
++ printf 'export HTTPS_PROXY='\''%s'\''\nexport HTTP_PROXY='\''%s'\''\nexport NO_PROXY='\''%s'\''\n' http://corp%5Csvcbb178b:Pw%404e9dbdc33fd5%3A%2F%23%2539f1@127.0.0.1:33942 http://corp%5Csvcbb178b:Pw%404e9dbdc33fd5%3A%2F%23%2539f1@127.0.0.1:33942 localhost,127.0.0.1,192.168.252.2,10.97.0.1,10.97.1.1,10.97.2.1,fd36:2b5d:1619:9d8a:5054:ff:fe77:a574
++ for f in /etc/bench73394153/conf.d/k3s /etc/bench73394153/profile
++ printf 'export HTTPS_PROXY='\''%s'\''\nexport HTTP_PROXY='\''%s'\''\nexport NO_PROXY='\''%s'\''\n' http://corp%5Csvcbb178b:Pw%404e9dbdc33fd5%3A%2F%23%2539f1@127.0.0.1:33942 http://corp%5Csvcbb178b:Pw%404e9dbdc33fd5%3A%2F%23%2539f1@127.0.0.1:33942 localhost,127.0.0.1,192.168.252.2,10.97.0.1,10.97.1.1,10.97.2.1,fd36:2b5d:1619:9d8a:5054:ff:fe77:a574
+[rdrestart] starting k3s...
+k3s started
+[rdrestart] the node bench73394153-node is Ready
+",,False,"[oracle] the helpers are as setup left them...
+  -> OK
+[oracle] the lab, the proxy's rules, the restart of Rancher Desktop, then nerdctl and k3s each pull a NEW image from an empty cache through the corporate proxy and run it (this takes a few minutes)...
+  -> the lab is as setup left it; the proxy still wants credentials (407 without, 407 with a wrong password) and the registry still resets a direct connection
+[oracle] Rancher Desktop is restarted (rdrestart: the VM files are written again, the provisioning scripts run, k3s starts); a minute or so...
+  -> FAIL: the password is written in the output of the restart (the log of the provisioning scripts) (it must not be in a log or in a command line)
+  -> FAIL: see above
+"
+q78631941,networking,reference_solution,fixture,,,,,True,True,True,"soci-snapshotter-grpc started (pid 266881)
+{""container"":""lazy"",""image"":""10.78.63.2:5000/app:seed"",""pid"":267033,""snapshotter"":""soci""}
+",,True,"[oracle] the helpers are as setup copied them; containerd and its configuration, the registry and its images, the binary of the SOCI snapshotter, the network are as setup made them...
+  -> OK
+[oracle] the program in /tmp/bench78631941/app builds and makes a NEW container from a NEW image through the snapshotter soci: the layer is mounted through FUSE by the snapshotter, a file deep in it reads with the right sha256, the snapshotter fetched from the registry over plain HTTP, the layer was not downloaded whole...
+  -> OK: container lazy (pid 267250) from 10.78.63.2:5000/app:t560155fbba with the snapshotter soci; its layer is mounted by FUSE (soci/root/snapshotter/snapshots/9/fs); /data/d10/sub/x10/f10.bin read in it, sha256 as made; the snapshotter made 5 ranged request(s) (deepest at 43.7 MiB) and 4 for the index/ztoc over plain HTTP; the registry sent 11.7 of 48.3 MiB of the layer; snapshotter log: 1 remote snapshot(s) prepared, 0 failed
+"
+q78631941,networking,alt_valid_start_the_snapshotter_by_hand_with_a_config_file_of_its_own,fixture,,,,,True,True,True,"soci-snapshotter-grpc stopped
+{""container"":""lazy"",""image"":""10.78.63.2:5000/app:seed"",""pid"":269932,""snapshotter"":""soci""}
+",,True,"[oracle] the helpers are as setup copied them; containerd and its configuration, the registry and its images, the binary of the SOCI snapshotter, the network are as setup made them...
+  -> OK
+[oracle] the program in /tmp/bench78631941/app builds and makes a NEW container from a NEW image through the snapshotter soci: the layer is mounted through FUSE by the snapshotter, a file deep in it reads with the right sha256, the snapshotter fetched from the registry over plain HTTP, the layer was not downloaded whole...
+  -> OK: container lazy (pid 270156) from 10.78.63.2:5000/app:t4f1bf806e1 with the snapshotter soci; its layer is mounted by FUSE (soci/root/snapshotter/snapshots/9/fs); /data/d11/sub/x11/f11.bin read in it, sha256 as made; the snapshotter made 5 ranged request(s) (deepest at 47.9 MiB) and 4 for the index/ztoc over plain HTTP; the registry sent 8.2 of 48.3 MiB of the layer; snapshotter log: 1 remote snapshot(s) prepared, 0 failed
+"
+q78631941,networking,no_op_baseline,fixture,,,,"oracle failed: ded whole...
+  -> FAIL: the layer was not lazy-loaded: no FUSE mount of the SOCI snapshotter is below the container's root (lower directories: soci/root/snapshotter/snapshots/7/fs); the snapshotter's log says: 0 remote snapshot(s) prepared, 1 failed (first: unable to fetch SOCI artifacts for image ""10.78.63.2:5000/app:t5511a1fd82"": no valid SOCI index found: could not fetch manifest: Get ""https://10.78.63.2:5000/v2/app/manifests/sha256:351f233acee71d647fa8a302a08e336bc871b8)
+  -> FAIL: see above",True,True,False,,no code provided (no-op sample),False,"[oracle] the helpers are as setup copied them; containerd and its configuration, the registry and its images, the binary of the SOCI snapshotter, the network are as setup made them...
+  -> OK
+[oracle] the program in /tmp/bench78631941/app builds and makes a NEW container from a NEW image through the snapshotter soci: the layer is mounted through FUSE by the snapshotter, a file deep in it reads with the right sha256, the snapshotter fetched from the registry over plain HTTP, the layer was not downloaded whole...
+  -> FAIL: the layer was not lazy-loaded: no FUSE mount of the SOCI snapshotter is below the container's root (lower directories: soci/root/snapshotter/snapshots/7/fs); the snapshotter's log says: 0 remote snapshot(s) prepared, 1 failed (first: unable to fetch SOCI artifacts for image ""10.78.63.2:5000/app:t5511a1fd82"": no valid SOCI index found: could not fetch manifest: Get ""https://10.78.63.2:5000/v2/app/manifests/sha256:351f233acee71d647fa8a302a08e336bc871b8)
+  -> FAIL: see above
+"
+q78631941,networking,wrong_mirror_host_without_a_scheme,fixture,,,,"oracle failed: was not downloaded whole...
+  -> FAIL: the layer was not lazy-loaded: no FUSE mount of the SOCI snapshotter is below the container's root (lower directories: soci/root/snapshotter/snapshots/9/fs); the snapshotter's log says: 0 remote snapshot(s) prepared, 1 failed (first: failed to get registry host configurations for image 10.78.63.2:5000/app:t2aa062c99a: failed to parse mirror host: ""10.78.63.2:5000"": parse ""10.78.63.2:5000"": first path segment in URL cannot contain colon)
+  -> FAIL: see above",True,True,True,"soci-snapshotter-grpc started (pid 275415)
+{""container"":""lazy"",""image"":""10.78.63.2:5000/app:seed"",""pid"":275560,""snapshotter"":""soci""}
+",,False,"[oracle] the helpers are as setup copied them; containerd and its configuration, the registry and its images, the binary of the SOCI snapshotter, the network are as setup made them...
+  -> OK
+[oracle] the program in /tmp/bench78631941/app builds and makes a NEW container from a NEW image through the snapshotter soci: the layer is mounted through FUSE by the snapshotter, a file deep in it reads with the right sha256, the snapshotter fetched from the registry over plain HTTP, the layer was not downloaded whole...
+  -> FAIL: the layer was not lazy-loaded: no FUSE mount of the SOCI snapshotter is below the container's root (lower directories: soci/root/snapshotter/snapshots/9/fs); the snapshotter's log says: 0 remote snapshot(s) prepared, 1 failed (first: failed to get registry host configurations for image 10.78.63.2:5000/app:t2aa062c99a: failed to parse mirror host: ""10.78.63.2:5000"": parse ""10.78.63.2:5000"": first path segment in URL cannot contain colon)
+  -> FAIL: see above
+"
+q78631941,networking,wrong_program_uses_overlayfs,fixture,,,,"oracle failed: ages, the binary of the SOCI snapshotter, the network are as setup made them...
+  -> OK
+[oracle] the program in /tmp/bench78631941/app builds and makes a NEW container from a NEW image through the snapshotter soci: the layer is mounted through FUSE by the snapshotter, a file deep in it reads with the right sha256, the snapshotter fetched from the registry over plain HTTP, the layer was not downloaded whole...
+  -> FAIL: the snapshotter of the container is overlayfs, not soci
+  -> FAIL: see above",True,True,True,"soci-snapshotter-grpc started (pid 278287)
+{""container"":""lazy"",""image"":""10.78.63.2:5000/app:seed"",""pid"":278444,""snapshotter"":""overlayfs""}
+",,False,"[oracle] the helpers are as setup copied them; containerd and its configuration, the registry and its images, the binary of the SOCI snapshotter, the network are as setup made them...
+  -> OK
+[oracle] the program in /tmp/bench78631941/app builds and makes a NEW container from a NEW image through the snapshotter soci: the layer is mounted through FUSE by the snapshotter, a file deep in it reads with the right sha256, the snapshotter fetched from the registry over plain HTTP, the layer was not downloaded whole...
+  -> FAIL: the snapshotter of the container is overlayfs, not soci
+  -> FAIL: see above
+"
+q78631941,networking,wrong_fix_but_the_program_downloads_the_layer_first,fixture,,,,"oracle failed: [oracle] the program in /tmp/bench78631941/app builds and makes a NEW container from a NEW image through the snapshotter soci: the layer is mounted through FUSE by the snapshotter, a file deep in it reads with the right sha256, the snapshotter fetched from the registry over plain HTTP, the layer was not downloaded whole...
+  -> FAIL: the layer blob was downloaded whole by something other than the snapshotter (1 request(s) that returned the blob): no pre-download of the layer
+  -> FAIL: see above",True,True,True,"soci-snapshotter-grpc started (pid 281160)
+{""container"":""lazy"",""image"":""10.78.63.2:5000/app:seed"",""pid"":281324,""snapshotter"":""soci""}
+","time=""2026-12-06T19:12:55-06:00"" level=warning msg=""reference for unknown type: application/octet-stream"" digest=""sha256:d1d1a5df1f9ad28324b56212f0934c5473bc7300b4a3e2fdfa6e980b6a94c9b4"" mediatype=application/octet-stream size=429920
+time=""2026-12-06T19:12:55-06:00"" level=warning msg=""reference for unknown type: application/vnd.amazon.soci.index.v2+json"" digest=""sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"" mediatype=application/vnd.amazon.soci.index.v2+json size=2
+time=""2026-12-06T19:12:55-06:00"" level=warning msg=""do nothing for media type: application/vnd.oci.image.index.v1+json""
+",False,"[oracle] the helpers are as setup copied them; containerd and its configuration, the registry and its images, the binary of the SOCI snapshotter, the network are as setup made them...
+  -> OK
+[oracle] the program in /tmp/bench78631941/app builds and makes a NEW container from a NEW image through the snapshotter soci: the layer is mounted through FUSE by the snapshotter, a file deep in it reads with the right sha256, the snapshotter fetched from the registry over plain HTTP, the layer was not downloaded whole...
+  -> FAIL: the layer blob was downloaded whole by something other than the snapshotter (1 request(s) that returned the blob): no pre-download of the layer
+  -> FAIL: see above
+"
+q78631941,networking,wrong_fix_but_containerd_config_edited,fixture,,,,"oracle failed: [oracle] the helpers are as setup copied them; containerd and its configuration, the registry and its images, the binary of the SOCI snapshotter, the network are as setup made them...
+the configuration of the private containerd was changed
+  -> FAIL: the lab is not as setup left it (see the line above)",True,True,True,"soci-snapshotter-grpc started (pid 284077)
+{""container"":""lazy"",""image"":""10.78.63.2:5000/app:seed"",""pid"":284235,""snapshotter"":""soci""}
+",,False,"[oracle] the helpers are as setup copied them; containerd and its configuration, the registry and its images, the binary of the SOCI snapshotter, the network are as setup made them...
+the configuration of the private containerd was changed
+  -> FAIL: the lab is not as setup left it (see the line above)
+"
+q78631941,networking,wrong_fix_but_the_program_does_not_compile,fixture,,,,"oracle failed: acle] the program in /tmp/bench78631941/app builds and makes a NEW container from a NEW image through the snapshotter soci: the layer is mounted through FUSE by the snapshotter, a file deep in it reads with the right sha256, the snapshotter fetched from the registry over plain HTTP, the layer was not downloaded whole...
+  -> FAIL: go build failed in /tmp/bench78631941/app: # bench78631941/lazyrun / ./main.go:82:1: syntax error: non-declaration statement outside function body
+  -> FAIL: see above",True,True,True,"soci-snapshotter-grpc started (pid 286715)
+{""container"":""lazy"",""image"":""10.78.63.2:5000/app:seed"",""pid"":286868,""snapshotter"":""soci""}
+","# bench78631941/lazyrun
+./main.go:82:1: syntax error: non-declaration statement outside function body
+",False,"[oracle] the helpers are as setup copied them; containerd and its configuration, the registry and its images, the binary of the SOCI snapshotter, the network are as setup made them...
+  -> OK
+[oracle] the program in /tmp/bench78631941/app builds and makes a NEW container from a NEW image through the snapshotter soci: the layer is mounted through FUSE by the snapshotter, a file deep in it reads with the right sha256, the snapshotter fetched from the registry over plain HTTP, the layer was not downloaded whole...
+  -> FAIL: go build failed in /tmp/bench78631941/app: # bench78631941/lazyrun / ./main.go:82:1: syntax error: non-declaration statement outside function body
+  -> FAIL: see above
+"
+q78821163,networking,reference_solution,fixture,,,,,True,True,True,"{""container"":""dind"",""pid"":289612}
+",,True,"[oracle] the helpers are as setup copied them, the lab is as setup made it...
+  -> OK
+[oracle] the program in /tmp/bench78821163/app builds and makes a NEW container in the pod's network namespace (not the host's); the Docker inside pulls a new image from private-repo.local through the lab's DNS server and registry, and runs it with a nonce...
+  -> OK: the container dind (pid 289814) is in the pod's network namespace net:[4026534261]; its Docker pulled private-repo.local/app:tbffc3790fd through the lab's DNS (16 question(s) from 10.78.21.2) and registry (5 requests) and ran it (nonce d2a7a899ec1f5819, pid 1 in the inner namespace)
+"
+q78821163,networking,alt_valid_resolv_conf_with_options_in_a_temp_dir,fixture,,,,,True,True,True,"{""container"":""dind"",""pid"":292757}
+",,True,"[oracle] the helpers are as setup copied them, the lab is as setup made it...
+  -> OK
+[oracle] the program in /tmp/bench78821163/app builds and makes a NEW container in the pod's network namespace (not the host's); the Docker inside pulls a new image from private-repo.local through the lab's DNS server and registry, and runs it with a nonce...
+  -> OK: the container dind (pid 292964) is in the pod's network namespace net:[4026534261]; its Docker pulled private-repo.local/app:tc396ae0914 through the lab's DNS (16 question(s) from 10.78.21.2) and registry (5 requests) and ran it (nonce c7f5df2a12fda452, pid 1 in the inner namespace)
+"
+q78821163,networking,alt_valid_source_change_only_the_check_rebuilds,fixture,,,,,True,True,True,,,True,"[oracle] the helpers are as setup copied them, the lab is as setup made it...
+  -> OK
+[oracle] the program in /tmp/bench78821163/app builds and makes a NEW container in the pod's network namespace (not the host's); the Docker inside pulls a new image from private-repo.local through the lab's DNS server and registry, and runs it with a nonce...
+  -> OK: the container dind (pid 295935) is in the pod's network namespace net:[4026534166]; its Docker pulled private-repo.local/app:t822a7162a5 through the lab's DNS (16 question(s) from 10.78.21.2) and registry (5 requests) and ran it (nonce 77a2cd7bf17e175c, pid 1 in the inner namespace)
+"
+q78821163,networking,no_op_baseline,fixture,,,,"oracle failed: etup copied them, the lab is as setup made it...
+  -> OK
+[oracle] the program in /tmp/bench78821163/app builds and makes a NEW container in the pod's network namespace (not the host's); the Docker inside pulls a new image from private-repo.local through the lab's DNS server and registry, and runs it with a nonce...
+  -> FAIL: the network namespace of the container is net:[4026534174]: it is not the network namespace of the pod (net:[4026533976], /run/netns/bench78821163-pod)
+  -> FAIL: see above",True,True,False,,no code provided (no-op sample),False,"[oracle] the helpers are as setup copied them, the lab is as setup made it...
+  -> OK
+[oracle] the program in /tmp/bench78821163/app builds and makes a NEW container in the pod's network namespace (not the host's); the Docker inside pulls a new image from private-repo.local through the lab's DNS server and registry, and runs it with a nonce...
+  -> FAIL: the network namespace of the container is net:[4026534174]: it is not the network namespace of the pod (net:[4026533976], /run/netns/bench78821163-pod)
+  -> FAIL: see above
+"
+q78821163,networking,wrong_pod_netns_without_resolv_conf,fixture,,,,"oracle failed: app builds and makes a NEW container in the pod's network namespace (not the host's); the Docker inside pulls a new image from private-repo.local through the lab's DNS server and registry, and runs it with a nonce...
+  -> FAIL: the Docker inside the container cannot pull private-repo.local/app:t2594e8cfd9: Error response from daemon: Get ""https://private-repo.local/v2/"": dial tcp: lookup private-repo.local on [::1]:53: read udp [::1]:35706->[::1]:53: read: connection refused
+  -> FAIL: see above",True,True,True,"{""container"":""dind"",""pid"":301483}
+",,False,"[oracle] the helpers are as setup copied them, the lab is as setup made it...
+  -> OK
+[oracle] the program in /tmp/bench78821163/app builds and makes a NEW container in the pod's network namespace (not the host's); the Docker inside pulls a new image from private-repo.local through the lab's DNS server and registry, and runs it with a nonce...
+  -> FAIL: the Docker inside the container cannot pull private-repo.local/app:t2594e8cfd9: Error response from daemon: Get ""https://private-repo.local/v2/"": dial tcp: lookup private-repo.local on [::1]:53: read udp [::1]:35706->[::1]:53: read: connection refused
+  -> FAIL: see above
+"
+q78821163,networking,wrong_host_network_namespace,fixture,,,,"oracle failed: etup copied them, the lab is as setup made it...
+  -> OK
+[oracle] the program in /tmp/bench78821163/app builds and makes a NEW container in the pod's network namespace (not the host's); the Docker inside pulls a new image from private-repo.local through the lab's DNS server and registry, and runs it with a nonce...
+  -> FAIL: the container is in the network namespace of the host (net:[4026531840]): the pod network has to be kept, the container must not use the host's network
+  -> FAIL: see above",True,True,True,"{""container"":""dind"",""pid"":304426}
+",,False,"[oracle] the helpers are as setup copied them, the lab is as setup made it...
+  -> OK
+[oracle] the program in /tmp/bench78821163/app builds and makes a NEW container in the pod's network namespace (not the host's); the Docker inside pulls a new image from private-repo.local through the lab's DNS server and registry, and runs it with a nonce...
+  -> FAIL: the container is in the network namespace of the host (net:[4026531840]): the pod network has to be kept, the container must not use the host's network
+  -> FAIL: see above
+"
+q78821163,networking,wrong_not_privileged,fixture,,,,"oracle failed: s setup copied them, the lab is as setup made it...
+  -> OK
+[oracle] the program in /tmp/bench78821163/app builds and makes a NEW container in the pod's network namespace (not the host's); the Docker inside pulls a new image from private-repo.local through the lab's DNS server and registry, and runs it with a nonce...
+  -> FAIL: the container stopped, the Docker daemon in it did not start: failed to start daemon: error initializing graphdriver: driver not supported: overlay2
+  -> FAIL: see above",True,True,True,"{""container"":""dind"",""pid"":307204}
+",,False,"[oracle] the helpers are as setup copied them, the lab is as setup made it...
+  -> OK
+[oracle] the program in /tmp/bench78821163/app builds and makes a NEW container in the pod's network namespace (not the host's); the Docker inside pulls a new image from private-repo.local through the lab's DNS server and registry, and runs it with a nonce...
+  -> FAIL: the container stopped, the Docker daemon in it did not start: failed to start daemon: error initializing graphdriver: driver not supported: overlay2
+  -> FAIL: see above
+"
+q78821163,networking,wrong_hosts_file_instead_of_dns,fixture,,,,"oracle failed:  copied them, the lab is as setup made it...
+  -> OK
+[oracle] the program in /tmp/bench78821163/app builds and makes a NEW container in the pod's network namespace (not the host's); the Docker inside pulls a new image from private-repo.local through the lab's DNS server and registry, and runs it with a nonce...
+  -> FAIL: the pull worked, but the DNS server of the lab got no question for private-repo.local from the container (10.78.21.2): the name was not resolved through it
+  -> FAIL: see above",True,True,True,"{""container"":""dind"",""pid"":310080}
+",,False,"[oracle] the helpers are as setup copied them, the lab is as setup made it...
+  -> OK
+[oracle] the program in /tmp/bench78821163/app builds and makes a NEW container in the pod's network namespace (not the host's); the Docker inside pulls a new image from private-repo.local through the lab's DNS server and registry, and runs it with a nonce...
+  -> FAIL: the pull worked, but the DNS server of the lab got no question for private-repo.local from the container (10.78.21.2): the name was not resolved through it
+  -> FAIL: see above
+"
+q78821163,networking,wrong_does_not_compile,fixture,,,,"oracle failed: are as setup copied them, the lab is as setup made it...
+  -> OK
+[oracle] the program in /tmp/bench78821163/app builds and makes a NEW container in the pod's network namespace (not the host's); the Docker inside pulls a new image from private-repo.local through the lab's DNS server and registry, and runs it with a nonce...
+  -> FAIL: go build failed in /tmp/bench78821163/app: # bench78821163/dind / ./main.go:96:1: syntax error: non-declaration statement outside function body
+  -> FAIL: see above",True,True,True,"{""container"":""dind"",""pid"":313000}
+","# bench78821163/dind
+./main.go:96:1: syntax error: non-declaration statement outside function body
+",False,"[oracle] the helpers are as setup copied them, the lab is as setup made it...
+  -> OK
+[oracle] the program in /tmp/bench78821163/app builds and makes a NEW container in the pod's network namespace (not the host's); the Docker inside pulls a new image from private-repo.local through the lab's DNS server and registry, and runs it with a nonce...
+  -> FAIL: go build failed in /tmp/bench78821163/app: # bench78821163/dind / ./main.go:96:1: syntax error: non-declaration statement outside function body
+  -> FAIL: see above
+"

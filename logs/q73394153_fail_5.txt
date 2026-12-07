@@ -1,0 +1,14 @@
+Sun Dec  6 21:26:19 CST 2026
+ 21:26:19 up  3:49,  2 users,  load average: 0.67, 0.29, 0.38
+ 449154       1 python3 /tmp/bench73394153/.bench/registry.py 127.0.0.2 33941 /tmp/bench73394153/.bench/registry /tmp/bench73394153/.bench/registry.log /tmp/bench73394153/.bench/pki/srv.crt /tmp/bench73394153/.bench/pki/srv.key 127.0.0.7
+ 449158       1 python3 /tmp/bench73394153/.bench/proxy.py 127.0.0.1 33942 /tmp/bench73394153/.bench/proxy.log /tmp/bench73394153/.bench/credentials 127.0.0.7 registry.bench73394153.test 127.0.0.2 33941
+LISTEN 0      5          127.0.0.2:33941      0.0.0.0:*    users:(("python3",pid=449154,fd=3))                     
+LISTEN 0      64         127.0.0.1:33942      0.0.0.0:*    users:(("python3",pid=449158,fd=3))                     
+== registry.out
+== proxy.out
+== registry.log
+{"event": "direct", "peer": "127.0.0.1", "port": 33468, "t": 1796613978.925}
+{"event": "direct", "peer": "127.0.0.1", "port": 33472, "t": 1796613979.178}
+{"event": "direct", "peer": "127.0.0.1", "port": 33484, "t": 1796613979.182}
+== proxy.log
+tail: cannot open '/tmp/bench73394153/.bench/proxy.log' for reading: No such file or directory

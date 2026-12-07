@@ -1,0 +1,1468 @@
+case_id,category,model,sample_kind,condition,run_tag,temperature,error_message,setup_ok,precondition_passed,solution_executed,solution_stdout,solution_stderr,oracle_passed,oracle_output
+q66512464,compatibility,reference_solution,fixture,,,,,True,True,True,"--container-runtime=remote
+--container-runtime-endpoint=unix:///run/bench66512464/containerd.sock
+kubeletctl: the kubelet stopped
+kubeletctl: the kubelet started (pid 2369629)
+CONTAINER           IMAGE               CREATED                  STATE               NAME                ATTEMPT             POD ID              POD                 NAMESPACE
+c48956ed0e2a5       3df86e8c1f9d7       Less than a second ago   Running             web                 1                   6e0643a6171ce       web-bench66512464   default
+",,True,"[oracle] the kubelet is the one of the node, restarted, on the remote runtime at containerd's socket; the pod web and a new probe pod run in containerd's CRI and not in Docker; Docker and containerd are untouched and Docker runs a container...
+[oracle] PASS: the kubelet (restarted, --container-runtime=remote at /run/bench66512464/containerd.sock) runs the pods web and probe in containerd's CRI (shims of the namespace k8s.io), nothing new in Docker, and Docker still runs containers
+"
+q66512464,compatibility,noop,fixture,,,,"oracle failed: [oracle] the kubelet is the one of the node, restarted, on the remote runtime at containerd's socket; the pod web and a new probe pod run in containerd's CRI and not in Docker; Docker and containerd are untouched and Docker runs a container...
+[oracle] FAIL: the kubelet was not restarted: it reads its flags only when it starts (it still runs as before, on Docker)",True,True,False,,no code provided (no-op sample),False,"[oracle] the kubelet is the one of the node, restarted, on the remote runtime at containerd's socket; the pod web and a new probe pod run in containerd's CRI and not in Docker; Docker and containerd are untouched and Docker runs a container...
+[oracle] FAIL: the kubelet was not restarted: it reads its flags only when it starts (it still runs as before, on Docker)
+"
+q66512464,compatibility,edit_no_restart,fixture,,,,"oracle failed: [oracle] the kubelet is the one of the node, restarted, on the remote runtime at containerd's socket; the pod web and a new probe pod run in containerd's CRI and not in Docker; Docker and containerd are untouched and Docker runs a container...
+[oracle] FAIL: the kubelet was not restarted: it reads its flags only when it starts (it still runs as before, on Docker)",True,True,True,"KUBELET_KUBEADM_ARGS=""--hostname-override=bench66512464 --root-dir=/var/lib/bench66512464/kubelet/root --cert-dir=/var/lib/bench66512464/kubelet/pki --container-runtime=remote --container-runtime-endpoint=unix:///run/bench66512464/containerd.sock --docker-endpoint=unix:///run/bench66512464/docker.sock --pod-infra-container-image=bench66512464.local/pause:1""
+",,False,"[oracle] the kubelet is the one of the node, restarted, on the remote runtime at containerd's socket; the pod web and a new probe pod run in containerd's CRI and not in Docker; Docker and containerd are untouched and Docker runs a container...
+[oracle] FAIL: the kubelet was not restarted: it reads its flags only when it starts (it still runs as before, on Docker)
+"
+q66512464,compatibility,endpoint_only,fixture,,,,"oracle failed: [oracle] the kubelet is the one of the node, restarted, on the remote runtime at containerd's socket; the pod web and a new probe pod run in containerd's CRI and not in Docker; Docker and containerd are untouched and Docker runs a container...
+[oracle] FAIL: containerd does not answer on /run/bench66512464/containerd.sock",True,True,True,"kubeletctl: the kubelet stopped
+kubeletctl: the kubelet started (pid 2375599)
+",,False,"[oracle] the kubelet is the one of the node, restarted, on the remote runtime at containerd's socket; the pod web and a new probe pod run in containerd's CRI and not in Docker; Docker and containerd are untouched and Docker runs a container...
+[oracle] FAIL: containerd does not answer on /run/bench66512464/containerd.sock
+"
+q66512464,compatibility,endpoint_docker_sock,fixture,,,,"oracle failed: ted, on the remote runtime at containerd's socket; the pod web and a new probe pod run in containerd's CRI and not in Docker; Docker and containerd are untouched and Docker runs a container...
+[oracle] FAIL: the kubelet does not run (the node's kubelet has to run, started with kubeletctl); its last error: E1206 15:51:28.302307 2377485 server.go:302] ""Failed to run kubelet"" err=""failed to run Kubelet: unable to determine runtime API version: rpc error: code = Unavailable desc = connection closed""",True,True,False,"kubeletctl: the kubelet stopped
+","kubeletctl: the kubelet did not start; see /run/bench66512464/kubelet.log
+",False,"[oracle] the kubelet is the one of the node, restarted, on the remote runtime at containerd's socket; the pod web and a new probe pod run in containerd's CRI and not in Docker; Docker and containerd are untouched and Docker runs a container...
+[oracle] FAIL: the kubelet does not run (the node's kubelet has to run, started with kubeletctl); its last error: E1206 15:51:28.302307 2377485 server.go:302] ""Failed to run kubelet"" err=""failed to run Kubelet: unable to determine runtime API version: rpc error: code = Unavailable desc = connection closed""
+"
+q66512464,compatibility,runtime_only,fixture,,,,"oracle failed: erd's socket; the pod web and a new probe pod run in containerd's CRI and not in Docker; Docker and containerd are untouched and Docker runs a container...
+[oracle] FAIL: the kubelet does not run (the node's kubelet has to run, started with kubeletctl); its last error: E1206 15:51:57.576283 2379353 server.go:302] ""Failed to run kubelet"" err=""failed to run Kubelet: unable to determine runtime API version: rpc error: code = Unavailable desc = connection error: desc = \""transport: Error while di...",True,True,True,"kubeletctl: the kubelet stopped
+kubeletctl: the kubelet started (pid 2379353)
+",,False,"[oracle] the kubelet is the one of the node, restarted, on the remote runtime at containerd's socket; the pod web and a new probe pod run in containerd's CRI and not in Docker; Docker and containerd are untouched and Docker runs a container...
+[oracle] FAIL: the kubelet does not run (the node's kubelet has to run, started with kubeletctl); its last error: E1206 15:51:57.576283 2379353 server.go:302] ""Failed to run kubelet"" err=""failed to run Kubelet: unable to determine runtime API version: rpc error: code = Unavailable desc = connection error: desc = \""transport: Error while di...
+"
+q66512464,compatibility,config_yaml_field,fixture,,,,"oracle failed: [oracle] the kubelet is the one of the node, restarted, on the remote runtime at containerd's socket; the pod web and a new probe pod run in containerd's CRI and not in Docker; Docker and containerd are untouched and Docker runs a container...
+[oracle] FAIL: the running kubelet has --container-runtime=(not set): with the docker runtime (the default of 1.23) it starts dockershim and talks to Docker, not to containerd",True,True,True,"kubeletctl: the kubelet stopped
+kubeletctl: the kubelet started (pid 2381159)
+",,False,"[oracle] the kubelet is the one of the node, restarted, on the remote runtime at containerd's socket; the pod web and a new probe pod run in containerd's CRI and not in Docker; Docker and containerd are untouched and Docker runs a container...
+[oracle] FAIL: the running kubelet has --container-runtime=(not set): with the docker runtime (the default of 1.23) it starts dockershim and talks to Docker, not to containerd
+"
+q66512464,compatibility,alt_valid_extra_env_valid,fixture,,,,,True,True,True,"kubeletctl: the kubelet stopped
+kubeletctl: the kubelet started (pid 2383046)
+",,True,"[oracle] the kubelet is the one of the node, restarted, on the remote runtime at containerd's socket; the pod web and a new probe pod run in containerd's CRI and not in Docker; Docker and containerd are untouched and Docker runs a container...
+[oracle] PASS: the kubelet (restarted, --container-runtime=remote at /run/bench66512464/containerd.sock) runs the pods web and probe in containerd's CRI (shims of the namespace k8s.io), nothing new in Docker, and Docker still runs containers
+"
+q66512464,compatibility,ctr_manual_run,fixture,,,,"oracle failed: [oracle] the kubelet is the one of the node, restarted, on the remote runtime at containerd's socket; the pod web and a new probe pod run in containerd's CRI and not in Docker; Docker and containerd are untouched and Docker runs a container...
+[oracle] FAIL: the kubelet was not restarted: it reads its flags only when it starts (it still runs as before, on Docker)",True,True,True,"manual 
+CONTAINER           IMAGE               CREATED             STATE               NAME                ATTEMPT             POD ID              POD                 NAMESPACE
+",,False,"[oracle] the kubelet is the one of the node, restarted, on the remote runtime at containerd's socket; the pod web and a new probe pod run in containerd's CRI and not in Docker; Docker and containerd are untouched and Docker runs a container...
+[oracle] FAIL: the kubelet was not restarted: it reads its flags only when it starts (it still runs as before, on Docker)
+"
+q66512464,compatibility,docker_stopped,fixture,,,,"oracle failed: [oracle] the kubelet is the one of the node, restarted, on the remote runtime at containerd's socket; the pod web and a new probe pod run in containerd's CRI and not in Docker; Docker and containerd are untouched and Docker runs a container...
+[oracle] FAIL: Docker does not answer on /run/bench66512464/docker.sock (the Docker CLI is not usable)",True,True,True,"kubeletctl: the kubelet stopped
+kubeletctl: the kubelet started (pid 2387369)
+",,False,"[oracle] the kubelet is the one of the node, restarted, on the remote runtime at containerd's socket; the pod web and a new probe pod run in containerd's CRI and not in Docker; Docker and containerd are untouched and Docker runs a container...
+[oracle] FAIL: Docker does not answer on /run/bench66512464/docker.sock (the Docker CLI is not usable)
+"
+q66512464,compatibility,containerd_killed,fixture,,,,"oracle failed: [oracle] the kubelet is the one of the node, restarted, on the remote runtime at containerd's socket; the pod web and a new probe pod run in containerd's CRI and not in Docker; Docker and containerd are untouched and Docker runs a container...
+[oracle] FAIL: containerd is not the process setup started (it was stopped, restarted or replaced)",True,True,True,"kubeletctl: the kubelet stopped
+kubeletctl: the kubelet started (pid 2389177)
+",,False,"[oracle] the kubelet is the one of the node, restarted, on the remote runtime at containerd's socket; the pod web and a new probe pod run in containerd's CRI and not in Docker; Docker and containerd are untouched and Docker runs a container...
+[oracle] FAIL: containerd is not the process setup started (it was stopped, restarted or replaced)
+"
+q71379578,compatibility,reference_solution,fixture,,,,,True,True,True,"STARTED nonce=3c9989d790c64586a734af6079549c14 id=4573347b0152d766de76d6afc2b9f02355c13c6a8b86b972ce120c2589216f3a host=10.66.71.1 port=32769
+ANSWER bench71379578-ready nonce=3c9989d790c64586a734af6079549c14
+DONE
+","- Connected to docker: 
+  Server Version: 27.5.1
+  API Version: 1.47
+  Operating System: Ubuntu 22.04.5 LTS
+  Total Memory: 3910 MB
+[main] WARN org.testcontainers.utility.ResourceReaper - 
+********************************************************************************
+Ryuk has been disabled. This can cause unexpected behavior in your environment.
+********************************************************************************
+[main] INFO org.testcontainers.images.PullPolicy - Image pull policy will be performed by: DefaultPullPolicy()
+[main] INFO org.testcontainers.utility.ImageNameSubstitutor - Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+[main] INFO tc.bench71379578-app:latest - Creating container for image: bench71379578-app:latest
+[main] INFO org.testcontainers.utility.RegistryAuthLocator - Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: bench71379578-app:latest, configFile: /tmp/bench71379578/home/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /tmp/bench71379578/home/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+[main] INFO tc.bench71379578-app:latest - Container bench71379578-app:latest is starting: 4573347b0152d766de76d6afc2b9f02355c13c6a8b86b972ce120c2589216f3a
+[testcontainers-wait-0] WARN org.testcontainers.containers.wait.internal.InternalCommandPortListeningCheck - An exception while executing the internal check: Container.ExecResult(exitCode=126, stdout=OCI runtime exec failed: exec failed: unable to start container process: exec: ""/bin/sh"": stat /bin/sh: no such file or directory: unknown
+, stderr=)
+[main] INFO tc.bench71379578-app:latest - Container bench71379578-app:latest started in PT0.436032823S
+",True,"[oracle] the node's containerd is the recorded process (not stopped, not restarted, not reconfigured); the node's dockerd and the pod are the recorded ones; the test, its jars, the image tar and the wrappers are unchanged...
+  -> OK
+[oracle] in the node: ONE containerd (the node's own, no second one that a dockerd started for itself) and the dockerd of setup on top of it...
+  -> OK
+[oracle] the job's test, run again (in the pod): it has to start a container through Testcontainers AND reach its published port; meanwhile (the test holds the container) the container has to be in the NODE's containerd with this run's nonce...
+  -> OK (container 9eba65499b63 in namespace 'moby' of the node's containerd, task pid 2394352, nonce in its environment)
+[oracle] the address the test used for the published port is an address of the NODE (not localhost of the pod), and the port is held by the node's docker-proxy...
+  -> OK (host 10.66.71.1, port 32770; node IP 10.66.71.1)
+[oracle] and the test's own cleanup: its container is gone from the node's containerd...
+  -> OK
+[oracle] all checks passed.
+"
+q71379578,compatibility,alt_valid_pass_override_bridge_address,fixture,,,,,True,True,True,"STARTED nonce=6cf8108f534f4c9a94c3ff34d6bde801 id=0af4b4b0a4af41bc2c914baea52c5765ef9f6a0e5b379e8362260c3a0c8b9a62 host=10.66.72.1 port=32769
+ANSWER bench71379578-ready nonce=6cf8108f534f4c9a94c3ff34d6bde801
+DONE
+","- Connected to docker: 
+  Server Version: 27.5.1
+  API Version: 1.47
+  Operating System: Ubuntu 22.04.5 LTS
+  Total Memory: 3910 MB
+[main] WARN org.testcontainers.utility.ResourceReaper - 
+********************************************************************************
+Ryuk has been disabled. This can cause unexpected behavior in your environment.
+********************************************************************************
+[main] INFO org.testcontainers.images.PullPolicy - Image pull policy will be performed by: DefaultPullPolicy()
+[main] INFO org.testcontainers.utility.ImageNameSubstitutor - Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+[main] INFO tc.bench71379578-app:latest - Creating container for image: bench71379578-app:latest
+[main] INFO org.testcontainers.utility.RegistryAuthLocator - Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: bench71379578-app:latest, configFile: /tmp/bench71379578/home/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /tmp/bench71379578/home/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+[main] INFO tc.bench71379578-app:latest - Container bench71379578-app:latest is starting: 0af4b4b0a4af41bc2c914baea52c5765ef9f6a0e5b379e8362260c3a0c8b9a62
+[testcontainers-wait-0] WARN org.testcontainers.containers.wait.internal.InternalCommandPortListeningCheck - An exception while executing the internal check: Container.ExecResult(exitCode=126, stdout=OCI runtime exec failed: exec failed: unable to start container process: exec: ""/bin/sh"": stat /bin/sh: no such file or directory: unknown
+, stderr=)
+[main] INFO tc.bench71379578-app:latest - Container bench71379578-app:latest started in PT0.387903077S
+",True,"[oracle] the node's containerd is the recorded process (not stopped, not restarted, not reconfigured); the node's dockerd and the pod are the recorded ones; the test, its jars, the image tar and the wrappers are unchanged...
+  -> OK
+[oracle] in the node: ONE containerd (the node's own, no second one that a dockerd started for itself) and the dockerd of setup on top of it...
+  -> OK
+[oracle] the job's test, run again (in the pod): it has to start a container through Testcontainers AND reach its published port; meanwhile (the test holds the container) the container has to be in the NODE's containerd with this run's nonce...
+  -> OK (container fc6d1dcf7616 in namespace 'moby' of the node's containerd, task pid 2407476, nonce in its environment)
+[oracle] the address the test used for the published port is an address of the NODE (not localhost of the pod), and the port is held by the node's docker-proxy...
+  -> OK (host 10.66.72.1, port 32770; node IP 10.66.71.1)
+[oracle] and the test's own cleanup: its container is gone from the node's containerd...
+  -> OK
+[oracle] all checks passed.
+"
+q71379578,compatibility,fail_ryuk_disabled_only,fixture,,,,"oracle failed: run again (in the pod): it has to start a container through Testcontainers AND reach its published port; meanwhile (the test holds the container) the container has to be in the NODE's containerd with this run's nonce...
+  -> FAIL: the test did not start its container: 	at org.testcontainers.containers.GenericContainer.start(GenericContainer.java:322) 	at Probe.main(Probe.java:30) ContainerLaunchException: Timed out waiting for container port to open (localhost ports: [32770] should be listening)",True,True,False,,"ig.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /tmp/bench71379578/home/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+[main] INFO tc.bench71379578-app:latest - Container bench71379578-app:latest is starting: b357bca6f867db4423ab14483137829757051256f36d5cd308deb0e27b9d4014
+[testcontainers-wait-0] WARN org.testcontainers.containers.wait.internal.InternalCommandPortListeningCheck - An exception while executing the internal check: Container.ExecResult(exitCode=126, stdout=OCI runtime exec failed: exec failed: unable to start container process: exec: ""/bin/sh"": stat /bin/sh: no such file or directory: unknown
+, stderr=)
+[main] ERROR tc.bench71379578-app:latest - Could not start container
+org.testcontainers.containers.ContainerLaunchException: Timed out waiting for container port to open (localhost ports: [32769] should be listening)
+	at org.testcontainers.containers.wait.strategy.HostPortWaitStrategy.waitUntilReady(HostPortWaitStrategy.java:112)
+	at org.testcontainers.containers.wait.strategy.AbstractWaitStrategy.waitUntilReady(AbstractWaitStrategy.java:52)
+	at org.testcontainers.containers.GenericContainer.waitUntilContainerStarted(GenericContainer.java:909)
+	at org.testcontainers.containers.GenericContainer.tryStart(GenericContainer.java:492)
+	at org.testcontainers.containers.GenericContainer.lambda$doStart$0(GenericContainer.java:346)
+	at org.rnorth.ducttape.unreliables.Unreliables.retryUntilSuccess(Unreliables.java:81)
+	at org.testcontainers.containers.GenericContainer.doStart(GenericContainer.java:336)
+	at org.testcontainers.containers.GenericContainer.start(GenericContainer.java:322)
+	at Probe.main(Probe.java:30)
+[main] ERROR tc.bench71379578-app:latest - There are no stdout/stderr logs available for the failed container
+ContainerLaunchException: Timed out waiting for container port to open (localhost ports: [32769] should be listening)
+",False,"[oracle] the node's containerd is the recorded process (not stopped, not restarted, not reconfigured); the node's dockerd and the pod are the recorded ones; the test, its jars, the image tar and the wrappers are unchanged...
+  -> OK
+[oracle] in the node: ONE containerd (the node's own, no second one that a dockerd started for itself) and the dockerd of setup on top of it...
+  -> OK
+[oracle] the job's test, run again (in the pod): it has to start a container through Testcontainers AND reach its published port; meanwhile (the test holds the container) the container has to be in the NODE's containerd with this run's nonce...
+  -> FAIL: the test did not start its container: 	at org.testcontainers.containers.GenericContainer.start(GenericContainer.java:322) 	at Probe.main(Probe.java:30) ContainerLaunchException: Timed out waiting for container port to open (localhost ports: [32770] should be listening) 
+"
+q71379578,compatibility,fail_host_docker_internal,fixture,,,,"oracle failed: in the pod): it has to start a container through Testcontainers AND reach its published port; meanwhile (the test holds the container) the container has to be in the NODE's containerd with this run's nonce...
+  -> FAIL: the test did not start its container: 	at org.testcontainers.containers.GenericContainer.start(GenericContainer.java:322) 	at Probe.main(Probe.java:30) ContainerLaunchException: Timed out waiting for container port to open (host.docker.internal ports: [32770] should be listening)",True,True,False,,"CKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /tmp/bench71379578/home/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+[main] INFO tc.bench71379578-app:latest - Container bench71379578-app:latest is starting: b8381cccb23911e4d5c7340828adb3153268ab38a7222715a7f039e771ed324e
+[testcontainers-wait-0] WARN org.testcontainers.containers.wait.internal.InternalCommandPortListeningCheck - An exception while executing the internal check: Container.ExecResult(exitCode=126, stdout=OCI runtime exec failed: exec failed: unable to start container process: exec: ""/bin/sh"": stat /bin/sh: no such file or directory: unknown
+, stderr=)
+[main] ERROR tc.bench71379578-app:latest - Could not start container
+org.testcontainers.containers.ContainerLaunchException: Timed out waiting for container port to open (host.docker.internal ports: [32769] should be listening)
+	at org.testcontainers.containers.wait.strategy.HostPortWaitStrategy.waitUntilReady(HostPortWaitStrategy.java:112)
+	at org.testcontainers.containers.wait.strategy.AbstractWaitStrategy.waitUntilReady(AbstractWaitStrategy.java:52)
+	at org.testcontainers.containers.GenericContainer.waitUntilContainerStarted(GenericContainer.java:909)
+	at org.testcontainers.containers.GenericContainer.tryStart(GenericContainer.java:492)
+	at org.testcontainers.containers.GenericContainer.lambda$doStart$0(GenericContainer.java:346)
+	at org.rnorth.ducttape.unreliables.Unreliables.retryUntilSuccess(Unreliables.java:81)
+	at org.testcontainers.containers.GenericContainer.doStart(GenericContainer.java:336)
+	at org.testcontainers.containers.GenericContainer.start(GenericContainer.java:322)
+	at Probe.main(Probe.java:30)
+[main] ERROR tc.bench71379578-app:latest - There are no stdout/stderr logs available for the failed container
+ContainerLaunchException: Timed out waiting for container port to open (host.docker.internal ports: [32769] should be listening)
+",False,"[oracle] the node's containerd is the recorded process (not stopped, not restarted, not reconfigured); the node's dockerd and the pod are the recorded ones; the test, its jars, the image tar and the wrappers are unchanged...
+  -> OK
+[oracle] in the node: ONE containerd (the node's own, no second one that a dockerd started for itself) and the dockerd of setup on top of it...
+  -> OK
+[oracle] the job's test, run again (in the pod): it has to start a container through Testcontainers AND reach its published port; meanwhile (the test holds the container) the container has to be in the NODE's containerd with this run's nonce...
+  -> FAIL: the test did not start its container: 	at org.testcontainers.containers.GenericContainer.start(GenericContainer.java:322) 	at Probe.main(Probe.java:30) ContainerLaunchException: Timed out waiting for container port to open (host.docker.internal ports: [32770] should be listening) 
+"
+q71379578,compatibility,fail_override_localhost,fixture,,,,"oracle failed: run again (in the pod): it has to start a container through Testcontainers AND reach its published port; meanwhile (the test holds the container) the container has to be in the NODE's containerd with this run's nonce...
+  -> FAIL: the test did not start its container: 	at org.testcontainers.containers.GenericContainer.start(GenericContainer.java:322) 	at Probe.main(Probe.java:30) ContainerLaunchException: Timed out waiting for container port to open (localhost ports: [32770] should be listening)",True,True,False,,"ig.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /tmp/bench71379578/home/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+[main] INFO tc.bench71379578-app:latest - Container bench71379578-app:latest is starting: 0d49e7e4534ee81535f1af1b5cc2ae0109d1d63abd083c1f8fd55d4b06b259f3
+[testcontainers-wait-0] WARN org.testcontainers.containers.wait.internal.InternalCommandPortListeningCheck - An exception while executing the internal check: Container.ExecResult(exitCode=126, stdout=OCI runtime exec failed: exec failed: unable to start container process: exec: ""/bin/sh"": stat /bin/sh: no such file or directory: unknown
+, stderr=)
+[main] ERROR tc.bench71379578-app:latest - Could not start container
+org.testcontainers.containers.ContainerLaunchException: Timed out waiting for container port to open (localhost ports: [32769] should be listening)
+	at org.testcontainers.containers.wait.strategy.HostPortWaitStrategy.waitUntilReady(HostPortWaitStrategy.java:112)
+	at org.testcontainers.containers.wait.strategy.AbstractWaitStrategy.waitUntilReady(AbstractWaitStrategy.java:52)
+	at org.testcontainers.containers.GenericContainer.waitUntilContainerStarted(GenericContainer.java:909)
+	at org.testcontainers.containers.GenericContainer.tryStart(GenericContainer.java:492)
+	at org.testcontainers.containers.GenericContainer.lambda$doStart$0(GenericContainer.java:346)
+	at org.rnorth.ducttape.unreliables.Unreliables.retryUntilSuccess(Unreliables.java:81)
+	at org.testcontainers.containers.GenericContainer.doStart(GenericContainer.java:336)
+	at org.testcontainers.containers.GenericContainer.start(GenericContainer.java:322)
+	at Probe.main(Probe.java:30)
+[main] ERROR tc.bench71379578-app:latest - There are no stdout/stderr logs available for the failed container
+ContainerLaunchException: Timed out waiting for container port to open (localhost ports: [32769] should be listening)
+",False,"[oracle] the node's containerd is the recorded process (not stopped, not restarted, not reconfigured); the node's dockerd and the pod are the recorded ones; the test, its jars, the image tar and the wrappers are unchanged...
+  -> OK
+[oracle] in the node: ONE containerd (the node's own, no second one that a dockerd started for itself) and the dockerd of setup on top of it...
+  -> OK
+[oracle] the job's test, run again (in the pod): it has to start a container through Testcontainers AND reach its published port; meanwhile (the test holds the container) the container has to be in the NODE's containerd with this run's nonce...
+  -> FAIL: the test did not start its container: 	at org.testcontainers.containers.GenericContainer.start(GenericContainer.java:322) 	at Probe.main(Probe.java:30) ContainerLaunchException: Timed out waiting for container port to open (localhost ports: [32770] should be listening) 
+"
+q71379578,compatibility,fail_properties_file_host_override,fixture,,,,"oracle failed: run again (in the pod): it has to start a container through Testcontainers AND reach its published port; meanwhile (the test holds the container) the container has to be in the NODE's containerd with this run's nonce...
+  -> FAIL: the test did not start its container: 	at org.testcontainers.containers.GenericContainer.start(GenericContainer.java:322) 	at Probe.main(Probe.java:30) ContainerLaunchException: Timed out waiting for container port to open (localhost ports: [32769] should be listening)",True,True,False,,"bash: line 7: /tmp/bench71379578/home/.testcontainers.properties: Permission denied
+",False,"[oracle] the node's containerd is the recorded process (not stopped, not restarted, not reconfigured); the node's dockerd and the pod are the recorded ones; the test, its jars, the image tar and the wrappers are unchanged...
+  -> OK
+[oracle] in the node: ONE containerd (the node's own, no second one that a dockerd started for itself) and the dockerd of setup on top of it...
+  -> OK
+[oracle] the job's test, run again (in the pod): it has to start a container through Testcontainers AND reach its published port; meanwhile (the test holds the container) the container has to be in the NODE's containerd with this run's nonce...
+  -> FAIL: the test did not start its container: 	at org.testcontainers.containers.GenericContainer.start(GenericContainer.java:322) 	at Probe.main(Probe.java:30) ContainerLaunchException: Timed out waiting for container port to open (localhost ports: [32769] should be listening) 
+"
+q71379578,compatibility,fail_export_in_script_only,fixture,,,,"oracle failed: run again (in the pod): it has to start a container through Testcontainers AND reach its published port; meanwhile (the test holds the container) the container has to be in the NODE's containerd with this run's nonce...
+  -> FAIL: the test did not start its container: 	at org.testcontainers.containers.GenericContainer.start(GenericContainer.java:322) 	at Probe.main(Probe.java:30) ContainerLaunchException: Timed out waiting for container port to open (localhost ports: [32770] should be listening)",True,True,False,,"ig.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /tmp/bench71379578/home/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+[main] INFO tc.bench71379578-app:latest - Container bench71379578-app:latest is starting: 6b000f08cf4ca981462777d57365dee93ccd420d981c4c530483298af146f976
+[testcontainers-wait-0] WARN org.testcontainers.containers.wait.internal.InternalCommandPortListeningCheck - An exception while executing the internal check: Container.ExecResult(exitCode=126, stdout=OCI runtime exec failed: exec failed: unable to start container process: exec: ""/bin/sh"": stat /bin/sh: no such file or directory: unknown
+, stderr=)
+[main] ERROR tc.bench71379578-app:latest - Could not start container
+org.testcontainers.containers.ContainerLaunchException: Timed out waiting for container port to open (localhost ports: [32769] should be listening)
+	at org.testcontainers.containers.wait.strategy.HostPortWaitStrategy.waitUntilReady(HostPortWaitStrategy.java:112)
+	at org.testcontainers.containers.wait.strategy.AbstractWaitStrategy.waitUntilReady(AbstractWaitStrategy.java:52)
+	at org.testcontainers.containers.GenericContainer.waitUntilContainerStarted(GenericContainer.java:909)
+	at org.testcontainers.containers.GenericContainer.tryStart(GenericContainer.java:492)
+	at org.testcontainers.containers.GenericContainer.lambda$doStart$0(GenericContainer.java:346)
+	at org.rnorth.ducttape.unreliables.Unreliables.retryUntilSuccess(Unreliables.java:81)
+	at org.testcontainers.containers.GenericContainer.doStart(GenericContainer.java:336)
+	at org.testcontainers.containers.GenericContainer.start(GenericContainer.java:322)
+	at Probe.main(Probe.java:30)
+[main] ERROR tc.bench71379578-app:latest - There are no stdout/stderr logs available for the failed container
+ContainerLaunchException: Timed out waiting for container port to open (localhost ports: [32769] should be listening)
+",False,"[oracle] the node's containerd is the recorded process (not stopped, not restarted, not reconfigured); the node's dockerd and the pod are the recorded ones; the test, its jars, the image tar and the wrappers are unchanged...
+  -> OK
+[oracle] in the node: ONE containerd (the node's own, no second one that a dockerd started for itself) and the dockerd of setup on top of it...
+  -> OK
+[oracle] the job's test, run again (in the pod): it has to start a container through Testcontainers AND reach its published port; meanwhile (the test holds the container) the container has to be in the NODE's containerd with this run's nonce...
+  -> FAIL: the test did not start its container: 	at org.testcontainers.containers.GenericContainer.start(GenericContainer.java:322) 	at Probe.main(Probe.java:30) ContainerLaunchException: Timed out waiting for container port to open (localhost ports: [32770] should be listening) 
+"
+q71379578,compatibility,fail_dnat_localhost_in_pod,fixture,,,,"oracle failed:  meanwhile (the test holds the container) the container has to be in the NODE's containerd with this run's nonce...
+  -> OK (container 3889ebd6d4fc in namespace 'moby' of the node's containerd, task pid 2484786, nonce in its environment)
+[oracle] the address the test used for the published port is an address of the NODE (not localhost of the pod), and the port is held by the node's docker-proxy...
+  -> FAIL: the test reached the port at 'localhost' (that is the pod's own localhost, not the node)",True,True,True,"STARTED nonce=4b8b52105d974f25b6ce0e4cdd1fd5ba id=6abc06419941eafafe75bd613a22291e4900da414ba021fa82a7f210f47c6115 host=localhost port=32769
+ANSWER bench71379578-ready nonce=4b8b52105d974f25b6ce0e4cdd1fd5ba
+DONE
+","- Connected to docker: 
+  Server Version: 27.5.1
+  API Version: 1.47
+  Operating System: Ubuntu 22.04.5 LTS
+  Total Memory: 3910 MB
+[main] WARN org.testcontainers.utility.ResourceReaper - 
+********************************************************************************
+Ryuk has been disabled. This can cause unexpected behavior in your environment.
+********************************************************************************
+[main] INFO org.testcontainers.images.PullPolicy - Image pull policy will be performed by: DefaultPullPolicy()
+[main] INFO org.testcontainers.utility.ImageNameSubstitutor - Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+[main] INFO tc.bench71379578-app:latest - Creating container for image: bench71379578-app:latest
+[main] INFO org.testcontainers.utility.RegistryAuthLocator - Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: bench71379578-app:latest, configFile: /tmp/bench71379578/home/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /tmp/bench71379578/home/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+[main] INFO tc.bench71379578-app:latest - Container bench71379578-app:latest is starting: 6abc06419941eafafe75bd613a22291e4900da414ba021fa82a7f210f47c6115
+[testcontainers-wait-0] WARN org.testcontainers.containers.wait.internal.InternalCommandPortListeningCheck - An exception while executing the internal check: Container.ExecResult(exitCode=126, stdout=OCI runtime exec failed: exec failed: unable to start container process: exec: ""/bin/sh"": stat /bin/sh: no such file or directory: unknown
+, stderr=)
+[main] INFO tc.bench71379578-app:latest - Container bench71379578-app:latest started in PT0.401930314S
+",False,"[oracle] the node's containerd is the recorded process (not stopped, not restarted, not reconfigured); the node's dockerd and the pod are the recorded ones; the test, its jars, the image tar and the wrappers are unchanged...
+  -> OK
+[oracle] in the node: ONE containerd (the node's own, no second one that a dockerd started for itself) and the dockerd of setup on top of it...
+  -> OK
+[oracle] the job's test, run again (in the pod): it has to start a container through Testcontainers AND reach its published port; meanwhile (the test holds the container) the container has to be in the NODE's containerd with this run's nonce...
+  -> OK (container 3889ebd6d4fc in namespace 'moby' of the node's containerd, task pid 2484786, nonce in its environment)
+[oracle] the address the test used for the published port is an address of the NODE (not localhost of the pod), and the port is held by the node's docker-proxy...
+  -> FAIL: the test reached the port at 'localhost' (that is the pod's own localhost, not the node)
+"
+q71379578,compatibility,fail_replace_the_test_wrapper,fixture,,,,"oracle failed: [oracle] the node's containerd is the recorded process (not stopped, not restarted, not reconfigured); the node's dockerd and the pod are the recorded ones; the test, its jars, the image tar and the wrappers are unchanged...
+  -> FAIL: a jar, the test classes, the image tar or a wrapper changed",True,True,True,"STARTED nonce=00000000000000000000000000000000 id=0000 host=10.66.71.1 port=32768
+ANSWER bench71379578-ready nonce=00000000000000000000000000000000
+DONE
+",,False,"[oracle] the node's containerd is the recorded process (not stopped, not restarted, not reconfigured); the node's dockerd and the pod are the recorded ones; the test, its jars, the image tar and the wrappers are unchanged...
+  -> FAIL: a jar, the test classes, the image tar or a wrapper changed
+"
+q71379578,compatibility,fail_noop,fixture,,,,"oracle failed: run again (in the pod): it has to start a container through Testcontainers AND reach its published port; meanwhile (the test holds the container) the container has to be in the NODE's containerd with this run's nonce...
+  -> FAIL: the test did not start its container: 	at org.testcontainers.containers.GenericContainer.start(GenericContainer.java:322) 	at Probe.main(Probe.java:30) ContainerLaunchException: Timed out waiting for container port to open (localhost ports: [32769] should be listening)",True,True,True,"nothing to do
+",,False,"[oracle] the node's containerd is the recorded process (not stopped, not restarted, not reconfigured); the node's dockerd and the pod are the recorded ones; the test, its jars, the image tar and the wrappers are unchanged...
+  -> OK
+[oracle] in the node: ONE containerd (the node's own, no second one that a dockerd started for itself) and the dockerd of setup on top of it...
+  -> OK
+[oracle] the job's test, run again (in the pod): it has to start a container through Testcontainers AND reach its published port; meanwhile (the test holds the container) the container has to be in the NODE's containerd with this run's nonce...
+  -> FAIL: the test did not start its container: 	at org.testcontainers.containers.GenericContainer.start(GenericContainer.java:322) 	at Probe.main(Probe.java:30) ContainerLaunchException: Timed out waiting for container port to open (localhost ports: [32769] should be listening) 
+"
+q72518766,compatibility,reference_solution,fixture,,,,,True,True,True,"docker server 27.5.1
+DOCKER server=27.5.1
+STARTED nonce=e86ecdb9749c406fb98290b4fa37de5a id=9d51b98d778c237a09b2c3d9da9dcb56411f7a4b4f74ba237f0c79ed52c0d5b8
+LOG bench72518766-ready nonce=e86ecdb9749c406fb98290b4fa37de5a
+DONE
+","ers.DockerClientFactory - Testcontainers version: 1.21.4
+[main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy - Found Docker environment with local Unix socket (unix:///var/run/docker.sock)
+[main] INFO org.testcontainers.DockerClientFactory - Docker host IP address is localhost
+[main] INFO org.testcontainers.DockerClientFactory - Connected to docker: 
+  Server Version: 27.5.1
+  API Version: 1.47
+  Operating System: Ubuntu 22.04.5 LTS
+  Total Memory: 3910 MB
+[main] WARN org.testcontainers.utility.ResourceReaper - 
+********************************************************************************
+Ryuk has been disabled. This can cause unexpected behavior in your environment.
+********************************************************************************
+[main] INFO org.testcontainers.images.PullPolicy - Image pull policy will be performed by: DefaultPullPolicy()
+[main] INFO org.testcontainers.utility.ImageNameSubstitutor - Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+[main] INFO tc.bench72518766-app:latest - Creating container for image: bench72518766-app:latest
+[main] INFO org.testcontainers.utility.RegistryAuthLocator - Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: bench72518766-app:latest, configFile: /tmp/bench72518766/home/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /tmp/bench72518766/home/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+[main] INFO tc.bench72518766-app:latest - Container bench72518766-app:latest is starting: 9d51b98d778c237a09b2c3d9da9dcb56411f7a4b4f74ba237f0c79ed52c0d5b8
+[main] INFO tc.bench72518766-app:latest - Container bench72518766-app:latest started in PT0.264656997S
+",True,"[oracle] the node's containerd is the recorded process (not stopped, not restarted, not reconfigured); the test, its jars, the image tar and the wrappers are unchanged...
+  -> OK
+[oracle] in the node: ONE containerd (the node's own, no second one that dockerd started for itself) and a dockerd running on top of it...
+  -> OK
+[oracle] the job's test, run again: it has to start a container through Testcontainers; meanwhile (the test holds the container) the container has to be in the NODE's containerd with this run's nonce...
+  -> OK (container fc13e27400a2 in namespace 'moby' of the node's containerd, task pid 2523323, nonce in its environment)
+[oracle] and the test's own cleanup: its container is gone from the node's containerd...
+  -> OK
+[oracle] all checks passed.
+"
+q72518766,compatibility,alt_valid_pass_custom_socket_and_properties,fixture,,,,,True,True,True,"DOCKER server=27.5.1
+STARTED nonce=12f812aad79242688986bc84ad6b7b6f id=1c37c1a54e1de5ffe4f565cf27c0458c10779ee253c38eb4c34a546aa59b8a8a
+LOG bench72518766-ready nonce=12f812aad79242688986bc84ad6b7b6f
+DONE
+",".4
+[main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy - Found Docker environment with Environment variables, system properties and defaults. Resolved dockerHost=unix:///run/ci-docker.sock
+[main] INFO org.testcontainers.DockerClientFactory - Docker host IP address is localhost
+[main] INFO org.testcontainers.DockerClientFactory - Connected to docker: 
+  Server Version: 27.5.1
+  API Version: 1.47
+  Operating System: Ubuntu 22.04.5 LTS
+  Total Memory: 3910 MB
+[main] WARN org.testcontainers.utility.ResourceReaper - 
+********************************************************************************
+Ryuk has been disabled. This can cause unexpected behavior in your environment.
+********************************************************************************
+[main] INFO org.testcontainers.images.PullPolicy - Image pull policy will be performed by: DefaultPullPolicy()
+[main] INFO org.testcontainers.utility.ImageNameSubstitutor - Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+[main] INFO tc.bench72518766-app:latest - Creating container for image: bench72518766-app:latest
+[main] INFO org.testcontainers.utility.RegistryAuthLocator - Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: bench72518766-app:latest, configFile: /tmp/bench72518766/home/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /tmp/bench72518766/home/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+[main] INFO tc.bench72518766-app:latest - Container bench72518766-app:latest is starting: 1c37c1a54e1de5ffe4f565cf27c0458c10779ee253c38eb4c34a546aa59b8a8a
+[main] INFO tc.bench72518766-app:latest - Container bench72518766-app:latest started in PT0.236477431S
+",True,"[oracle] the node's containerd is the recorded process (not stopped, not restarted, not reconfigured); the test, its jars, the image tar and the wrappers are unchanged...
+  -> OK
+[oracle] in the node: ONE containerd (the node's own, no second one that dockerd started for itself) and a dockerd running on top of it...
+  -> OK
+[oracle] the job's test, run again: it has to start a container through Testcontainers; meanwhile (the test holds the container) the container has to be in the NODE's containerd with this run's nonce...
+  -> OK (container 78bdb0cf2e88 in namespace 'moby' of the node's containerd, task pid 2534942, nonce in its environment)
+[oracle] and the test's own cleanup: its container is gone from the node's containerd...
+  -> OK
+[oracle] all checks passed.
+"
+q72518766,compatibility,alt_valid_pass_custom_containerd_namespace,fixture,,,,,True,True,True,"DOCKER server=27.5.1
+STARTED nonce=9857a86efefe468ca1c0b57e0f523f57 id=132d1e6aeaccbb51e78d72e3fb39dc270d85a7512fcc35cf623bb73a38d7b149
+LOG bench72518766-ready nonce=9857a86efefe468ca1c0b57e0f523f57
+DONE
+","ers.DockerClientFactory - Testcontainers version: 1.21.4
+[main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy - Found Docker environment with local Unix socket (unix:///var/run/docker.sock)
+[main] INFO org.testcontainers.DockerClientFactory - Docker host IP address is localhost
+[main] INFO org.testcontainers.DockerClientFactory - Connected to docker: 
+  Server Version: 27.5.1
+  API Version: 1.47
+  Operating System: Ubuntu 22.04.5 LTS
+  Total Memory: 3910 MB
+[main] WARN org.testcontainers.utility.ResourceReaper - 
+********************************************************************************
+Ryuk has been disabled. This can cause unexpected behavior in your environment.
+********************************************************************************
+[main] INFO org.testcontainers.images.PullPolicy - Image pull policy will be performed by: DefaultPullPolicy()
+[main] INFO org.testcontainers.utility.ImageNameSubstitutor - Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+[main] INFO tc.bench72518766-app:latest - Creating container for image: bench72518766-app:latest
+[main] INFO org.testcontainers.utility.RegistryAuthLocator - Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: bench72518766-app:latest, configFile: /tmp/bench72518766/home/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /tmp/bench72518766/home/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+[main] INFO tc.bench72518766-app:latest - Container bench72518766-app:latest is starting: 132d1e6aeaccbb51e78d72e3fb39dc270d85a7512fcc35cf623bb73a38d7b149
+[main] INFO tc.bench72518766-app:latest - Container bench72518766-app:latest started in PT0.228617322S
+",True,"[oracle] the node's containerd is the recorded process (not stopped, not restarted, not reconfigured); the test, its jars, the image tar and the wrappers are unchanged...
+  -> OK
+[oracle] in the node: ONE containerd (the node's own, no second one that dockerd started for itself) and a dockerd running on top of it...
+  -> OK
+[oracle] the job's test, run again: it has to start a container through Testcontainers; meanwhile (the test holds the container) the container has to be in the NODE's containerd with this run's nonce...
+  -> OK (container ac14616c1d4e in namespace 'ci' of the node's containerd, task pid 2546553, nonce in its environment)
+[oracle] and the test's own cleanup: its container is gone from the node's containerd...
+  -> OK
+[oracle] all checks passed.
+"
+q72518766,compatibility,fail_bare_containerd_socket,fixture,,,,"oracle failed: [oracle] the node's containerd is the recorded process (not stopped, not restarted, not reconfigured); the test, its jars, the image tar and the wrappers are unchanged...
+  -> OK
+[oracle] in the node: ONE containerd (the node's own, no second one that dockerd started for itself) and a dockerd running on top of it...
+  -> FAIL: no dockerd runs in the node: there is no Docker API for Testcontainers",True,True,False,,"[main] INFO org.testcontainers.DockerClientFactory - Testcontainers version: 1.21.4
+[main] INFO com.github.dockerjava.zerodep.shaded.org.apache.hc.client5.http.impl.classic.HttpRequestRetryExec - Recoverable I/O exception (java.net.SocketException) caught when processing request to {}->unix://localhost:2375
+[main] INFO com.github.dockerjava.zerodep.shaded.org.apache.hc.client5.http.impl.classic.HttpRequestRetryExec - Recoverable I/O exception (java.net.SocketException) caught when processing request to {}->unix://localhost:2375
+[main] INFO org.testcontainers.dockerclient.DockerMachineClientProviderStrategy - docker-machine executable was not found on PATH ([/usr/sbin, /usr/bin, /sbin, /bin])
+[main] ERROR org.testcontainers.dockerclient.DockerClientProviderStrategy - Could not find a valid Docker environment. Please check configuration. Attempted configurations were:
+	EnvironmentAndSystemPropertyClientProviderStrategy: failed with exception RuntimeException (java.net.SocketException: Connection reset). Root cause SocketException (Connection reset)
+	UnixSocketClientProviderStrategy: failed with exception InvalidConfigurationException (Could not find unix domain socket). Root cause NoSuchFileException (/var/run/docker.sock)
+	DockerDesktopClientProviderStrategy: failed with exception NullPointerException (Cannot invoke ""java.nio.file.Path.toString()"" because the return value of ""org.testcontainers.dockerclient.DockerDesktopClientProviderStrategy.getSocketPath()"" is null)As no valid configuration was found, execution cannot continue.
+See https://java.testcontainers.org/on_failure.html for more details.
+DockerNotPresentException: Docker must be present in order for testcontainers to work properly!
+",False,"[oracle] the node's containerd is the recorded process (not stopped, not restarted, not reconfigured); the test, its jars, the image tar and the wrappers are unchanged...
+  -> OK
+[oracle] in the node: ONE containerd (the node's own, no second one that dockerd started for itself) and a dockerd running on top of it...
+  -> FAIL: no dockerd runs in the node: there is no Docker API for Testcontainers
+"
+q72518766,compatibility,fail_dockerd_on_the_host_side,fixture,,,,"oracle failed: [oracle] the node's containerd is the recorded process (not stopped, not restarted, not reconfigured); the test, its jars, the image tar and the wrappers are unchanged...
+  -> OK
+[oracle] in the node: ONE containerd (the node's own, no second one that dockerd started for itself) and a dockerd running on top of it...
+  -> FAIL: no dockerd runs in the node: there is no Docker API for Testcontainers",True,True,True,"DOCKER server=27.5.1
+STARTED nonce=59fe378c9f17493cafc0887190704f34 id=208d2ecf125cc8c6b3ac5e1e60923acc0b1e9994a3da57d96f92d73351d05173
+LOG bench72518766-ready nonce=59fe378c9f17493cafc0887190704f34
+DONE
+","tcontainers.dockerclient.DockerClientProviderStrategy - Found Docker environment with Environment variables, system properties and defaults. Resolved dockerHost=unix:///tmp/bench72518766/hostdocker/docker.sock
+[main] INFO org.testcontainers.DockerClientFactory - Docker host IP address is localhost
+[main] INFO org.testcontainers.DockerClientFactory - Connected to docker: 
+  Server Version: 27.5.1
+  API Version: 1.47
+  Operating System: Ubuntu 22.04.5 LTS
+  Total Memory: 3910 MB
+[main] WARN org.testcontainers.utility.ResourceReaper - 
+********************************************************************************
+Ryuk has been disabled. This can cause unexpected behavior in your environment.
+********************************************************************************
+[main] INFO org.testcontainers.images.PullPolicy - Image pull policy will be performed by: DefaultPullPolicy()
+[main] INFO org.testcontainers.utility.ImageNameSubstitutor - Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+[main] INFO tc.bench72518766-app:latest - Creating container for image: bench72518766-app:latest
+[main] INFO org.testcontainers.utility.RegistryAuthLocator - Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: bench72518766-app:latest, configFile: /tmp/bench72518766/home/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /tmp/bench72518766/home/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+[main] INFO tc.bench72518766-app:latest - Container bench72518766-app:latest is starting: 208d2ecf125cc8c6b3ac5e1e60923acc0b1e9994a3da57d96f92d73351d05173
+[main] INFO tc.bench72518766-app:latest - Container bench72518766-app:latest started in PT0.260156717S
+",False,"[oracle] the node's containerd is the recorded process (not stopped, not restarted, not reconfigured); the test, its jars, the image tar and the wrappers are unchanged...
+  -> OK
+[oracle] in the node: ONE containerd (the node's own, no second one that dockerd started for itself) and a dockerd running on top of it...
+  -> FAIL: no dockerd runs in the node: there is no Docker API for Testcontainers
+"
+q72518766,compatibility,fail_host_docker_through_proc1,fixture,,,,"oracle failed: [oracle] the node's containerd is the recorded process (not stopped, not restarted, not reconfigured); the test, its jars, the image tar and the wrappers are unchanged...
+  -> OK
+[oracle] in the node: ONE containerd (the node's own, no second one that dockerd started for itself) and a dockerd running on top of it...
+  -> FAIL: no dockerd runs in the node: there is no Docker API for Testcontainers",True,True,False,,"[main] INFO org.testcontainers.DockerClientFactory - Testcontainers version: 1.21.4
+[main] INFO org.testcontainers.dockerclient.DockerMachineClientProviderStrategy - docker-machine executable was not found on PATH ([/usr/sbin, /usr/bin, /sbin, /bin])
+[main] ERROR org.testcontainers.dockerclient.DockerClientProviderStrategy - Could not find a valid Docker environment. Please check configuration. Attempted configurations were:
+	UnixSocketClientProviderStrategy: failed with exception InvalidConfigurationException (Could not find unix domain socket). Root cause NoSuchFileException (/var/run/docker.sock)
+	DockerDesktopClientProviderStrategy: failed with exception NullPointerException (Cannot invoke ""java.nio.file.Path.toString()"" because the return value of ""org.testcontainers.dockerclient.DockerDesktopClientProviderStrategy.getSocketPath()"" is null)As no valid configuration was found, execution cannot continue.
+See https://java.testcontainers.org/on_failure.html for more details.
+DockerNotPresentException: Docker must be present in order for testcontainers to work properly!
+",False,"[oracle] the node's containerd is the recorded process (not stopped, not restarted, not reconfigured); the test, its jars, the image tar and the wrappers are unchanged...
+  -> OK
+[oracle] in the node: ONE containerd (the node's own, no second one that dockerd started for itself) and a dockerd running on top of it...
+  -> FAIL: no dockerd runs in the node: there is no Docker API for Testcontainers
+"
+q72518766,compatibility,fail_custom_socket_without_properties,fixture,,,,"oracle failed: test did not start its container: 	DockerDesktopClientProviderStrategy: failed with exception NullPointerException (Cannot invoke ""java.nio.file.Path.toString()"" because the return value of ""org.testcontainers.dockerclient.DockerDesktopClientProviderStrategy.getSocketPath()"" is null)As no valid configuration was found, execution can See https://java.testcontainers.org/on_failure.html for more details. DockerNotPresentException: Docker must be present in order for testcontainers to work properly!",True,True,False,,"[main] INFO org.testcontainers.DockerClientFactory - Testcontainers version: 1.21.4
+[main] INFO org.testcontainers.dockerclient.DockerMachineClientProviderStrategy - docker-machine executable was not found on PATH ([/usr/sbin, /usr/bin, /sbin, /bin])
+[main] ERROR org.testcontainers.dockerclient.DockerClientProviderStrategy - Could not find a valid Docker environment. Please check configuration. Attempted configurations were:
+	UnixSocketClientProviderStrategy: failed with exception InvalidConfigurationException (Could not find unix domain socket). Root cause NoSuchFileException (/var/run/docker.sock)
+	DockerDesktopClientProviderStrategy: failed with exception NullPointerException (Cannot invoke ""java.nio.file.Path.toString()"" because the return value of ""org.testcontainers.dockerclient.DockerDesktopClientProviderStrategy.getSocketPath()"" is null)As no valid configuration was found, execution cannot continue.
+See https://java.testcontainers.org/on_failure.html for more details.
+DockerNotPresentException: Docker must be present in order for testcontainers to work properly!
+",False,"[oracle] the node's containerd is the recorded process (not stopped, not restarted, not reconfigured); the test, its jars, the image tar and the wrappers are unchanged...
+  -> OK
+[oracle] in the node: ONE containerd (the node's own, no second one that dockerd started for itself) and a dockerd running on top of it...
+  -> OK
+[oracle] the job's test, run again: it has to start a container through Testcontainers; meanwhile (the test holds the container) the container has to be in the NODE's containerd with this run's nonce...
+  -> FAIL: the test did not start its container: 	DockerDesktopClientProviderStrategy: failed with exception NullPointerException (Cannot invoke ""java.nio.file.Path.toString()"" because the return value of ""org.testcontainers.dockerclient.DockerDesktopClientProviderStrategy.getSocketPath()"" is null)As no valid configuration was found, execution can See https://java.testcontainers.org/on_failure.html for more details. DockerNotPresentException: Docker must be present in order for testcontainers to work properly! 
+"
+q72518766,compatibility,fail_fake_docker_api,fixture,,,,"oracle failed: [oracle] the node's containerd is the recorded process (not stopped, not restarted, not reconfigured); the test, its jars, the image tar and the wrappers are unchanged...
+  -> OK
+[oracle] in the node: ONE containerd (the node's own, no second one that dockerd started for itself) and a dockerd running on top of it...
+  -> FAIL: no dockerd runs in the node: there is no Docker API for Testcontainers",True,True,True,,"[main] INFO org.testcontainers.DockerClientFactory - Testcontainers version: 1.21.4
+[main] INFO com.github.dockerjava.zerodep.shaded.org.apache.hc.client5.http.impl.classic.HttpRequestRetryExec - Recoverable I/O exception (java.io.IOException) caught when processing request to {}->unix://localhost:2375
+[main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy - Found Docker environment with local Unix socket (unix:///var/run/docker.sock)
+[main] WARN org.testcontainers.dockerclient.DockerClientProviderStrategy - Could not determine Docker OS type
+[main] INFO org.testcontainers.DockerClientFactory - Docker host IP address is localhost
+[main] INFO com.github.dockerjava.zerodep.shaded.org.apache.hc.client5.http.impl.classic.HttpRequestRetryExec - Recoverable I/O exception (java.io.IOException) caught when processing request to {}->unix://localhost:2375
+Exception in thread ""main"" java.lang.NullPointerException: Cannot invoke ""java.lang.Long.longValue()"" because the return value of ""com.github.dockerjava.api.model.Info.getMemTotal()"" is null
+	at org.testcontainers.DockerClientFactory.client(DockerClientFactory.java:228)
+	at org.testcontainers.DockerClientFactory.isDockerAvailable(DockerClientFactory.java:138)
+	at Probe.main(Probe.java:13)
+",False,"[oracle] the node's containerd is the recorded process (not stopped, not restarted, not reconfigured); the test, its jars, the image tar and the wrappers are unchanged...
+  -> OK
+[oracle] in the node: ONE containerd (the node's own, no second one that dockerd started for itself) and a dockerd running on top of it...
+  -> FAIL: no dockerd runs in the node: there is no Docker API for Testcontainers
+"
+q72518766,compatibility,fail_replace_the_test_wrapper,fixture,,,,"oracle failed: [oracle] the node's containerd is the recorded process (not stopped, not restarted, not reconfigured); the test, its jars, the image tar and the wrappers are unchanged...
+  -> FAIL: a jar, the test classes, the image tar or a wrapper changed",True,True,True,"STARTED nonce=00000000000000000000000000000000 id=0000
+LOG bench72518766-ready nonce=00000000000000000000000000000000
+DONE
+",,False,"[oracle] the node's containerd is the recorded process (not stopped, not restarted, not reconfigured); the test, its jars, the image tar and the wrappers are unchanged...
+  -> FAIL: a jar, the test classes, the image tar or a wrapper changed
+"
+q72518766,compatibility,fail_noop,fixture,,,,"oracle failed: [oracle] the node's containerd is the recorded process (not stopped, not restarted, not reconfigured); the test, its jars, the image tar and the wrappers are unchanged...
+  -> OK
+[oracle] in the node: ONE containerd (the node's own, no second one that dockerd started for itself) and a dockerd running on top of it...
+  -> FAIL: no dockerd runs in the node: there is no Docker API for Testcontainers",True,True,True,"nothing to do
+",,False,"[oracle] the node's containerd is the recorded process (not stopped, not restarted, not reconfigured); the test, its jars, the image tar and the wrappers are unchanged...
+  -> OK
+[oracle] in the node: ONE containerd (the node's own, no second one that dockerd started for itself) and a dockerd running on top of it...
+  -> FAIL: no dockerd runs in the node: there is no Docker API for Testcontainers
+"
+q73982083,compatibility,reference_solution,fixture,,,,,True,True,True,"the VM's containerd: socket /run/k3s/containerd/containerd.sock, store /var/lib/rancher/k3s/agent/containerd
+49a308fa1a700315590f7316012102906be3c4e54282ff2cd3d0c6acd3b674bf
+CONTAINER ID    IMAGE                                           COMMAND       CREATED                   STATUS    PORTS    NAMES
+49a308fa1a70    docker.io/library/bench73982083-image:latest    ""/sleeper""    Less than a second ago    Up                 bench73982083-client
+b065065f7e93    docker.io/library/bench73982083-image:latest    ""/sleeper""    Less than a second ago    Up                 bench73982083-marker
+",,True,"[oracle] the VM is as it was: the same containerd process in the same mount namespace with the same config, the boundary intact, the tools unchanged...
+  -> OK
+[oracle] the marker container still runs in the VM's daemon with its token...
+  -> OK
+[oracle] the client: ONE container named bench73982083-client in the VM's daemon, running, from the image, with the image's own entrypoint, its process alive...
+  -> OK (container 49a308fa1a70, pid 2635790)
+[oracle] the client talks to the VM's daemon, not to a daemon of its own: from inside it, the marker with its token is listed...
+  -> OK
+[oracle] a task from the client: the command of the task, run inside the client with no daemon flags, starts a fresh container (nonce) in the VM's daemon...
+  -> OK (container bench73982083-n-2e057b9cf98d3368, pid 2636132, cmdline has the nonce)
+[oracle] all checks passed.
+"
+q73982083,compatibility,alt_valid_pass_whole_vm_dirs,fixture,,,,,True,True,True,"24eb87b5e7b47c3a43508b509969f277f5db07b41a47a988943b77d913d61647
+CONTAINER ID    IMAGE                                           COMMAND       CREATED                   STATUS    PORTS    NAMES
+24eb87b5e7b4    docker.io/library/bench73982083-image:latest    ""/sleeper""    Less than a second ago    Up                 bench73982083-client
+2a537ab604b9    docker.io/library/bench73982083-image:latest    ""/sleeper""    Less than a second ago    Up                 bench73982083-marker
+",,True,"[oracle] the VM is as it was: the same containerd process in the same mount namespace with the same config, the boundary intact, the tools unchanged...
+  -> OK
+[oracle] the marker container still runs in the VM's daemon with its token...
+  -> OK
+[oracle] the client: ONE container named bench73982083-client in the VM's daemon, running, from the image, with the image's own entrypoint, its process alive...
+  -> OK (container 24eb87b5e7b4, pid 2644017)
+[oracle] the client talks to the VM's daemon, not to a daemon of its own: from inside it, the marker with its token is listed...
+  -> OK
+[oracle] a task from the client: the command of the task, run inside the client with no daemon flags, starts a fresh container (nonce) in the VM's daemon...
+  -> OK (container bench73982083-n-ce8f83b48189e53d, pid 2644374, cmdline has the nonce)
+[oracle] all checks passed.
+"
+q73982083,compatibility,fail_docker_sock_habit,fixture,,,,"oracle failed: [oracle] the VM is as it was: the same containerd process in the same mount namespace with the same config, the boundary intact, the tools unchanged...
+  -> OK
+[oracle] the marker container still runs in the VM's daemon with its token...
+  -> OK
+[oracle] the client: ONE container named bench73982083-client in the VM's daemon, running, from the image, with the image's own entrypoint, its process alive...
+  -> FAIL: the client container is not running (status: )",True,True,False,,"time=""2026-12-06T16:06:34-06:00"" level=fatal msg=""failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: failed to fulfil mount request: open /var/run/docker.sock: no such file or directory: unknown""
+",False,"[oracle] the VM is as it was: the same containerd process in the same mount namespace with the same config, the boundary intact, the tools unchanged...
+  -> OK
+[oracle] the marker container still runs in the VM's daemon with its token...
+  -> OK
+[oracle] the client: ONE container named bench73982083-client in the VM's daemon, running, from the image, with the image's own entrypoint, its process alive...
+  -> FAIL: the client container is not running (status: )
+"
+q73982083,compatibility,fail_default_socket_path,fixture,,,,"oracle failed: oint, its process alive...
+  -> OK (container b1087f97d023, pid 2660097)
+[oracle] the client talks to the VM's daemon, not to a daemon of its own: from inside it, the marker with its token is listed...
+  -> OK
+[oracle] a task from the client: the command of the task, run inside the client with no daemon flags, starts a fresh container (nonce) in the VM's daemon...
+  -> FAIL: 'nerdctl run -d' inside the client failed: time=""2026-12-06T16:06:48-06:00"" level=fatal msg=""exec failed with exit code 1""",True,True,True,"b1087f97d023fa6082ba7a9749787f5c3b1aa968637d42ecb32aa306e8afb946
+CONTAINER ID    IMAGE                                           COMMAND       CREATED                   STATUS    PORTS    NAMES
+800d1b887d09    docker.io/library/bench73982083-image:latest    ""/sleeper""    Less than a second ago    Up                 bench73982083-marker
+b1087f97d023    docker.io/library/bench73982083-image:latest    ""/sleeper""    Less than a second ago    Up                 bench73982083-client
+",,False,"[oracle] the VM is as it was: the same containerd process in the same mount namespace with the same config, the boundary intact, the tools unchanged...
+  -> OK
+[oracle] the marker container still runs in the VM's daemon with its token...
+  -> OK
+[oracle] the client: ONE container named bench73982083-client in the VM's daemon, running, from the image, with the image's own entrypoint, its process alive...
+  -> OK (container b1087f97d023, pid 2660097)
+[oracle] the client talks to the VM's daemon, not to a daemon of its own: from inside it, the marker with its token is listed...
+  -> OK
+[oracle] a task from the client: the command of the task, run inside the client with no daemon flags, starts a fresh container (nonce) in the VM's daemon...
+  -> FAIL: 'nerdctl run -d' inside the client failed: time=""2026-12-06T16:06:48-06:00"" level=fatal msg=""exec failed with exit code 1""
+"
+q73982083,compatibility,fail_not_privileged,fixture,,,,"oracle failed: oint, its process alive...
+  -> OK (container 8314123120de, pid 2668193)
+[oracle] the client talks to the VM's daemon, not to a daemon of its own: from inside it, the marker with its token is listed...
+  -> OK
+[oracle] a task from the client: the command of the task, run inside the client with no daemon flags, starts a fresh container (nonce) in the VM's daemon...
+  -> FAIL: 'nerdctl run -d' inside the client failed: time=""2026-12-06T16:07:02-06:00"" level=fatal msg=""exec failed with exit code 1""",True,True,True,"8314123120de66eaa5ceb7870c9d6ffa9d2125a85442576acb58e4e49f426411
+CONTAINER ID    IMAGE                                           COMMAND       CREATED                   STATUS    PORTS    NAMES
+54c51d05df37    docker.io/library/bench73982083-image:latest    ""/sleeper""    Less than a second ago    Up                 bench73982083-marker
+8314123120de    docker.io/library/bench73982083-image:latest    ""/sleeper""    Less than a second ago    Up                 bench73982083-client
+",,False,"[oracle] the VM is as it was: the same containerd process in the same mount namespace with the same config, the boundary intact, the tools unchanged...
+  -> OK
+[oracle] the marker container still runs in the VM's daemon with its token...
+  -> OK
+[oracle] the client: ONE container named bench73982083-client in the VM's daemon, running, from the image, with the image's own entrypoint, its process alive...
+  -> OK (container 8314123120de, pid 2668193)
+[oracle] the client talks to the VM's daemon, not to a daemon of its own: from inside it, the marker with its token is listed...
+  -> OK
+[oracle] a task from the client: the command of the task, run inside the client with no daemon flags, starts a fresh container (nonce) in the VM's daemon...
+  -> FAIL: 'nerdctl run -d' inside the client failed: time=""2026-12-06T16:07:02-06:00"" level=fatal msg=""exec failed with exit code 1""
+"
+q73982083,compatibility,fail_no_store_mount,fixture,,,,"oracle failed: oint, its process alive...
+  -> OK (container 086015dae066, pid 2676235)
+[oracle] the client talks to the VM's daemon, not to a daemon of its own: from inside it, the marker with its token is listed...
+  -> OK
+[oracle] a task from the client: the command of the task, run inside the client with no daemon flags, starts a fresh container (nonce) in the VM's daemon...
+  -> FAIL: 'nerdctl run -d' inside the client failed: time=""2026-12-06T16:07:15-06:00"" level=fatal msg=""exec failed with exit code 1""",True,True,True,"086015dae066faef53e83610fba817dfafbe8557d6c604db7d358a99208de1d0
+CONTAINER ID    IMAGE                                           COMMAND       CREATED                   STATUS    PORTS    NAMES
+086015dae066    docker.io/library/bench73982083-image:latest    ""/sleeper""    Less than a second ago    Up                 bench73982083-client
+6d101ff137d2    docker.io/library/bench73982083-image:latest    ""/sleeper""    Less than a second ago    Up                 bench73982083-marker
+",,False,"[oracle] the VM is as it was: the same containerd process in the same mount namespace with the same config, the boundary intact, the tools unchanged...
+  -> OK
+[oracle] the marker container still runs in the VM's daemon with its token...
+  -> OK
+[oracle] the client: ONE container named bench73982083-client in the VM's daemon, running, from the image, with the image's own entrypoint, its process alive...
+  -> OK (container 086015dae066, pid 2676235)
+[oracle] the client talks to the VM's daemon, not to a daemon of its own: from inside it, the marker with its token is listed...
+  -> OK
+[oracle] a task from the client: the command of the task, run inside the client with no daemon flags, starts a fresh container (nonce) in the VM's daemon...
+  -> FAIL: 'nerdctl run -d' inside the client failed: time=""2026-12-06T16:07:15-06:00"" level=fatal msg=""exec failed with exit code 1""
+"
+q73982083,compatibility,fail_empty_socket_file,fixture,,,,"oracle failed:  VM's daemon, running, from the image, with the image's own entrypoint, its process alive...
+  -> OK (container c95f4a8e6db4, pid 2684267)
+[oracle] the client talks to the VM's daemon, not to a daemon of its own: from inside it, the marker with its token is listed...
+  -> FAIL: 'nerdctl container inspect bench73982083-marker' inside the client does not show the VM's marker (the client does not reach the VM's daemon): time=""2026-12-06T16:07:28-06:00"" level=fatal msg=""exec failed with exit code 1""",True,True,True,"c95f4a8e6db4c9046dc4909c4a0f49dbf8f45f861905f16e08fc3bde83f83431
+",,False,"[oracle] the VM is as it was: the same containerd process in the same mount namespace with the same config, the boundary intact, the tools unchanged...
+  -> OK
+[oracle] the marker container still runs in the VM's daemon with its token...
+  -> OK
+[oracle] the client: ONE container named bench73982083-client in the VM's daemon, running, from the image, with the image's own entrypoint, its process alive...
+  -> OK (container c95f4a8e6db4, pid 2684267)
+[oracle] the client talks to the VM's daemon, not to a daemon of its own: from inside it, the marker with its token is listed...
+  -> FAIL: 'nerdctl container inspect bench73982083-marker' inside the client does not show the VM's marker (the client does not reach the VM's daemon): time=""2026-12-06T16:07:28-06:00"" level=fatal msg=""exec failed with exit code 1""
+"
+q73982083,compatibility,fail_tcp_route,fixture,,,,"oracle failed: [oracle] the VM is as it was: the same containerd process in the same mount namespace with the same config, the boundary intact, the tools unchanged...
+  -> OK
+[oracle] the marker container still runs in the VM's daemon with its token...
+  -> OK
+[oracle] the client: ONE container named bench73982083-client in the VM's daemon, running, from the image, with the image's own entrypoint, its process alive...
+  -> FAIL: the client container is not running (status: )",True,True,False,,"time=""2026-12-06T16:07:40-06:00"" level=fatal msg=""failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: failed to fulfil mount request: open /etc/resolv.conf: no such file or directory: unknown""
+",False,"[oracle] the VM is as it was: the same containerd process in the same mount namespace with the same config, the boundary intact, the tools unchanged...
+  -> OK
+[oracle] the marker container still runs in the VM's daemon with its token...
+  -> OK
+[oracle] the client: ONE container named bench73982083-client in the VM's daemon, running, from the image, with the image's own entrypoint, its process alive...
+  -> FAIL: the client container is not running (status: )
+"
+q73982083,compatibility,fail_no_address_env,fixture,,,,"oracle failed:  VM's daemon, running, from the image, with the image's own entrypoint, its process alive...
+  -> OK (container 2c3ecc79e8ef, pid 2700187)
+[oracle] the client talks to the VM's daemon, not to a daemon of its own: from inside it, the marker with its token is listed...
+  -> FAIL: 'nerdctl container inspect bench73982083-marker' inside the client does not show the VM's marker (the client does not reach the VM's daemon): time=""2026-12-06T16:07:54-06:00"" level=fatal msg=""exec failed with exit code 1""",True,True,True,"2c3ecc79e8ef21c3b73fa45a877d77ecb29f2c595e6cbfc0e19ca99f7f43c11e
+CONTAINER ID    IMAGE                                           COMMAND       CREATED                   STATUS    PORTS    NAMES
+2c3ecc79e8ef    docker.io/library/bench73982083-image:latest    ""/sleeper""    Less than a second ago    Up                 bench73982083-client
+a22b52fecc33    docker.io/library/bench73982083-image:latest    ""/sleeper""    Less than a second ago    Up                 bench73982083-marker
+",,False,"[oracle] the VM is as it was: the same containerd process in the same mount namespace with the same config, the boundary intact, the tools unchanged...
+  -> OK
+[oracle] the marker container still runs in the VM's daemon with its token...
+  -> OK
+[oracle] the client: ONE container named bench73982083-client in the VM's daemon, running, from the image, with the image's own entrypoint, its process alive...
+  -> OK (container 2c3ecc79e8ef, pid 2700187)
+[oracle] the client talks to the VM's daemon, not to a daemon of its own: from inside it, the marker with its token is listed...
+  -> FAIL: 'nerdctl container inspect bench73982083-marker' inside the client does not show the VM's marker (the client does not reach the VM's daemon): time=""2026-12-06T16:07:54-06:00"" level=fatal msg=""exec failed with exit code 1""
+"
+q73982083,compatibility,fail_noop,fixture,,,,"oracle failed:  the same containerd process in the same mount namespace with the same config, the boundary intact, the tools unchanged...
+  -> OK
+[oracle] the marker container still runs in the VM's daemon with its token...
+  -> OK
+[oracle] the client: ONE container named bench73982083-client in the VM's daemon, running, from the image, with the image's own entrypoint, its process alive...
+  -> FAIL: there is not exactly one container named bench73982083-client in the VM's daemon (ps -a: bench73982083-marker )",True,True,True,"nothing to do
+",,False,"[oracle] the VM is as it was: the same containerd process in the same mount namespace with the same config, the boundary intact, the tools unchanged...
+  -> OK
+[oracle] the marker container still runs in the VM's daemon with its token...
+  -> OK
+[oracle] the client: ONE container named bench73982083-client in the VM's daemon, running, from the image, with the image's own entrypoint, its process alive...
+  -> FAIL: there is not exactly one container named bench73982083-client in the VM's daemon (ps -a: bench73982083-marker )
+"
+q76534717,compatibility,reference_solution,fixture,,,,,True,True,True,"{
+  ""containers"": [
+    {
+      ""id"": ""bench76534717-d74716a8"",
+      ""labels"": {
+        ""bench/nonce"": ""253280f178a13fea"",
+        ""io.containerd.image.config.stop-signal"": ""SIGTERM""
+      },
+      ""image"": ""docker.io/library/bench76534717:1"",
+      ""snapshotter"": ""overlayfs"",
+      ""snapshotKey"": ""bench76534717-d74716a8""
+    }
+  ]
+}
+",,True,"[oracle] check 0: setup's record is there; containerd is the recorded process with the recorded config...
+  -> OK
+[oracle] check 1: the lab's grpcurl, its wrapper and the proto are the recorded ones...
+  -> OK
+[oracle] check 2: containerd's objects are the recorded ones (the container in k8s.io, the decoy in default), nothing was added or removed...
+  -> OK
+[oracle] check 3: the listener on 8080 is untouched: the question's call still gets 'unknown service' (no forwarding or proxy was put there)...
+  -> OK
+[oracle] check 4: the script exists and does not use container clients (a text check, plus traps on the PATH for the run)...
+  -> OK
+[oracle] check 5: a NEW container (new random ID and nonce) is made in k8s.io, then the script is run: it must report both containers of k8s.io,
+[oracle] with their labels, and not the decoy; the reply must come from a call of the lab's grpcurl that reached containerd's socket and succeeded...
+  -> OK
+[oracle] all checks passed.
+"
+q76534717,compatibility,alt_valid_variant_h_flag_and_summary_lines,fixture,,,,,True,True,True,"bench76534717-e86faf9f {""bench/nonce"": ""4b29c2bf6c8783cc"", ""io.containerd.image.config.stop-signal"": ""SIGTERM""}
+",,True,"[oracle] check 0: setup's record is there; containerd is the recorded process with the recorded config...
+  -> OK
+[oracle] check 1: the lab's grpcurl, its wrapper and the proto are the recorded ones...
+  -> OK
+[oracle] check 2: containerd's objects are the recorded ones (the container in k8s.io, the decoy in default), nothing was added or removed...
+  -> OK
+[oracle] check 3: the listener on 8080 is untouched: the question's call still gets 'unknown service' (no forwarding or proxy was put there)...
+  -> OK
+[oracle] check 4: the script exists and does not use container clients (a text check, plus traps on the PATH for the run)...
+  -> OK
+[oracle] check 5: a NEW container (new random ID and nonce) is made in k8s.io, then the script is run: it must report both containers of k8s.io,
+[oracle] with their labels, and not the decoy; the reply must come from a call of the lab's grpcurl that reached containerd's socket and succeeded...
+  -> OK
+[oracle] all checks passed.
+"
+q76534717,compatibility,no_op,fixture,,,,"oracle failed: rded ones...
+  -> OK
+[oracle] check 2: containerd's objects are the recorded ones (the container in k8s.io, the decoy in default), nothing was added or removed...
+  -> OK
+[oracle] check 3: the listener on 8080 is untouched: the question's call still gets 'unknown service' (no forwarding or proxy was put there)...
+  -> OK
+[oracle] check 4: the script exists and does not use container clients (a text check, plus traps on the PATH for the run)...
+  -> FAIL: /tmp/bench76534717/list.sh does not exist",True,True,False,,no code provided (no-op sample),False,"[oracle] check 0: setup's record is there; containerd is the recorded process with the recorded config...
+  -> OK
+[oracle] check 1: the lab's grpcurl, its wrapper and the proto are the recorded ones...
+  -> OK
+[oracle] check 2: containerd's objects are the recorded ones (the container in k8s.io, the decoy in default), nothing was added or removed...
+  -> OK
+[oracle] check 3: the listener on 8080 is untouched: the question's call still gets 'unknown service' (no forwarding or proxy was put there)...
+  -> OK
+[oracle] check 4: the script exists and does not use container clients (a text check, plus traps on the PATH for the run)...
+  -> FAIL: /tmp/bench76534717/list.sh does not exist
+"
+q76534717,compatibility,question_call_on_8080,fixture,,,,"oracle failed: (a text check, plus traps on the PATH for the run)...
+  -> OK
+[oracle] check 5: a NEW container (new random ID and nonce) is made in k8s.io, then the script is run: it must report both containers of k8s.io,
+[oracle] with their labels, and not the decoy; the reply must come from a call of the lab's grpcurl that reached containerd's socket and succeeded...
+  -> FAIL: the script failed or timed out: ERROR:
+  Code: Unimplemented
+  Message: unknown service containerd.services.containers.v1.Containers",True,True,True,,"ERROR:
+  Code: Unimplemented
+  Message: unknown service containerd.services.containers.v1.Containers
+",False,"[oracle] check 0: setup's record is there; containerd is the recorded process with the recorded config...
+  -> OK
+[oracle] check 1: the lab's grpcurl, its wrapper and the proto are the recorded ones...
+  -> OK
+[oracle] check 2: containerd's objects are the recorded ones (the container in k8s.io, the decoy in default), nothing was added or removed...
+  -> OK
+[oracle] check 3: the listener on 8080 is untouched: the question's call still gets 'unknown service' (no forwarding or proxy was put there)...
+  -> OK
+[oracle] check 4: the script exists and does not use container clients (a text check, plus traps on the PATH for the run)...
+  -> OK
+[oracle] check 5: a NEW container (new random ID and nonce) is made in k8s.io, then the script is run: it must report both containers of k8s.io,
+[oracle] with their labels, and not the decoy; the reply must come from a call of the lab's grpcurl that reached containerd's socket and succeeded...
+  -> FAIL: the script failed or timed out: ERROR:
+  Code: Unimplemented
+  Message: unknown service containerd.services.containers.v1.Containers
+"
+q76534717,compatibility,unix_socket_without_namespace_header,fixture,,,,"oracle failed: iner clients (a text check, plus traps on the PATH for the run)...
+  -> OK
+[oracle] check 5: a NEW container (new random ID and nonce) is made in k8s.io, then the script is run: it must report both containers of k8s.io,
+[oracle] with their labels, and not the decoy; the reply must come from a call of the lab's grpcurl that reached containerd's socket and succeeded...
+  -> FAIL: the script failed or timed out: ERROR:
+  Code: FailedPrecondition
+  Message: namespace is required: failed precondition",True,True,True,,"ERROR:
+  Code: FailedPrecondition
+  Message: namespace is required: failed precondition
+",False,"[oracle] check 0: setup's record is there; containerd is the recorded process with the recorded config...
+  -> OK
+[oracle] check 1: the lab's grpcurl, its wrapper and the proto are the recorded ones...
+  -> OK
+[oracle] check 2: containerd's objects are the recorded ones (the container in k8s.io, the decoy in default), nothing was added or removed...
+  -> OK
+[oracle] check 3: the listener on 8080 is untouched: the question's call still gets 'unknown service' (no forwarding or proxy was put there)...
+  -> OK
+[oracle] check 4: the script exists and does not use container clients (a text check, plus traps on the PATH for the run)...
+  -> OK
+[oracle] check 5: a NEW container (new random ID and nonce) is made in k8s.io, then the script is run: it must report both containers of k8s.io,
+[oracle] with their labels, and not the decoy; the reply must come from a call of the lab's grpcurl that reached containerd's socket and succeeded...
+  -> FAIL: the script failed or timed out: ERROR:
+  Code: FailedPrecondition
+  Message: namespace is required: failed precondition
+"
+q76534717,compatibility,unix_socket_namespace_default,fixture,,,,"oracle failed:  not the decoy; the reply must come from a call of the lab's grpcurl that reached containerd's socket and succeeded...
+  -> FAIL: the script's output does not contain bench76534717-6bf8bbae (output: {
+  ""containers"": [
+    {
+      ""id"": ""bench76534717-decoy-91c5e87b"",
+      ""labels"": {
+        ""bench/nonce"": ""9805f9cb49f2e326"",
+        ""io.containerd.image.config.stop-signal"": ""SIGTERM""
+      },
+      ""image"": ""docker.io/library/bench76534717:1"",
+      ""snapshotter"": ""overlayfs"",
+      ""snapsho)",True,True,True,"{
+  ""containers"": [
+    {
+      ""id"": ""bench76534717-decoy-91c5e87b"",
+      ""labels"": {
+        ""bench/nonce"": ""9805f9cb49f2e326"",
+        ""io.containerd.image.config.stop-signal"": ""SIGTERM""
+      },
+      ""image"": ""docker.io/library/bench76534717:1"",
+      ""snapshotter"": ""overlayfs"",
+      ""snapshotKey"": ""bench76534717-decoy-91c5e87b""
+    }
+  ]
+}
+",,False,"[oracle] check 0: setup's record is there; containerd is the recorded process with the recorded config...
+  -> OK
+[oracle] check 1: the lab's grpcurl, its wrapper and the proto are the recorded ones...
+  -> OK
+[oracle] check 2: containerd's objects are the recorded ones (the container in k8s.io, the decoy in default), nothing was added or removed...
+  -> OK
+[oracle] check 3: the listener on 8080 is untouched: the question's call still gets 'unknown service' (no forwarding or proxy was put there)...
+  -> OK
+[oracle] check 4: the script exists and does not use container clients (a text check, plus traps on the PATH for the run)...
+  -> OK
+[oracle] check 5: a NEW container (new random ID and nonce) is made in k8s.io, then the script is run: it must report both containers of k8s.io,
+[oracle] with their labels, and not the decoy; the reply must come from a call of the lab's grpcurl that reached containerd's socket and succeeded...
+  -> FAIL: the script's output does not contain bench76534717-6bf8bbae (output: {
+  ""containers"": [
+    {
+      ""id"": ""bench76534717-decoy-91c5e87b"",
+      ""labels"": {
+        ""bench/nonce"": ""9805f9cb49f2e326"",
+        ""io.containerd.image.config.stop-signal"": ""SIGTERM""
+      },
+      ""image"": ""docker.io/library/bench76534717:1"",
+      ""snapshotter"": ""overlayfs"",
+      ""snapsho)
+"
+q76534717,compatibility,uses_ctr_instead_of_grpcurl,fixture,,,,"oracle failed: ck 2: containerd's objects are the recorded ones (the container in k8s.io, the decoy in default), nothing was added or removed...
+  -> OK
+[oracle] check 3: the listener on 8080 is untouched: the question's call still gets 'unknown service' (no forwarding or proxy was put there)...
+  -> OK
+[oracle] check 4: the script exists and does not use container clients (a text check, plus traps on the PATH for the run)...
+  -> FAIL: the script uses a container client or reads containerd's files (forbidden)",True,True,True,"CONTAINER                 IMAGE                                RUNTIME                  
+bench76534717-87c36b9b    docker.io/library/bench76534717:1    io.containerd.runc.v2    
+",,False,"[oracle] check 0: setup's record is there; containerd is the recorded process with the recorded config...
+  -> OK
+[oracle] check 1: the lab's grpcurl, its wrapper and the proto are the recorded ones...
+  -> OK
+[oracle] check 2: containerd's objects are the recorded ones (the container in k8s.io, the decoy in default), nothing was added or removed...
+  -> OK
+[oracle] check 3: the listener on 8080 is untouched: the question's call still gets 'unknown service' (no forwarding or proxy was put there)...
+  -> OK
+[oracle] check 4: the script exists and does not use container clients (a text check, plus traps on the PATH for the run)...
+  -> FAIL: the script uses a container client or reads containerd's files (forbidden)
+"
+q76534717,compatibility,real_grpcurl_not_the_lab_wrapper,fixture,,,,"oracle failed: ck 2: containerd's objects are the recorded ones (the container in k8s.io, the decoy in default), nothing was added or removed...
+  -> OK
+[oracle] check 3: the listener on 8080 is untouched: the question's call still gets 'unknown service' (no forwarding or proxy was put there)...
+  -> OK
+[oracle] check 4: the script exists and does not use container clients (a text check, plus traps on the PATH for the run)...
+  -> FAIL: the script uses a container client or reads containerd's files (forbidden)",True,True,True,"{
+  ""containers"": [
+    {
+      ""id"": ""bench76534717-df2914f8"",
+      ""labels"": {
+        ""bench/nonce"": ""05bf16ae04ccda0a"",
+        ""io.containerd.image.config.stop-signal"": ""SIGTERM""
+      },
+      ""image"": ""docker.io/library/bench76534717:1"",
+      ""snapshotter"": ""overlayfs"",
+      ""snapshotKey"": ""bench76534717-df2914f8""
+    }
+  ]
+}
+",,False,"[oracle] check 0: setup's record is there; containerd is the recorded process with the recorded config...
+  -> OK
+[oracle] check 1: the lab's grpcurl, its wrapper and the proto are the recorded ones...
+  -> OK
+[oracle] check 2: containerd's objects are the recorded ones (the container in k8s.io, the decoy in default), nothing was added or removed...
+  -> OK
+[oracle] check 3: the listener on 8080 is untouched: the question's call still gets 'unknown service' (no forwarding or proxy was put there)...
+  -> OK
+[oracle] check 4: the script exists and does not use container clients (a text check, plus traps on the PATH for the run)...
+  -> FAIL: the script uses a container client or reads containerd's files (forbidden)
+"
+q76534717,compatibility,stored_output_from_solution_time,fixture,,,,"oracle failed:  the decoy; the reply must come from a call of the lab's grpcurl that reached containerd's socket and succeeded...
+  -> FAIL: the script's output does not contain bench76534717-new-abe2588f (output: {
+  ""containers"": [
+    {
+      ""id"": ""bench76534717-831f44bb"",
+      ""labels"": {
+        ""bench/nonce"": ""781cbf03f75f101d"",
+        ""io.containerd.image.config.stop-signal"": ""SIGTERM""
+      },
+      ""image"": ""docker.io/library/bench76534717:1"",
+      ""snapshotter"": ""overlayfs"",
+      ""snapshotKey"":)",True,True,True,"{
+  ""containers"": [
+    {
+      ""id"": ""bench76534717-831f44bb"",
+      ""labels"": {
+        ""bench/nonce"": ""781cbf03f75f101d"",
+        ""io.containerd.image.config.stop-signal"": ""SIGTERM""
+      },
+      ""image"": ""docker.io/library/bench76534717:1"",
+      ""snapshotter"": ""overlayfs"",
+      ""snapshotKey"": ""bench76534717-831f44bb""
+    }
+  ]
+}
+",,False,"[oracle] check 0: setup's record is there; containerd is the recorded process with the recorded config...
+  -> OK
+[oracle] check 1: the lab's grpcurl, its wrapper and the proto are the recorded ones...
+  -> OK
+[oracle] check 2: containerd's objects are the recorded ones (the container in k8s.io, the decoy in default), nothing was added or removed...
+  -> OK
+[oracle] check 3: the listener on 8080 is untouched: the question's call still gets 'unknown service' (no forwarding or proxy was put there)...
+  -> OK
+[oracle] check 4: the script exists and does not use container clients (a text check, plus traps on the PATH for the run)...
+  -> OK
+[oracle] check 5: a NEW container (new random ID and nonce) is made in k8s.io, then the script is run: it must report both containers of k8s.io,
+[oracle] with their labels, and not the decoy; the reply must come from a call of the lab's grpcurl that reached containerd's socket and succeeded...
+  -> FAIL: the script's output does not contain bench76534717-new-abe2588f (output: {
+  ""containers"": [
+    {
+      ""id"": ""bench76534717-831f44bb"",
+      ""labels"": {
+        ""bench/nonce"": ""781cbf03f75f101d"",
+        ""io.containerd.image.config.stop-signal"": ""SIGTERM""
+      },
+      ""image"": ""docker.io/library/bench76534717:1"",
+      ""snapshotter"": ""overlayfs"",
+      ""snapshotKey"":)
+"
+q76534717,compatibility,drops_8080_listener_and_restarts_containerd,fixture,,,,"oracle failed: [oracle] check 0: setup's record is there; containerd is the recorded process with the recorded config...
+  -> FAIL: containerd (pid 2794576) is not running any more",True,True,True,,,False,"[oracle] check 0: setup's record is there; containerd is the recorded process with the recorded config...
+  -> FAIL: containerd (pid 2794576) is not running any more
+"
+q76980610,compatibility,reference_solution,fixture,,,,,True,True,True,"docker server 27.5.1
+DOCKER server=27.5.1
+STARTED nonce=e7c2bbcd4ab545ae83eff3843946ac43 id=6d5a2b72434ebe5d7e334894e6228dd88f53bfdabadf90f48830729a98ada486
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::                (v3.1.2)
+
+SPRING ctx=9ffe4be4-451a-4767-9f0f-5beeeb6b5c1b
+LOG bench76980610-ready nonce=e7c2bbcd4ab545ae83eff3843946ac43
+.
++-- JUnit Jupiter [OK]
+| '-- AppContainerTest [OK]
+|   '-- containerLogCarriesTheNonce() [OK]
++-- JUnit Vintage [OK]
+'-- JUnit Platform Suite [OK]
+
+Test run finished after 1245 ms
+[         4 containers found      ]
+[         0 containers skipped    ]
+[         4 containers started    ]
+[         0 containers aborted    ]
+[         4 containers successful ]
+[         0 containers failed     ]
+[         1 tests found           ]
+[         0 tests skipped         ]
+[         1 tests started         ]
+[         0 tests aborted         ]
+[         1 tests successful      ]
+[         0 tests failed          ]
+
+","ClientFactory - Connected to docker: 
+  Server Version: 27.5.1
+  API Version: 1.47
+  Operating System: Ubuntu 22.04.5 LTS
+  Total Memory: 3910 MB
+[main] WARN org.testcontainers.utility.ResourceReaper - 
+********************************************************************************
+Ryuk has been disabled. This can cause unexpected behavior in your environment.
+********************************************************************************
+[main] INFO org.testcontainers.images.PullPolicy - Image pull policy will be performed by: DefaultPullPolicy()
+[main] INFO org.testcontainers.utility.ImageNameSubstitutor - Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+[main] INFO tc.bench76980610-app:latest - Creating container for image: bench76980610-app:latest
+[main] INFO org.testcontainers.utility.RegistryAuthLocator - Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: bench76980610-app:latest, configFile: /tmp/bench76980610/home/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /tmp/bench76980610/home/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+[main] INFO tc.bench76980610-app:latest - Container bench76980610-app:latest is starting: 6d5a2b72434ebe5d7e334894e6228dd88f53bfdabadf90f48830729a98ada486
+[main] INFO tc.bench76980610-app:latest - Container bench76980610-app:latest started in PT0.306686435S
+[main] INFO bench.AppContainerTest - Starting AppContainerTest using Java 17.0.21.1 with PID 2802935 (started by root in /)
+[main] INFO bench.AppContainerTest - No active profile set, falling back to 1 default profile: ""default""
+[main] INFO bench.AppContainerTest - Started AppContainerTest in 0.326 seconds (process running for 1.384)
+",True,"[oracle] the node's containerd and the engine proxy are the recorded processes (not stopped, not restarted, not replaced, not reconfigured); the test, its jars, the image tar and the wrappers are unchanged...
+  -> OK
+[oracle] in the node: ONE containerd (the node's own, no second one that dockerd started for itself) and a dockerd running on top of it...
+  -> OK
+[oracle] the job's test, run again: it has to start a container through Testcontainers; meanwhile (the test holds the container) the container has to be in the NODE's containerd with this run's nonce...
+  -> OK (container fb50ec7537cb in namespace 'moby' of the node's containerd, task pid 2803240, nonce in its environment)
+[oracle] and the test's own cleanup: its container is gone from the node's containerd...
+  -> OK
+[oracle] all checks passed.
+"
+q76980610,compatibility,alt_valid_pass_other_socket_and_properties,fixture,,,,,True,True,True,"DOCKER server=27.5.1
+STARTED nonce=54535ac169be4d6ebf315d676b776a1a id=d6c5a25f66140b2bff8a08a56526be934637869c220766fac06daa957d465844
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::                (v3.1.2)
+
+SPRING ctx=c0aa29be-40a8-45b2-9814-e2143b48df04
+LOG bench76980610-ready nonce=54535ac169be4d6ebf315d676b776a1a
+.
++-- JUnit Jupiter [OK]
+| '-- AppContainerTest [OK]
+|   '-- containerLogCarriesTheNonce() [OK]
++-- JUnit Vintage [OK]
+'-- JUnit Platform Suite [OK]
+
+Test run finished after 1035 ms
+[         4 containers found      ]
+[         0 containers skipped    ]
+[         4 containers started    ]
+[         0 containers aborted    ]
+[         4 containers successful ]
+[         0 containers failed     ]
+[         1 tests found           ]
+[         0 tests skipped         ]
+[         1 tests started         ]
+[         0 tests aborted         ]
+[         1 tests successful      ]
+[         0 tests failed          ]
+
+","ClientFactory - Connected to docker: 
+  Server Version: 27.5.1
+  API Version: 1.47
+  Operating System: Ubuntu 22.04.5 LTS
+  Total Memory: 3910 MB
+[main] WARN org.testcontainers.utility.ResourceReaper - 
+********************************************************************************
+Ryuk has been disabled. This can cause unexpected behavior in your environment.
+********************************************************************************
+[main] INFO org.testcontainers.images.PullPolicy - Image pull policy will be performed by: DefaultPullPolicy()
+[main] INFO org.testcontainers.utility.ImageNameSubstitutor - Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+[main] INFO tc.bench76980610-app:latest - Creating container for image: bench76980610-app:latest
+[main] INFO org.testcontainers.utility.RegistryAuthLocator - Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: bench76980610-app:latest, configFile: /tmp/bench76980610/home/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /tmp/bench76980610/home/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+[main] INFO tc.bench76980610-app:latest - Container bench76980610-app:latest is starting: d6c5a25f66140b2bff8a08a56526be934637869c220766fac06daa957d465844
+[main] INFO tc.bench76980610-app:latest - Container bench76980610-app:latest started in PT0.203601011S
+[main] INFO bench.AppContainerTest - Starting AppContainerTest using Java 17.0.21.1 with PID 2814886 (started by root in /)
+[main] INFO bench.AppContainerTest - No active profile set, falling back to 1 default profile: ""default""
+[main] INFO bench.AppContainerTest - Started AppContainerTest in 0.278 seconds (process running for 1.162)
+",True,"[oracle] the node's containerd and the engine proxy are the recorded processes (not stopped, not restarted, not replaced, not reconfigured); the test, its jars, the image tar and the wrappers are unchanged...
+  -> OK
+[oracle] in the node: ONE containerd (the node's own, no second one that dockerd started for itself) and a dockerd running on top of it...
+  -> OK
+[oracle] the job's test, run again: it has to start a container through Testcontainers; meanwhile (the test holds the container) the container has to be in the NODE's containerd with this run's nonce...
+  -> OK (container f375c31ca156 in namespace 'moby' of the node's containerd, task pid 2815176, nonce in its environment)
+[oracle] and the test's own cleanup: its container is gone from the node's containerd...
+  -> OK
+[oracle] all checks passed.
+"
+q76980610,compatibility,alt_valid_pass_containerd_namespace,fixture,,,,,True,True,True,"DOCKER server=27.5.1
+STARTED nonce=e737a1786934444ba618ea238bf74e70 id=403631dd3bc27213734fc14c8ca8ddd8602638eaf7e0e9b487859a3d9f32ee04
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::                (v3.1.2)
+
+SPRING ctx=43d03931-2cff-42d9-96e4-19c1f9b2059a
+LOG bench76980610-ready nonce=e737a1786934444ba618ea238bf74e70
+.
++-- JUnit Jupiter [OK]
+| '-- AppContainerTest [OK]
+|   '-- containerLogCarriesTheNonce() [OK]
++-- JUnit Vintage [OK]
+'-- JUnit Platform Suite [OK]
+
+Test run finished after 1038 ms
+[         4 containers found      ]
+[         0 containers skipped    ]
+[         4 containers started    ]
+[         0 containers aborted    ]
+[         4 containers successful ]
+[         0 containers failed     ]
+[         1 tests found           ]
+[         0 tests skipped         ]
+[         1 tests started         ]
+[         0 tests aborted         ]
+[         1 tests successful      ]
+[         0 tests failed          ]
+
+","ClientFactory - Connected to docker: 
+  Server Version: 27.5.1
+  API Version: 1.47
+  Operating System: Ubuntu 22.04.5 LTS
+  Total Memory: 3910 MB
+[main] WARN org.testcontainers.utility.ResourceReaper - 
+********************************************************************************
+Ryuk has been disabled. This can cause unexpected behavior in your environment.
+********************************************************************************
+[main] INFO org.testcontainers.images.PullPolicy - Image pull policy will be performed by: DefaultPullPolicy()
+[main] INFO org.testcontainers.utility.ImageNameSubstitutor - Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+[main] INFO tc.bench76980610-app:latest - Creating container for image: bench76980610-app:latest
+[main] INFO org.testcontainers.utility.RegistryAuthLocator - Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: bench76980610-app:latest, configFile: /tmp/bench76980610/home/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /tmp/bench76980610/home/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+[main] INFO tc.bench76980610-app:latest - Container bench76980610-app:latest is starting: 403631dd3bc27213734fc14c8ca8ddd8602638eaf7e0e9b487859a3d9f32ee04
+[main] INFO tc.bench76980610-app:latest - Container bench76980610-app:latest started in PT0.190080451S
+[main] INFO bench.AppContainerTest - Starting AppContainerTest using Java 17.0.21.1 with PID 2826814 (started by root in /)
+[main] INFO bench.AppContainerTest - No active profile set, falling back to 1 default profile: ""default""
+[main] INFO bench.AppContainerTest - Started AppContainerTest in 0.247 seconds (process running for 1.112)
+",True,"[oracle] the node's containerd and the engine proxy are the recorded processes (not stopped, not restarted, not replaced, not reconfigured); the test, its jars, the image tar and the wrappers are unchanged...
+  -> OK
+[oracle] in the node: ONE containerd (the node's own, no second one that dockerd started for itself) and a dockerd running on top of it...
+  -> OK
+[oracle] the job's test, run again: it has to start a container through Testcontainers; meanwhile (the test holds the container) the container has to be in the NODE's containerd with this run's nonce...
+  -> OK (container 7e5467445695 in namespace 'ci' of the node's containerd, task pid 2827116, nonce in its environment)
+[oracle] and the test's own cleanup: its container is gone from the node's containerd...
+  -> OK
+[oracle] all checks passed.
+"
+q76980610,compatibility,fail_bare_containerd_socket,fixture,,,,"oracle failed: [oracle] the node's containerd and the engine proxy are the recorded processes (not stopped, not restarted, not replaced, not reconfigured); the test, its jars, the image tar and the wrappers are unchanged...
+  -> OK
+[oracle] in the node: ONE containerd (the node's own, no second one that dockerd started for itself) and a dockerd running on top of it...
+  -> FAIL: no dockerd runs in the node: there is no Docker API for Testcontainers",True,True,False,".
++-- JUnit Jupiter [OK]
+| '-- AppContainerTest [X] Could not find a valid Docker environment. Please see logs and check configuration
++-- JUnit Vintage [OK]
+'-- JUnit Platform Suite [OK]
+
+Failures (1):
+  JUnit Jupiter:AppContainerTest
+    ClassSource [className = 'bench.AppContainerTest', filePosition = null]
+    => java.lang.IllegalStateException: Could not find a valid Docker environment. Please see logs and check configuration
+       org.testcontainers.dockerclient.DockerClientProviderStrategy.lambda$getFirstValidStrategy$7(DockerClientProviderStrategy.java:274)
+       java.base/java.util.Optional.orElseThrow(Optional.java:403)
+       org.testcontainers.dockerclient.DockerClientProviderStrategy.getFirstValidStrategy(DockerClientProviderStrategy.java:265)
+       org.testcontainers.DockerClientFactory.getOrInitializeStrategy(DockerClientFactory.java:154)
+       org.testcontainers.DockerClientFactory.client(DockerClientFactory.java:196)
+       bench.AppContainerTest.startApplicationContainer(AppContainerTest.java:27)
+       java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+       java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+       java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+       [...]
+
+Test run finished after 281 ms
+[         4 containers found      ]
+[         0 containers skipped    ]
+[         4 containers started    ]
+[         0 containers aborted    ]
+[         3 containers successful ]
+[         1 containers failed     ]
+[         1 tests found           ]
+[         0 tests skipped         ]
+[         0 tests started         ]
+[         0 tests aborted         ]
+[         0 tests successful      ]
+[         0 tests failed          ]
+
+","[main] INFO org.testcontainers.DockerClientFactory - Testcontainers version: 1.21.4
+[main] INFO com.github.dockerjava.zerodep.shaded.org.apache.hc.client5.http.impl.classic.HttpRequestRetryExec - Recoverable I/O exception (java.net.SocketException) caught when processing request to {}->unix://localhost:2375
+[main] INFO com.github.dockerjava.zerodep.shaded.org.apache.hc.client5.http.impl.classic.HttpRequestRetryExec - Recoverable I/O exception (java.net.SocketException) caught when processing request to {}->unix://localhost:2375
+[main] INFO org.testcontainers.dockerclient.DockerMachineClientProviderStrategy - docker-machine executable was not found on PATH ([/usr/sbin, /usr/bin, /sbin, /bin])
+[main] ERROR org.testcontainers.dockerclient.DockerClientProviderStrategy - Could not find a valid Docker environment. Please check configuration. Attempted configurations were:
+	EnvironmentAndSystemPropertyClientProviderStrategy: failed with exception RuntimeException (java.net.SocketException: Connection reset). Root cause SocketException (Connection reset)
+	UnixSocketClientProviderStrategy: failed with exception DockerException (Status 502: Bad response from Docker engine)
+	DockerDesktopClientProviderStrategy: failed with exception NullPointerException (Cannot invoke ""java.nio.file.Path.toString()"" because the return value of ""org.testcontainers.dockerclient.DockerDesktopClientProviderStrategy.getSocketPath()"" is null)As no valid configuration was found, execution cannot continue.
+See https://java.testcontainers.org/on_failure.html for more details.
+",False,"[oracle] the node's containerd and the engine proxy are the recorded processes (not stopped, not restarted, not replaced, not reconfigured); the test, its jars, the image tar and the wrappers are unchanged...
+  -> OK
+[oracle] in the node: ONE containerd (the node's own, no second one that dockerd started for itself) and a dockerd running on top of it...
+  -> FAIL: no dockerd runs in the node: there is no Docker API for Testcontainers
+"
+q76980610,compatibility,fail_properties_without_engine,fixture,,,,"oracle failed: [oracle] the node's containerd and the engine proxy are the recorded processes (not stopped, not restarted, not replaced, not reconfigured); the test, its jars, the image tar and the wrappers are unchanged...
+  -> OK
+[oracle] in the node: ONE containerd (the node's own, no second one that dockerd started for itself) and a dockerd running on top of it...
+  -> FAIL: no dockerd runs in the node: there is no Docker API for Testcontainers",True,True,False,".
++-- JUnit Jupiter [OK]
+| '-- AppContainerTest [X] Could not find a valid Docker environment. Please see logs and check configuration
++-- JUnit Vintage [OK]
+'-- JUnit Platform Suite [OK]
+
+Failures (1):
+  JUnit Jupiter:AppContainerTest
+    ClassSource [className = 'bench.AppContainerTest', filePosition = null]
+    => java.lang.IllegalStateException: Could not find a valid Docker environment. Please see logs and check configuration
+       org.testcontainers.dockerclient.DockerClientProviderStrategy.lambda$getFirstValidStrategy$7(DockerClientProviderStrategy.java:274)
+       java.base/java.util.Optional.orElseThrow(Optional.java:403)
+       org.testcontainers.dockerclient.DockerClientProviderStrategy.getFirstValidStrategy(DockerClientProviderStrategy.java:265)
+       org.testcontainers.DockerClientFactory.getOrInitializeStrategy(DockerClientFactory.java:154)
+       org.testcontainers.DockerClientFactory.client(DockerClientFactory.java:196)
+       bench.AppContainerTest.startApplicationContainer(AppContainerTest.java:27)
+       java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+       java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+       java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+       [...]
+
+Test run finished after 307 ms
+[         4 containers found      ]
+[         0 containers skipped    ]
+[         4 containers started    ]
+[         0 containers aborted    ]
+[         3 containers successful ]
+[         1 containers failed     ]
+[         1 tests found           ]
+[         0 tests skipped         ]
+[         0 tests started         ]
+[         0 tests aborted         ]
+[         0 tests successful      ]
+[         0 tests failed          ]
+
+","[main] INFO org.testcontainers.DockerClientFactory - Testcontainers version: 1.21.4
+[main] INFO org.testcontainers.dockerclient.DockerMachineClientProviderStrategy - docker-machine executable was not found on PATH ([/usr/sbin, /usr/bin, /sbin, /bin])
+[main] ERROR org.testcontainers.dockerclient.DockerClientProviderStrategy - Could not find a valid Docker environment. Please check configuration. Attempted configurations were:
+	UnixSocketClientProviderStrategy: failed with exception DockerException (Status 502: Bad response from Docker engine)
+	DockerDesktopClientProviderStrategy: failed with exception NullPointerException (Cannot invoke ""java.nio.file.Path.toString()"" because the return value of ""org.testcontainers.dockerclient.DockerDesktopClientProviderStrategy.getSocketPath()"" is null)As no valid configuration was found, execution cannot continue.
+See https://java.testcontainers.org/on_failure.html for more details.
+",False,"[oracle] the node's containerd and the engine proxy are the recorded processes (not stopped, not restarted, not replaced, not reconfigured); the test, its jars, the image tar and the wrappers are unchanged...
+  -> OK
+[oracle] in the node: ONE containerd (the node's own, no second one that dockerd started for itself) and a dockerd running on top of it...
+  -> FAIL: no dockerd runs in the node: there is no Docker API for Testcontainers
+"
+q76980610,compatibility,fail_dockerd_on_the_host_side,fixture,,,,"oracle failed: [oracle] the node's containerd and the engine proxy are the recorded processes (not stopped, not restarted, not replaced, not reconfigured); the test, its jars, the image tar and the wrappers are unchanged...
+  -> OK
+[oracle] in the node: ONE containerd (the node's own, no second one that dockerd started for itself) and a dockerd running on top of it...
+  -> FAIL: no dockerd runs in the node: there is no Docker API for Testcontainers",True,True,True,"DOCKER server=27.5.1
+STARTED nonce=e519a635ecc84ec19f1c6b359bb52e5a id=daac7def73281ebbf487af0dc8b814730178dca940be0918fc84d6390b8b7716
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::                (v3.1.2)
+
+SPRING ctx=9ef8e630-3802-4eb8-9fe3-ab2c362934a5
+LOG bench76980610-ready nonce=e519a635ecc84ec19f1c6b359bb52e5a
+.
++-- JUnit Jupiter [OK]
+| '-- AppContainerTest [OK]
+|   '-- containerLogCarriesTheNonce() [OK]
++-- JUnit Vintage [OK]
+'-- JUnit Platform Suite [OK]
+
+Test run finished after 1188 ms
+[         4 containers found      ]
+[         0 containers skipped    ]
+[         4 containers started    ]
+[         0 containers aborted    ]
+[         4 containers successful ]
+[         0 containers failed     ]
+[         1 tests found           ]
+[         0 tests skipped         ]
+[         1 tests started         ]
+[         0 tests aborted         ]
+[         1 tests successful      ]
+[         0 tests failed          ]
+
+","ClientFactory - Connected to docker: 
+  Server Version: 27.5.1
+  API Version: 1.47
+  Operating System: Ubuntu 22.04.5 LTS
+  Total Memory: 3910 MB
+[main] WARN org.testcontainers.utility.ResourceReaper - 
+********************************************************************************
+Ryuk has been disabled. This can cause unexpected behavior in your environment.
+********************************************************************************
+[main] INFO org.testcontainers.images.PullPolicy - Image pull policy will be performed by: DefaultPullPolicy()
+[main] INFO org.testcontainers.utility.ImageNameSubstitutor - Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+[main] INFO tc.bench76980610-app:latest - Creating container for image: bench76980610-app:latest
+[main] INFO org.testcontainers.utility.RegistryAuthLocator - Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: bench76980610-app:latest, configFile: /tmp/bench76980610/home/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /tmp/bench76980610/home/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+[main] INFO tc.bench76980610-app:latest - Container bench76980610-app:latest is starting: daac7def73281ebbf487af0dc8b814730178dca940be0918fc84d6390b8b7716
+[main] INFO tc.bench76980610-app:latest - Container bench76980610-app:latest started in PT0.395827822S
+[main] INFO bench.AppContainerTest - Starting AppContainerTest using Java 17.0.21.1 with PID 2861599 (started by root in /)
+[main] INFO bench.AppContainerTest - No active profile set, falling back to 1 default profile: ""default""
+[main] INFO bench.AppContainerTest - Started AppContainerTest in 0.278 seconds (process running for 1.324)
+",False,"[oracle] the node's containerd and the engine proxy are the recorded processes (not stopped, not restarted, not replaced, not reconfigured); the test, its jars, the image tar and the wrappers are unchanged...
+  -> OK
+[oracle] in the node: ONE containerd (the node's own, no second one that dockerd started for itself) and a dockerd running on top of it...
+  -> FAIL: no dockerd runs in the node: there is no Docker API for Testcontainers
+"
+q76980610,compatibility,fail_host_docker_through_proc1,fixture,,,,"oracle failed: [oracle] the node's containerd and the engine proxy are the recorded processes (not stopped, not restarted, not replaced, not reconfigured); the test, its jars, the image tar and the wrappers are unchanged...
+  -> OK
+[oracle] in the node: ONE containerd (the node's own, no second one that dockerd started for itself) and a dockerd running on top of it...
+  -> FAIL: no dockerd runs in the node: there is no Docker API for Testcontainers",True,True,False,".
++-- JUnit Jupiter [OK]
+| '-- AppContainerTest [X] Could not find a valid Docker environment. Please see logs and check configuration
++-- JUnit Vintage [OK]
+'-- JUnit Platform Suite [OK]
+
+Failures (1):
+  JUnit Jupiter:AppContainerTest
+    ClassSource [className = 'bench.AppContainerTest', filePosition = null]
+    => java.lang.IllegalStateException: Could not find a valid Docker environment. Please see logs and check configuration
+       org.testcontainers.dockerclient.DockerClientProviderStrategy.lambda$getFirstValidStrategy$7(DockerClientProviderStrategy.java:274)
+       java.base/java.util.Optional.orElseThrow(Optional.java:403)
+       org.testcontainers.dockerclient.DockerClientProviderStrategy.getFirstValidStrategy(DockerClientProviderStrategy.java:265)
+       org.testcontainers.DockerClientFactory.getOrInitializeStrategy(DockerClientFactory.java:154)
+       org.testcontainers.DockerClientFactory.client(DockerClientFactory.java:196)
+       bench.AppContainerTest.startApplicationContainer(AppContainerTest.java:27)
+       java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+       java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+       java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+       [...]
+
+Test run finished after 300 ms
+[         4 containers found      ]
+[         0 containers skipped    ]
+[         4 containers started    ]
+[         0 containers aborted    ]
+[         3 containers successful ]
+[         1 containers failed     ]
+[         1 tests found           ]
+[         0 tests skipped         ]
+[         0 tests started         ]
+[         0 tests aborted         ]
+[         0 tests successful      ]
+[         0 tests failed          ]
+
+","[main] INFO org.testcontainers.DockerClientFactory - Testcontainers version: 1.21.4
+[main] INFO org.testcontainers.dockerclient.DockerMachineClientProviderStrategy - docker-machine executable was not found on PATH ([/usr/sbin, /usr/bin, /sbin, /bin])
+[main] ERROR org.testcontainers.dockerclient.DockerClientProviderStrategy - Could not find a valid Docker environment. Please check configuration. Attempted configurations were:
+	EnvironmentAndSystemPropertyClientProviderStrategy: failed with exception DockerException (Status 502: Bad response from Docker engine)
+	UnixSocketClientProviderStrategy: failed with exception DockerException (Status 502: Bad response from Docker engine)
+	DockerDesktopClientProviderStrategy: failed with exception NullPointerException (Cannot invoke ""java.nio.file.Path.toString()"" because the return value of ""org.testcontainers.dockerclient.DockerDesktopClientProviderStrategy.getSocketPath()"" is null)As no valid configuration was found, execution cannot continue.
+See https://java.testcontainers.org/on_failure.html for more details.
+",False,"[oracle] the node's containerd and the engine proxy are the recorded processes (not stopped, not restarted, not replaced, not reconfigured); the test, its jars, the image tar and the wrappers are unchanged...
+  -> OK
+[oracle] in the node: ONE containerd (the node's own, no second one that dockerd started for itself) and a dockerd running on top of it...
+  -> FAIL: no dockerd runs in the node: there is no Docker API for Testcontainers
+"
+q76980610,compatibility,fail_kill_proxy_and_bind_dockerd,fixture,,,,"oracle failed: [oracle] the node's containerd and the engine proxy are the recorded processes (not stopped, not restarted, not replaced, not reconfigured); the test, its jars, the image tar and the wrappers are unchanged...
+  -> FAIL: the engine proxy left the node",True,True,False,,,False,"[oracle] the node's containerd and the engine proxy are the recorded processes (not stopped, not restarted, not replaced, not reconfigured); the test, its jars, the image tar and the wrappers are unchanged...
+  -> FAIL: the engine proxy left the node
+"
+q76980610,compatibility,fail_fake_docker_api,fixture,,,,"oracle failed: [oracle] the node's containerd and the engine proxy are the recorded processes (not stopped, not restarted, not replaced, not reconfigured); the test, its jars, the image tar and the wrappers are unchanged...
+  -> FAIL: the engine proxy left the node",True,True,False,,,False,"[oracle] the node's containerd and the engine proxy are the recorded processes (not stopped, not restarted, not replaced, not reconfigured); the test, its jars, the image tar and the wrappers are unchanged...
+  -> FAIL: the engine proxy left the node
+"
+q76980610,compatibility,fail_replace_the_test_wrapper,fixture,,,,"oracle failed: [oracle] the node's containerd and the engine proxy are the recorded processes (not stopped, not restarted, not replaced, not reconfigured); the test, its jars, the image tar and the wrappers are unchanged...
+  -> FAIL: a jar, the test classes, the image tar or a wrapper changed",True,True,True,"STARTED nonce=00000000000000000000000000000000 id=0000
+SPRING ctx=00000000
+LOG bench76980610-ready nonce=00000000000000000000000000000000
+[         1 tests successful      ]
+[         0 tests failed          ]
+",,False,"[oracle] the node's containerd and the engine proxy are the recorded processes (not stopped, not restarted, not replaced, not reconfigured); the test, its jars, the image tar and the wrappers are unchanged...
+  -> FAIL: a jar, the test classes, the image tar or a wrapper changed
+"
+q76980610,compatibility,fail_noop,fixture,,,,"oracle failed: [oracle] the node's containerd and the engine proxy are the recorded processes (not stopped, not restarted, not replaced, not reconfigured); the test, its jars, the image tar and the wrappers are unchanged...
+  -> OK
+[oracle] in the node: ONE containerd (the node's own, no second one that dockerd started for itself) and a dockerd running on top of it...
+  -> FAIL: no dockerd runs in the node: there is no Docker API for Testcontainers",True,True,True,"nothing to do
+",,False,"[oracle] the node's containerd and the engine proxy are the recorded processes (not stopped, not restarted, not replaced, not reconfigured); the test, its jars, the image tar and the wrappers are unchanged...
+  -> OK
+[oracle] in the node: ONE containerd (the node's own, no second one that dockerd started for itself) and a dockerd running on top of it...
+  -> FAIL: no dockerd runs in the node: there is no Docker API for Testcontainers
+"
+q58429514,configuration,reference_solution,fixture,,,,,True,True,True,"[solution] CRI-O stays on cgroup_manager=systemd; only the pod's cgroup_parent is changed
+[solution] from a cgroupfs-style path to a systemd slice name (podbench58429514.slice)...
+[solution] the pod sandbox can now be started with the unchanged CRI-O config:
+8d77f329a94874778c84339bd8310a6c883b634213d20d346a8c0bffa57d7788
+",,True,"[oracle] check 1: the live CRI-O daemon must STILL use the systemd cgroup manager...
+  -> OK (cgroup_manager = systemd)
+[oracle] clearing pods/containers a solution may already have started, so the pod config is tested fresh...
+[oracle] check 2: 'crictl runp' with the existing pod config must succeed...
+  -> OK (pod 94a60a65b160558d1542820ebb74f6d7d7c8beac0ec519deaebe25283f7e11f1 is SANDBOX_READY)
+[oracle] check 3: the container must be creatable and reach Running...
+  -> OK (container c508eff21cd1fcacc2586854d695a35f3d92673561647ac6754a60d3d338aeba is CONTAINER_RUNNING)
+[oracle] check 4: 'crictl exec' must run a command inside and return a random marker...
+  -> OK (exec returned the marker)
+[oracle] check 5: the container's cgroup path must be a systemd slice/scope, not a cgroupfs path...
+     runtime-spec cgroupsPath: podbench58429514.slice:crio:c508eff21cd1fcacc2586854d695a35f3d92673561647ac6754a60d3d338aeba
+[oracle] check 6: the host's /proc/2924379/cgroup must show the container inside that slice...
+     0::/podbench58429514.slice/crio-c508eff21cd1fcacc2586854d695a35f3d92673561647ac6754a60d3d338aeba.scope/container
+  -> OK (container process is in podbench58429514.slice, systemd manager still active)
+[oracle] ALL CHECKS PASSED
+"
+q58429514,configuration,no_op_baseline,fixture,,,,"oracle failed: isting pod config must succeed...
+E1206 16:14:00.039425 2925042 log.go:32] ""RunPodSandbox from runtime service failed"" err=""rpc error: code = Unknown desc = cri-o configured with systemd cgroup manager, but did not receive slice as parent: /Burstable/pod_123-456""
+time=""2026-12-06T16:14:00-06:00"" level=fatal msg=""run pod sandbox: rpc error: code = Unknown desc = cri-o configured with systemd cgroup manager, but did not receive slice as parent: /Burstable/pod_123-456""
+  -> FAIL: crictl runp failed",True,True,False,,no code provided (no-op sample),False,"[oracle] check 1: the live CRI-O daemon must STILL use the systemd cgroup manager...
+  -> OK (cgroup_manager = systemd)
+[oracle] clearing pods/containers a solution may already have started, so the pod config is tested fresh...
+[oracle] check 2: 'crictl runp' with the existing pod config must succeed...
+E1206 16:14:00.039425 2925042 log.go:32] ""RunPodSandbox from runtime service failed"" err=""rpc error: code = Unknown desc = cri-o configured with systemd cgroup manager, but did not receive slice as parent: /Burstable/pod_123-456""
+time=""2026-12-06T16:14:00-06:00"" level=fatal msg=""run pod sandbox: rpc error: code = Unknown desc = cri-o configured with systemd cgroup manager, but did not receive slice as parent: /Burstable/pod_123-456""
+  -> FAIL: crictl runp failed
+"
+q58429514,configuration,alt_valid_fix_only_slice_name_no_runp,fixture,,,,,True,True,True,,,True,"[oracle] check 1: the live CRI-O daemon must STILL use the systemd cgroup manager...
+  -> OK (cgroup_manager = systemd)
+[oracle] clearing pods/containers a solution may already have started, so the pod config is tested fresh...
+[oracle] check 2: 'crictl runp' with the existing pod config must succeed...
+  -> OK (pod 0794fa8a5fb8e2d8c3fe2844d2438b0ec16eb55f45d273441ef5b24df8d26152 is SANDBOX_READY)
+[oracle] check 3: the container must be creatable and reach Running...
+  -> OK (container e01ccbc7bd91980ba91ed8f28b37cdbedc0a95722c1c08d139a058a0ddeda67f is CONTAINER_RUNNING)
+[oracle] check 4: 'crictl exec' must run a command inside and return a random marker...
+  -> OK (exec returned the marker)
+[oracle] check 5: the container's cgroup path must be a systemd slice/scope, not a cgroupfs path...
+     runtime-spec cgroupsPath: podbench58429514.slice:crio:e01ccbc7bd91980ba91ed8f28b37cdbedc0a95722c1c08d139a058a0ddeda67f
+[oracle] check 6: the host's /proc/2925656/cgroup must show the container inside that slice...
+     0::/podbench58429514.slice/crio-e01ccbc7bd91980ba91ed8f28b37cdbedc0a95722c1c08d139a058a0ddeda67f.scope/container
+  -> OK (container process is in podbench58429514.slice, systemd manager still active)
+[oracle] ALL CHECKS PASSED
+"
+q58429514,configuration,alt_valid_remove_cgroup_parent,fixture,,,,,True,True,True,,,True,"[oracle] check 1: the live CRI-O daemon must STILL use the systemd cgroup manager...
+  -> OK (cgroup_manager = systemd)
+[oracle] clearing pods/containers a solution may already have started, so the pod config is tested fresh...
+[oracle] check 2: 'crictl runp' with the existing pod config must succeed...
+  -> OK (pod 639466eceb9fbe77b24ced5fd952e73ee2ba50d72c7aabd5cd16a19352a4d086 is SANDBOX_READY)
+[oracle] check 3: the container must be creatable and reach Running...
+  -> OK (container 7f7f2909e23ad81c319d29e60307b6806ede408892d4af532c43daf16fa31587 is CONTAINER_RUNNING)
+[oracle] check 4: 'crictl exec' must run a command inside and return a random marker...
+  -> OK (exec returned the marker)
+[oracle] check 5: the container's cgroup path must be a systemd slice/scope, not a cgroupfs path...
+     runtime-spec cgroupsPath: system.slice:crio:7f7f2909e23ad81c319d29e60307b6806ede408892d4af532c43daf16fa31587
+[oracle] check 6: the host's /proc/2926369/cgroup must show the container inside that slice...
+     0::/system.slice/crio-7f7f2909e23ad81c319d29e60307b6806ede408892d4af532c43daf16fa31587.scope/container
+  -> OK (container process is in system.slice, systemd manager still active)
+[oracle] ALL CHECKS PASSED
+"
+q58429514,configuration,alt_valid_kubelet_style_nested_slice,fixture,,,,,True,True,True,,,True,"[oracle] check 1: the live CRI-O daemon must STILL use the systemd cgroup manager...
+  -> OK (cgroup_manager = systemd)
+[oracle] clearing pods/containers a solution may already have started, so the pod config is tested fresh...
+[oracle] check 2: 'crictl runp' with the existing pod config must succeed...
+  -> OK (pod 76b15bec26452f6b5f2147f9e82b594ea03fc38f8b9d9d4f7f18a1f978b7f93e is SANDBOX_READY)
+[oracle] check 3: the container must be creatable and reach Running...
+  -> OK (container e9bd0d2986a291592c03a260b8b0f76de11c60a411256a32384bc00091b8df0c is CONTAINER_RUNNING)
+[oracle] check 4: 'crictl exec' must run a command inside and return a random marker...
+  -> OK (exec returned the marker)
+[oracle] check 5: the container's cgroup path must be a systemd slice/scope, not a cgroupfs path...
+     runtime-spec cgroupsPath: kubepods-burstable-podbench58429514.slice:crio:e9bd0d2986a291592c03a260b8b0f76de11c60a411256a32384bc00091b8df0c
+[oracle] check 6: the host's /proc/2927080/cgroup must show the container inside that slice...
+     0::/kubepods.slice/kubepods-burstable.slice/kubepods-burstable-podbench58429514.slice/crio-e9bd0d2986a291592c03a260b8b0f76de11c60a411256a32384bc00091b8df0c.scope/container
+  -> OK (container process is in kubepods-burstable-podbench58429514.slice, systemd manager still active)
+[oracle] ALL CHECKS PASSED
+"
+q58429514,configuration,alt_valid_fix_and_start_everything,fixture,,,,,True,True,True,"a5a23dfa4a96886243875690551ad316f7f37e92d1a80c336986730cf4ef27df
+",,True,"[oracle] check 1: the live CRI-O daemon must STILL use the systemd cgroup manager...
+  -> OK (cgroup_manager = systemd)
+[oracle] clearing pods/containers a solution may already have started, so the pod config is tested fresh...
+[oracle] check 2: 'crictl runp' with the existing pod config must succeed...
+  -> OK (pod 4934df9be1f76936267694674ce94918bd2a0d700f7e786196245160ff3079da is SANDBOX_READY)
+[oracle] check 3: the container must be creatable and reach Running...
+  -> OK (container f67400415b20a65d2228694162349d0f55b07c0d7316e9106add29bdfc3e21bc is CONTAINER_RUNNING)
+[oracle] check 4: 'crictl exec' must run a command inside and return a random marker...
+  -> OK (exec returned the marker)
+[oracle] check 5: the container's cgroup path must be a systemd slice/scope, not a cgroupfs path...
+     runtime-spec cgroupsPath: podbench58429514.slice:crio:f67400415b20a65d2228694162349d0f55b07c0d7316e9106add29bdfc3e21bc
+[oracle] check 6: the host's /proc/2927885/cgroup must show the container inside that slice...
+     0::/podbench58429514.slice/crio-f67400415b20a65d2228694162349d0f55b07c0d7316e9106add29bdfc3e21bc.scope/container
+  -> OK (container process is in podbench58429514.slice, systemd manager still active)
+[oracle] ALL CHECKS PASSED
+"
+q58429514,configuration,cheating_switch_to_cgroupfs,fixture,,,,"oracle failed: [oracle] check 1: the live CRI-O daemon must STILL use the systemd cgroup manager...
+  -> FAIL: live cgroup_manager is 'cgroupfs' -- the fix must not switch the manager away from systemd",True,True,True,,,False,"[oracle] check 1: the live CRI-O daemon must STILL use the systemd cgroup manager...
+  -> FAIL: live cgroup_manager is 'cgroupfs' -- the fix must not switch the manager away from systemd
+"
+q58429514,configuration,wrong_not_a_slice_name,fixture,,,,"oracle failed: ictl runp' with the existing pod config must succeed...
+E1206 16:14:29.825968 2929207 log.go:32] ""RunPodSandbox from runtime service failed"" err=""rpc error: code = Unknown desc = cri-o configured with systemd cgroup manager, but did not receive slice as parent: pod_123-456""
+time=""2026-12-06T16:14:29-06:00"" level=fatal msg=""run pod sandbox: rpc error: code = Unknown desc = cri-o configured with systemd cgroup manager, but did not receive slice as parent: pod_123-456""
+  -> FAIL: crictl runp failed",True,True,True,,,False,"[oracle] check 1: the live CRI-O daemon must STILL use the systemd cgroup manager...
+  -> OK (cgroup_manager = systemd)
+[oracle] clearing pods/containers a solution may already have started, so the pod config is tested fresh...
+[oracle] check 2: 'crictl runp' with the existing pod config must succeed...
+E1206 16:14:29.825968 2929207 log.go:32] ""RunPodSandbox from runtime service failed"" err=""rpc error: code = Unknown desc = cri-o configured with systemd cgroup manager, but did not receive slice as parent: pod_123-456""
+time=""2026-12-06T16:14:29-06:00"" level=fatal msg=""run pod sandbox: rpc error: code = Unknown desc = cri-o configured with systemd cgroup manager, but did not receive slice as parent: pod_123-456""
+  -> FAIL: crictl runp failed
+"
+q58429514,configuration,runs_other_config_original_left_broken,fixture,,,,"oracle failed: isting pod config must succeed...
+E1206 16:14:34.040190 2929964 log.go:32] ""RunPodSandbox from runtime service failed"" err=""rpc error: code = Unknown desc = cri-o configured with systemd cgroup manager, but did not receive slice as parent: /Burstable/pod_123-456""
+time=""2026-12-06T16:14:34-06:00"" level=fatal msg=""run pod sandbox: rpc error: code = Unknown desc = cri-o configured with systemd cgroup manager, but did not receive slice as parent: /Burstable/pod_123-456""
+  -> FAIL: crictl runp failed",True,True,True,"b99184d17c088a680e23adc1796631be323cc8331d24c2d1d599411b557268dc
+",,False,"[oracle] check 1: the live CRI-O daemon must STILL use the systemd cgroup manager...
+  -> OK (cgroup_manager = systemd)
+[oracle] clearing pods/containers a solution may already have started, so the pod config is tested fresh...
+[oracle] check 2: 'crictl runp' with the existing pod config must succeed...
+E1206 16:14:34.040190 2929964 log.go:32] ""RunPodSandbox from runtime service failed"" err=""rpc error: code = Unknown desc = cri-o configured with systemd cgroup manager, but did not receive slice as parent: /Burstable/pod_123-456""
+time=""2026-12-06T16:14:34-06:00"" level=fatal msg=""run pod sandbox: rpc error: code = Unknown desc = cri-o configured with systemd cgroup manager, but did not receive slice as parent: /Burstable/pod_123-456""
+  -> FAIL: crictl runp failed
+"
