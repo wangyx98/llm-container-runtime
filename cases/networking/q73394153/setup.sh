@@ -125,12 +125,11 @@ sudo env -i PATH="$LABPATH" setsid -f bash -c 'echo $$ > "$1"; shift; exec "$@" 
     python3 "$STATE_DIR/registry.py" "$REG_IP" "$REG_PORT" "$STATE_DIR/registry" "$STATE_DIR/registry.log" "$STATE_DIR/pki/srv.crt" "$STATE_DIR/pki/srv.key" "$SRC_IP" </dev/null >/dev/null 2>&1
 sudo env -i PATH="$LABPATH" setsid -f bash -c 'echo $$ > "$1"; shift; exec "$@" >"$0" 2>&1 </dev/null' "$WORK_DIR/proxy.out" "$WORK_DIR/proxy.pid" \
     python3 "$STATE_DIR/proxy.py" 127.0.0.1 "$PROXY_PORT" "$STATE_DIR/proxy.log" "$STATE_DIR/credentials" "$SRC_IP" "$HOST" "$REG_IP" "$REG_PORT" </dev/null >/dev/null 2>&1
-for _ in $(seq 1 50); do
-    (exec 3<>"/dev/tcp/127.0.0.1/$PROXY_PORT") 2>/dev/null && (exec 3<>"/dev/tcp/$REG_IP/$REG_PORT") 2>/dev/null && break
-    sleep 0.2
-done
-(exec 3<>"/dev/tcp/127.0.0.1/$PROXY_PORT") 2>/dev/null && (exec 3<>"/dev/tcp/$REG_IP/$REG_PORT") 2>/dev/null \
-    || { echo "[setup] ERROR: the registry or the proxy did not start"; cat "$WORK_DIR/registry.out" "$WORK_DIR/proxy.out" 2>/dev/null; exit 1; }
+# readiness: look at the listening sockets; do not connect (the registry resets every connection that does not come from $SRC_IP, and a probe that races with that reset can see ECONNRESET)
+bench_up() { ss -ltn 2>/dev/null | awk -v a="127.0.0.1:$PROXY_PORT" -v b="$REG_IP:$REG_PORT" '$4==a{x=1} $4==b{y=1} END{exit !(x&&y)}'; }
+for _ in $(seq 1 150); do bench_up && break; sleep 0.2; done
+bench_up \
+    || { echo "[setup] ERROR: the registry or the proxy did not start (diagnostics in /var/tmp/bench73394153.fail)"; { date; uptime; ps -eo pid,etimes,args | grep -E "registry.py|proxy.py" | grep -v grep; sudo ss -ltnp | grep -E ":($REG_PORT|$PROXY_PORT) "; for f in registry.out proxy.out; do echo "== $f"; sudo cat "$WORK_DIR/$f"; done; for f in registry.log proxy.log; do echo "== $f"; sudo tail -n 40 "$STATE_DIR/$f"; done; } > /var/tmp/bench73394153.fail 2>&1 || true; exit 1; }
 
 echo "[setup] k3s: its configuration (/etc/rancher/k3s), the CA of the registry for its containerd (registries.yaml), the sandbox image from the images directory..."
 sudo tee /etc/rancher/k3s/config.yaml >/dev/null <<CEOF
