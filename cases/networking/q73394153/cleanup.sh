@@ -72,7 +72,7 @@ if [ -e "$OWNED_MARKER" ]; then
     done
     for d in $HOST_DIRS; do sudo rm -rf --one-file-system "$d"; done
     # the kubelet's pod logs of this case, and the two directories it creates (and never removes: rmdir removes them only when empty)
-    sudo rm -rf /var/log/pods/*_bench73394153-* /var/log/pods/*bench73394153* 2>/dev/null
+    sudo find /var/log/pods -mindepth 1 -maxdepth 1 -name "*bench73394153*" -exec rm -rf {} + 2>/dev/null || true
     sudo find /var/log/containers -maxdepth 1 -name '*bench73394153*' -delete 2>/dev/null
     sudo rmdir /var/log/pods /var/log/containers 2>/dev/null || true
 fi
