@@ -63,9 +63,9 @@ for base in "$RUN_BASE" "$LIB_BASE"; do
 done
 
 # setup.sh installs grpcurl only if the machine had none; other cases require that it is absent
-if [ -f "$LIB_BASE/grpcurl_installed_by_case" ]; then
+if sudo test -f "$LIB_BASE/grpcurl_installed_by_case"; then
     echo "[cleanup] removing the grpcurl that setup installed..."
-    sudo rm -f "$(cat "$LIB_BASE/grpcurl_installed_by_case")"
+    sudo rm -f "$(sudo cat "$LIB_BASE/grpcurl_installed_by_case")"
 fi
 
 echo "[cleanup] removing the containerd state..."
