@@ -86,6 +86,7 @@ report() {
         if sudo test -e "$f" 2>/dev/null; then echo "present  $f"; else echo "absent   $f"; fi
     done
     echo "version line of /etc/containerd/config.toml: $(sudo grep -m1 '^version' /etc/containerd/config.toml 2>/dev/null || echo none)"
+    echo "CNI bridge plugin: $( (/opt/cni/bin/bridge 2>&1 || true) | head -1 )   plugins in /opt/cni/bin: $(ls /opt/cni/bin 2>/dev/null | grep -vE 'LICENSE|README' | wc -l)"
     echo
     echo "## Kernel modules"
     lsmod | awk '$1 ~ /^(overlay|br_netfilter|nf_tables|ip_tables|veth|bridge)$/ {print $1}' | sort | tr '\n' ' '; echo
@@ -186,6 +187,27 @@ else
     fetch "$base/$f" "$WORK/$f"
     verify "$WORK/$f" "$(remote_hash "$base/$f.sha256")"
     sudo tar -C /usr/local/bin -xzf "$WORK/$f" crictl
+fi
+
+# 4b. CNI plugins in /opt/cni/bin. Many setups start a pod with `crictl runp` and a pod.json without
+#     host networking, and never install the plugins themselves ("failed to find plugin bridge").
+#     Only the four networking cases (q69672550, q70710123, q71513719, q73631968) install them, and
+#     only when they run, which is late. The cases take the LATEST release of containernetworking/plugins;
+#     pass CNI_VERSION=vX.Y.Z to pin one (the version is written into the report).
+if [ -x /opt/cni/bin/bridge ] && [ -x /opt/cni/bin/portmap ]; then
+    say "CNI plugins already in /opt/cni/bin"
+else
+    if [ -z "${CNI_VERSION:-}" ]; then
+        CNI_VERSION="$(curl -fsSL --retry 3 https://api.github.com/repos/containernetworking/plugins/releases/latest \
+            | python3 -c "import json,sys; print(json.load(sys.stdin)['tag_name'])")" || die "cannot find the latest CNI plugins release"
+    fi
+    say "CNI plugins $CNI_VERSION"
+    base="https://github.com/containernetworking/plugins/releases/download/$CNI_VERSION"
+    f="cni-plugins-linux-$ARCH-$CNI_VERSION.tgz"
+    fetch "$base/$f" "$WORK/$f"
+    verify "$WORK/$f" "$(remote_hash "$base/$f.sha256")"
+    sudo mkdir -p /opt/cni/bin
+    sudo tar -C /opt/cni/bin -xzf "$WORK/$f"
 fi
 
 # 5. Docker: only the client and the daemon, from the static bundle. The bundle also holds its own

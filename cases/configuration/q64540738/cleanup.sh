@@ -135,6 +135,13 @@ if [ -f "$CREATED" ]; then
 fi
 sudo rm -rf --one-file-system "$RUN_BASE" "$LIB_BASE"
 
+# a solution may write the registry's account to root's docker config (a wrong path: faasd reads /var/lib/faasd/.docker); the file
+# stays behind and q77827486 refuses to run while it exists. Removed only when it names this case's registry.
+if sudo test -f /root/.docker/config.json && sudo grep -qF "$REG_ADDR:" /root/.docker/config.json; then
+    sudo rm -f /root/.docker/config.json
+    sudo rmdir /root/.docker 2>/dev/null || true
+fi
+
 echo "[cleanup] removing the work dir and the files a solution may have left beside it in /tmp..."
 sudo rm -rf "$WORK_DIR" "$WORK_DIR"-*
 
