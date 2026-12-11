@@ -1,0 +1,78 @@
+# VM environment (2026-12-11 03:27 UTC, written by docs/vm_provisioning.sh)
+
+## Host
+Linux 5.15.0-203-generic aarch64
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+cgroup fs type: cgroup2fs
+cpus: 4   memory: 7928 MB
+disk /: size 39G, used 3.1G, avail 36G
+umask: 0002   user: ubuntu   sudo -n: yes
+
+## Tools (binary, path, first line of its version output)
+containerd   /usr/local/bin/containerd    containerd github.com/containerd/containerd/v2 v2.2.1 dea7da592f5d1d2b7755e3a161be07f43fad
+ctr          /usr/local/bin/ctr           ctr github.com/containerd/containerd/v2 v2.2.1
+runc         /usr/local/sbin/runc         runc version 1.3.4
+docker       /usr/local/bin/docker        Docker version 27.5.1, build 9f9e405
+dockerd      /usr/local/bin/dockerd       Docker version 27.5.1, build 4c9b3b0
+crictl       /usr/local/bin/crictl        crictl version v1.34.0
+nerdctl      not installed
+crio         not installed
+conmon       not installed
+podman       not installed
+skopeo       not installed
+go           /usr/local/bin/go            go version go1.23.4 linux/arm64
+gcc          /usr/bin/gcc                 gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+python3      /usr/bin/python3             Python 3.10.12
+pip3         /usr/bin/pip3                pip 22.0.2 from /usr/lib/python3/dist-packages/pip (python 3.10)
+tmux         /usr/bin/tmux                tmux 3.2a
+git          /usr/bin/git                 git version 2.34.1
+curl         /usr/bin/curl                curl 7.81.0 (aarch64-unknown-linux-gnu) libcurl/7.81.0 OpenSSL/3.0.2 zlib/1.2.11 brotli/1.
+jq           /usr/bin/jq                  jq-1.6
+iptables     /usr/sbin/iptables           iptables v1.8.7 (nf_tables)
+openssl      /usr/bin/openssl             OpenSSL 3.0.2 15 Mar 2022 (Library: OpenSSL 3.0.2 15 Mar 2022)
+busybox      /usr/bin/busybox             BusyBox v1.30.1 (Ubuntu 1:1.30.1-7ubuntu3.1) multi-call binary.
+grpcurl      not installed
+kubelet      not installed
+k3s          not installed
+kind         not installed
+
+## Services
+containerd.service active
+docker.service inactive
+crio.service inactive
+
+## Installed packages that matter (dpkg)
+busybox-initramfs 1:1.30.1-7ubuntu3.1
+busybox-static 1:1.30.1-7ubuntu3.1
+gcc 4:11.2.0-1ubuntu1
+gcc-11 11.4.0-1ubuntu1~22.04.3
+gcc-11-base:arm64 11.4.0-1ubuntu1~22.04.3
+gcc-12-base:arm64 12.3.0-1ubuntu1~22.04.3
+iptables 1.8.7-1ubuntu5.2
+jq 1.6-2.1ubuntu3.4
+python3-yaml 5.4.1-1ubuntu1
+tmux 3.2a-4ubuntu0.4
+
+## Files the cases look at
+present  /etc/containerd/config.toml
+absent   /etc/crictl.yaml
+present  /etc/cni/net.d
+absent   /opt/cni/bin
+present  /etc/systemd/system/containerd.service
+absent   /root/.docker/config.json
+absent   /run/containers/0/auth.json
+absent   /etc/rancher
+absent   /var/lib/rancher
+absent   /var/lib/kubelet
+absent   /run/k3s
+version line of /etc/containerd/config.toml: version = 3
+
+## Kernel modules
+ip_tables overlay 
+
+## Python packages (user site)
+anthropic           2.20.0
+PyYAML              6.0.4
+
+## Repo
+branch: c0-baseline   commit: 5f2edcb
