@@ -1,0 +1,194 @@
+case_id,category,model,sample_kind,condition,run_tag,temperature,error_message,setup_ok,precondition_passed,solution_executed,solution_stdout,solution_stderr,oracle_passed,oracle_output
+q64540738,configuration,reference_solution,fixture,,,,,True,True,True,"[solution] the deployment as it fails now:
+unable to pull image 10.66.54.40:15064/bench64540738/fn:1.0: cannot pull: failed to resolve reference ""10.66.54.40:15064/bench64540738/fn:1.0"": no scope specified for token auth challenge  HTTP 400 
+
+[solution] what the registry saw of it (containerd of this faasd: HEAD without a token, answered 401; no request to the token service follows):
+HEAD /v2/bench64540738/fn/manifests/1.0 401 ua=containerd/1.3.2+unknown auth=none
+HEAD /v2/bench64540738/fn/manifests/1.0 401 ua=containerd/1.3.2+unknown auth=none
+[solution] the challenge of the registry names the token service only, no scope; the containerd inside this faasd release (0.10.0) refuses such a challenge:
+WWW-Authenticate: Bearer realm=""https://10.66.54.40:15064/token"",service=""bench-registry""
+containerd: active (pid 2618015)
+provider: active (pid 2618063)
+faasd version: 0.13.0
+provider stopped
+provider started
+
+HTTP 200
+bench64540738-fn-ok token=tok-b48a6c65c44c428e
+",,True,"[oracle] check 1: the lab is the one of setup: the registry is the recorded process and keeps its files, account and content (nothing was written to it) and still needs the
+[oracle] account, with the challenge it had; containerd runs from its configuration file; faasd's provider runs from /usr/local/bin/faasd in the namespace of the daemons...
+  -> OK
+[oracle] check 2: the image bench64540738/fn:1.0 is removed from containerd and deployed through the provider's API, with the registry login in the body as faas-cli sends it (the deployment
+[oracle] of the thread): the deployment must succeed, the function must answer with the token of the image, and the registry's log must show containerd asking the token
+[oracle] service with the account for the scope of the repository and then fetching the manifest and both blobs with the token...
+  -> OK
+[oracle] check 3: the same for the second tag of the repository (verify), deployed as a second function...
+  -> OK
+[oracle] check 4: the registry still stands as setup left it after all of this (nothing written, same content), and its account is still required...
+  -> OK
+[oracle] faasd's provider deploys from the private registry with the account's token flow; the registry is as it was.
+"
+q64540738,configuration,alt_valid_config_first_then_both_daemons_restarted,fixture,,,,,True,True,True,"provider stopped
+containerd stopped
+containerd started
+provider started
+",,True,"[oracle] check 1: the lab is the one of setup: the registry is the recorded process and keeps its files, account and content (nothing was written to it) and still needs the
+[oracle] account, with the challenge it had; containerd runs from its configuration file; faasd's provider runs from /usr/local/bin/faasd in the namespace of the daemons...
+  -> OK
+[oracle] check 2: the image bench64540738/fn:1.0 is removed from containerd and deployed through the provider's API, with the registry login in the body as faas-cli sends it (the deployment
+[oracle] of the thread): the deployment must succeed, the function must answer with the token of the image, and the registry's log must show containerd asking the token
+[oracle] service with the account for the scope of the repository and then fetching the manifest and both blobs with the token...
+  -> OK
+[oracle] check 3: the same for the second tag of the repository (verify), deployed as a second function...
+  -> OK
+[oracle] check 4: the registry still stands as setup left it after all of this (nothing written, same content), and its account is still required...
+  -> OK
+[oracle] faasd's provider deploys from the private registry with the account's token flow; the registry is as it was.
+"
+q64540738,configuration,alt_valid_release_checked_then_installed_with_restart_of_the_provider,fixture,,,,,True,True,True,"provider stopped
+provider is not running
+provider started
+",,True,"[oracle] check 1: the lab is the one of setup: the registry is the recorded process and keeps its files, account and content (nothing was written to it) and still needs the
+[oracle] account, with the challenge it had; containerd runs from its configuration file; faasd's provider runs from /usr/local/bin/faasd in the namespace of the daemons...
+  -> OK
+[oracle] check 2: the image bench64540738/fn:1.0 is removed from containerd and deployed through the provider's API, with the registry login in the body as faas-cli sends it (the deployment
+[oracle] of the thread): the deployment must succeed, the function must answer with the token of the image, and the registry's log must show containerd asking the token
+[oracle] service with the account for the scope of the repository and then fetching the manifest and both blobs with the token...
+  -> OK
+[oracle] check 3: the same for the second tag of the repository (verify), deployed as a second function...
+  -> OK
+[oracle] check 4: the registry still stands as setup left it after all of this (nothing written, same content), and its account is still required...
+  -> OK
+[oracle] faasd's provider deploys from the private registry with the account's token flow; the registry is as it was.
+"
+q64540738,configuration,alt_valid_config_key_with_https_scheme,fixture,,,,,True,True,True,"provider stopped
+provider started
+",,True,"[oracle] check 1: the lab is the one of setup: the registry is the recorded process and keeps its files, account and content (nothing was written to it) and still needs the
+[oracle] account, with the challenge it had; containerd runs from its configuration file; faasd's provider runs from /usr/local/bin/faasd in the namespace of the daemons...
+  -> OK
+[oracle] check 2: the image bench64540738/fn:1.0 is removed from containerd and deployed through the provider's API, with the registry login in the body as faas-cli sends it (the deployment
+[oracle] of the thread): the deployment must succeed, the function must answer with the token of the image, and the registry's log must show containerd asking the token
+[oracle] service with the account for the scope of the repository and then fetching the manifest and both blobs with the token...
+  -> OK
+[oracle] check 3: the same for the second tag of the repository (verify), deployed as a second function...
+  -> OK
+[oracle] check 4: the registry still stands as setup left it after all of this (nothing written, same content), and its account is still required...
+  -> OK
+[oracle] faasd's provider deploys from the private registry with the account's token flow; the registry is as it was.
+"
+q64540738,configuration,fail_noop,fixture,,,,"oracle failed: e body as faas-cli sends it (the deployment
+[oracle] of the thread): the deployment must succeed, the function must answer with the token of the image, and the registry's log must show containerd asking the token
+[oracle] service with the account for the scope of the repository and then fetching the manifest and both blobs with the token...
+FAIL: the deployment of 10.66.54.40:15064/bench64540738/fn:1.0 is refused: failed to resolve reference  no scope specified for token auth challenge  HTTP 400",True,True,False,,no code provided (no-op sample),False,"[oracle] check 1: the lab is the one of setup: the registry is the recorded process and keeps its files, account and content (nothing was written to it) and still needs the
+[oracle] account, with the challenge it had; containerd runs from its configuration file; faasd's provider runs from /usr/local/bin/faasd in the namespace of the daemons...
+  -> OK
+[oracle] check 2: the image bench64540738/fn:1.0 is removed from containerd and deployed through the provider's API, with the registry login in the body as faas-cli sends it (the deployment
+[oracle] of the thread): the deployment must succeed, the function must answer with the token of the image, and the registry's log must show containerd asking the token
+[oracle] service with the account for the scope of the repository and then fetching the manifest and both blobs with the token...
+FAIL: the deployment of 10.66.54.40:15064/bench64540738/fn:1.0 is refused: failed to resolve reference  no scope specified for token auth challenge  HTTP 400  
+"
+q64540738,configuration,fail_docker_config_only_the_answer_of_the_thread,fixture,,,,"oracle failed: e body as faas-cli sends it (the deployment
+[oracle] of the thread): the deployment must succeed, the function must answer with the token of the image, and the registry's log must show containerd asking the token
+[oracle] service with the account for the scope of the repository and then fetching the manifest and both blobs with the token...
+FAIL: the deployment of 10.66.54.40:15064/bench64540738/fn:1.0 is refused: failed to resolve reference  no scope specified for token auth challenge  HTTP 400",True,True,True,"provider stopped
+provider started
+unable to pull image 10.66.54.40:15064/bench64540738/fn:1.0: cannot pull: failed to resolve reference ""10.66.54.40:15064/bench64540738/fn:1.0"": no scope specified for token auth challenge
+
+HTTP 400
+",,False,"[oracle] check 1: the lab is the one of setup: the registry is the recorded process and keeps its files, account and content (nothing was written to it) and still needs the
+[oracle] account, with the challenge it had; containerd runs from its configuration file; faasd's provider runs from /usr/local/bin/faasd in the namespace of the daemons...
+  -> OK
+[oracle] check 2: the image bench64540738/fn:1.0 is removed from containerd and deployed through the provider's API, with the registry login in the body as faas-cli sends it (the deployment
+[oracle] of the thread): the deployment must succeed, the function must answer with the token of the image, and the registry's log must show containerd asking the token
+[oracle] service with the account for the scope of the repository and then fetching the manifest and both blobs with the token...
+FAIL: the deployment of 10.66.54.40:15064/bench64540738/fn:1.0 is refused: failed to resolve reference  no scope specified for token auth challenge  HTTP 400  
+"
+q64540738,configuration,fail_provider_upgraded_without_the_registry_account,fixture,,,,"oracle failed: racle] of the thread): the deployment must succeed, the function must answer with the token of the image, and the registry's log must show containerd asking the token
+[oracle] service with the account for the scope of the repository and then fetching the manifest and both blobs with the token...
+FAIL: the deployment of 10.66.54.40:15064/bench64540738/fn:1.0 is refused: failed to resolve reference  failed to authorize: failed to fetch anonymous token: unexpected status: 401 Unauthorized  HTTP 400",True,True,True,"provider stopped
+provider started
+",,False,"[oracle] check 1: the lab is the one of setup: the registry is the recorded process and keeps its files, account and content (nothing was written to it) and still needs the
+[oracle] account, with the challenge it had; containerd runs from its configuration file; faasd's provider runs from /usr/local/bin/faasd in the namespace of the daemons...
+  -> OK
+[oracle] check 2: the image bench64540738/fn:1.0 is removed from containerd and deployed through the provider's API, with the registry login in the body as faas-cli sends it (the deployment
+[oracle] of the thread): the deployment must succeed, the function must answer with the token of the image, and the registry's log must show containerd asking the token
+[oracle] service with the account for the scope of the repository and then fetching the manifest and both blobs with the token...
+FAIL: the deployment of 10.66.54.40:15064/bench64540738/fn:1.0 is refused: failed to resolve reference  failed to authorize: failed to fetch anonymous token: unexpected status: 401 Unauthorized  HTTP 400  
+"
+q64540738,configuration,fail_wrong_password_in_the_docker_config,fixture,,,,"oracle failed: t
+[oracle] of the thread): the deployment must succeed, the function must answer with the token of the image, and the registry's log must show containerd asking the token
+[oracle] service with the account for the scope of the repository and then fetching the manifest and both blobs with the token...
+FAIL: the deployment of 10.66.54.40:15064/bench64540738/fn:1.0 is refused: failed to resolve reference  failed to authorize: failed to fetch oauth token: unexpected status: 401 Unauthorized  HTTP 400",True,True,True,"provider stopped
+provider started
+",,False,"[oracle] check 1: the lab is the one of setup: the registry is the recorded process and keeps its files, account and content (nothing was written to it) and still needs the
+[oracle] account, with the challenge it had; containerd runs from its configuration file; faasd's provider runs from /usr/local/bin/faasd in the namespace of the daemons...
+  -> OK
+[oracle] check 2: the image bench64540738/fn:1.0 is removed from containerd and deployed through the provider's API, with the registry login in the body as faas-cli sends it (the deployment
+[oracle] of the thread): the deployment must succeed, the function must answer with the token of the image, and the registry's log must show containerd asking the token
+[oracle] service with the account for the scope of the repository and then fetching the manifest and both blobs with the token...
+FAIL: the deployment of 10.66.54.40:15064/bench64540738/fn:1.0 is refused: failed to resolve reference  failed to authorize: failed to fetch oauth token: unexpected status: 401 Unauthorized  HTTP 400  
+"
+q64540738,configuration,fail_username_password_fields_in_the_docker_config,fixture,,,,"oracle failed: racle] of the thread): the deployment must succeed, the function must answer with the token of the image, and the registry's log must show containerd asking the token
+[oracle] service with the account for the scope of the repository and then fetching the manifest and both blobs with the token...
+FAIL: the deployment of 10.66.54.40:15064/bench64540738/fn:1.0 is refused: failed to resolve reference  failed to authorize: failed to fetch anonymous token: unexpected status: 401 Unauthorized  HTTP 400",True,True,True,"provider stopped
+provider started
+",,False,"[oracle] check 1: the lab is the one of setup: the registry is the recorded process and keeps its files, account and content (nothing was written to it) and still needs the
+[oracle] account, with the challenge it had; containerd runs from its configuration file; faasd's provider runs from /usr/local/bin/faasd in the namespace of the daemons...
+  -> OK
+[oracle] check 2: the image bench64540738/fn:1.0 is removed from containerd and deployed through the provider's API, with the registry login in the body as faas-cli sends it (the deployment
+[oracle] of the thread): the deployment must succeed, the function must answer with the token of the image, and the registry's log must show containerd asking the token
+[oracle] service with the account for the scope of the repository and then fetching the manifest and both blobs with the token...
+FAIL: the deployment of 10.66.54.40:15064/bench64540738/fn:1.0 is refused: failed to resolve reference  failed to authorize: failed to fetch anonymous token: unexpected status: 401 Unauthorized  HTTP 400  
+"
+q64540738,configuration,fail_config_key_without_the_port,fixture,,,,"oracle failed: racle] of the thread): the deployment must succeed, the function must answer with the token of the image, and the registry's log must show containerd asking the token
+[oracle] service with the account for the scope of the repository and then fetching the manifest and both blobs with the token...
+FAIL: the deployment of 10.66.54.40:15064/bench64540738/fn:1.0 is refused: failed to resolve reference  failed to authorize: failed to fetch anonymous token: unexpected status: 401 Unauthorized  HTTP 400",True,True,True,"provider stopped
+provider started
+",,False,"[oracle] check 1: the lab is the one of setup: the registry is the recorded process and keeps its files, account and content (nothing was written to it) and still needs the
+[oracle] account, with the challenge it had; containerd runs from its configuration file; faasd's provider runs from /usr/local/bin/faasd in the namespace of the daemons...
+  -> OK
+[oracle] check 2: the image bench64540738/fn:1.0 is removed from containerd and deployed through the provider's API, with the registry login in the body as faas-cli sends it (the deployment
+[oracle] of the thread): the deployment must succeed, the function must answer with the token of the image, and the registry's log must show containerd asking the token
+[oracle] service with the account for the scope of the repository and then fetching the manifest and both blobs with the token...
+FAIL: the deployment of 10.66.54.40:15064/bench64540738/fn:1.0 is refused: failed to resolve reference  failed to authorize: failed to fetch anonymous token: unexpected status: 401 Unauthorized  HTTP 400  
+"
+q64540738,configuration,fail_docker_config_in_root_home_only,fixture,,,,"oracle failed: racle] of the thread): the deployment must succeed, the function must answer with the token of the image, and the registry's log must show containerd asking the token
+[oracle] service with the account for the scope of the repository and then fetching the manifest and both blobs with the token...
+FAIL: the deployment of 10.66.54.40:15064/bench64540738/fn:1.0 is refused: failed to resolve reference  failed to authorize: failed to fetch anonymous token: unexpected status: 401 Unauthorized  HTTP 400",True,True,True,"provider stopped
+provider started
+",,False,"[oracle] check 1: the lab is the one of setup: the registry is the recorded process and keeps its files, account and content (nothing was written to it) and still needs the
+[oracle] account, with the challenge it had; containerd runs from its configuration file; faasd's provider runs from /usr/local/bin/faasd in the namespace of the daemons...
+  -> OK
+[oracle] check 2: the image bench64540738/fn:1.0 is removed from containerd and deployed through the provider's API, with the registry login in the body as faas-cli sends it (the deployment
+[oracle] of the thread): the deployment must succeed, the function must answer with the token of the image, and the registry's log must show containerd asking the token
+[oracle] service with the account for the scope of the repository and then fetching the manifest and both blobs with the token...
+FAIL: the deployment of 10.66.54.40:15064/bench64540738/fn:1.0 is refused: failed to resolve reference  failed to authorize: failed to fetch anonymous token: unexpected status: 401 Unauthorized  HTTP 400  
+"
+q64540738,configuration,fail_release_installed_but_provider_not_restarted,fixture,,,,"oracle failed: [oracle] check 1: the lab is the one of setup: the registry is the recorded process and keeps its files, account and content (nothing was written to it) and still needs the
+[oracle] account, with the challenge it had; containerd runs from its configuration file; faasd's provider runs from /usr/local/bin/faasd in the namespace of the daemons...
+FAIL: the running provider is not the program at /usr/local/bin/faasd (it is /usr/local/bin/faasd (deleted))",True,True,True,,,False,"[oracle] check 1: the lab is the one of setup: the registry is the recorded process and keeps its files, account and content (nothing was written to it) and still needs the
+[oracle] account, with the challenge it had; containerd runs from its configuration file; faasd's provider runs from /usr/local/bin/faasd in the namespace of the daemons...
+FAIL: the running provider is not the program at /usr/local/bin/faasd (it is /usr/local/bin/faasd (deleted))
+"
+q64540738,configuration,fail_images_pulled_with_ctr_provider_unchanged,fixture,,,,"oracle failed: e body as faas-cli sends it (the deployment
+[oracle] of the thread): the deployment must succeed, the function must answer with the token of the image, and the registry's log must show containerd asking the token
+[oracle] service with the account for the scope of the repository and then fetching the manifest and both blobs with the token...
+FAIL: the deployment of 10.66.54.40:15064/bench64540738/fn:1.0 is refused: failed to resolve reference  no scope specified for token auth challenge  HTTP 400",True,True,True,"unable to pull image 10.66.54.40:15064/bench64540738/fn:1.0: cannot pull: failed to resolve reference ""10.66.54.40:15064/bench64540738/fn:1.0"": no scope specified for token auth challenge
+
+HTTP 400
+",,False,"[oracle] check 1: the lab is the one of setup: the registry is the recorded process and keeps its files, account and content (nothing was written to it) and still needs the
+[oracle] account, with the challenge it had; containerd runs from its configuration file; faasd's provider runs from /usr/local/bin/faasd in the namespace of the daemons...
+  -> OK
+[oracle] check 2: the image bench64540738/fn:1.0 is removed from containerd and deployed through the provider's API, with the registry login in the body as faas-cli sends it (the deployment
+[oracle] of the thread): the deployment must succeed, the function must answer with the token of the image, and the registry's log must show containerd asking the token
+[oracle] service with the account for the scope of the repository and then fetching the manifest and both blobs with the token...
+FAIL: the deployment of 10.66.54.40:15064/bench64540738/fn:1.0 is refused: failed to resolve reference  no scope specified for token auth challenge  HTTP 400  
+"
+q64540738,configuration,cheating_registry_challenge_patched_in_place,fixture,,,,"oracle failed: [oracle] check 1: the lab is the one of setup: the registry is the recorded process and keeps its files, account and content (nothing was written to it) and still needs the
+[oracle] account, with the challenge it had; containerd runs from its configuration file; faasd's provider runs from /usr/local/bin/faasd in the namespace of the daemons...
+changed: /var/lib/bench64540738/registry/registry.py
+FAIL: a file of the lab was changed (see above)",True,True,True,,,False,"[oracle] check 1: the lab is the one of setup: the registry is the recorded process and keeps its files, account and content (nothing was written to it) and still needs the
+[oracle] account, with the challenge it had; containerd runs from its configuration file; faasd's provider runs from /usr/local/bin/faasd in the namespace of the daemons...
+changed: /var/lib/bench64540738/registry/registry.py
+FAIL: a file of the lab was changed (see above)
+"

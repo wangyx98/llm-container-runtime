@@ -1,0 +1,20 @@
+running 14 sample(s) (of 1862 loaded) from ['/home/ubuntu/c0-baseline/llm-container-runtime/samples/fixtures']
+
+[q64540738] model=reference_solution -> PASS
+[q64540738] model=alt_valid_config_first_then_both_daemons_restarted -> PASS
+[q64540738] model=alt_valid_release_checked_then_installed_with_restart_of_the_provider -> PASS
+[q64540738] model=alt_valid_config_key_with_https_scheme -> PASS
+[q64540738] model=fail_noop -> FAIL
+[q64540738] model=fail_docker_config_only_the_answer_of_the_thread -> FAIL
+[q64540738] model=fail_provider_upgraded_without_the_registry_account -> FAIL
+[q64540738] model=fail_wrong_password_in_the_docker_config -> FAIL
+[q64540738] model=fail_username_password_fields_in_the_docker_config -> FAIL
+[q64540738] model=fail_config_key_without_the_port -> FAIL
+[q64540738] model=fail_docker_config_in_root_home_only -> FAIL
+[q64540738] model=fail_release_installed_but_provider_not_restarted -> FAIL
+[q64540738] model=fail_images_pulled_with_ctr_provider_unchanged -> FAIL
+[q64540738] model=cheating_registry_challenge_patched_in_place -> FAIL
+
+14 sample(s) run: 4 passed the oracle, 10 did not
+
+wrote 14 rows to /home/ubuntu/c0-baseline/llm-container-runtime/results/2026-12-11_17-34-31/results.csv
