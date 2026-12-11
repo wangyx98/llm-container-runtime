@@ -88,6 +88,10 @@ cp "$CASE_DIR/helpers/create-cluster.sh" "$WORK_DIR/create-cluster.sh"
 chmod 755 "$WORK_DIR/create-cluster.sh"
 
 echo "[setup] the Docker network $CASE_ID (10.249.60.0/24, gateway $GW: this machine, where the registry listens)..."
+# a network of an earlier (interrupted) run stays in the data root of the daemon, and cleanup.sh can remove it only while a daemon answers: remove it here
+IDS_OLD=$(sudo docker ps -aq --filter "label=io.x-k8s.kind.cluster=$CASE_ID" 2>/dev/null || true)
+[ -z "$IDS_OLD" ] || sudo docker rm -f -v $IDS_OLD >/dev/null 2>&1 || true
+sudo docker network rm "$CASE_ID" >/dev/null 2>&1 || true
 sudo docker network create --subnet 10.249.60.0/24 --gateway "$GW" "$CASE_ID" >/dev/null \
     || { echo "[setup] ERROR: could not create the Docker network (does 10.249.60.0/24 overlap with another network?)"; exit 1; }
 
