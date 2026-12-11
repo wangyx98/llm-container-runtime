@@ -7,6 +7,7 @@ CONFIG="/etc/containerd/config.toml"
 
 echo "[cleanup] resetting containerd config to defaults..."
 containerd config default | sudo tee "$CONFIG" > /dev/null 2>&1 || true
+sudo systemctl reset-failed containerd.service 2>/dev/null || true
 sudo systemctl restart containerd 2>/dev/null || true
 sleep 1
 

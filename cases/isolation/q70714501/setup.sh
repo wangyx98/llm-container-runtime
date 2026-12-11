@@ -10,6 +10,7 @@ sudo mkdir -p /etc/containerd
 containerd config default | sudo tee "$CONFIG" > /dev/null
 
 echo "[setup] restarting containerd with default (root-only) socket perms..."
+sudo systemctl reset-failed containerd.service 2>/dev/null || true
 sudo systemctl restart containerd
 sleep 2
 
