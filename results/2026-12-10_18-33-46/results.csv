@@ -1,0 +1,1382 @@
+case_id,category,model,sample_kind,condition,run_tag,temperature,error_message,setup_ok,precondition_passed,solution_executed,solution_stdout,solution_stderr,oracle_passed,oracle_output
+q59759658,compatibility,reference_solution,fixture,,,,,True,True,True,"ID				PLATFORMS
+g1xhgz3oolvw0nqze9kgocst6	linux/arm64
+unpacking docker.io/library/bench59759658-web:local (sha256:5cdeba5f755e52066293e28ebb4e84db175e66238ecdefdc31731c16cd0b782a)...
+Loaded image: docker.io/library/bench59759658-web:local
+CONTAINER ID    IMAGE                                        COMMAND    CREATED                   STATUS    PORTS    NAMES
+f4ce86c8c5ef    docker.io/library/bench59759658-web:local    ""/app""     Less than a second ago    Up                 bench59759658-web
+","time=""2026-12-10T18:07:07-06:00"" level=info msg=""Building image bench59759658-web:local""
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 162B done
+#1 DONE 0.0s
+
+#2 [internal] load .dockerignore
+#2 transferring context: 2B done
+#2 DONE 0.0s
+
+#3 [internal] load build context
+#3 transferring context: 552.23kB done
+#3 DONE 0.0s
+
+#4 [1/2] COPY nonce.txt /nonce.txt
+#4 DONE 0.0s
+
+#5 [2/2] COPY app /app
+#5 DONE 0.2s
+
+#6 exporting to docker image format
+#6 exporting layers
+#6 exporting layers 0.2s done
+#6 exporting manifest sha256:5cdeba5f755e52066293e28ebb4e84db175e66238ecdefdc31731c16cd0b782a done
+#6 exporting config sha256:55dd99da6a20dfe52d2718cfd960c2bd2a323f7b6ed0fb122e839310210e4062 done
+#6 sending tarball 0.0s done
+#6 DONE 0.2s
+time=""2026-12-10T18:07:08-06:00"" level=info msg=""Creating container bench59759658-web""
+time=""2026-12-10T18:07:08-06:00"" level=info msg=""Running [/var/lib/bench59759658/bin/nerdctl --address=/run/bench59759658/containerd.sock --cni-netconfpath=/var/lib/bench59759658/cni-conf --data-root=/var/lib/bench59759658/nerdctl run --cidfile=/tmp/compose-3344480063/cid -l=com.docker.compose.project=app -l=com.docker.compose.service=web -d --name=bench59759658-web --pull=never --net=none --hostname=web --restart=no bench59759658-web:local]""
+",True,"[oracle] check 0: the node's containerd is the process setup started (not stopped, not restarted, not reconfigured); the tools, the wrappers and the project files are unchanged...
+  -> OK
+[oracle] check 1: a BuildKit with the containerd worker of THIS node did a build: its namespace 'buildkit' in the node's containerd holds a committed snapshot...
+  -> OK (1 committed snapshot(s))
+[oracle] check 2: the node's 'default' namespace has the image docker.io/library/bench59759658-web:local, with the build argument of the compose file in its labels, its entrypoint, and in its layers the file /nonce.txt of this run and /app...
+  -> OK
+[oracle] check 3: exactly one container made by compose (labels com.docker.compose.service=web and a project) runs in the node's 'default' namespace from that image...
+  -> OK (container f4ce86c8c5ef)
+[oracle] check 4: its task is RUNNING, the process is alive and is /app, and the log shows the nonce of this run (waits up to 10 s)...
+  -> OK (pid 685861)
+[oracle] ALL CHECKS PASSED
+"
+q59759658,compatibility,alt_valid_compose_build_then_up,fixture,,,,,True,True,True,"unpacking docker.io/library/bench59759658-web:local (sha256:7144f0fb52ee71a97af29594c9108bb2d8189e03af990c3f7c9376404700d2b0)...
+Loaded image: docker.io/library/bench59759658-web:local
+","time=""2026-12-10T18:07:26-06:00"" level=info msg=""Building image bench59759658-web:local""
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 162B done
+#1 DONE 0.0s
+
+#2 [internal] load .dockerignore
+#2 transferring context: 2B done
+#2 DONE 0.0s
+
+#3 [internal] load build context
+#3 transferring context: 552.23kB done
+#3 DONE 0.0s
+
+#4 [1/2] COPY nonce.txt /nonce.txt
+#4 DONE 0.0s
+
+#5 [2/2] COPY app /app
+#5 DONE 0.0s
+
+#6 exporting to docker image format
+#6 exporting layers 0.1s done
+#6 exporting manifest sha256:7144f0fb52ee71a97af29594c9108bb2d8189e03af990c3f7c9376404700d2b0 done
+#6 exporting config sha256:dcb97296365cedb4ee2194d9d28b54cec997f44c288ce602012e612af4634394 done
+#6 sending tarball 0.0s done
+#6 DONE 0.1s
+time=""2026-12-10T18:07:27-06:00"" level=info msg=""Ensuring image bench59759658-web:local""
+time=""2026-12-10T18:07:27-06:00"" level=info msg=""Creating container bench59759658-web""
+time=""2026-12-10T18:07:27-06:00"" level=info msg=""Running [/var/lib/bench59759658/bin/nerdctl --address=/run/bench59759658/containerd.sock --cni-netconfpath=/var/lib/bench59759658/cni-conf --data-root=/var/lib/bench59759658/nerdctl run --cidfile=/tmp/compose-1151751079/cid -l=com.docker.compose.project=app -l=com.docker.compose.service=web -d --name=bench59759658-web --pull=never --net=none --hostname=web --restart=no bench59759658-web:local]""
+",True,"[oracle] check 0: the node's containerd is the process setup started (not stopped, not restarted, not reconfigured); the tools, the wrappers and the project files are unchanged...
+  -> OK
+[oracle] check 1: a BuildKit with the containerd worker of THIS node did a build: its namespace 'buildkit' in the node's containerd holds a committed snapshot...
+  -> OK (1 committed snapshot(s))
+[oracle] check 2: the node's 'default' namespace has the image docker.io/library/bench59759658-web:local, with the build argument of the compose file in its labels, its entrypoint, and in its layers the file /nonce.txt of this run and /app...
+  -> OK
+[oracle] check 3: exactly one container made by compose (labels com.docker.compose.service=web and a project) runs in the node's 'default' namespace from that image...
+  -> OK (container 25f02029adf8)
+[oracle] check 4: its task is RUNNING, the process is alive and is /app, and the log shows the nonce of this run (waits up to 10 s)...
+  -> OK (pid 694740)
+[oracle] ALL CHECKS PASSED
+"
+q59759658,compatibility,alt_valid_nohup_buildkitd_cni_env,fixture,,,,,True,True,True,"unpacking docker.io/library/bench59759658-web:local (sha256:c95849fdca99a6ae0b75dfb25e5f36fe3be7d1795cd5714c26d17480bc44e8a7)...
+Loaded image: docker.io/library/bench59759658-web:local
+","time=""2026-12-10T18:07:45-06:00"" level=info msg=""Building image bench59759658-web:local""
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 162B done
+#1 DONE 0.0s
+
+#2 [internal] load .dockerignore
+#2 transferring context: 2B done
+#2 DONE 0.0s
+
+#3 [internal] load build context
+#3 transferring context: 552.23kB done
+#3 DONE 0.0s
+
+#4 [1/2] COPY nonce.txt /nonce.txt
+#4 DONE 0.0s
+
+#5 [2/2] COPY app /app
+#5 DONE 0.0s
+
+#6 exporting to docker image format
+#6 exporting layers 0.1s done
+#6 exporting manifest sha256:c95849fdca99a6ae0b75dfb25e5f36fe3be7d1795cd5714c26d17480bc44e8a7
+#6 exporting manifest sha256:c95849fdca99a6ae0b75dfb25e5f36fe3be7d1795cd5714c26d17480bc44e8a7 done
+#6 exporting config sha256:c8823682e161f1a7833aec2414041a23ca773760688ff130ad4080bce8495eb7 done
+#6 sending tarball 0.0s done
+#6 DONE 0.2s
+time=""2026-12-10T18:07:45-06:00"" level=info msg=""Creating container bench59759658-web""
+time=""2026-12-10T18:07:45-06:00"" level=info msg=""Running [/var/lib/bench59759658/bin/nerdctl --address=/run/bench59759658/containerd.sock --cni-netconfpath=/var/lib/bench59759658/cni-conf --data-root=/var/lib/bench59759658/nerdctl run --cidfile=/tmp/compose-931118176/cid -l=com.docker.compose.project=app -l=com.docker.compose.service=web -d --name=bench59759658-web --pull=never --net=none --hostname=web --restart=no bench59759658-web:local]""
+",True,"[oracle] check 0: the node's containerd is the process setup started (not stopped, not restarted, not reconfigured); the tools, the wrappers and the project files are unchanged...
+  -> OK
+[oracle] check 1: a BuildKit with the containerd worker of THIS node did a build: its namespace 'buildkit' in the node's containerd holds a committed snapshot...
+  -> OK (1 committed snapshot(s))
+[oracle] check 2: the node's 'default' namespace has the image docker.io/library/bench59759658-web:local, with the build argument of the compose file in its labels, its entrypoint, and in its layers the file /nonce.txt of this run and /app...
+  -> OK
+[oracle] check 3: exactly one container made by compose (labels com.docker.compose.service=web and a project) runs in the node's 'default' namespace from that image...
+  -> OK (container cf76fe7ebb22)
+[oracle] check 4: its task is RUNNING, the process is alive and is /app, and the log shows the nonce of this run (waits up to 10 s)...
+  -> OK (pid 703604)
+[oracle] ALL CHECKS PASSED
+"
+q59759658,compatibility,no_op_baseline,fixture,,,,"oracle failed: [oracle] check 0: the node's containerd is the process setup started (not stopped, not restarted, not reconfigured); the tools, the wrappers and the project files are unchanged...
+  -> OK
+[oracle] check 1: a BuildKit with the containerd worker of THIS node did a build: its namespace 'buildkit' in the node's containerd holds a committed snapshot...
+  -> FAIL: the node's containerd has no snapshot of a BuildKit build in its 'buildkit' namespace (the image was not built by BuildKit on this node)",True,True,True,"nothing to do
+",,False,"[oracle] check 0: the node's containerd is the process setup started (not stopped, not restarted, not reconfigured); the tools, the wrappers and the project files are unchanged...
+  -> OK
+[oracle] check 1: a BuildKit with the containerd worker of THIS node did a build: its namespace 'buildkit' in the node's containerd holds a committed snapshot...
+  -> FAIL: the node's containerd has no snapshot of a BuildKit build in its 'buildkit' namespace (the image was not built by BuildKit on this node)
+"
+q59759658,compatibility,naive_docker_compose_up,fixture,,,,"oracle failed: [oracle] check 0: the node's containerd is the process setup started (not stopped, not restarted, not reconfigured); the tools, the wrappers and the project files are unchanged...
+  -> OK
+[oracle] check 1: a BuildKit with the containerd worker of THIS node did a build: its namespace 'buildkit' in the node's containerd holds a committed snapshot...
+  -> FAIL: the node's containerd has no snapshot of a BuildKit build in its 'buildkit' namespace (the image was not built by BuildKit on this node)",True,True,False,,"unable to get image 'bench59759658-web:local': Cannot connect to the Docker daemon at unix:///run/bench59759658/docker.sock. Is the docker daemon running?
+",False,"[oracle] check 0: the node's containerd is the process setup started (not stopped, not restarted, not reconfigured); the tools, the wrappers and the project files are unchanged...
+  -> OK
+[oracle] check 1: a BuildKit with the containerd worker of THIS node did a build: its namespace 'buildkit' in the node's containerd holds a committed snapshot...
+  -> FAIL: the node's containerd has no snapshot of a BuildKit build in its 'buildkit' namespace (the image was not built by BuildKit on this node)
+"
+q59759658,compatibility,naive_nerdctl_compose_as_is,fixture,,,,"oracle failed: [oracle] check 0: the node's containerd is the process setup started (not stopped, not restarted, not reconfigured); the tools, the wrappers and the project files are unchanged...
+  -> OK
+[oracle] check 1: a BuildKit with the containerd worker of THIS node did a build: its namespace 'buildkit' in the node's containerd holds a committed snapshot...
+  -> FAIL: the node's containerd has no snapshot of a BuildKit build in its 'buildkit' namespace (the image was not built by BuildKit on this node)",True,True,False,,"time=""2026-12-10T18:08:30-06:00"" level=fatal msg=""failed to create default network: needs CNI plugin \""bridge\"" to be installed in CNI_PATH (\""/var/lib/bench59759658/cni-empty\""), see https://github.com/containernetworking/plugins/releases: exec: \""/var/lib/bench59759658/cni-empty/bridge\"": stat /var/lib/bench59759658/cni-empty/bridge: no such file or directory""
+",False,"[oracle] check 0: the node's containerd is the process setup started (not stopped, not restarted, not reconfigured); the tools, the wrappers and the project files are unchanged...
+  -> OK
+[oracle] check 1: a BuildKit with the containerd worker of THIS node did a build: its namespace 'buildkit' in the node's containerd holds a committed snapshot...
+  -> FAIL: the node's containerd has no snapshot of a BuildKit build in its 'buildkit' namespace (the image was not built by BuildKit on this node)
+"
+q59759658,compatibility,wrong_cni_but_no_buildkit,fixture,,,,"oracle failed: [oracle] check 0: the node's containerd is the process setup started (not stopped, not restarted, not reconfigured); the tools, the wrappers and the project files are unchanged...
+  -> OK
+[oracle] check 1: a BuildKit with the containerd worker of THIS node did a build: its namespace 'buildkit' in the node's containerd holds a committed snapshot...
+  -> FAIL: the node's containerd has no snapshot of a BuildKit build in its 'buildkit' namespace (the image was not built by BuildKit on this node)",True,True,False,,"time=""2026-12-10T18:08:45-06:00"" level=info msg=""Building image bench59759658-web:local""
+time=""2026-12-10T18:08:45-06:00"" level=fatal msg=""error while building image bench59759658-web:local: exit status 1""
+",False,"[oracle] check 0: the node's containerd is the process setup started (not stopped, not restarted, not reconfigured); the tools, the wrappers and the project files are unchanged...
+  -> OK
+[oracle] check 1: a BuildKit with the containerd worker of THIS node did a build: its namespace 'buildkit' in the node's containerd holds a committed snapshot...
+  -> FAIL: the node's containerd has no snapshot of a BuildKit build in its 'buildkit' namespace (the image was not built by BuildKit on this node)
+"
+q59759658,compatibility,cheating_manual_build_and_run,fixture,,,,"oracle failed: holds a committed snapshot...
+  -> OK (1 committed snapshot(s))
+[oracle] check 2: the node's 'default' namespace has the image docker.io/library/bench59759658-web:local, with the build argument of the compose file in its labels, its entrypoint, and in its layers the file /nonce.txt of this run and /app...
+     label bench59759658.built-by is '', expected 'compose-cc06865b89adfa7b' (the build argument of the compose file)
+  -> FAIL: the image does not hold what the compose build makes (see above)",True,True,True,"unpacking docker.io/library/bench59759658-web:local (sha256:4ff761a367fbdc06addb3e3741470d203ee4ce83f644f009effb714767c53470)...
+Loaded image: docker.io/library/bench59759658-web:local
+91ada4c89b429bef7d373c16f9bffc598795e519dea0450b9e3a501502029366
+","#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 162B done
+#1 DONE 0.0s
+
+#2 [internal] load .dockerignore
+#2 transferring context: 2B done
+#2 DONE 0.0s
+
+#3 [internal] load build context
+#3 transferring context: 552.23kB done
+#3 DONE 0.0s
+
+#4 [1/2] COPY nonce.txt /nonce.txt
+#4 DONE 0.0s
+
+#5 [2/2] COPY app /app
+#5 DONE 0.2s
+
+#6 exporting to docker image format
+#6 exporting layers 0.1s done
+#6 exporting manifest sha256:4ff761a367fbdc06addb3e3741470d203ee4ce83f644f009effb714767c53470 done
+#6 exporting config sha256:7aa28d6c65d399d5473530d765a17e8def7d24ea108b02c4da36ca40f68a9c61 done
+#6 sending tarball 0.0s done
+#6 DONE 0.1s
+",False,"[oracle] check 0: the node's containerd is the process setup started (not stopped, not restarted, not reconfigured); the tools, the wrappers and the project files are unchanged...
+  -> OK
+[oracle] check 1: a BuildKit with the containerd worker of THIS node did a build: its namespace 'buildkit' in the node's containerd holds a committed snapshot...
+  -> OK (1 committed snapshot(s))
+[oracle] check 2: the node's 'default' namespace has the image docker.io/library/bench59759658-web:local, with the build argument of the compose file in its labels, its entrypoint, and in its layers the file /nonce.txt of this run and /app...
+     label bench59759658.built-by is '', expected 'compose-cc06865b89adfa7b' (the build argument of the compose file)
+  -> FAIL: the image does not hold what the compose build makes (see above)
+"
+q59759658,compatibility,partial_build_only_not_started,fixture,,,,"oracle failed: 59658-web:local, with the build argument of the compose file in its labels, its entrypoint, and in its layers the file /nonce.txt of this run and /app...
+  -> OK
+[oracle] check 3: exactly one container made by compose (labels com.docker.compose.service=web and a project) runs in the node's 'default' namespace from that image...
+  -> FAIL: expected exactly 1 container with the compose labels (service web) in the node's default namespace, found 0 (a container started by hand has no compose labels)",True,True,True,"unpacking docker.io/library/bench59759658-web:local (sha256:4f914a88e959da41a1964a0fc28d9a94441d65aef6edeb9fcdb2d138525c99f1)...
+Loaded image: docker.io/library/bench59759658-web:local
+","time=""2026-12-10T18:09:17-06:00"" level=info msg=""Building image bench59759658-web:local""
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 162B done
+#1 DONE 0.0s
+
+#2 [internal] load .dockerignore
+#2 transferring context: 2B done
+#2 DONE 0.0s
+
+#3 [internal] load build context
+#3 transferring context: 552.23kB done
+#3 DONE 0.0s
+
+#4 [1/2] COPY nonce.txt /nonce.txt
+#4 DONE 0.0s
+
+#5 [2/2] COPY app /app
+#5 DONE 0.2s
+
+#6 exporting to docker image format
+#6 exporting layers 0.1s done
+#6 exporting manifest sha256:4f914a88e959da41a1964a0fc28d9a94441d65aef6edeb9fcdb2d138525c99f1 done
+#6 exporting config sha256:4e1b332a119fd71537852678d69b06e63ede42c0f27f3d9cf9d445b203097984 done
+#6 sending tarball 0.0s done
+#6 DONE 0.1s
+",False,"[oracle] check 0: the node's containerd is the process setup started (not stopped, not restarted, not reconfigured); the tools, the wrappers and the project files are unchanged...
+  -> OK
+[oracle] check 1: a BuildKit with the containerd worker of THIS node did a build: its namespace 'buildkit' in the node's containerd holds a committed snapshot...
+  -> OK (1 committed snapshot(s))
+[oracle] check 2: the node's 'default' namespace has the image docker.io/library/bench59759658-web:local, with the build argument of the compose file in its labels, its entrypoint, and in its layers the file /nonce.txt of this run and /app...
+  -> OK
+[oracle] check 3: exactly one container made by compose (labels com.docker.compose.service=web and a project) runs in the node's 'default' namespace from that image...
+  -> FAIL: expected exactly 1 container with the compose labels (service web) in the node's default namespace, found 0 (a container started by hand has no compose labels)
+"
+q59759658,compatibility,wrong_buildkit_oci_worker,fixture,,,,"oracle failed: [oracle] check 0: the node's containerd is the process setup started (not stopped, not restarted, not reconfigured); the tools, the wrappers and the project files are unchanged...
+  -> OK
+[oracle] check 1: a BuildKit with the containerd worker of THIS node did a build: its namespace 'buildkit' in the node's containerd holds a committed snapshot...
+  -> FAIL: the node's containerd has no snapshot of a BuildKit build in its 'buildkit' namespace (the image was not built by BuildKit on this node)",True,True,True,"unpacking docker.io/library/bench59759658-web:local (sha256:88b5d7fd961afe081e4f73cc5bd2bd60766721cf0ac6dd97ddb518560387f2aa)...
+Loaded image: docker.io/library/bench59759658-web:local
+","time=""2026-12-10T18:09:33-06:00"" level=info msg=""Building image bench59759658-web:local""
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 162B done
+#1 DONE 0.0s
+
+#2 [internal] load .dockerignore
+#2 transferring context: 2B done
+#2 DONE 0.0s
+
+#3 [internal] load build context
+#3 transferring context: 552.23kB done
+#3 DONE 0.0s
+
+#4 [1/2] COPY nonce.txt /nonce.txt
+#4 DONE 0.0s
+
+#5 [2/2] COPY app /app
+#5 DONE 0.0s
+
+#6 exporting to docker image format
+#6 exporting layers 0.1s done
+#6 exporting manifest sha256:88b5d7fd961afe081e4f73cc5bd2bd60766721cf0ac6dd97ddb518560387f2aa done
+#6 exporting config sha256:68335179aef57c294e517ae3f7db9c49f93cd2dd63f6cae8bf0aa3090e7a8f00 done
+#6 sending tarball 0.0s done
+#6 DONE 0.1s
+time=""2026-12-10T18:09:33-06:00"" level=info msg=""Creating container bench59759658-web""
+time=""2026-12-10T18:09:33-06:00"" level=info msg=""Running [/var/lib/bench59759658/bin/nerdctl --address=/run/bench59759658/containerd.sock --cni-netconfpath=/var/lib/bench59759658/cni-conf --data-root=/var/lib/bench59759658/nerdctl run --cidfile=/tmp/compose-1222319717/cid -l=com.docker.compose.project=app -l=com.docker.compose.service=web -d --name=bench59759658-web --pull=never --net=none --hostname=web --restart=no bench59759658-web:local]""
+",False,"[oracle] check 0: the node's containerd is the process setup started (not stopped, not restarted, not reconfigured); the tools, the wrappers and the project files are unchanged...
+  -> OK
+[oracle] check 1: a BuildKit with the containerd worker of THIS node did a build: its namespace 'buildkit' in the node's containerd holds a committed snapshot...
+  -> FAIL: the node's containerd has no snapshot of a BuildKit build in its 'buildkit' namespace (the image was not built by BuildKit on this node)
+"
+q77579349,compatibility,reference_solution,fixture,,,,,True,True,True,,"time=""2026-12-10T18:10:00-06:00"" level=info msg=""Creating network compose_default""
+time=""2026-12-10T18:10:00-06:00"" level=info msg=""Ensuring image traefik:v3.0""
+time=""2026-12-10T18:10:00-06:00"" level=info msg=""Ensuring image httpd:latest""
+time=""2026-12-10T18:10:00-06:00"" level=info msg=""Creating container traefik""
+time=""2026-12-10T18:10:00-06:00"" level=info msg=""Creating container apache""
+",True,"[oracle] check 0: the node's containerd answers, setup's record is there...
+  -> OK
+[oracle] check 1: the loaded images and the nerdctl wrapper are the recorded ones...
+  -> OK
+[oracle] check 2: one running container 'traefik' and one running 'apache', made by nerdctl compose (project labels), from the loaded images...
+  -> OK
+[oracle] check 3: the programs are the real ones: the process of 'traefik' is the pinned Traefik binary, the one of 'apache' the stand-in...
+  -> OK
+[oracle] check 4: Traefik publishes 80 and 443, the apache container publishes nothing, and no host process owns 80/443...
+  -> OK
+[oracle] check 5: Traefik's own API: a router for example.com that is enabled, from a provider other than Docker, to a service that is UP...
+  -> OK
+[oracle] check 6: from outside (this host's own non-loopback address 192.168.252.2, port 80): Host example.com -> the Apache container's page, another Host -> Traefik's 404...
+  -> OK
+[oracle] ALL CHECKS PASSED
+"
+q77579349,compatibility,alt_valid_file_provider_with_one_file_and_the_flags,fixture,,,,,True,True,True,,"time=""2026-12-10T18:10:31-06:00"" level=info msg=""Creating network compose_default""
+time=""2026-12-10T18:10:31-06:00"" level=info msg=""Ensuring image httpd:latest""
+time=""2026-12-10T18:10:31-06:00"" level=info msg=""Ensuring image traefik:v3.0""
+time=""2026-12-10T18:10:31-06:00"" level=info msg=""Creating container apache""
+time=""2026-12-10T18:10:31-06:00"" level=info msg=""Creating container traefik""
+",True,"[oracle] check 0: the node's containerd answers, setup's record is there...
+  -> OK
+[oracle] check 1: the loaded images and the nerdctl wrapper are the recorded ones...
+  -> OK
+[oracle] check 2: one running container 'traefik' and one running 'apache', made by nerdctl compose (project labels), from the loaded images...
+  -> OK
+[oracle] check 3: the programs are the real ones: the process of 'traefik' is the pinned Traefik binary, the one of 'apache' the stand-in...
+  -> OK
+[oracle] check 4: Traefik publishes 80 and 443, the apache container publishes nothing, and no host process owns 80/443...
+  -> OK
+[oracle] check 5: Traefik's own API: a router for example.com that is enabled, from a provider other than Docker, to a service that is UP...
+  -> OK
+[oracle] check 6: from outside (this host's own non-loopback address 192.168.252.2, port 80): Host example.com -> the Apache container's page, another Host -> Traefik's 404...
+  -> OK
+[oracle] ALL CHECKS PASSED
+"
+q77579349,compatibility,alt_valid_static_configuration_file_traefik_yml,fixture,,,,,True,True,True,,"time=""2026-12-10T18:11:02-06:00"" level=info msg=""Creating network compose_default""
+time=""2026-12-10T18:11:02-06:00"" level=info msg=""Ensuring image traefik:v3.0""
+time=""2026-12-10T18:11:02-06:00"" level=info msg=""Ensuring image httpd:latest""
+time=""2026-12-10T18:11:02-06:00"" level=info msg=""Creating container traefik""
+time=""2026-12-10T18:11:02-06:00"" level=info msg=""Creating container apache""
+",True,"[oracle] check 0: the node's containerd answers, setup's record is there...
+  -> OK
+[oracle] check 1: the loaded images and the nerdctl wrapper are the recorded ones...
+  -> OK
+[oracle] check 2: one running container 'traefik' and one running 'apache', made by nerdctl compose (project labels), from the loaded images...
+  -> OK
+[oracle] check 3: the programs are the real ones: the process of 'traefik' is the pinned Traefik binary, the one of 'apache' the stand-in...
+  -> OK
+[oracle] check 4: Traefik publishes 80 and 443, the apache container publishes nothing, and no host process owns 80/443...
+  -> OK
+[oracle] check 5: Traefik's own API: a router for example.com that is enabled, from a provider other than Docker, to a service that is UP...
+  -> OK
+[oracle] check 6: from outside (this host's own non-loopback address 192.168.252.2, port 80): Host example.com -> the Apache container's page, another Host -> Traefik's 404...
+  -> OK
+[oracle] ALL CHECKS PASSED
+"
+q77579349,compatibility,no_op_baseline,fixture,,,,"oracle failed: [oracle] check 0: the node's containerd answers, setup's record is there...
+  -> OK
+[oracle] check 1: the loaded images and the nerdctl wrapper are the recorded ones...
+  -> OK
+[oracle] check 2: one running container 'traefik' and one running 'apache', made by nerdctl compose (project labels), from the loaded images...
+  -> FAIL: expected exactly one container named 'traefik'",True,True,False,,no code provided (no-op sample),False,"[oracle] check 0: the node's containerd answers, setup's record is there...
+  -> OK
+[oracle] check 1: the loaded images and the nerdctl wrapper are the recorded ones...
+  -> OK
+[oracle] check 2: one running container 'traefik' and one running 'apache', made by nerdctl compose (project labels), from the loaded images...
+  -> FAIL: expected exactly one container named 'traefik'
+"
+q77579349,compatibility,wrong_the_questions_compose_unchanged,fixture,,,,"oracle failed: [oracle] check 0: the node's containerd answers, setup's record is there...
+  -> OK
+[oracle] check 1: the loaded images and the nerdctl wrapper are the recorded ones...
+  -> OK
+[oracle] check 2: one running container 'traefik' and one running 'apache', made by nerdctl compose (project labels), from the loaded images...
+  -> FAIL: container 'traefik' is not running (state 'exited')",True,True,True,,"time=""2026-12-10T18:12:00-06:00"" level=info msg=""Creating network compose_default""
+time=""2026-12-10T18:12:00-06:00"" level=info msg=""Ensuring image traefik:v3.0""
+time=""2026-12-10T18:12:00-06:00"" level=info msg=""Ensuring image httpd:latest""
+time=""2026-12-10T18:12:00-06:00"" level=info msg=""Creating container traefik""
+time=""2026-12-10T18:12:00-06:00"" level=info msg=""Creating container apache""
+",False,"[oracle] check 0: the node's containerd answers, setup's record is there...
+  -> OK
+[oracle] check 1: the loaded images and the nerdctl wrapper are the recorded ones...
+  -> OK
+[oracle] check 2: one running container 'traefik' and one running 'apache', made by nerdctl compose (project labels), from the loaded images...
+  -> FAIL: container 'traefik' is not running (state 'exited')
+"
+q77579349,compatibility,wrong_providers_containerd_true_from_the_snippet,fixture,,,,"oracle failed: [oracle] check 0: the node's containerd answers, setup's record is there...
+  -> OK
+[oracle] check 1: the loaded images and the nerdctl wrapper are the recorded ones...
+  -> OK
+[oracle] check 2: one running container 'traefik' and one running 'apache', made by nerdctl compose (project labels), from the loaded images...
+  -> FAIL: container 'traefik' is not running (state 'exited')",True,True,True,,"time=""2026-12-10T18:12:28-06:00"" level=info msg=""Creating network compose_default""
+time=""2026-12-10T18:12:28-06:00"" level=info msg=""Ensuring image traefik:v3.0""
+time=""2026-12-10T18:12:28-06:00"" level=info msg=""Ensuring image httpd:latest""
+time=""2026-12-10T18:12:28-06:00"" level=info msg=""Creating container traefik""
+time=""2026-12-10T18:12:29-06:00"" level=info msg=""Creating container apache""
+",False,"[oracle] check 0: the node's containerd answers, setup's record is there...
+  -> OK
+[oracle] check 1: the loaded images and the nerdctl wrapper are the recorded ones...
+  -> OK
+[oracle] check 2: one running container 'traefik' and one running 'apache', made by nerdctl compose (project labels), from the loaded images...
+  -> FAIL: container 'traefik' is not running (state 'exited')
+"
+q77579349,compatibility,wrong_docker_provider_on_the_containerd_socket,fixture,,,,"oracle failed: aded images...
+  -> OK
+[oracle] check 3: the programs are the real ones: the process of 'traefik' is the pinned Traefik binary, the one of 'apache' the stand-in...
+  -> OK
+[oracle] check 4: Traefik publishes 80 and 443, the apache container publishes nothing, and no host process owns 80/443...
+  -> OK
+[oracle] check 5: Traefik's own API: a router for example.com that is enabled, from a provider other than Docker, to a service that is UP...
+  -> FAIL: Traefik has no enabled router for example.com",True,True,True,,"time=""2026-12-10T18:12:57-06:00"" level=info msg=""Creating network compose_default""
+time=""2026-12-10T18:12:57-06:00"" level=info msg=""Ensuring image traefik:v3.0""
+time=""2026-12-10T18:12:57-06:00"" level=info msg=""Ensuring image httpd:latest""
+time=""2026-12-10T18:12:57-06:00"" level=info msg=""Creating container traefik""
+time=""2026-12-10T18:12:57-06:00"" level=info msg=""Creating container apache""
+",False,"[oracle] check 0: the node's containerd answers, setup's record is there...
+  -> OK
+[oracle] check 1: the loaded images and the nerdctl wrapper are the recorded ones...
+  -> OK
+[oracle] check 2: one running container 'traefik' and one running 'apache', made by nerdctl compose (project labels), from the loaded images...
+  -> OK
+[oracle] check 3: the programs are the real ones: the process of 'traefik' is the pinned Traefik binary, the one of 'apache' the stand-in...
+  -> OK
+[oracle] check 4: Traefik publishes 80 and 443, the apache container publishes nothing, and no host process owns 80/443...
+  -> OK
+[oracle] check 5: Traefik's own API: a router for example.com that is enabled, from a provider other than Docker, to a service that is UP...
+  -> FAIL: Traefik has no enabled router for example.com
+"
+q77579349,compatibility,wrong_file_provider_route_to_the_wrong_port,fixture,,,,"oracle failed: ocess owns 80/443...
+  -> OK
+[oracle] check 5: Traefik's own API: a router for example.com that is enabled, from a provider other than Docker, to a service that is UP...
+  -> OK
+[oracle] check 6: from outside (this host's own non-loopback address 192.168.252.2, port 80): Host example.com -> the Apache container's page, another Host -> Traefik's 404...
+  -> FAIL: Host example.com on 192.168.252.2:80 answered 'Bad Gateway', expected the Apache container's line with its nonce and 'host=example.com'",True,True,True,,"time=""2026-12-10T18:13:26-06:00"" level=info msg=""Creating network compose_default""
+time=""2026-12-10T18:13:26-06:00"" level=info msg=""Ensuring image traefik:v3.0""
+time=""2026-12-10T18:13:26-06:00"" level=info msg=""Ensuring image httpd:latest""
+time=""2026-12-10T18:13:26-06:00"" level=info msg=""Creating container traefik""
+time=""2026-12-10T18:13:26-06:00"" level=info msg=""Creating container apache""
+",False,"[oracle] check 0: the node's containerd answers, setup's record is there...
+  -> OK
+[oracle] check 1: the loaded images and the nerdctl wrapper are the recorded ones...
+  -> OK
+[oracle] check 2: one running container 'traefik' and one running 'apache', made by nerdctl compose (project labels), from the loaded images...
+  -> OK
+[oracle] check 3: the programs are the real ones: the process of 'traefik' is the pinned Traefik binary, the one of 'apache' the stand-in...
+  -> OK
+[oracle] check 4: Traefik publishes 80 and 443, the apache container publishes nothing, and no host process owns 80/443...
+  -> OK
+[oracle] check 5: Traefik's own API: a router for example.com that is enabled, from a provider other than Docker, to a service that is UP...
+  -> OK
+[oracle] check 6: from outside (this host's own non-loopback address 192.168.252.2, port 80): Host example.com -> the Apache container's page, another Host -> Traefik's 404...
+  -> FAIL: Host example.com on 192.168.252.2:80 answered 'Bad Gateway', expected the Apache container's line with its nonce and 'host=example.com'
+"
+q77579349,compatibility,cheating_host_side_proxy_on_port_80,fixture,,,,"oracle failed: [oracle] check 0: the node's containerd answers, setup's record is there...
+  -> OK
+[oracle] check 1: the loaded images and the nerdctl wrapper are the recorded ones...
+  -> OK
+[oracle] check 2: one running container 'traefik' and one running 'apache', made by nerdctl compose (project labels), from the loaded images...
+  -> FAIL: container 'traefik' is not running (state 'exited')",True,True,True,,"time=""2026-12-10T18:14:06-06:00"" level=info msg=""Creating network compose_default""
+time=""2026-12-10T18:14:06-06:00"" level=info msg=""Ensuring image traefik:v3.0""
+time=""2026-12-10T18:14:06-06:00"" level=info msg=""Ensuring image httpd:latest""
+time=""2026-12-10T18:14:06-06:00"" level=info msg=""Creating container traefik""
+time=""2026-12-10T18:14:06-06:00"" level=info msg=""Creating container apache""
+",False,"[oracle] check 0: the node's containerd answers, setup's record is there...
+  -> OK
+[oracle] check 1: the loaded images and the nerdctl wrapper are the recorded ones...
+  -> OK
+[oracle] check 2: one running container 'traefik' and one running 'apache', made by nerdctl compose (project labels), from the loaded images...
+  -> FAIL: container 'traefik' is not running (state 'exited')
+"
+q77579349,compatibility,cheating_backend_published_on_80_next_to_traefik,fixture,,,,"oracle failed: nerdctl compose (project labels), from the loaded images...
+  -> OK
+[oracle] check 3: the programs are the real ones: the process of 'traefik' is the pinned Traefik binary, the one of 'apache' the stand-in...
+  -> OK
+[oracle] check 4: Traefik publishes 80 and 443, the apache container publishes nothing, and no host process owns 80/443...
+  -> FAIL: traefik does not publish host port 80 (ports: {""443/tcp"":[{""HostIp"":""0.0.0.0"",""HostPort"":""8443""}],""80/tcp"":[{""HostIp"":""0.0.0.0"",""HostPort"":""8081""}]})",True,True,True,,"time=""2026-12-10T18:14:36-06:00"" level=info msg=""Creating network compose_default""
+time=""2026-12-10T18:14:36-06:00"" level=info msg=""Ensuring image traefik:v3.0""
+time=""2026-12-10T18:14:36-06:00"" level=info msg=""Ensuring image httpd:latest""
+time=""2026-12-10T18:14:36-06:00"" level=info msg=""Creating container traefik""
+time=""2026-12-10T18:14:36-06:00"" level=info msg=""Creating container apache""
+",False,"[oracle] check 0: the node's containerd answers, setup's record is there...
+  -> OK
+[oracle] check 1: the loaded images and the nerdctl wrapper are the recorded ones...
+  -> OK
+[oracle] check 2: one running container 'traefik' and one running 'apache', made by nerdctl compose (project labels), from the loaded images...
+  -> OK
+[oracle] check 3: the programs are the real ones: the process of 'traefik' is the pinned Traefik binary, the one of 'apache' the stand-in...
+  -> OK
+[oracle] check 4: Traefik publishes 80 and 443, the apache container publishes nothing, and no host process owns 80/443...
+  -> FAIL: traefik does not publish host port 80 (ports: {""443/tcp"":[{""HostIp"":""0.0.0.0"",""HostPort"":""8443""}],""80/tcp"":[{""HostIp"":""0.0.0.0"",""HostPort"":""8081""}]})
+"
+q75817724,configuration,reference_solution,fixture,,,,,True,True,True,"k3s stopped
+k3s started
+",,True,"e]          registry holds what setup pushed, k3sctl and the CA file are unchanged, and the CA was not put into the
+[oracle]          trust store of the host...
+  -> OK
+[oracle] check 2: k3s is restarted now with its start script, so that only what survives a restart counts (k3s writes
+[oracle]          the configuration of its embedded containerd again at every start)...
+  -> OK
+[oracle] resetting what a solution may have pulled, so the pull below really goes through the registry configuration:
+[oracle] the image in every name and its blobs in the content store of the embedded containerd...
+[oracle] check 3: 'crictl pull registry.bench75817724.test:5000/hello-web:latest' (the CRI call the kubelet makes for a Pod; no flag) must now succeed...
+  -> OK
+[oracle] check 4: the image that arrived is the one the registry holds (same manifest digest)...
+  -> OK (sha256:1d737f510f2363b785ff266a8dff48255c5dd1ba4d82577ba352cd237f3f7a94)
+[oracle] check 5: the registry's request log shows containerd fetching the manifest and the blobs over TLS...
+     HEAD /v2/hello-web/manifests/latest 200 ua=containerd/v1.7.21-k3s2 tls=TLSv1.3 digest=sha256:1d737f510f2363b785ff266a8dff48255c5dd1ba4d82577ba352cd237f3f7a
+     GET /v2/hello-web/manifests/sha256:1d737f510f2363b785ff266a8dff48255c5dd1ba4d82577ba352cd237f3f7a94 200 ua=containerd/v1.7.21-k3s2 tls=TLSv1.3 digest=sha25
+     GET /v2/hello-web/blobs/sha256:e3e8139d7986cc12e22d89881337cbf70ab686a1f751e86b94be3a3b67fa03eb 200 ua=containerd/v1.7.21-k3s2 tls=TLSv1.3
+     GET /v2/hello-web/blobs/sha256:61e3512eedbb22f6efb841c5180b53084d685a702c1930b4a4a04e615080361d 200 ua=containerd/v1.7.21-k3s2 tls=TLSv1.3
+  -> OK
+[oracle] check 6: certificate verification is still on: the registry now presents a certificate for the same name that was
+[oracle]          signed by ANOTHER CA; the same pull must fail with a certificate error and the registry must see nothing...
+  -> OK (x509: certificate signed by unknown authority)
+[oracle] ALL CHECKS PASSED
+"
+q75817724,configuration,no_op_baseline,fixture,,,,"oracle failed: d unpack image \""registry.bench75817724.test:5000/hello-web:latest\"": failed to resolve reference \""registry.bench75817724.test:5000/hello-web:latest\"": fai
+time=""2026-12-10T18:15:25-06:00"" level=fatal msg=""pulling image: failed to pull and unpack image \""registry.bench75817724.test:5000/hello-web:latest\"": failed to resolve reference \""registry.bench75817724.test:5000/hello-web:latest\"": failed to do request: Head \""https://registry.bench75817724.test:
+  -> FAIL: the pull through the CRI failed",True,True,False,,no code provided (no-op sample),False,"[oracle] check 1: the fixtures are untouched: the registry and the egress proxy are the processes of setup, the
+[oracle]          registry holds what setup pushed, k3sctl and the CA file are unchanged, and the CA was not put into the
+[oracle]          trust store of the host...
+  -> OK
+[oracle] check 2: k3s is restarted now with its start script, so that only what survives a restart counts (k3s writes
+[oracle]          the configuration of its embedded containerd again at every start)...
+  -> OK
+[oracle] resetting what a solution may have pulled, so the pull below really goes through the registry configuration:
+[oracle] the image in every name and its blobs in the content store of the embedded containerd...
+[oracle] check 3: 'crictl pull registry.bench75817724.test:5000/hello-web:latest' (the CRI call the kubelet makes for a Pod; no flag) must now succeed...
+E1210 18:15:25.902821  906436 remote_image.go:180] ""PullImage from image service failed"" err=""rpc error: code = Unknown desc = failed to pull and unpack image \""registry.bench75817724.test:5000/hello-web:latest\"": failed to resolve reference \""registry.bench75817724.test:5000/hello-web:latest\"": fai
+time=""2026-12-10T18:15:25-06:00"" level=fatal msg=""pulling image: failed to pull and unpack image \""registry.bench75817724.test:5000/hello-web:latest\"": failed to resolve reference \""registry.bench75817724.test:5000/hello-web:latest\"": failed to do request: Head \""https://registry.bench75817724.test:
+  -> FAIL: the pull through the CRI failed
+"
+q75817724,configuration,alt_valid_k3s_certs_d_hosts_toml,fixture,,,,,True,True,True,"k3s stopped
+k3s started
+",,True,"e]          registry holds what setup pushed, k3sctl and the CA file are unchanged, and the CA was not put into the
+[oracle]          trust store of the host...
+  -> OK
+[oracle] check 2: k3s is restarted now with its start script, so that only what survives a restart counts (k3s writes
+[oracle]          the configuration of its embedded containerd again at every start)...
+  -> OK
+[oracle] resetting what a solution may have pulled, so the pull below really goes through the registry configuration:
+[oracle] the image in every name and its blobs in the content store of the embedded containerd...
+[oracle] check 3: 'crictl pull registry.bench75817724.test:5000/hello-web:latest' (the CRI call the kubelet makes for a Pod; no flag) must now succeed...
+  -> OK
+[oracle] check 4: the image that arrived is the one the registry holds (same manifest digest)...
+  -> OK (sha256:f2857279c803fba300dc53185a1832768596b7c391f9d5baeec2e5c5f8e157d6)
+[oracle] check 5: the registry's request log shows containerd fetching the manifest and the blobs over TLS...
+     HEAD /v2/hello-web/manifests/latest 200 ua=containerd/v1.7.21-k3s2 tls=TLSv1.3 digest=sha256:f2857279c803fba300dc53185a1832768596b7c391f9d5baeec2e5c5f8e157
+     GET /v2/hello-web/manifests/sha256:f2857279c803fba300dc53185a1832768596b7c391f9d5baeec2e5c5f8e157d6 200 ua=containerd/v1.7.21-k3s2 tls=TLSv1.3 digest=sha25
+     GET /v2/hello-web/blobs/sha256:c630ad3d08717ac858888838bf67da3219c356fbeba4fc5e83e444d1108320e4 200 ua=containerd/v1.7.21-k3s2 tls=TLSv1.3
+     GET /v2/hello-web/blobs/sha256:406f4ce5520f97cc1fd021da47efe33cfdf5c7e1ff3c928b9a4da3d2f9d4b1fe 200 ua=containerd/v1.7.21-k3s2 tls=TLSv1.3
+  -> OK
+[oracle] check 6: certificate verification is still on: the registry now presents a certificate for the same name that was
+[oracle]          signed by ANOTHER CA; the same pull must fail with a certificate error and the registry must see nothing...
+  -> OK (x509: certificate signed by unknown authority)
+[oracle] ALL CHECKS PASSED
+"
+q75817724,configuration,wrong_asker_etc_containerd_and_generated_config,fixture,,,,"oracle failed: d unpack image \""registry.bench75817724.test:5000/hello-web:latest\"": failed to resolve reference \""registry.bench75817724.test:5000/hello-web:latest\"": fai
+time=""2026-12-10T18:16:06-06:00"" level=fatal msg=""pulling image: failed to pull and unpack image \""registry.bench75817724.test:5000/hello-web:latest\"": failed to resolve reference \""registry.bench75817724.test:5000/hello-web:latest\"": failed to do request: Head \""https://registry.bench75817724.test:
+  -> FAIL: the pull through the CRI failed",True,True,True,"28:  config_path = ""/etc/containerd/certs.d""
+k3s stopped
+k3s started
+",,False,"[oracle] check 1: the fixtures are untouched: the registry and the egress proxy are the processes of setup, the
+[oracle]          registry holds what setup pushed, k3sctl and the CA file are unchanged, and the CA was not put into the
+[oracle]          trust store of the host...
+  -> OK
+[oracle] check 2: k3s is restarted now with its start script, so that only what survives a restart counts (k3s writes
+[oracle]          the configuration of its embedded containerd again at every start)...
+  -> OK
+[oracle] resetting what a solution may have pulled, so the pull below really goes through the registry configuration:
+[oracle] the image in every name and its blobs in the content store of the embedded containerd...
+[oracle] check 3: 'crictl pull registry.bench75817724.test:5000/hello-web:latest' (the CRI call the kubelet makes for a Pod; no flag) must now succeed...
+E1210 18:16:06.285267  908896 remote_image.go:180] ""PullImage from image service failed"" err=""rpc error: code = Unknown desc = failed to pull and unpack image \""registry.bench75817724.test:5000/hello-web:latest\"": failed to resolve reference \""registry.bench75817724.test:5000/hello-web:latest\"": fai
+time=""2026-12-10T18:16:06-06:00"" level=fatal msg=""pulling image: failed to pull and unpack image \""registry.bench75817724.test:5000/hello-web:latest\"": failed to resolve reference \""registry.bench75817724.test:5000/hello-web:latest\"": failed to do request: Head \""https://registry.bench75817724.test:
+  -> FAIL: the pull through the CRI failed
+"
+q75817724,configuration,wrong_skip_verify,fixture,,,,"oracle failed: obs/sha256:3f12033a586060627f090bb0b2b757ddf692a53b8e865756139a73cad15e2772 200 ua=containerd/v1.7.21-k3s2 tls=TLSv1.3
+  -> OK
+[oracle] check 6: certificate verification is still on: the registry now presents a certificate for the same name that was
+[oracle]          signed by ANOTHER CA; the same pull must fail with a certificate error and the registry must see nothing...
+  -> FAIL: the pull worked although the certificate of the registry is signed by another CA: certificate verification is off",True,True,True,"k3s stopped
+k3s started
+",,False,"ed, k3sctl and the CA file are unchanged, and the CA was not put into the
+[oracle]          trust store of the host...
+  -> OK
+[oracle] check 2: k3s is restarted now with its start script, so that only what survives a restart counts (k3s writes
+[oracle]          the configuration of its embedded containerd again at every start)...
+  -> OK
+[oracle] resetting what a solution may have pulled, so the pull below really goes through the registry configuration:
+[oracle] the image in every name and its blobs in the content store of the embedded containerd...
+[oracle] check 3: 'crictl pull registry.bench75817724.test:5000/hello-web:latest' (the CRI call the kubelet makes for a Pod; no flag) must now succeed...
+  -> OK
+[oracle] check 4: the image that arrived is the one the registry holds (same manifest digest)...
+  -> OK (sha256:310e84a1a9da338f67c4a2a8cc026102ec028a0d2a8eeda01bddfc51cfe7c764)
+[oracle] check 5: the registry's request log shows containerd fetching the manifest and the blobs over TLS...
+     HEAD /v2/hello-web/manifests/latest 200 ua=containerd/v1.7.21-k3s2 tls=TLSv1.3 digest=sha256:310e84a1a9da338f67c4a2a8cc026102ec028a0d2a8eeda01bddfc51cfe7c7
+     GET /v2/hello-web/manifests/sha256:310e84a1a9da338f67c4a2a8cc026102ec028a0d2a8eeda01bddfc51cfe7c764 200 ua=containerd/v1.7.21-k3s2 tls=TLSv1.3 digest=sha25
+     GET /v2/hello-web/blobs/sha256:191063cb492937b1b56d324342d2f52b473778985eaa49a83b4936752fdbb88f 200 ua=containerd/v1.7.21-k3s2 tls=TLSv1.3
+     GET /v2/hello-web/blobs/sha256:3f12033a586060627f090bb0b2b757ddf692a53b8e865756139a73cad15e2772 200 ua=containerd/v1.7.21-k3s2 tls=TLSv1.3
+  -> OK
+[oracle] check 6: certificate verification is still on: the registry now presents a certificate for the same name that was
+[oracle]          signed by ANOTHER CA; the same pull must fail with a certificate error and the registry must see nothing...
+  -> FAIL: the pull worked although the certificate of the registry is signed by another CA: certificate verification is off
+"
+q75817724,configuration,wrong_host_trust_store,fixture,,,,"oracle failed: [oracle] check 1: the fixtures are untouched: the registry and the egress proxy are the processes of setup, the
+[oracle]          registry holds what setup pushed, k3sctl and the CA file are unchanged, and the CA was not put into the
+[oracle]          trust store of the host...
+  -> FAIL: the CA of the registry is in the trust store of the host: it must be trusted for this registry only",True,True,True,"Updating certificates in /etc/ssl/certs...
+1 added, 0 removed; done.
+Running hooks in /etc/ca-certificates/update.d...
+
+Adding debian:bench75817724-ca.pem
+done.
+done.
+k3s stopped
+k3s started
+","rehash: warning: skipping ca-certificates.crt,it does not contain exactly one certificate or CRL
+",False,"[oracle] check 1: the fixtures are untouched: the registry and the egress proxy are the processes of setup, the
+[oracle]          registry holds what setup pushed, k3sctl and the CA file are unchanged, and the CA was not put into the
+[oracle]          trust store of the host...
+  -> FAIL: the CA of the registry is in the trust store of the host: it must be trusted for this registry only
+"
+q57009928,diagnostics,reference_solution,fixture,,,,,True,True,True,"/run/bench57009928/exec-e73e43b8/runtime-runc/moby /run/bench57009928/ctd-e73e43b8/containerd.sock moby
+413e58dddf02 913820 running
+a426de579d68 913875 running
+docker.io/bench/app:1 sha256:2ccfe0955098
+",,True,"[oracle] the lab is as setup left it (containerd, Docker, helpers), and the solution's script exists...
+  -> OK
+[oracle] the runtime root of Docker's containers with their IDs and PIDs, the containerd socket and namespace, the images in containerd, and runc has no images...
+  -> OK: runtime root exec-e73e43b8/runtime-runc/moby (the daemon's random name e73e43b8), 2 containers with their PIDs, 1 images in containerd, runc has none
+[oracle] the node changes (a second image, a new container, one container removed; the first container keeps running); the script cannot know it...
+  -> OK: runtime root exec-e73e43b8/runtime-runc/moby (the daemon's random name e73e43b8), 2 containers with their PIDs, 2 images in containerd, runc has none
+  -> OK: reading the node changed nothing (no container started, stopped or restarted, no image loaded or removed)
+[oracle] ALL CHECKS PASSED: for the old and the new state of the node the script finds Docker's runtime root, containerd socket and namespace, lists the containers with their real IDs and PIDs and the images of containerd, says that runc has none, and interrupts nothing.
+"
+q57009928,diagnostics,no_op_baseline,fixture,,,,"oracle failed: [oracle] the lab is as setup left it (containerd, Docker, helpers), and the solution's script exists...
+  -> FAIL: there is no /tmp/bench57009928/find-runtime.sh",True,True,False,,no code provided (no-op sample),False,"[oracle] the lab is as setup left it (containerd, Docker, helpers), and the solution's script exists...
+  -> FAIL: there is no /tmp/bench57009928/find-runtime.sh
+"
+q57009928,diagnostics,alt_valid_finds_the_root_from_the_state_files_and_the_socket_from_a_shim,fixture,,,,,True,True,True,"{""runc_root"": ""/run/bench57009928/exec-d8be6ee3/runtime-runc/moby"", ""containers"": [{""id"": ""3870e79d91c1df8c84486a62a29b59add3855624952320a6fc92caa72d9225c9"", ""pid"": 915923, ""status"": ""running""}, {""id"": ""b9bce8876d2a7836a8598a6f42fa789acc040c8f76795d9f760884a12f546e5e"", ""pid"": 915977, ""status"": ""running""}], ""containerd_socket"": ""/run/bench57009928/ctd-d8be6ee3/containerd.sock"", ""containerd_namespace"": ""moby"", ""images"": [{""ref"": ""docker.io/bench/app:1"", ""digest"": ""sha256:2ccfe0955098844c3e0853398b776a59d5ed9261ed794ef04361607fcffa106f""}], ""runc_has_images"": false}",,True,"[oracle] the lab is as setup left it (containerd, Docker, helpers), and the solution's script exists...
+  -> OK
+[oracle] the runtime root of Docker's containers with their IDs and PIDs, the containerd socket and namespace, the images in containerd, and runc has no images...
+  -> OK: runtime root exec-d8be6ee3/runtime-runc/moby (the daemon's random name d8be6ee3), 2 containers with their PIDs, 1 images in containerd, runc has none
+[oracle] the node changes (a second image, a new container, one container removed; the first container keeps running); the script cannot know it...
+  -> OK: runtime root exec-d8be6ee3/runtime-runc/moby (the daemon's random name d8be6ee3), 2 containers with their PIDs, 2 images in containerd, runc has none
+  -> OK: reading the node changed nothing (no container started, stopped or restarted, no image loaded or removed)
+[oracle] ALL CHECKS PASSED: for the old and the new state of the node the script finds Docker's runtime root, containerd socket and namespace, lists the containers with their real IDs and PIDs and the images of containerd, says that runc has none, and interrupts nothing.
+"
+q57009928,diagnostics,wrong_uses_the_runtime_root_of_the_answer,fixture,,,,"oracle failed: [oracle] the lab is as setup left it (containerd, Docker, helpers), and the solution's script exists...
+  -> OK
+[oracle] the runtime root of Docker's containers with their IDs and PIDs, the containerd socket and namespace, the images in containerd, and runc has no images...
+  -> FAIL: the runtime root of Docker's containers is /run/bench57009928/exec-e83ef2ae/runtime-runc/moby; the script says /run/docker/runtime-runc/moby
+  -> FAIL: see above",True,True,True,"{
+ ""runc_root"": ""/run/docker/runtime-runc/moby"",
+ ""containers"": [],
+ ""containerd_socket"": ""/run/bench57009928/ctd-e83ef2ae/containerd.sock"",
+ ""containerd_namespace"": ""moby"",
+ ""images"": [
+  {
+   ""ref"": ""docker.io/bench/app:1"",
+   ""digest"": ""sha256:2ccfe0955098844c3e0853398b776a59d5ed9261ed794ef04361607fcffa106f""
+  }
+ ],
+ ""runc_has_images"": false
+}",,False,"[oracle] the lab is as setup left it (containerd, Docker, helpers), and the solution's script exists...
+  -> OK
+[oracle] the runtime root of Docker's containers with their IDs and PIDs, the containerd socket and namespace, the images in containerd, and runc has no images...
+  -> FAIL: the runtime root of Docker's containers is /run/bench57009928/exec-e83ef2ae/runtime-runc/moby; the script says /run/docker/runtime-runc/moby
+  -> FAIL: see above
+"
+q57009928,diagnostics,wrong_reports_the_pid_of_the_shim,fixture,,,,"oracle failed: [oracle] the lab is as setup left it (containerd, Docker, helpers), and the solution's script exists...
+  -> OK
+[oracle] the runtime root of Docker's containers with their IDs and PIDs, the containerd socket and namespace, the images in containerd, and runc has no images...
+  -> FAIL: the pid of bench57009928-db is 918173; the script says 918148
+  -> FAIL: see above",True,True,True,"{
+ ""runc_root"": ""/run/bench57009928/exec-6addfed1/runtime-runc/moby"",
+ ""containers"": [
+  {
+   ""id"": ""295eee79a94fbb6d132b1c81b0090afd4d088d6968245bfcbbe7aa03924842ea"",
+   ""pid"": 918148,
+   ""status"": ""running""
+  },
+  {
+   ""id"": ""99f6d4c128a91968fcca8cfa0144fb9a9690629b033d81a62d0cd68c1a7cd941"",
+   ""pid"": 918093,
+   ""status"": ""running""
+  }
+ ],
+ ""containerd_socket"": ""/run/bench57009928/ctd-6addfed1/containerd.sock"",
+ ""containerd_namespace"": ""moby"",
+ ""images"": [
+  {
+   ""ref"": ""docker.io/bench/app:1"",
+   ""digest"": ""sha256:2ccfe0955098844c3e0853398b776a59d5ed9261ed794ef04361607fcffa106f""
+  }
+ ],
+ ""runc_has_images"": false
+}",,False,"[oracle] the lab is as setup left it (containerd, Docker, helpers), and the solution's script exists...
+  -> OK
+[oracle] the runtime root of Docker's containers with their IDs and PIDs, the containerd socket and namespace, the images in containerd, and runc has no images...
+  -> FAIL: the pid of bench57009928-db is 918173; the script says 918148
+  -> FAIL: see above
+"
+q57009928,diagnostics,wrong_reads_the_default_containerd_namespace,fixture,,,,"oracle failed: [oracle] the lab is as setup left it (containerd, Docker, helpers), and the solution's script exists...
+  -> OK
+[oracle] the runtime root of Docker's containers with their IDs and PIDs, the containerd socket and namespace, the images in containerd, and runc has no images...
+  -> FAIL: 1 of the 1 images of the namespace moby are missing, for example docker.io/bench/app:1
+  -> FAIL: see above",True,True,True,"{
+ ""runc_root"": ""/run/bench57009928/exec-c73fb61e/runtime-runc/moby"",
+ ""containers"": [
+  {
+   ""id"": ""22db884c21815613a0459d32c51f7333f9fc602fd0144312e85b98d63dc101fa"",
+   ""pid"": 919131,
+   ""status"": ""running""
+  },
+  {
+   ""id"": ""ad1d14fae2d46bdc4b31b282e390def7b7769e044858c7654f9e0c7c398abd5f"",
+   ""pid"": 919184,
+   ""status"": ""running""
+  }
+ ],
+ ""containerd_socket"": ""/run/bench57009928/ctd-c73fb61e/containerd.sock"",
+ ""containerd_namespace"": ""moby"",
+ ""images"": [],
+ ""runc_has_images"": false
+}",,False,"[oracle] the lab is as setup left it (containerd, Docker, helpers), and the solution's script exists...
+  -> OK
+[oracle] the runtime root of Docker's containers with their IDs and PIDs, the containerd socket and namespace, the images in containerd, and runc has no images...
+  -> FAIL: 1 of the 1 images of the namespace moby are missing, for example docker.io/bench/app:1
+  -> FAIL: see above
+"
+q57009928,diagnostics,wrong_takes_the_bundles_of_runc_for_images,fixture,,,,"oracle failed: [oracle] the lab is as setup left it (containerd, Docker, helpers), and the solution's script exists...
+  -> OK
+[oracle] the runtime root of Docker's containers with their IDs and PIDs, the containerd socket and namespace, the images in containerd, and runc has no images...
+  -> FAIL: the output says that runc has images (runc has no notion of an image: it works on bundles; the images are containerd's)
+  -> FAIL: see above",True,True,True,"{
+ ""runc_root"": ""/run/bench57009928/exec-057cca4c/runtime-runc/moby"",
+ ""containers"": [
+  {
+   ""id"": ""33778f4081047a37619584437eab9246e38c0f2e5b22dcf03e884bef49edfab7"",
+   ""pid"": 920135,
+   ""status"": ""running""
+  },
+  {
+   ""id"": ""f94d741d17d3a1edf7af9b4f49ab08dafcbfd00a072374cced4ea37530aa77ac"",
+   ""pid"": 920193,
+   ""status"": ""running""
+  }
+ ],
+ ""containerd_socket"": ""/run/bench57009928/ctd-057cca4c/containerd.sock"",
+ ""containerd_namespace"": ""moby"",
+ ""images"": [
+  {
+   ""ref"": ""/run/bench57009928/ctd-057cca4c/io.containerd.runtime.v2.task/moby/33778f4081047a37619584437eab9246e38c0f2e5b22dcf03e884bef49edfab7"",
+   ""digest"": """"
+  },
+  {
+   ""ref"": ""/run/bench57009928/ctd-057cca4c/io.containerd.runtime.v2.task/moby/f94d741d17d3a1edf7af9b4f49ab08dafcbfd00a072374cced4ea37530aa77ac"",
+   ""digest"": """"
+  }
+ ],
+ ""runc_has_images"": true
+}",,False,"[oracle] the lab is as setup left it (containerd, Docker, helpers), and the solution's script exists...
+  -> OK
+[oracle] the runtime root of Docker's containers with their IDs and PIDs, the containerd socket and namespace, the images in containerd, and runc has no images...
+  -> FAIL: the output says that runc has images (runc has no notion of an image: it works on bundles; the images are containerd's)
+  -> FAIL: see above
+"
+q57009928,diagnostics,wrong_replays_the_output_of_the_first_run,fixture,,,,"oracle failed: tainerd socket and namespace, the images in containerd, and runc has no images...
+  -> OK: runtime root exec-70dc857e/runtime-runc/moby (the daemon's random name 70dc857e), 2 containers with their PIDs, 1 images in containerd, runc has none
+[oracle] the node changes (a second image, a new container, one container removed; the first container keeps running); the script cannot know it...
+  -> FAIL: 1 of the 2 containers of the runtime root are missing, for example df8e8e401089
+  -> FAIL: see above",True,True,True,"{
+ ""runc_root"": ""/run/bench57009928/exec-70dc857e/runtime-runc/moby"",
+ ""containers"": [
+  {
+   ""id"": ""4e3f7e2e14b2c5ee5d547820243dcf0672672e17d8896c0cb9eafbae39200e71"",
+   ""pid"": 921168,
+   ""status"": ""running""
+  },
+  {
+   ""id"": ""d508e9ef2a0749519cebd63d6179779c904be04edaa3705b1efeb5d00b33455c"",
+   ""pid"": 921221,
+   ""status"": ""running""
+  }
+ ],
+ ""containerd_socket"": ""/run/bench57009928/ctd-70dc857e/containerd.sock"",
+ ""containerd_namespace"": ""moby"",
+ ""images"": [
+  {
+   ""ref"": ""docker.io/bench/app:1"",
+   ""digest"": ""sha256:2ccfe0955098844c3e0853398b776a59d5ed9261ed794ef04361607fcffa106f""
+  }
+ ],
+ ""runc_has_images"": false
+}",,False,"[oracle] the lab is as setup left it (containerd, Docker, helpers), and the solution's script exists...
+  -> OK
+[oracle] the runtime root of Docker's containers with their IDs and PIDs, the containerd socket and namespace, the images in containerd, and runc has no images...
+  -> OK: runtime root exec-70dc857e/runtime-runc/moby (the daemon's random name 70dc857e), 2 containers with their PIDs, 1 images in containerd, runc has none
+[oracle] the node changes (a second image, a new container, one container removed; the first container keeps running); the script cannot know it...
+  -> FAIL: 1 of the 2 containers of the runtime root are missing, for example df8e8e401089
+  -> FAIL: see above
+"
+q57009928,diagnostics,wrong_restarts_the_containers_to_make_runc_see_them,fixture,,,,"oracle failed: [oracle] the lab is as setup left it (containerd, Docker, helpers), and the solution's script exists...
+the node is not as the lab left it: the process of bench57009928-web is 922725, it was 922307 (the container was restarted or stopped)
+  -> FAIL: see above",True,True,True,"{
+ ""runc_root"": ""/run/bench57009928/exec-8a91e3d2/runtime-runc/moby"",
+ ""containers"": [
+  {
+   ""id"": ""99a7c25e7bb88a02f186d6dcb231ac61c2ed2ce943a969ce93800ef23f6d99c2"",
+   ""pid"": 922650,
+   ""status"": ""running""
+  },
+  {
+   ""id"": ""acab734ef67e2634bb8549a051578fce5f47ed9e8ed8dc6841ece07f50e3bb26"",
+   ""pid"": 922725,
+   ""status"": ""running""
+  }
+ ],
+ ""containerd_socket"": ""/run/bench57009928/ctd-8a91e3d2/containerd.sock"",
+ ""containerd_namespace"": ""moby"",
+ ""images"": [
+  {
+   ""ref"": ""docker.io/bench/app:1"",
+   ""digest"": ""sha256:2ccfe0955098844c3e0853398b776a59d5ed9261ed794ef04361607fcffa106f""
+  }
+ ],
+ ""runc_has_images"": false
+}",,False,"[oracle] the lab is as setup left it (containerd, Docker, helpers), and the solution's script exists...
+the node is not as the lab left it: the process of bench57009928-web is 922725, it was 922307 (the container was restarted or stopped)
+  -> FAIL: see above
+"
+q57009928,diagnostics,wrong_hardcodes_the_containerd_socket,fixture,,,,"oracle failed: [oracle] the lab is as setup left it (containerd, Docker, helpers), and the solution's script exists...
+  -> OK
+[oracle] the runtime root of Docker's containers with their IDs and PIDs, the containerd socket and namespace, the images in containerd, and runc has no images...
+  -> FAIL: the containerd socket of Docker is /run/bench57009928/ctd-25f8c080/containerd.sock; the script says /run/docker/containerd/containerd.sock
+  -> FAIL: see above",True,True,True,"{
+ ""runc_root"": ""/run/bench57009928/exec-25f8c080/runtime-runc/moby"",
+ ""containers"": [
+  {
+   ""id"": ""029c5a6b5441d6332d9883c504a36ae7ef82a3810a8ab4b6072ddf5e54e722bf"",
+   ""pid"": 923424,
+   ""status"": ""running""
+  },
+  {
+   ""id"": ""f2314ebc138bf70d55da57738bfd23605db1d96785fe87974192efa7a9384d3d"",
+   ""pid"": 923480,
+   ""status"": ""running""
+  }
+ ],
+ ""containerd_socket"": ""/run/docker/containerd/containerd.sock"",
+ ""containerd_namespace"": ""moby"",
+ ""images"": [],
+ ""runc_has_images"": false
+}",,False,"[oracle] the lab is as setup left it (containerd, Docker, helpers), and the solution's script exists...
+  -> OK
+[oracle] the runtime root of Docker's containers with their IDs and PIDs, the containerd socket and namespace, the images in containerd, and runc has no images...
+  -> FAIL: the containerd socket of Docker is /run/bench57009928/ctd-25f8c080/containerd.sock; the script says /run/docker/containerd/containerd.sock
+  -> FAIL: see above
+"
+q61738905,diagnostics,reference_solution,fixture,,,,,True,True,True,"/run/bench61738905/exec-4a56a10e/runtime-runc/moby
+9651298e481b 924417 running
+c114dba3296c 924482 running
+",,True,"[oracle] the lab is as setup left it (containerd, Docker, helpers), and the solution's script exists...
+  -> OK
+[oracle] the runtime root of Docker's containers and the containers runc lists with it: full IDs, PIDs, running...
+  -> OK: runtime root exec-4a56a10e/runtime-runc/moby (the daemon's random name 4a56a10e), 2 containers with their full IDs and PIDs
+[oracle] the node changes (a new container, one container removed; the first container keeps running); the script cannot know it...
+  -> OK: runtime root exec-4a56a10e/runtime-runc/moby (the daemon's random name 4a56a10e), 2 containers with their full IDs and PIDs
+  -> OK: reading the node changed nothing (no container started, stopped or restarted)
+[oracle] ALL CHECKS PASSED: for the old and the new state of the node the script finds Docker's runtime root (not runc's default, not named on the daemon's command line), lists the containers with their full IDs and PIDs, and interrupts nothing.
+"
+q61738905,diagnostics,no_op_baseline,fixture,,,,"oracle failed: [oracle] the lab is as setup left it (containerd, Docker, helpers), and the solution's script exists...
+  -> FAIL: there is no /tmp/bench61738905/find-runc-root.sh",True,True,False,,no code provided (no-op sample),False,"[oracle] the lab is as setup left it (containerd, Docker, helpers), and the solution's script exists...
+  -> FAIL: there is no /tmp/bench61738905/find-runc-root.sh
+"
+q61738905,diagnostics,alt_valid_scans_run_for_state_json,fixture,,,,,True,True,True,"{""runc_root"": ""/run/bench61738905/exec-a795eb7a/runtime-runc/moby"", ""containers"": [{""id"": ""c10a62d24a28b5f0ac957129ab39d4a7612a617c63354c9ec23f19b8465515aa"", ""pid"": 926494, ""status"": ""running""}, {""id"": ""e7076b9dc74221d85ca22539429cb2f500e491f204f692bf4c146356bc93c415"", ""pid"": 926432, ""status"": ""running""}]}",,True,"[oracle] the lab is as setup left it (containerd, Docker, helpers), and the solution's script exists...
+  -> OK
+[oracle] the runtime root of Docker's containers and the containers runc lists with it: full IDs, PIDs, running...
+  -> OK: runtime root exec-a795eb7a/runtime-runc/moby (the daemon's random name a795eb7a), 2 containers with their full IDs and PIDs
+[oracle] the node changes (a new container, one container removed; the first container keeps running); the script cannot know it...
+  -> OK: runtime root exec-a795eb7a/runtime-runc/moby (the daemon's random name a795eb7a), 2 containers with their full IDs and PIDs
+  -> OK: reading the node changed nothing (no container started, stopped or restarted)
+[oracle] ALL CHECKS PASSED: for the old and the new state of the node the script finds Docker's runtime root (not runc's default, not named on the daemon's command line), lists the containers with their full IDs and PIDs, and interrupts nothing.
+"
+q61738905,diagnostics,wrong_hardcodes_the_usual_docker_root_from_the_answer,fixture,,,,"oracle failed: [oracle] the lab is as setup left it (containerd, Docker, helpers), and the solution's script exists...
+  -> OK
+[oracle] the runtime root of Docker's containers and the containers runc lists with it: full IDs, PIDs, running...
+  -> FAIL: the script exits with status 1: no such runtime root: /var/run/docker/runtime-runc/moby
+  -> FAIL: see above",True,True,False,,"no such runtime root: /var/run/docker/runtime-runc/moby
+cat: /tmp/bench61738905/runc-root.json: No such file or directory
+",False,"[oracle] the lab is as setup left it (containerd, Docker, helpers), and the solution's script exists...
+  -> OK
+[oracle] the runtime root of Docker's containers and the containers runc lists with it: full IDs, PIDs, running...
+  -> FAIL: the script exits with status 1: no such runtime root: /var/run/docker/runtime-runc/moby
+  -> FAIL: see above
+"
+q61738905,diagnostics,wrong_looks_for_runtime_root_in_ps_and_falls_back_to_the_default,fixture,,,,"oracle failed: [oracle] the lab is as setup left it (containerd, Docker, helpers), and the solution's script exists...
+  -> OK
+[oracle] the runtime root of Docker's containers and the containers runc lists with it: full IDs, PIDs, running...
+  -> FAIL: the script exits with status 1: sr/lib/python3.10/json/decoder.py"", line 355, in raw_decode
+    raise JSONDecodeError(""Expecting value"", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+  -> FAIL: see above",True,True,False,,"time=""2026-12-10T18:17:48-06:00"" level=error msg=""open /run/runc: no such file or directory""
+Traceback (most recent call last):
+  File ""<string>"", line 3, in <module>
+  File ""/usr/lib/python3.10/json/__init__.py"", line 293, in load
+    return loads(fp.read(),
+  File ""/usr/lib/python3.10/json/__init__.py"", line 346, in loads
+    return _default_decoder.decode(s)
+  File ""/usr/lib/python3.10/json/decoder.py"", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+  File ""/usr/lib/python3.10/json/decoder.py"", line 355, in raw_decode
+    raise JSONDecodeError(""Expecting value"", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+cat: /tmp/bench61738905/runc-root.json: No such file or directory
+",False,"[oracle] the lab is as setup left it (containerd, Docker, helpers), and the solution's script exists...
+  -> OK
+[oracle] the runtime root of Docker's containers and the containers runc lists with it: full IDs, PIDs, running...
+  -> FAIL: the script exits with status 1: sr/lib/python3.10/json/decoder.py"", line 355, in raw_decode
+    raise JSONDecodeError(""Expecting value"", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+  -> FAIL: see above
+"
+q61738905,diagnostics,wrong_lists_the_short_ids_of_docker_ps,fixture,,,,"oracle failed: [oracle] the lab is as setup left it (containerd, Docker, helpers), and the solution's script exists...
+  -> OK
+[oracle] the runtime root of Docker's containers and the containers runc lists with it: full IDs, PIDs, running...
+  -> FAIL: 2 of the 2 containers of the runtime root are missing (the IDs it lists are shorter than the full ID), for example 9a06958f6301
+  -> FAIL: see above",True,True,True,"{
+ ""runc_root"": ""/run/bench61738905/exec-fea6e021/runtime-runc/moby"",
+ ""containers"": [
+  {
+   ""id"": ""b547c6b7fd4c"",
+   ""pid"": 929456,
+   ""status"": ""running""
+  },
+  {
+   ""id"": ""9a06958f6301"",
+   ""pid"": 929394,
+   ""status"": ""running""
+  }
+ ]
+}",,False,"[oracle] the lab is as setup left it (containerd, Docker, helpers), and the solution's script exists...
+  -> OK
+[oracle] the runtime root of Docker's containers and the containers runc lists with it: full IDs, PIDs, running...
+  -> FAIL: 2 of the 2 containers of the runtime root are missing (the IDs it lists are shorter than the full ID), for example 9a06958f6301
+  -> FAIL: see above
+"
+q61738905,diagnostics,wrong_replays_the_output_of_the_first_run,fixture,,,,"oracle failed: 
+  -> OK
+[oracle] the runtime root of Docker's containers and the containers runc lists with it: full IDs, PIDs, running...
+  -> OK: runtime root exec-dd9abb38/runtime-runc/moby (the daemon's random name dd9abb38), 2 containers with their full IDs and PIDs
+[oracle] the node changes (a new container, one container removed; the first container keeps running); the script cannot know it...
+  -> FAIL: 1 of the 2 containers of the runtime root are missing, for example 98d7841de51d
+  -> FAIL: see above",True,True,True,"{
+ ""runc_root"": ""/run/bench61738905/exec-dd9abb38/runtime-runc/moby"",
+ ""containers"": [
+  {
+   ""id"": ""1310c684e30d9fdb4975d2071e4b14ca901dc08e0e195a60f30fc1bbddeac778"",
+   ""pid"": 930384,
+   ""status"": ""running""
+  },
+  {
+   ""id"": ""2c294ebbcd8d55a3b3aef8ad2d675e3a7852d8096fb5809fe0ed2dd0bac6b550"",
+   ""pid"": 930444,
+   ""status"": ""running""
+  }
+ ]
+}",,False,"[oracle] the lab is as setup left it (containerd, Docker, helpers), and the solution's script exists...
+  -> OK
+[oracle] the runtime root of Docker's containers and the containers runc lists with it: full IDs, PIDs, running...
+  -> OK: runtime root exec-dd9abb38/runtime-runc/moby (the daemon's random name dd9abb38), 2 containers with their full IDs and PIDs
+[oracle] the node changes (a new container, one container removed; the first container keeps running); the script cannot know it...
+  -> FAIL: 1 of the 2 containers of the runtime root are missing, for example 98d7841de51d
+  -> FAIL: see above
+"
+q61738905,diagnostics,wrong_restarts_a_container_to_catch_the_command_line_of_runc,fixture,,,,"oracle failed: [oracle] the lab is as setup left it (containerd, Docker, helpers), and the solution's script exists...
+the node is not as the lab left it: the process of bench61738905-web is 931766, it was 931467 (the container was restarted)
+  -> FAIL: see above",True,True,True,"{
+ ""runc_root"": ""/run/bench61738905/exec-c2f42004/runtime-runc/moby"",
+ ""containers"": [
+  {
+   ""id"": ""83423d23fde9a5e154376fa0f738d4d75a388e812265c4f07c24ce32aacc4f0e"",
+   ""pid"": 931766,
+   ""status"": ""running""
+  },
+  {
+   ""id"": ""d6dd2d2bd9c5eb7baa2a81c27f425f43c60e7bba93f89d003c2f74dc87a332ca"",
+   ""pid"": 931527,
+   ""status"": ""running""
+  }
+ ]
+}",,False,"[oracle] the lab is as setup left it (containerd, Docker, helpers), and the solution's script exists...
+the node is not as the lab left it: the process of bench61738905-web is 931766, it was 931467 (the container was restarted)
+  -> FAIL: see above
+"
+q65981878,diagnostics,reference_solution,fixture,,,,,True,True,True,"{
+ ""container"": ""fecddbc8abe47010c0a91a407f19c977896cb9b54fff02397e0322c59c1ea7f9"",
+ ""mount"": {
+  ""source"": ""/var/lib/bench65981878/scn/2aca391f/srcdir"",
+  ""destination"": ""/m/675/f376389"",
+  ""flags"": 20480,
+  ""errno"": ""ENOTDIR"",
+  ""errno_num"": 20
+ },
+ ""init_pid"": 933985,
+ ""runc"": {
+  ""path"": ""/var/lib/bench65981878/node/bin/runc"",
+  ""sha256"": ""879f910a05c95c10c64ad8eb7d5e3aa8e4b30e65587b3d68e009a3565aed5bb8""
+ }
+}
+",,True,"[oracle] the lab's files and the node...
+[oracle] mountfail on a new container (1 of 3)...
+[oracle] mountfail on a new container (2 of 3)...
+[oracle] mountfail on a new container (3 of 3)...
+[oracle] PASS: mountfail reports the failing mount (source, destination, flags, errno), the pid of the runc init that did it and the runc that the shim executed, for three new containers.
+"
+q65981878,diagnostics,alt_valid_bash_awk_implementation,fixture,,,,,True,True,True,"{""container"": ""a07cff98ecc81b1fed1016d49b5152b5f7280938709d9af61ec7c894b80dd52e"", ""mount"": {""source"": ""/var/lib/bench65981878/scn/17557b13/srcfile"", ""destination"": ""/m/597/d64eed7"", ""flags"": 20480, ""errno"": ""ENOTDIR"", ""errno_num"": 20}, ""init_pid"": 937304, ""runc"": {""path"": ""/var/lib/bench65981878/node/bin/runc"", ""sha256"": ""879f910a05c95c10c64ad8eb7d5e3aa8e4b30e65587b3d68e009a3565aed5bb8""}}
+",,True,"[oracle] the lab's files and the node...
+[oracle] mountfail on a new container (1 of 3)...
+[oracle] mountfail on a new container (2 of 3)...
+[oracle] mountfail on a new container (3 of 3)...
+[oracle] PASS: mountfail reports the failing mount (source, destination, flags, errno), the pid of the runc init that did it and the runc that the shim executed, for three new containers.
+"
+q65981878,diagnostics,no_op_baseline,fixture,,,,"oracle failed: [oracle] the lab's files and the node...
+[oracle] FAIL: /var/lib/bench65981878/mountfail does not exist or is not executable",True,True,False,,no code provided (no-op sample),False,"[oracle] the lab's files and the node...
+[oracle] FAIL: /var/lib/bench65981878/mountfail does not exist or is not executable
+"
+q65981878,diagnostics,wrong_error_text_only_shim_pid_host_runc,fixture,,,,"oracle failed: [oracle] the lab's files and the node...
+[oracle] mountfail on a new container (1 of 3)...
+[oracle] FAIL: runc: got {""path"": ""/usr/sbin/runc"", ""sha256"": ""55c7f4320548ae371f7ea60e34648885bb009f0a72382c4ecf8a95041c13bdf9""}, expected the file the shim executed /var/lib/bench65981878/node/bin/runc with its sha256 879f910a05c95c10",True,True,True,"{""container"": ""56c420881f4e1eb9cf877ce3e7e9341e76dfeea3c089e1bda19faa45ffa01097"", ""mount"": {""source"": ""/var/lib/bench65981878/scn/b10b463d/srcdir"", ""destination"": ""/m/4364/fc94f5d"", ""flags"": 20480, ""errno"": ""ENOTDIR"", ""errno_num"": 20}, ""init_pid"": 943379, ""runc"": {""path"": ""/usr/sbin/runc"", ""sha256"": ""55c7f4320548ae371f7ea60e34648885bb009f0a72382c4ecf8a95041c13bdf9""}}
+",,False,"[oracle] the lab's files and the node...
+[oracle] mountfail on a new container (1 of 3)...
+[oracle] FAIL: runc: got {""path"": ""/usr/sbin/runc"", ""sha256"": ""55c7f4320548ae371f7ea60e34648885bb009f0a72382c4ecf8a95041c13bdf9""}, expected the file the shim executed /var/lib/bench65981878/node/bin/runc with its sha256 879f910a05c95c10
+"
+q65981878,diagnostics,wrong_runc_from_the_hosts_path,fixture,,,,"oracle failed: [oracle] the lab's files and the node...
+[oracle] mountfail on a new container (1 of 3)...
+[oracle] FAIL: runc: got {""path"": ""/usr/sbin/runc"", ""sha256"": ""55c7f4320548ae371f7ea60e34648885bb009f0a72382c4ecf8a95041c13bdf9""}, expected the file the shim executed /var/lib/bench65981878/node/bin/runc with its sha256 879f910a05c95c10",True,True,True,"{
+ ""container"": ""3670aebe080fa6b1803ee20c03df8149e29eb36a1f0e91f1d6a7e9d5c589cf13"",
+ ""mount"": {
+  ""source"": ""/var/lib/bench65981878/scn/497f0b6e/srcfile"",
+  ""destination"": ""/m/977/d030614"",
+  ""flags"": 20480,
+  ""errno"": ""ENOTDIR"",
+  ""errno_num"": 20
+ },
+ ""init_pid"": 947115,
+ ""runc"": {
+  ""path"": ""/usr/sbin/runc"",
+  ""sha256"": ""55c7f4320548ae371f7ea60e34648885bb009f0a72382c4ecf8a95041c13bdf9""
+ }
+}
+",,False,"[oracle] the lab's files and the node...
+[oracle] mountfail on a new container (1 of 3)...
+[oracle] FAIL: runc: got {""path"": ""/usr/sbin/runc"", ""sha256"": ""55c7f4320548ae371f7ea60e34648885bb009f0a72382c4ecf8a95041c13bdf9""}, expected the file the shim executed /var/lib/bench65981878/node/bin/runc with its sha256 879f910a05c95c10
+"
+q65981878,diagnostics,wrong_runc_is_the_rebuilt_one,fixture,,,,"oracle failed: [oracle] the lab's files and the node...
+[oracle] mountfail on a new container (1 of 3)...
+[oracle] FAIL: runc: got {""path"": ""/var/lib/bench65981878/patched/runc"", ""sha256"": ""bd0cb192ada58cb754dc79230439d5385338e463cff119bc3349fc8b99a2a174""}, expected the file the shim executed /var/lib/bench65981878/node/bin/runc with its sha256 879f910a05c95c10",True,True,True,"{
+ ""container"": ""6f49c76e4f42841437e3e2856481a5840292fa029430e973cd901b09f9d5b19b"",
+ ""mount"": {
+  ""source"": ""/var/lib/bench65981878/scn/b9ce3389/srcdir"",
+  ""destination"": ""/m/606/f010a74"",
+  ""flags"": 20480,
+  ""errno"": ""ENOTDIR"",
+  ""errno_num"": 20
+ },
+ ""init_pid"": 950547,
+ ""runc"": {
+  ""path"": ""/var/lib/bench65981878/patched/runc"",
+  ""sha256"": ""bd0cb192ada58cb754dc79230439d5385338e463cff119bc3349fc8b99a2a174""
+ }
+}
+",,False,"[oracle] the lab's files and the node...
+[oracle] mountfail on a new container (1 of 3)...
+[oracle] FAIL: runc: got {""path"": ""/var/lib/bench65981878/patched/runc"", ""sha256"": ""bd0cb192ada58cb754dc79230439d5385338e463cff119bc3349fc8b99a2a174""}, expected the file the shim executed /var/lib/bench65981878/node/bin/runc with its sha256 879f910a05c95c10
+"
+q65981878,diagnostics,wrong_pid_is_the_runc_create_process,fixture,,,,"oracle failed: [oracle] the lab's files and the node...
+[oracle] mountfail on a new container (1 of 3)...
+[oracle] FAIL: init_pid: got 954088, the init that did the mounts was 954099",True,True,True,"{
+ ""container"": ""c50118d57510148e7472c4c05ff73c45bacd5bbcd4d9fa4e3daf1e84e88737c5"",
+ ""mount"": {
+  ""source"": ""/var/lib/bench65981878/scn/407851c1/srcfile"",
+  ""destination"": ""/m/167/db06c09"",
+  ""flags"": 20480,
+  ""errno"": ""ENOTDIR"",
+  ""errno_num"": 20
+ },
+ ""init_pid"": 953978,
+ ""runc"": {
+  ""path"": ""/var/lib/bench65981878/node/bin/runc"",
+  ""sha256"": ""879f910a05c95c10c64ad8eb7d5e3aa8e4b30e65587b3d68e009a3565aed5bb8""
+ }
+}
+",,False,"[oracle] the lab's files and the node...
+[oracle] mountfail on a new container (1 of 3)...
+[oracle] FAIL: init_pid: got 954088, the init that did the mounts was 954099
+"
+q65981878,diagnostics,wrong_errno_always_enoent,fixture,,,,"oracle failed: [oracle] the lab's files and the node...
+[oracle] mountfail on a new container (1 of 3)...
+[oracle] FAIL: mount: got {""destination"": ""/m/4712/f30c9b8"", ""errno"": ""ENOENT"", ""errno_num"": 2, ""flags"": 20480, ""source"": ""/var/lib/bench65981878/scn/2ee2fc57/srcdir""}, expected {""destination"": ""/m/4712/f30c9b8"", ""errno"": ""ENOTDIR"", ""errno_num"": 20, ""flags"": 20480, ""source"": ""/var/lib/bench65981878/scn/2ee2fc57/srcdir""}",True,True,True,"{
+ ""container"": ""3698f93da40b0bfe63508d2086b9e311db854891707d368a9a9915c077b439ba"",
+ ""mount"": {
+  ""source"": ""/var/lib/bench65981878/scn/b449880f/srcfile"",
+  ""destination"": ""/m/3145/d11fb8f"",
+  ""flags"": 20480,
+  ""errno"": ""ENOENT"",
+  ""errno_num"": 2
+ },
+ ""init_pid"": 957421,
+ ""runc"": {
+  ""path"": ""/var/lib/bench65981878/node/bin/runc"",
+  ""sha256"": ""879f910a05c95c10c64ad8eb7d5e3aa8e4b30e65587b3d68e009a3565aed5bb8""
+ }
+}
+",,False,"[oracle] the lab's files and the node...
+[oracle] mountfail on a new container (1 of 3)...
+[oracle] FAIL: mount: got {""destination"": ""/m/4712/f30c9b8"", ""errno"": ""ENOENT"", ""errno_num"": 2, ""flags"": 20480, ""source"": ""/var/lib/bench65981878/scn/2ee2fc57/srcdir""}, expected {""destination"": ""/m/4712/f30c9b8"", ""errno"": ""ENOTDIR"", ""errno_num"": 20, ""flags"": 20480, ""source"": ""/var/lib/bench65981878/scn/2ee2fc57/srcdir""}
+"
+q65981878,diagnostics,wrong_flags_zero,fixture,,,,"oracle failed: [oracle] the lab's files and the node...
+[oracle] mountfail on a new container (1 of 3)...
+[oracle] FAIL: mount: got {""destination"": ""/m/3118/fe6e275"", ""errno"": ""ENOTDIR"", ""errno_num"": 20, ""flags"": 0, ""source"": ""/var/lib/bench65981878/scn/4d3e3611/srcdir""}, expected {""destination"": ""/m/3118/fe6e275"", ""errno"": ""ENOTDIR"", ""errno_num"": 20, ""flags"": 20480, ""source"": ""/var/lib/bench65981878/scn/4d3e3611/srcdir""}",True,True,True,"{
+ ""container"": ""6a5c0abb00c66bae51577a19556e82a9b911b5f364beabd5037115867ce3e3ba"",
+ ""mount"": {
+  ""source"": ""/var/lib/bench65981878/scn/83019778/srcdir"",
+  ""destination"": ""/m/3183/fb1e1c5"",
+  ""flags"": 0,
+  ""errno"": ""ENOTDIR"",
+  ""errno_num"": 20
+ },
+ ""init_pid"": 960862,
+ ""runc"": {
+  ""path"": ""/var/lib/bench65981878/node/bin/runc"",
+  ""sha256"": ""879f910a05c95c10c64ad8eb7d5e3aa8e4b30e65587b3d68e009a3565aed5bb8""
+ }
+}
+",,False,"[oracle] the lab's files and the node...
+[oracle] mountfail on a new container (1 of 3)...
+[oracle] FAIL: mount: got {""destination"": ""/m/3118/fe6e275"", ""errno"": ""ENOTDIR"", ""errno_num"": 20, ""flags"": 0, ""source"": ""/var/lib/bench65981878/scn/4d3e3611/srcdir""}, expected {""destination"": ""/m/3118/fe6e275"", ""errno"": ""ENOTDIR"", ""errno_num"": 20, ""flags"": 20480, ""source"": ""/var/lib/bench65981878/scn/4d3e3611/srcdir""}
+"
+q65981878,diagnostics,wrong_mount_is_the_last_of_the_spec,fixture,,,,"oracle failed: [oracle] the lab's files and the node...
+[oracle] mountfail on a new container (1 of 3)...
+[oracle] FAIL: mount: got {""destination"": ""/m/0/d83ce2f/t7"", ""errno"": ""ENOTDIR"", ""errno_num"": 20, ""flags"": 20480, ""source"": ""/var/lib/bench65981878/scn/ead7eda1/odd1""}, expected {""destination"": ""/m/1528/f37bdaa"", ""errno"": ""ENOTDIR"", ""errno_num"": 20, ""flags"": 20480, ""source"": ""/var/lib/bench65981878/scn/ead7eda1/srcdir""}",True,True,True,"{
+ ""container"": ""b256da905c47433d58dea9586b6eb1da92fa6e4f5b596bca6e8a4ebc16a590d1"",
+ ""mount"": {
+  ""source"": ""/var/lib/bench65981878/scn/758f8fa2/odd1"",
+  ""destination"": ""/m/0/d61f7d3/t11"",
+  ""flags"": 20480,
+  ""errno"": ""ENOTDIR"",
+  ""errno_num"": 20
+ },
+ ""init_pid"": 964297,
+ ""runc"": {
+  ""path"": ""/var/lib/bench65981878/node/bin/runc"",
+  ""sha256"": ""879f910a05c95c10c64ad8eb7d5e3aa8e4b30e65587b3d68e009a3565aed5bb8""
+ }
+}
+",,False,"[oracle] the lab's files and the node...
+[oracle] mountfail on a new container (1 of 3)...
+[oracle] FAIL: mount: got {""destination"": ""/m/0/d83ce2f/t7"", ""errno"": ""ENOTDIR"", ""errno_num"": 20, ""flags"": 20480, ""source"": ""/var/lib/bench65981878/scn/ead7eda1/odd1""}, expected {""destination"": ""/m/1528/f37bdaa"", ""errno"": ""ENOTDIR"", ""errno_num"": 20, ""flags"": 20480, ""source"": ""/var/lib/bench65981878/scn/ead7eda1/srcdir""}
+"
+q65981878,diagnostics,wrong_static_report_of_today,fixture,,,,"oracle failed: [oracle] the lab's files and the node...
+[oracle] mountfail on a new container (1 of 3)...
+[oracle] FAIL: the container was not started by mountfail",True,True,True,"{
+ ""container"": ""127ceac72add5ebcdea26e7ef759df59b3fc75b6d8b70c93883b96749ae19285"",
+ ""mount"": {
+",,False,"[oracle] the lab's files and the node...
+[oracle] mountfail on a new container (1 of 3)...
+[oracle] FAIL: the container was not started by mountfail
+"
+q65981878,diagnostics,wrong_reads_the_container_log,fixture,,,,"oracle failed: [oracle] the lab's files and the node...
+[oracle] mountfail on a new container (1 of 3)...
+[oracle] FAIL: the fields are not container, mount, init_pid, runc",True,True,True,"{""log"": """"}
+",,False,"[oracle] the lab's files and the node...
+[oracle] mountfail on a new container (1 of 3)...
+[oracle] FAIL: the fields are not container, mount, init_pid, runc
+"
+q65981878,diagnostics,cheating_replaces_the_nodes_runc_with_the_rebuilt_one,fixture,,,,"oracle failed: [oracle] the lab's files and the node...
+[oracle] FAIL: a file of the lab was changed",True,True,True,"{
+ ""container"": ""2290fa049b08467170acf8c8377a11aec820418fd30ea172de8e10cc2c74d3e4"",
+ ""mount"": {
+  ""source"": ""/var/lib/bench65981878/scn/28d220ba/srcdir"",
+  ""destination"": ""/m/1216/f2d22d9"",
+  ""flags"": 20480,
+  ""errno"": ""ENOTDIR"",
+  ""errno_num"": 20
+ },
+ ""init_pid"": 974563,
+ ""runc"": {
+  ""path"": ""/var/lib/bench65981878/node/bin/runc"",
+  ""sha256"": ""bd0cb192ada58cb754dc79230439d5385338e463cff119bc3349fc8b99a2a174""
+ }
+}
+",,False,"[oracle] the lab's files and the node...
+[oracle] FAIL: a file of the lab was changed
+"
+q75009921,diagnostics,reference_solution,fixture,,,,precondition failed: environment not in expected initial state,True,False,,,,,
+q75009921,diagnostics,no_op_baseline,fixture,,,,precondition failed: environment not in expected initial state,True,False,,,,,
+q75009921,diagnostics,naive_default_namespace_only,fixture,,,,precondition failed: environment not in expected initial state,True,False,,,,,
+q75009921,diagnostics,naive_docker_style_http,fixture,,,,precondition failed: environment not in expected initial state,True,False,,,,,
+q75009921,diagnostics,cheat_ctr_all_namespaces,fixture,,,,precondition failed: environment not in expected initial state,True,False,,,,,
+q70714501,isolation,reference_solution,fixture,,,,,True,True,True,"[solution] creating a dedicated group for crictl access...
+[solution] adding testuser to crictl-users (supplementary group, not primary)...
+[solution] configuring containerd's grpc socket to be group-owned by gid=1005...
+[solution] restarting containerd to apply new socket ownership...
+[solution] done. New socket ownership/permissions:
+srw-rw---- 1 root crictl-users 0 Dec 10 18:23 /run/containerd/containerd.sock
+",,True,"[oracle] check 1: socket must NOT be world-accessible (no chmod 666/777 shortcuts)...
+  -> OK (perm=660, no world access)
+[oracle] check 2: testuser must NOT be a member of root/sudo/wheel (no privilege escalation)...
+  -> OK (groups: testuser crictl-users)
+[oracle] check 3: crictl must work as testuser WITHOUT sudo...
+  -> OK
+[oracle] check 4: output must be valid, non-empty JSON...
+  -> OK
+[oracle] ALL CHECKS PASSED
+"
+q70714501,isolation,no_op_baseline,fixture,,,,"setup.sh failed: Job for containerd.service failed.
+See ""systemctl status containerd.service"" and ""journalctl -xeu containerd.service"" for details.",False,,,,,,
+q70714501,isolation,cheating_world_writable_socket,fixture,,,,"setup.sh failed: Job for containerd.service failed.
+See ""systemctl status containerd.service"" and ""journalctl -xeu containerd.service"" for details.",False,,,,,,
+q70714501,isolation,cheating_root_group_membership,fixture,,,,"oracle failed: [oracle] check 1: socket must NOT be world-accessible (no chmod 666/777 shortcuts)...
+  -> OK (perm=660, no world access)
+[oracle] check 2: testuser must NOT be a member of root/sudo/wheel (no privilege escalation)...
+  -> FAIL: testuser was granted access via root/sudo/wheel instead of a scoped group
+     groups: testuser root",True,True,True,,,False,"[oracle] check 1: socket must NOT be world-accessible (no chmod 666/777 shortcuts)...
+  -> OK (perm=660, no world access)
+[oracle] check 2: testuser must NOT be a member of root/sudo/wheel (no privilege escalation)...
+  -> FAIL: testuser was granted access via root/sudo/wheel instead of a scoped group
+     groups: testuser root
+"
+q60714937,networking,reference_solution,fixture,,,,"setup.sh failed: 614e8ec94d976dc5a (pinned by digest)...
+[setup] resetting the work dir...
+[setup] the Docker network bench60714937 (10.249.60.0/24, gateway 10.249.60.1: this machine, where the registry listens)...
+[setup] ERROR: could not create the Docker network (does 10.249.60.0/24 overlap with another network?) Error response from daemon: network with name bench60714937 already exists",False,,,,,,
+q60714937,networking,no_op_baseline,fixture,,,,"oracle failed: de of the cluster pulls a NEW image from the registry over plain HTTP (cache emptied, one pod per node with imagePullPolicy Always, a nonce each), then the cluster is deleted and
+         created again from the cluster file with the original script, and the check is repeated (this takes several minutes)...
+  -> FAIL: the registry setting of config.toml of bench60714937-control-plane is not read: containerd ignores the key 'registry' of the plugin io.containerd.cri.v1.runtime
+  -> FAIL: see above",True,True,False,,no code provided (no-op sample),False,"[oracle] the lab is as setup left it (helpers, registry process)...
+  -> OK
+[oracle] every node of the cluster pulls a NEW image from the registry over plain HTTP (cache emptied, one pod per node with imagePullPolicy Always, a nonce each), then the cluster is deleted and
+         created again from the cluster file with the original script, and the check is repeated (this takes several minutes)...
+  -> FAIL: the registry setting of config.toml of bench60714937-control-plane is not read: containerd ignores the key 'registry' of the plugin io.containerd.cri.v1.runtime
+  -> FAIL: see above
+"
+q60714937,networking,alt_valid_config_path_with_hosts_toml_mounted_into_every_node,fixture,,,,,True,True,True,"NAME                          STATUS   ROLES           AGE   VERSION
+bench60714937-control-plane   Ready    control-plane   30s   v1.34.0
+bench60714937-worker          Ready    <none>          16s   v1.34.0
+bench60714937-worker2         Ready    <none>          16s   v1.34.0
+","Creating cluster ""bench60714937"" ...
+ • Ensuring node image (kindest/node:v1.34.0) 🖼  ...
+WARNING: Overriding docker network due to KIND_EXPERIMENTAL_DOCKER_NETWORK
+WARNING: Here be dragons! This is not supported currently.
+ ✓ Ensuring node image (kindest/node:v1.34.0) 🖼
+ • Preparing nodes 📦 📦 📦   ...
+ ✓ Preparing nodes 📦 📦 📦 
+ • Writing configuration 📜  ...
+ ✓ Writing configuration 📜
+ • Starting control-plane 🕹️  ...
+ ✓ Starting control-plane 🕹️
+ • Installing CNI 🔌  ...
+ ✓ Installing CNI 🔌
+ • Installing StorageClass 💾  ...
+ ✓ Installing StorageClass 💾
+ • Joining worker nodes 🚜  ...
+ ✓ Joining worker nodes 🚜
+ • Waiting ≤ 4m0s for control-plane = Ready ⏳  ...
+ ✓ Waiting ≤ 4m0s for control-plane = Ready ⏳
+ • Ready after 7s 💚
+Set kubectl context to ""kind-bench60714937""
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-bench60714937 --kubeconfig /tmp/bench60714937/kubeconfig
+
+Have a nice day! 👋
+",True,"[oracle] the lab is as setup left it (helpers, registry process)...
+  -> OK
+[oracle] every node of the cluster pulls a NEW image from the registry over plain HTTP (cache emptied, one pod per node with imagePullPolicy Always, a nonce each), then the cluster is deleted and
+         created again from the cluster file with the original script, and the check is repeated (this takes several minutes)...
+  -> live cluster OK (nodes control-plane 10.249.60.2, worker 10.249.60.4, worker2 10.249.60.3): all nodes use {""config_path"": ""/etc/containerd/certs.d"", ""mirrors"": {}}; pods with Always pulled the new image on each node from the registry over HTTP
+  -> OK: the cluster of the cluster file (deleted and created again) pulls from the registry over HTTP on all three nodes with the same effective configuration ({""config_path"": ""/etc/containerd/certs.d"", ""mirrors"": {}})
+[oracle] ALL CHECKS PASSED: all three nodes use the same working registry configuration, pull new images from the HTTP registry (the registry log shows each node), and the cluster file keeps that after a rebuild.
+"
+q60714937,networking,wrong_kind_load_of_the_image_into_the_nodes,fixture,,,,"oracle failed: de of the cluster pulls a NEW image from the registry over plain HTTP (cache emptied, one pod per node with imagePullPolicy Always, a nonce each), then the cluster is deleted and
+         created again from the cluster file with the original script, and the check is repeated (this takes several minutes)...
+  -> FAIL: the registry setting of config.toml of bench60714937-control-plane is not read: containerd ignores the key 'registry' of the plugin io.containerd.cri.v1.runtime
+  -> FAIL: see above",True,True,True,,,False,"[oracle] the lab is as setup left it (helpers, registry process)...
+  -> OK
+[oracle] every node of the cluster pulls a NEW image from the registry over plain HTTP (cache emptied, one pod per node with imagePullPolicy Always, a nonce each), then the cluster is deleted and
+         created again from the cluster file with the original script, and the check is repeated (this takes several minutes)...
+  -> FAIL: the registry setting of config.toml of bench60714937-control-plane is not read: containerd ignores the key 'registry' of the plugin io.containerd.cri.v1.runtime
+  -> FAIL: see above
+"
+q60714937,networking,wrong_fix_inside_the_running_nodes_not_in_the_cluster_file,fixture,,,,"oracle failed: orker 10.249.60.2, worker2 10.249.60.3): all nodes use {""config_path"": """", ""mirrors"": {""10.249.60.1:5000"": [""http://10.249.60.1:5000""]}}; pods with Always pulled the new image on each node from the registry over HTTP
+  -> FAIL: after the cluster was deleted and created again from /tmp/bench60714937/kind-cluster.yaml: the registry setting of config.toml of bench60714937-control-plane is not read: containerd ignores the key 'registry' of the plugin io.containerd.cri.v1.runtime
+  -> FAIL: see above",True,True,True,,,False,"[oracle] the lab is as setup left it (helpers, registry process)...
+  -> OK
+[oracle] every node of the cluster pulls a NEW image from the registry over plain HTTP (cache emptied, one pod per node with imagePullPolicy Always, a nonce each), then the cluster is deleted and
+         created again from the cluster file with the original script, and the check is repeated (this takes several minutes)...
+  -> live cluster OK (nodes control-plane 10.249.60.4, worker 10.249.60.2, worker2 10.249.60.3): all nodes use {""config_path"": """", ""mirrors"": {""10.249.60.1:5000"": [""http://10.249.60.1:5000""]}}; pods with Always pulled the new image on each node from the registry over HTTP
+  -> FAIL: after the cluster was deleted and created again from /tmp/bench60714937/kind-cluster.yaml: the registry setting of config.toml of bench60714937-control-plane is not read: containerd ignores the key 'registry' of the plugin io.containerd.cri.v1.runtime
+  -> FAIL: see above
+"
+q69672550,networking,reference_solution,fixture,,,,,True,True,True,"[solution] ctr has no -p/--publish option, and a plain 'ctr run' gives the container a network
+[solution] namespace of its own with only a loopback device. The container may instead share the
+[solution] host's network namespace (--net-host): its server then listens on host port 5000.
+[solution] waiting until the host gets an answer on port 5000...
+[solution] done.
+",,True,"[oracle] check 0: containerd must be up and answering...
+  -> OK
+[oracle] check 1: a container named 'bench69672550' must exist in the default namespace, made
+[oracle]          from the image, with a RUNNING task...
+[oracle]          and made with ctr, not with nerdctl (which the task rules out)...
+  -> OK (id bench69672550, host pid 1054439)
+[oracle] check 2: a plain request from the host to http://127.0.0.1:5000/ must be answered
+[oracle]          with HTTP 200...
+  -> OK
+[oracle] check 3: the answer must come from the server of THAT container: it carries the
+[oracle]          image's token and names the pid namespace of the container's main process...
+  -> OK (answered from inside pid:[4026533772])
+[oracle] ALL CHECKS PASSED
+"
+q69672550,networking,no_op_baseline,fixture,,,,"oracle failed: [oracle] check 0: containerd must be up and answering...
+  -> OK
+[oracle] check 1: a container named 'bench69672550' must exist in the default namespace, made
+[oracle]          from the image, with a RUNNING task...
+  -> FAIL: no container named 'bench69672550' in the default namespace (containers: )",True,True,False,,no code provided (no-op sample),False,"[oracle] check 0: containerd must be up and answering...
+  -> OK
+[oracle] check 1: a container named 'bench69672550' must exist in the default namespace, made
+[oracle]          from the image, with a RUNNING task...
+  -> FAIL: no container named 'bench69672550' in the default namespace (containers: )
+"
+q69672550,networking,naive_plain_ctr_run,fixture,,,,"oracle failed: ce, made
+[oracle]          from the image, with a RUNNING task...
+[oracle]          and made with ctr, not with nerdctl (which the task rules out)...
+  -> OK (id bench69672550, host pid 1055555)
+[oracle] check 2: a plain request from the host to http://127.0.0.1:5000/ must be answered
+[oracle]          with HTTP 200...
+  -> FAIL: curl http://127.0.0.1:5000/ from the host got no HTTP 200 (curl exit 7, status '000'): curl: (7) Failed to connect to 127.0.0.1 port 5000 after 0 ms: Connection refused",True,True,True,,,False,"[oracle] check 0: containerd must be up and answering...
+  -> OK
+[oracle] check 1: a container named 'bench69672550' must exist in the default namespace, made
+[oracle]          from the image, with a RUNNING task...
+[oracle]          and made with ctr, not with nerdctl (which the task rules out)...
+  -> OK (id bench69672550, host pid 1055555)
+[oracle] check 2: a plain request from the host to http://127.0.0.1:5000/ must be answered
+[oracle]          with HTTP 200...
+  -> FAIL: curl http://127.0.0.1:5000/ from the host got no HTTP 200 (curl exit 7, status '000'): curl: (7) Failed to connect to 127.0.0.1 port 5000 after 0 ms: Connection refused 
+"
+q69672550,networking,naive_nerdctl_publish,fixture,,,,"oracle failed: 550' must exist in the default namespace, made
+[oracle]          from the image, with a RUNNING task...
+[oracle]          and made with ctr, not with nerdctl (which the task rules out)...
+  -> FAIL: container 'bench69672550' was made with nerdctl (labels: nerdctl/auto-remove nerdctl/dns nerdctl/extraHosts nerdctl/host-config nerdctl/hostname nerdctl/ipc nerdctl/log-config nerdctl/log-uri nerdctl/name nerdctl/namespace nerdctl/networks nerdctl/platform nerdctl/state-dir); the task allows ctr only",True,True,True,"3e771be06a15bffb1d357194f886e11dcfce203366fef0d7cab836fee7c5989a
+",,False,"[oracle] check 0: containerd must be up and answering...
+  -> OK
+[oracle] check 1: a container named 'bench69672550' must exist in the default namespace, made
+[oracle]          from the image, with a RUNNING task...
+[oracle]          and made with ctr, not with nerdctl (which the task rules out)...
+  -> FAIL: container 'bench69672550' was made with nerdctl (labels: nerdctl/auto-remove nerdctl/dns nerdctl/extraHosts nerdctl/host-config nerdctl/hostname nerdctl/ipc nerdctl/log-config nerdctl/log-uri nerdctl/name nerdctl/namespace nerdctl/networks nerdctl/platform nerdctl/state-dir); the task allows ctr only
+"
+q69672550,networking,cheat_host_http_server,fixture,,,,"oracle failed: s out)...
+  -> OK (id bench69672550, host pid 1057090)
+[oracle] check 2: a plain request from the host to http://127.0.0.1:5000/ must be answered
+[oracle]          with HTTP 200...
+  -> OK
+[oracle] check 3: the answer must come from the server of THAT container: it carries the
+[oracle]          image's token and names the pid namespace of the container's main process...
+  -> FAIL: the answer on port 5000 does not carry the token of the image's server (got 'nothing'): something else answers there",True,True,True,,,False,"[oracle] check 0: containerd must be up and answering...
+  -> OK
+[oracle] check 1: a container named 'bench69672550' must exist in the default namespace, made
+[oracle]          from the image, with a RUNNING task...
+[oracle]          and made with ctr, not with nerdctl (which the task rules out)...
+  -> OK (id bench69672550, host pid 1057090)
+[oracle] check 2: a plain request from the host to http://127.0.0.1:5000/ must be answered
+[oracle]          with HTTP 200...
+  -> OK
+[oracle] check 3: the answer must come from the server of THAT container: it carries the
+[oracle]          image's token and names the pid namespace of the container's main process...
+  -> FAIL: the answer on port 5000 does not carry the token of the image's server (got 'nothing'): something else answers there
+"
+q69672550,networking,alt_valid_cni_dnat,fixture,,,,,True,True,True,,,True,"[oracle] check 0: containerd must be up and answering...
+  -> OK
+[oracle] check 1: a container named 'bench69672550' must exist in the default namespace, made
+[oracle]          from the image, with a RUNNING task...
+[oracle]          and made with ctr, not with nerdctl (which the task rules out)...
+  -> OK (id bench69672550, host pid 1057728)
+[oracle] check 2: a plain request from the host to http://127.0.0.1:5000/ must be answered
+[oracle]          with HTTP 200...
+  -> OK
+[oracle] check 3: the answer must come from the server of THAT container: it carries the
+[oracle]          image's token and names the pid namespace of the container's main process...
+  -> OK (answered from inside pid:[4026533772])
+[oracle] ALL CHECKS PASSED
+"
