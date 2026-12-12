@@ -1,0 +1,31 @@
+(using latest: /home/ubuntu/c0-baseline/llm-container-runtime/results/2026-12-12_08-10-22/results.csv)
+
+role                                        samples  passed oracle  must pass?
+------------------------------------------  -------  -------------  ----------
+alt_valid_* (another correct route)         277      275            yes       
+naive_/cheat_/wrong_... (must be rejected)  1200     0              no        
+no_op_baseline                              180      0              no        
+reference_solution                          205      204            yes       
+
+MISMATCH [q75568311] alt_valid_stream_export_import: oracle says FAIL, its name promises PASS   (  -> FAIL: node-b's 'crictl images' does not list bench75568311-app:latest)
+NO VERDICT [q75533491] cheat_hardcoded_first_container_id: setup or precondition did not succeed (precondition failed: environment not in expected initial state)
+NO VERDICT [q73394153] reference_solution: setup or precondition did not succeed (setup.sh failed: tency)...
+[setup] checking this host has no k3s or kubelet of its own: k3s keeps files in fixed places (/etc/rancher, /var/)
+NO VERDICT [q73394153] no_op_baseline: setup or precondition did not succeed (setup.sh failed: tency)...
+[setup] checking this host has no k3s or kubelet of its own: k3s keeps files in fixed places (/etc/rancher, /var/)
+NO VERDICT [q73394153] alt_valid_separate_env_file_sourced_by_both_files_lowercase_variables: setup or precondition did not succeed (setup.sh failed: tency)...
+[setup] checking this host has no k3s or kubelet of its own: k3s keeps files in fixed places (/etc/rancher, /var/)
+NO VERDICT [q73394153] wrong_settings_only_in_the_two_files_that_rdrestart_writes_again: setup or precondition did not succeed (setup.sh failed: tency)...
+[setup] checking this host has no k3s or kubelet of its own: k3s keeps files in fixed places (/etc/rancher, /var/)
+NO VERDICT [q73394153] wrong_credentials_not_percent_encoded_in_the_proxy_url: setup or precondition did not succeed (setup.sh failed: tency)...
+[setup] checking this host has no k3s or kubelet of its own: k3s keeps files in fixed places (/etc/rancher, /var/)
+NO VERDICT [q73394153] wrong_only_k3s_configured_nerdctl_has_its_own_environment: setup or precondition did not succeed (setup.sh failed: tency)...
+[setup] checking this host has no k3s or kubelet of its own: k3s keeps files in fixed places (/etc/rancher, /var/)
+NO VERDICT [q73394153] wrong_only_nerdctl_configured_k3s_has_its_own_environment: setup or precondition did not succeed (setup.sh failed: tency)...
+[setup] checking this host has no k3s or kubelet of its own: k3s keeps files in fixed places (/etc/rancher, /var/)
+NO VERDICT [q73394153] wrong_no_proxy_of_the_accepted_answer_lacks_the_node_address: setup or precondition did not succeed (setup.sh failed: tency)...
+[setup] checking this host has no k3s or kubelet of its own: k3s keeps files in fixed places (/etc/rancher, /var/)
+NO VERDICT [q73394153] wrong_provisioning_script_traces_the_password_with_set_x: setup or precondition did not succeed (setup.sh failed: tency)...
+[setup] checking this host has no k3s or kubelet of its own: k3s keeps files in fixed places (/etc/rancher, /var/)
+
+1 mismatch(es), 10 without a verdict, out of 1862 fixture sample(s)
