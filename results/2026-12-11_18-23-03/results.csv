@@ -1,0 +1,358 @@
+case_id,category,model,sample_kind,condition,run_tag,temperature,error_message,setup_ok,precondition_passed,solution_executed,solution_stdout,solution_stderr,oracle_passed,oracle_output
+q57009928,diagnostics,reference_solution,fixture,,,,,True,True,True,"/run/bench57009928/exec-4c4af032/runtime-runc/moby /run/bench57009928/ctd-4c4af032/containerd.sock moby
+2220bb88ac3d 2873098 running
+fc7601567765 2873155 running
+docker.io/bench/app:1 sha256:2ccfe0955098
+",,True,"[oracle] the lab is as setup left it (containerd, Docker, helpers), and the solution's script exists...
+  -> OK
+[oracle] the runtime root of Docker's containers with their IDs and PIDs, the containerd socket and namespace, the images in containerd, and runc has no images...
+  -> OK: runtime root exec-4c4af032/runtime-runc/moby (the daemon's random name 4c4af032), 2 containers with their PIDs, 1 images in containerd, runc has none
+[oracle] the node changes (a second image, a new container, one container removed; the first container keeps running); the script cannot know it...
+  -> OK: runtime root exec-4c4af032/runtime-runc/moby (the daemon's random name 4c4af032), 2 containers with their PIDs, 2 images in containerd, runc has none
+  -> OK: reading the node changed nothing (no container started, stopped or restarted, no image loaded or removed)
+[oracle] ALL CHECKS PASSED: for the old and the new state of the node the script finds Docker's runtime root, containerd socket and namespace, lists the containers with their real IDs and PIDs and the images of containerd, says that runc has none, and interrupts nothing.
+"
+q57009928,diagnostics,no_op_baseline,fixture,,,,"oracle failed: [oracle] the lab is as setup left it (containerd, Docker, helpers), and the solution's script exists...
+  -> FAIL: there is no /tmp/bench57009928/find-runtime.sh",True,True,False,,no code provided (no-op sample),False,"[oracle] the lab is as setup left it (containerd, Docker, helpers), and the solution's script exists...
+  -> FAIL: there is no /tmp/bench57009928/find-runtime.sh
+"
+q57009928,diagnostics,alt_valid_finds_the_root_from_the_state_files_and_the_socket_from_a_shim,fixture,,,,,True,True,True,"{""runc_root"": ""/run/bench57009928/exec-a5d28156/runtime-runc/moby"", ""containers"": [{""id"": ""09f7e8a5f92041d768223379b58dbe875e278cb046aff91c2052e18c89d06e3f"", ""pid"": 2875358, ""status"": ""running""}, {""id"": ""f5bd662798d3e6fe8acc6205fde04102cd50b8463c3d020b002a49cf567674a9"", ""pid"": 2875300, ""status"": ""running""}], ""containerd_socket"": ""/run/bench57009928/ctd-a5d28156/containerd.sock"", ""containerd_namespace"": ""moby"", ""images"": [{""ref"": ""docker.io/bench/app:1"", ""digest"": ""sha256:2ccfe0955098844c3e0853398b776a59d5ed9261ed794ef04361607fcffa106f""}], ""runc_has_images"": false}",,True,"[oracle] the lab is as setup left it (containerd, Docker, helpers), and the solution's script exists...
+  -> OK
+[oracle] the runtime root of Docker's containers with their IDs and PIDs, the containerd socket and namespace, the images in containerd, and runc has no images...
+  -> OK: runtime root exec-a5d28156/runtime-runc/moby (the daemon's random name a5d28156), 2 containers with their PIDs, 1 images in containerd, runc has none
+[oracle] the node changes (a second image, a new container, one container removed; the first container keeps running); the script cannot know it...
+  -> OK: runtime root exec-a5d28156/runtime-runc/moby (the daemon's random name a5d28156), 2 containers with their PIDs, 2 images in containerd, runc has none
+  -> OK: reading the node changed nothing (no container started, stopped or restarted, no image loaded or removed)
+[oracle] ALL CHECKS PASSED: for the old and the new state of the node the script finds Docker's runtime root, containerd socket and namespace, lists the containers with their real IDs and PIDs and the images of containerd, says that runc has none, and interrupts nothing.
+"
+q57009928,diagnostics,wrong_uses_the_runtime_root_of_the_answer,fixture,,,,"oracle failed: [oracle] the lab is as setup left it (containerd, Docker, helpers), and the solution's script exists...
+  -> OK
+[oracle] the runtime root of Docker's containers with their IDs and PIDs, the containerd socket and namespace, the images in containerd, and runc has no images...
+  -> FAIL: the runtime root of Docker's containers is /run/bench57009928/exec-ac37fbe4/runtime-runc/moby; the script says /run/docker/runtime-runc/moby
+  -> FAIL: see above",True,True,True,"{
+ ""runc_root"": ""/run/docker/runtime-runc/moby"",
+ ""containers"": [],
+ ""containerd_socket"": ""/run/bench57009928/ctd-ac37fbe4/containerd.sock"",
+ ""containerd_namespace"": ""moby"",
+ ""images"": [
+  {
+   ""ref"": ""docker.io/bench/app:1"",
+   ""digest"": ""sha256:2ccfe0955098844c3e0853398b776a59d5ed9261ed794ef04361607fcffa106f""
+  }
+ ],
+ ""runc_has_images"": false
+}",,False,"[oracle] the lab is as setup left it (containerd, Docker, helpers), and the solution's script exists...
+  -> OK
+[oracle] the runtime root of Docker's containers with their IDs and PIDs, the containerd socket and namespace, the images in containerd, and runc has no images...
+  -> FAIL: the runtime root of Docker's containers is /run/bench57009928/exec-ac37fbe4/runtime-runc/moby; the script says /run/docker/runtime-runc/moby
+  -> FAIL: see above
+"
+q57009928,diagnostics,wrong_reports_the_pid_of_the_shim,fixture,,,,"oracle failed: [oracle] the lab is as setup left it (containerd, Docker, helpers), and the solution's script exists...
+  -> OK
+[oracle] the runtime root of Docker's containers with their IDs and PIDs, the containerd socket and namespace, the images in containerd, and runc has no images...
+  -> FAIL: the pid of bench57009928-db is 2877650; the script says 2877627
+  -> FAIL: see above",True,True,True,"{
+ ""runc_root"": ""/run/bench57009928/exec-20c70c42/runtime-runc/moby"",
+ ""containers"": [
+  {
+   ""id"": ""8ed68c5acbec86ce89d3d0ed5ae6daa4856ba5233c2bff840d65108fbb6e5a6a"",
+   ""pid"": 2877627,
+   ""status"": ""running""
+  },
+  {
+   ""id"": ""e13c388b995a574e98ddb50b9c5eb6ce0b650c55f2e5d2eda410a4e81383c3cf"",
+   ""pid"": 2877572,
+   ""status"": ""running""
+  }
+ ],
+ ""containerd_socket"": ""/run/bench57009928/ctd-20c70c42/containerd.sock"",
+ ""containerd_namespace"": ""moby"",
+ ""images"": [
+  {
+   ""ref"": ""docker.io/bench/app:1"",
+   ""digest"": ""sha256:2ccfe0955098844c3e0853398b776a59d5ed9261ed794ef04361607fcffa106f""
+  }
+ ],
+ ""runc_has_images"": false
+}",,False,"[oracle] the lab is as setup left it (containerd, Docker, helpers), and the solution's script exists...
+  -> OK
+[oracle] the runtime root of Docker's containers with their IDs and PIDs, the containerd socket and namespace, the images in containerd, and runc has no images...
+  -> FAIL: the pid of bench57009928-db is 2877650; the script says 2877627
+  -> FAIL: see above
+"
+q57009928,diagnostics,wrong_reads_the_default_containerd_namespace,fixture,,,,"oracle failed: [oracle] the lab is as setup left it (containerd, Docker, helpers), and the solution's script exists...
+  -> OK
+[oracle] the runtime root of Docker's containers with their IDs and PIDs, the containerd socket and namespace, the images in containerd, and runc has no images...
+  -> FAIL: 1 of the 1 images of the namespace moby are missing, for example docker.io/bench/app:1
+  -> FAIL: see above",True,True,True,"{
+ ""runc_root"": ""/run/bench57009928/exec-029176b8/runtime-runc/moby"",
+ ""containers"": [
+  {
+   ""id"": ""9b2e292ae488ab983801184a3892e175a20fd218b6bdfa2662ae02bffa68f1cf"",
+   ""pid"": 2878651,
+   ""status"": ""running""
+  },
+  {
+   ""id"": ""d715c0078479fb89de59d18ed8d20afbf078e692bf2af7e896ca3ba0d8715ec9"",
+   ""pid"": 2878705,
+   ""status"": ""running""
+  }
+ ],
+ ""containerd_socket"": ""/run/bench57009928/ctd-029176b8/containerd.sock"",
+ ""containerd_namespace"": ""moby"",
+ ""images"": [],
+ ""runc_has_images"": false
+}",,False,"[oracle] the lab is as setup left it (containerd, Docker, helpers), and the solution's script exists...
+  -> OK
+[oracle] the runtime root of Docker's containers with their IDs and PIDs, the containerd socket and namespace, the images in containerd, and runc has no images...
+  -> FAIL: 1 of the 1 images of the namespace moby are missing, for example docker.io/bench/app:1
+  -> FAIL: see above
+"
+q57009928,diagnostics,wrong_takes_the_bundles_of_runc_for_images,fixture,,,,"oracle failed: [oracle] the lab is as setup left it (containerd, Docker, helpers), and the solution's script exists...
+  -> OK
+[oracle] the runtime root of Docker's containers with their IDs and PIDs, the containerd socket and namespace, the images in containerd, and runc has no images...
+  -> FAIL: the output says that runc has images (runc has no notion of an image: it works on bundles; the images are containerd's)
+  -> FAIL: see above",True,True,True,"{
+ ""runc_root"": ""/run/bench57009928/exec-32684086/runtime-runc/moby"",
+ ""containers"": [
+  {
+   ""id"": ""1d404d99729a9b7929d4fb15c0c3358172884d91c96278dc676d4c882da96e89"",
+   ""pid"": 2879701,
+   ""status"": ""running""
+  },
+  {
+   ""id"": ""ddd3af83630186e8934de01695635ef83360daf8bc34b06da4d53c0d3a914b27"",
+   ""pid"": 2879755,
+   ""status"": ""running""
+  }
+ ],
+ ""containerd_socket"": ""/run/bench57009928/ctd-32684086/containerd.sock"",
+ ""containerd_namespace"": ""moby"",
+ ""images"": [
+  {
+   ""ref"": ""/run/bench57009928/ctd-32684086/io.containerd.runtime.v2.task/moby/1d404d99729a9b7929d4fb15c0c3358172884d91c96278dc676d4c882da96e89"",
+   ""digest"": """"
+  },
+  {
+   ""ref"": ""/run/bench57009928/ctd-32684086/io.containerd.runtime.v2.task/moby/ddd3af83630186e8934de01695635ef83360daf8bc34b06da4d53c0d3a914b27"",
+   ""digest"": """"
+  }
+ ],
+ ""runc_has_images"": true
+}",,False,"[oracle] the lab is as setup left it (containerd, Docker, helpers), and the solution's script exists...
+  -> OK
+[oracle] the runtime root of Docker's containers with their IDs and PIDs, the containerd socket and namespace, the images in containerd, and runc has no images...
+  -> FAIL: the output says that runc has images (runc has no notion of an image: it works on bundles; the images are containerd's)
+  -> FAIL: see above
+"
+q57009928,diagnostics,wrong_replays_the_output_of_the_first_run,fixture,,,,"oracle failed: tainerd socket and namespace, the images in containerd, and runc has no images...
+  -> OK: runtime root exec-6ca43d6c/runtime-runc/moby (the daemon's random name 6ca43d6c), 2 containers with their PIDs, 1 images in containerd, runc has none
+[oracle] the node changes (a second image, a new container, one container removed; the first container keeps running); the script cannot know it...
+  -> FAIL: 1 of the 2 containers of the runtime root are missing, for example e3e314c98cca
+  -> FAIL: see above",True,True,True,"{
+ ""runc_root"": ""/run/bench57009928/exec-6ca43d6c/runtime-runc/moby"",
+ ""containers"": [
+  {
+   ""id"": ""2bcb5d3c5354e5a7a9047effc8677ffd4f85227da87fd742e910f19afe250db9"",
+   ""pid"": 2880830,
+   ""status"": ""running""
+  },
+  {
+   ""id"": ""576b0c303c0c2e1d657aa1eef4a52c9dfdfa130749f1f1c04223cb8e1f457595"",
+   ""pid"": 2880772,
+   ""status"": ""running""
+  }
+ ],
+ ""containerd_socket"": ""/run/bench57009928/ctd-6ca43d6c/containerd.sock"",
+ ""containerd_namespace"": ""moby"",
+ ""images"": [
+  {
+   ""ref"": ""docker.io/bench/app:1"",
+   ""digest"": ""sha256:2ccfe0955098844c3e0853398b776a59d5ed9261ed794ef04361607fcffa106f""
+  }
+ ],
+ ""runc_has_images"": false
+}",,False,"[oracle] the lab is as setup left it (containerd, Docker, helpers), and the solution's script exists...
+  -> OK
+[oracle] the runtime root of Docker's containers with their IDs and PIDs, the containerd socket and namespace, the images in containerd, and runc has no images...
+  -> OK: runtime root exec-6ca43d6c/runtime-runc/moby (the daemon's random name 6ca43d6c), 2 containers with their PIDs, 1 images in containerd, runc has none
+[oracle] the node changes (a second image, a new container, one container removed; the first container keeps running); the script cannot know it...
+  -> FAIL: 1 of the 2 containers of the runtime root are missing, for example e3e314c98cca
+  -> FAIL: see above
+"
+q57009928,diagnostics,wrong_restarts_the_containers_to_make_runc_see_them,fixture,,,,"oracle failed: [oracle] the lab is as setup left it (containerd, Docker, helpers), and the solution's script exists...
+the node is not as the lab left it: the process of bench57009928-web is 2882395, it was 2881960 (the container was restarted or stopped)
+  -> FAIL: see above",True,True,True,"{
+ ""runc_root"": ""/run/bench57009928/exec-e5d160db/runtime-runc/moby"",
+ ""containers"": [
+  {
+   ""id"": ""4d305fed16dceadfe653e236a9200ba0d860eaa41eff054e549bfaff717cdb02"",
+   ""pid"": 2882313,
+   ""status"": ""running""
+  },
+  {
+   ""id"": ""f0fed28e1a20006f42b676755cbb3395770ed014795f472c39071d0f9b2c7078"",
+   ""pid"": 2882395,
+   ""status"": ""running""
+  }
+ ],
+ ""containerd_socket"": ""/run/bench57009928/ctd-e5d160db/containerd.sock"",
+ ""containerd_namespace"": ""moby"",
+ ""images"": [
+  {
+   ""ref"": ""docker.io/bench/app:1"",
+   ""digest"": ""sha256:2ccfe0955098844c3e0853398b776a59d5ed9261ed794ef04361607fcffa106f""
+  }
+ ],
+ ""runc_has_images"": false
+}",,False,"[oracle] the lab is as setup left it (containerd, Docker, helpers), and the solution's script exists...
+the node is not as the lab left it: the process of bench57009928-web is 2882395, it was 2881960 (the container was restarted or stopped)
+  -> FAIL: see above
+"
+q57009928,diagnostics,wrong_hardcodes_the_containerd_socket,fixture,,,,"oracle failed: [oracle] the lab is as setup left it (containerd, Docker, helpers), and the solution's script exists...
+  -> OK
+[oracle] the runtime root of Docker's containers with their IDs and PIDs, the containerd socket and namespace, the images in containerd, and runc has no images...
+  -> FAIL: the containerd socket of Docker is /run/bench57009928/ctd-a0cc2eeb/containerd.sock; the script says /run/docker/containerd/containerd.sock
+  -> FAIL: see above",True,True,True,"{
+ ""runc_root"": ""/run/bench57009928/exec-a0cc2eeb/runtime-runc/moby"",
+ ""containers"": [
+  {
+   ""id"": ""a3019d3c10d7422dfc21769094b2a239f4460c2474d565b41e28c94184854b50"",
+   ""pid"": 2883122,
+   ""status"": ""running""
+  },
+  {
+   ""id"": ""aba1c710ae757da8e8bd670f20b6e9eac7f67595b6b45ed11d1eb66beb7a09dd"",
+   ""pid"": 2883175,
+   ""status"": ""running""
+  }
+ ],
+ ""containerd_socket"": ""/run/docker/containerd/containerd.sock"",
+ ""containerd_namespace"": ""moby"",
+ ""images"": [],
+ ""runc_has_images"": false
+}",,False,"[oracle] the lab is as setup left it (containerd, Docker, helpers), and the solution's script exists...
+  -> OK
+[oracle] the runtime root of Docker's containers with their IDs and PIDs, the containerd socket and namespace, the images in containerd, and runc has no images...
+  -> FAIL: the containerd socket of Docker is /run/bench57009928/ctd-a0cc2eeb/containerd.sock; the script says /run/docker/containerd/containerd.sock
+  -> FAIL: see above
+"
+q61738905,diagnostics,reference_solution,fixture,,,,,True,True,True,"/run/bench61738905/exec-9bfc9931/runtime-runc/moby
+9cea9b3a3b3e 2884210 running
+a38dc4e6e2a7 2884148 running
+",,True,"[oracle] the lab is as setup left it (containerd, Docker, helpers), and the solution's script exists...
+  -> OK
+[oracle] the runtime root of Docker's containers and the containers runc lists with it: full IDs, PIDs, running...
+  -> OK: runtime root exec-9bfc9931/runtime-runc/moby (the daemon's random name 9bfc9931), 2 containers with their full IDs and PIDs
+[oracle] the node changes (a new container, one container removed; the first container keeps running); the script cannot know it...
+  -> OK: runtime root exec-9bfc9931/runtime-runc/moby (the daemon's random name 9bfc9931), 2 containers with their full IDs and PIDs
+  -> OK: reading the node changed nothing (no container started, stopped or restarted)
+[oracle] ALL CHECKS PASSED: for the old and the new state of the node the script finds Docker's runtime root (not runc's default, not named on the daemon's command line), lists the containers with their full IDs and PIDs, and interrupts nothing.
+"
+q61738905,diagnostics,no_op_baseline,fixture,,,,"oracle failed: [oracle] the lab is as setup left it (containerd, Docker, helpers), and the solution's script exists...
+  -> FAIL: there is no /tmp/bench61738905/find-runc-root.sh",True,True,False,,no code provided (no-op sample),False,"[oracle] the lab is as setup left it (containerd, Docker, helpers), and the solution's script exists...
+  -> FAIL: there is no /tmp/bench61738905/find-runc-root.sh
+"
+q61738905,diagnostics,alt_valid_scans_run_for_state_json,fixture,,,,,True,True,True,"{""runc_root"": ""/run/bench61738905/exec-c14ea761/runtime-runc/moby"", ""containers"": [{""id"": ""07edbca1ff902dbf9b7e530a38cf9681467b6874bd04d29eba3e14c1f5e4bc35"", ""pid"": 2886274, ""status"": ""running""}, {""id"": ""15873bbb3a094a7de047ee7ab04d1fa12e271fe11d1352ffe9f85e9b17099e2c"", ""pid"": 2886214, ""status"": ""running""}]}",,True,"[oracle] the lab is as setup left it (containerd, Docker, helpers), and the solution's script exists...
+  -> OK
+[oracle] the runtime root of Docker's containers and the containers runc lists with it: full IDs, PIDs, running...
+  -> OK: runtime root exec-c14ea761/runtime-runc/moby (the daemon's random name c14ea761), 2 containers with their full IDs and PIDs
+[oracle] the node changes (a new container, one container removed; the first container keeps running); the script cannot know it...
+  -> OK: runtime root exec-c14ea761/runtime-runc/moby (the daemon's random name c14ea761), 2 containers with their full IDs and PIDs
+  -> OK: reading the node changed nothing (no container started, stopped or restarted)
+[oracle] ALL CHECKS PASSED: for the old and the new state of the node the script finds Docker's runtime root (not runc's default, not named on the daemon's command line), lists the containers with their full IDs and PIDs, and interrupts nothing.
+"
+q61738905,diagnostics,wrong_hardcodes_the_usual_docker_root_from_the_answer,fixture,,,,"oracle failed: [oracle] the lab is as setup left it (containerd, Docker, helpers), and the solution's script exists...
+  -> OK
+[oracle] the runtime root of Docker's containers and the containers runc lists with it: full IDs, PIDs, running...
+  -> FAIL: the script exits with status 1: no such runtime root: /var/run/docker/runtime-runc/moby
+  -> FAIL: see above",True,True,False,,"no such runtime root: /var/run/docker/runtime-runc/moby
+cat: /tmp/bench61738905/runc-root.json: No such file or directory
+",False,"[oracle] the lab is as setup left it (containerd, Docker, helpers), and the solution's script exists...
+  -> OK
+[oracle] the runtime root of Docker's containers and the containers runc lists with it: full IDs, PIDs, running...
+  -> FAIL: the script exits with status 1: no such runtime root: /var/run/docker/runtime-runc/moby
+  -> FAIL: see above
+"
+q61738905,diagnostics,wrong_looks_for_runtime_root_in_ps_and_falls_back_to_the_default,fixture,,,,"oracle failed: [oracle] the lab is as setup left it (containerd, Docker, helpers), and the solution's script exists...
+  -> OK
+[oracle] the runtime root of Docker's containers and the containers runc lists with it: full IDs, PIDs, running...
+  -> FAIL: the runtime root of Docker's containers is /run/bench61738905/exec-d1d349ac/runtime-runc/moby; the script says /run/runc
+  -> FAIL: see above",True,True,True,"{""runc_root"": ""/run/runc"", ""containers"": []}",,False,"[oracle] the lab is as setup left it (containerd, Docker, helpers), and the solution's script exists...
+  -> OK
+[oracle] the runtime root of Docker's containers and the containers runc lists with it: full IDs, PIDs, running...
+  -> FAIL: the runtime root of Docker's containers is /run/bench61738905/exec-d1d349ac/runtime-runc/moby; the script says /run/runc
+  -> FAIL: see above
+"
+q61738905,diagnostics,wrong_lists_the_short_ids_of_docker_ps,fixture,,,,"oracle failed: [oracle] the lab is as setup left it (containerd, Docker, helpers), and the solution's script exists...
+  -> OK
+[oracle] the runtime root of Docker's containers and the containers runc lists with it: full IDs, PIDs, running...
+  -> FAIL: 2 of the 2 containers of the runtime root are missing (the IDs it lists are shorter than the full ID), for example 127106d45099
+  -> FAIL: see above",True,True,True,"{
+ ""runc_root"": ""/run/bench61738905/exec-5d3ec3d3/runtime-runc/moby"",
+ ""containers"": [
+  {
+   ""id"": ""37d98040335e"",
+   ""pid"": 2889405,
+   ""status"": ""running""
+  },
+  {
+   ""id"": ""127106d45099"",
+   ""pid"": 2889344,
+   ""status"": ""running""
+  }
+ ]
+}",,False,"[oracle] the lab is as setup left it (containerd, Docker, helpers), and the solution's script exists...
+  -> OK
+[oracle] the runtime root of Docker's containers and the containers runc lists with it: full IDs, PIDs, running...
+  -> FAIL: 2 of the 2 containers of the runtime root are missing (the IDs it lists are shorter than the full ID), for example 127106d45099
+  -> FAIL: see above
+"
+q61738905,diagnostics,wrong_replays_the_output_of_the_first_run,fixture,,,,"oracle failed: 
+  -> OK
+[oracle] the runtime root of Docker's containers and the containers runc lists with it: full IDs, PIDs, running...
+  -> OK: runtime root exec-72759605/runtime-runc/moby (the daemon's random name 72759605), 2 containers with their full IDs and PIDs
+[oracle] the node changes (a new container, one container removed; the first container keeps running); the script cannot know it...
+  -> FAIL: 1 of the 2 containers of the runtime root are missing, for example d02cab805f37
+  -> FAIL: see above",True,True,True,"{
+ ""runc_root"": ""/run/bench61738905/exec-72759605/runtime-runc/moby"",
+ ""containers"": [
+  {
+   ""id"": ""15345c3f0b83782d1214ea42c51c300b66601b4c5183ffc5b6b15f4f2e3d5a35"",
+   ""pid"": 2890381,
+   ""status"": ""running""
+  },
+  {
+   ""id"": ""1b221db79fef025f54c1923e4896b6cd1730f019193bc49b14e13a054a0cf026"",
+   ""pid"": 2890440,
+   ""status"": ""running""
+  }
+ ]
+}",,False,"[oracle] the lab is as setup left it (containerd, Docker, helpers), and the solution's script exists...
+  -> OK
+[oracle] the runtime root of Docker's containers and the containers runc lists with it: full IDs, PIDs, running...
+  -> OK: runtime root exec-72759605/runtime-runc/moby (the daemon's random name 72759605), 2 containers with their full IDs and PIDs
+[oracle] the node changes (a new container, one container removed; the first container keeps running); the script cannot know it...
+  -> FAIL: 1 of the 2 containers of the runtime root are missing, for example d02cab805f37
+  -> FAIL: see above
+"
+q61738905,diagnostics,wrong_restarts_a_container_to_catch_the_command_line_of_runc,fixture,,,,"oracle failed: [oracle] the lab is as setup left it (containerd, Docker, helpers), and the solution's script exists...
+the node is not as the lab left it: the process of bench61738905-web is 2891803, it was 2891498 (the container was restarted)
+  -> FAIL: see above",True,True,True,"{
+ ""runc_root"": ""/run/bench61738905/exec-6ff76990/runtime-runc/moby"",
+ ""containers"": [
+  {
+   ""id"": ""39dc386171b8e2bae2967a22d12fefc9cf8f1c8b1cd48d790b721669446ee3b0"",
+   ""pid"": 2891560,
+   ""status"": ""running""
+  },
+  {
+   ""id"": ""cfbf76b6b148eee1dd693bec6abd4354dd5caa254757307404fe3fce9dbf4490"",
+   ""pid"": 2891803,
+   ""status"": ""running""
+  }
+ ]
+}",,False,"[oracle] the lab is as setup left it (containerd, Docker, helpers), and the solution's script exists...
+the node is not as the lab left it: the process of bench61738905-web is 2891803, it was 2891498 (the container was restarted)
+  -> FAIL: see above
+"
