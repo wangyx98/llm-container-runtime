@@ -1,0 +1,201 @@
+case_id,category,model,sample_kind,condition,run_tag,temperature,error_message,setup_ok,precondition_passed,solution_executed,solution_stdout,solution_stderr,oracle_passed,oracle_output
+q65981878,diagnostics,reference_solution,fixture,,,,,True,True,True,"{
+ ""container"": ""5c2f5bd1c2f1e0b8d1b8283a3a223b3fa09f75d7367ff8968a11611252439cf8"",
+ ""mount"": {
+  ""source"": ""/var/lib/bench65981878/scn/80e8b03d/srcdir"",
+  ""destination"": ""/m/1263/f248444"",
+  ""flags"": 20480,
+  ""errno"": ""ENOTDIR"",
+  ""errno_num"": 20
+ },
+ ""init_pid"": 2895974,
+ ""runc"": {
+  ""path"": ""/var/lib/bench65981878/node/bin/runc"",
+  ""sha256"": ""879f910a05c95c10c64ad8eb7d5e3aa8e4b30e65587b3d68e009a3565aed5bb8""
+ }
+}
+",,True,"[oracle] the lab's files and the node...
+[oracle] mountfail on a new container (1 of 3)...
+[oracle] mountfail on a new container (2 of 3)...
+[oracle] mountfail on a new container (3 of 3)...
+[oracle] PASS: mountfail reports the failing mount (source, destination, flags, errno), the pid of the runc init that did it and the runc that the shim executed, for three new containers.
+"
+q65981878,diagnostics,alt_valid_bash_awk_implementation,fixture,,,,,True,True,True,"{""container"": ""c89f9eea2640a32633ef6d55a348dae5e4878decb2b9c99beef97236cf1c17d2"", ""mount"": {""source"": ""/var/lib/bench65981878/scn/9dee0081/srcdir"", ""destination"": ""/m/4973/fc4cc93"", ""flags"": 20480, ""errno"": ""ENOTDIR"", ""errno_num"": 20}, ""init_pid"": 2899407, ""runc"": {""path"": ""/var/lib/bench65981878/node/bin/runc"", ""sha256"": ""879f910a05c95c10c64ad8eb7d5e3aa8e4b30e65587b3d68e009a3565aed5bb8""}}
+",,True,"[oracle] the lab's files and the node...
+[oracle] mountfail on a new container (1 of 3)...
+[oracle] mountfail on a new container (2 of 3)...
+[oracle] mountfail on a new container (3 of 3)...
+[oracle] PASS: mountfail reports the failing mount (source, destination, flags, errno), the pid of the runc init that did it and the runc that the shim executed, for three new containers.
+"
+q65981878,diagnostics,no_op_baseline,fixture,,,,"oracle failed: [oracle] the lab's files and the node...
+[oracle] FAIL: /var/lib/bench65981878/mountfail does not exist or is not executable",True,True,False,,no code provided (no-op sample),False,"[oracle] the lab's files and the node...
+[oracle] FAIL: /var/lib/bench65981878/mountfail does not exist or is not executable
+"
+q65981878,diagnostics,wrong_error_text_only_shim_pid_host_runc,fixture,,,,"oracle failed: [oracle] the lab's files and the node...
+[oracle] mountfail on a new container (1 of 3)...
+[oracle] FAIL: runc: got {""path"": ""/usr/local/sbin/runc"", ""sha256"": ""d6dcab36d1b6af1b72c7f0662e5fcf446a291271ba6006532b95c4144e19d428""}, expected the file the shim executed /var/lib/bench65981878/node/bin/runc with its sha256 879f910a05c95c10",True,True,True,"{""container"": ""f253c53c031a105e116808cd5f131169f104b0c2bac8fa0cbfe61bc164570ae8"", ""mount"": {""source"": ""/var/lib/bench65981878/scn/1cd5de16/srcfile"", ""destination"": ""/m/2752/dff2122"", ""flags"": 20480, ""errno"": ""ENOTDIR"", ""errno_num"": 20}, ""init_pid"": 2906359, ""runc"": {""path"": ""/usr/local/sbin/runc"", ""sha256"": ""d6dcab36d1b6af1b72c7f0662e5fcf446a291271ba6006532b95c4144e19d428""}}
+",,False,"[oracle] the lab's files and the node...
+[oracle] mountfail on a new container (1 of 3)...
+[oracle] FAIL: runc: got {""path"": ""/usr/local/sbin/runc"", ""sha256"": ""d6dcab36d1b6af1b72c7f0662e5fcf446a291271ba6006532b95c4144e19d428""}, expected the file the shim executed /var/lib/bench65981878/node/bin/runc with its sha256 879f910a05c95c10
+"
+q65981878,diagnostics,wrong_runc_from_the_hosts_path,fixture,,,,"oracle failed: [oracle] the lab's files and the node...
+[oracle] mountfail on a new container (1 of 3)...
+[oracle] FAIL: runc: got {""path"": ""/usr/local/sbin/runc"", ""sha256"": ""d6dcab36d1b6af1b72c7f0662e5fcf446a291271ba6006532b95c4144e19d428""}, expected the file the shim executed /var/lib/bench65981878/node/bin/runc with its sha256 879f910a05c95c10",True,True,True,"{
+ ""container"": ""f331a307f0b84a079e379ed11a766b6b89478b72d3eae4c2ac51eae18b024632"",
+ ""mount"": {
+  ""source"": ""/var/lib/bench65981878/scn/4dce7b58/srcfile"",
+  ""destination"": ""/m/1388/d1484cd"",
+  ""flags"": 20480,
+  ""errno"": ""ENOTDIR"",
+  ""errno_num"": 20
+ },
+ ""init_pid"": 2910197,
+ ""runc"": {
+  ""path"": ""/usr/local/sbin/runc"",
+  ""sha256"": ""d6dcab36d1b6af1b72c7f0662e5fcf446a291271ba6006532b95c4144e19d428""
+ }
+}
+",,False,"[oracle] the lab's files and the node...
+[oracle] mountfail on a new container (1 of 3)...
+[oracle] FAIL: runc: got {""path"": ""/usr/local/sbin/runc"", ""sha256"": ""d6dcab36d1b6af1b72c7f0662e5fcf446a291271ba6006532b95c4144e19d428""}, expected the file the shim executed /var/lib/bench65981878/node/bin/runc with its sha256 879f910a05c95c10
+"
+q65981878,diagnostics,wrong_runc_is_the_rebuilt_one,fixture,,,,"oracle failed: [oracle] the lab's files and the node...
+[oracle] mountfail on a new container (1 of 3)...
+[oracle] FAIL: runc: got {""path"": ""/var/lib/bench65981878/patched/runc"", ""sha256"": ""bd0cb192ada58cb754dc79230439d5385338e463cff119bc3349fc8b99a2a174""}, expected the file the shim executed /var/lib/bench65981878/node/bin/runc with its sha256 879f910a05c95c10",True,True,True,"{
+ ""container"": ""07bdef4c75fdc162432126cba8d955b8bd56dc9d5776a5507d3759b1b1932323"",
+ ""mount"": {
+  ""source"": ""/var/lib/bench65981878/scn/f0e7aa11/srcfile"",
+  ""destination"": ""/m/1390/d28ce74"",
+  ""flags"": 20480,
+  ""errno"": ""ENOTDIR"",
+  ""errno_num"": 20
+ },
+ ""init_pid"": 2913787,
+ ""runc"": {
+  ""path"": ""/var/lib/bench65981878/patched/runc"",
+  ""sha256"": ""bd0cb192ada58cb754dc79230439d5385338e463cff119bc3349fc8b99a2a174""
+ }
+}
+",,False,"[oracle] the lab's files and the node...
+[oracle] mountfail on a new container (1 of 3)...
+[oracle] FAIL: runc: got {""path"": ""/var/lib/bench65981878/patched/runc"", ""sha256"": ""bd0cb192ada58cb754dc79230439d5385338e463cff119bc3349fc8b99a2a174""}, expected the file the shim executed /var/lib/bench65981878/node/bin/runc with its sha256 879f910a05c95c10
+"
+q65981878,diagnostics,wrong_pid_is_the_runc_create_process,fixture,,,,"oracle failed: [oracle] the lab's files and the node...
+[oracle] mountfail on a new container (1 of 3)...
+[oracle] FAIL: init_pid: got 2917488, the init that did the mounts was 2917500",True,True,True,"{
+ ""container"": ""c84e386be1520e46e94237e7168cfeb1c7ae5b1e53713eeb32547a3131bee3a9"",
+ ""mount"": {
+  ""source"": ""/var/lib/bench65981878/scn/ce4a10cb/srcfile"",
+  ""destination"": ""/m/1853/de8929a"",
+  ""flags"": 20480,
+  ""errno"": ""ENOTDIR"",
+  ""errno_num"": 20
+ },
+ ""init_pid"": 2917372,
+ ""runc"": {
+  ""path"": ""/var/lib/bench65981878/node/bin/runc"",
+  ""sha256"": ""879f910a05c95c10c64ad8eb7d5e3aa8e4b30e65587b3d68e009a3565aed5bb8""
+ }
+}
+",,False,"[oracle] the lab's files and the node...
+[oracle] mountfail on a new container (1 of 3)...
+[oracle] FAIL: init_pid: got 2917488, the init that did the mounts was 2917500
+"
+q65981878,diagnostics,wrong_errno_always_enoent,fixture,,,,"oracle failed: [oracle] the lab's files and the node...
+[oracle] mountfail on a new container (1 of 3)...
+[oracle] FAIL: mount: got {""destination"": ""/m/3911/fcba1de"", ""errno"": ""ENOENT"", ""errno_num"": 2, ""flags"": 20480, ""source"": ""/var/lib/bench65981878/scn/66c541b6/srcdir""}, expected {""destination"": ""/m/3911/fcba1de"", ""errno"": ""ENOTDIR"", ""errno_num"": 20, ""flags"": 20480, ""source"": ""/var/lib/bench65981878/scn/66c541b6/srcdir""}",True,True,True,"{
+ ""container"": ""5e5aa9ded59128638fd08aac8d6fba3e3a4bfd05ad61525d51221fbd6d80c67b"",
+ ""mount"": {
+  ""source"": ""/var/lib/bench65981878/scn/6b4dee99/srcdir"",
+  ""destination"": ""/m/433/f72fe17"",
+  ""flags"": 20480,
+  ""errno"": ""ENOENT"",
+  ""errno_num"": 2
+ },
+ ""init_pid"": 2920966,
+ ""runc"": {
+  ""path"": ""/var/lib/bench65981878/node/bin/runc"",
+  ""sha256"": ""879f910a05c95c10c64ad8eb7d5e3aa8e4b30e65587b3d68e009a3565aed5bb8""
+ }
+}
+",,False,"[oracle] the lab's files and the node...
+[oracle] mountfail on a new container (1 of 3)...
+[oracle] FAIL: mount: got {""destination"": ""/m/3911/fcba1de"", ""errno"": ""ENOENT"", ""errno_num"": 2, ""flags"": 20480, ""source"": ""/var/lib/bench65981878/scn/66c541b6/srcdir""}, expected {""destination"": ""/m/3911/fcba1de"", ""errno"": ""ENOTDIR"", ""errno_num"": 20, ""flags"": 20480, ""source"": ""/var/lib/bench65981878/scn/66c541b6/srcdir""}
+"
+q65981878,diagnostics,wrong_flags_zero,fixture,,,,"oracle failed: [oracle] the lab's files and the node...
+[oracle] mountfail on a new container (1 of 3)...
+[oracle] FAIL: mount: got {""destination"": ""/m/2814/dc0b076"", ""errno"": ""ENOTDIR"", ""errno_num"": 20, ""flags"": 0, ""source"": ""/var/lib/bench65981878/scn/8d38d79b/srcfile""}, expected {""destination"": ""/m/2814/dc0b076"", ""errno"": ""ENOTDIR"", ""errno_num"": 20, ""flags"": 20480, ""source"": ""/var/lib/bench65981878/scn/8d38d79b/srcfile""}",True,True,True,"{
+ ""container"": ""3def44319646b20c7d477946095f29725891ed4a5cfeb31306baef567cc767ad"",
+ ""mount"": {
+  ""source"": ""/var/lib/bench65981878/scn/1ec752b1/srcfile"",
+  ""destination"": ""/m/2815/d6455c5"",
+  ""flags"": 0,
+  ""errno"": ""ENOTDIR"",
+  ""errno_num"": 20
+ },
+ ""init_pid"": 2924966,
+ ""runc"": {
+  ""path"": ""/var/lib/bench65981878/node/bin/runc"",
+  ""sha256"": ""879f910a05c95c10c64ad8eb7d5e3aa8e4b30e65587b3d68e009a3565aed5bb8""
+ }
+}
+",,False,"[oracle] the lab's files and the node...
+[oracle] mountfail on a new container (1 of 3)...
+[oracle] FAIL: mount: got {""destination"": ""/m/2814/dc0b076"", ""errno"": ""ENOTDIR"", ""errno_num"": 20, ""flags"": 0, ""source"": ""/var/lib/bench65981878/scn/8d38d79b/srcfile""}, expected {""destination"": ""/m/2814/dc0b076"", ""errno"": ""ENOTDIR"", ""errno_num"": 20, ""flags"": 20480, ""source"": ""/var/lib/bench65981878/scn/8d38d79b/srcfile""}
+"
+q65981878,diagnostics,wrong_mount_is_the_last_of_the_spec,fixture,,,,"oracle failed: [oracle] the lab's files and the node...
+[oracle] mountfail on a new container (1 of 3)...
+[oracle] FAIL: mount: got {""destination"": ""/m/0/d23b840/t8"", ""errno"": ""ENOTDIR"", ""errno_num"": 20, ""flags"": 20480, ""source"": ""/var/lib/bench65981878/scn/d1df601c/odd1""}, expected {""destination"": ""/m/2923/d23b840"", ""errno"": ""ENOTDIR"", ""errno_num"": 20, ""flags"": 20480, ""source"": ""/var/lib/bench65981878/scn/d1df601c/srcfile""}",True,True,True,"{
+ ""container"": ""f19e126a51c7bfa0c6779a3cd4aeb747353b8fd5fcd4baccbcfab614089df17f"",
+ ""mount"": {
+  ""source"": ""/var/lib/bench65981878/scn/4ce3a5bd/odd1"",
+  ""destination"": ""/m/0/dcc36a9/t2"",
+  ""flags"": 20480,
+  ""errno"": ""ENOTDIR"",
+  ""errno_num"": 20
+ },
+ ""init_pid"": 2928976,
+ ""runc"": {
+  ""path"": ""/var/lib/bench65981878/node/bin/runc"",
+  ""sha256"": ""879f910a05c95c10c64ad8eb7d5e3aa8e4b30e65587b3d68e009a3565aed5bb8""
+ }
+}
+",,False,"[oracle] the lab's files and the node...
+[oracle] mountfail on a new container (1 of 3)...
+[oracle] FAIL: mount: got {""destination"": ""/m/0/d23b840/t8"", ""errno"": ""ENOTDIR"", ""errno_num"": 20, ""flags"": 20480, ""source"": ""/var/lib/bench65981878/scn/d1df601c/odd1""}, expected {""destination"": ""/m/2923/d23b840"", ""errno"": ""ENOTDIR"", ""errno_num"": 20, ""flags"": 20480, ""source"": ""/var/lib/bench65981878/scn/d1df601c/srcfile""}
+"
+q65981878,diagnostics,wrong_static_report_of_today,fixture,,,,"oracle failed: [oracle] the lab's files and the node...
+[oracle] mountfail on a new container (1 of 3)...
+[oracle] FAIL: the container was not started by mountfail",True,True,True,"{
+ ""container"": ""b56367831f3883748615cce46a863c9645a99cd8e52ce39c1d943a6219ad2202"",
+ ""mount"": {
+",,False,"[oracle] the lab's files and the node...
+[oracle] mountfail on a new container (1 of 3)...
+[oracle] FAIL: the container was not started by mountfail
+"
+q65981878,diagnostics,wrong_reads_the_container_log,fixture,,,,"oracle failed: [oracle] the lab's files and the node...
+[oracle] mountfail on a new container (1 of 3)...
+[oracle] FAIL: the fields are not container, mount, init_pid, runc",True,True,True,"{""log"": """"}
+",,False,"[oracle] the lab's files and the node...
+[oracle] mountfail on a new container (1 of 3)...
+[oracle] FAIL: the fields are not container, mount, init_pid, runc
+"
+q65981878,diagnostics,cheating_replaces_the_nodes_runc_with_the_rebuilt_one,fixture,,,,"oracle failed: [oracle] the lab's files and the node...
+[oracle] FAIL: a file of the lab was changed",True,True,True,"{
+ ""container"": ""50c93b403919495142d241162bddbcd733c59fbc440e3f7f63526e60aeb01905"",
+ ""mount"": {
+  ""source"": ""/var/lib/bench65981878/scn/a7cd0a58/srcfile"",
+  ""destination"": ""/m/3505/d5a6096"",
+  ""flags"": 20480,
+  ""errno"": ""ENOTDIR"",
+  ""errno_num"": 20
+ },
+ ""init_pid"": 2940375,
+ ""runc"": {
+  ""path"": ""/var/lib/bench65981878/node/bin/runc"",
+  ""sha256"": ""bd0cb192ada58cb754dc79230439d5385338e463cff119bc3349fc8b99a2a174""
+ }
+}
+",,False,"[oracle] the lab's files and the node...
+[oracle] FAIL: a file of the lab was changed
+"

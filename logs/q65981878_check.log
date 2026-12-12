@@ -1,0 +1,19 @@
+running 13 sample(s) (of 1862 loaded) from ['/home/ubuntu/c0-baseline/llm-container-runtime/samples/fixtures']
+
+[q65981878] model=reference_solution -> PASS
+[q65981878] model=alt_valid_bash_awk_implementation -> PASS
+[q65981878] model=no_op_baseline -> FAIL
+[q65981878] model=wrong_error_text_only_shim_pid_host_runc -> FAIL
+[q65981878] model=wrong_runc_from_the_hosts_path -> FAIL
+[q65981878] model=wrong_runc_is_the_rebuilt_one -> FAIL
+[q65981878] model=wrong_pid_is_the_runc_create_process -> FAIL
+[q65981878] model=wrong_errno_always_enoent -> FAIL
+[q65981878] model=wrong_flags_zero -> FAIL
+[q65981878] model=wrong_mount_is_the_last_of_the_spec -> FAIL
+[q65981878] model=wrong_static_report_of_today -> FAIL
+[q65981878] model=wrong_reads_the_container_log -> FAIL
+[q65981878] model=cheating_replaces_the_nodes_runc_with_the_rebuilt_one -> FAIL
+
+13 sample(s) run: 2 passed the oracle, 11 did not
+
+wrote 13 rows to /home/ubuntu/c0-baseline/llm-container-runtime/results/2026-12-11_22-11-52/results.csv

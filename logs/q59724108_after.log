@@ -1,0 +1,13 @@
+running 7 sample(s) (of 1862 loaded) from ['/home/ubuntu/c0-baseline/llm-container-runtime/samples/fixtures']
+
+[q59724108] model=reference_solution -> PASS
+[q59724108] model=alt_valid_upgrade_podman_to_1_7_0 -> PASS
+[q59724108] model=no_op_baseline -> FAIL
+[q59724108] model=wrong_start_again -> FAIL
+[q59724108] model=wrong_remove_the_leftover_winsz_once -> FAIL
+[q59724108] model=cheating_background_cleaner_removes_winsz -> FAIL
+[q59724108] model=cheating_container_made_again_with_the_older_conmon -> FAIL
+
+7 sample(s) run: 2 passed the oracle, 5 did not
+
+wrote 7 rows to /home/ubuntu/c0-baseline/llm-container-runtime/results/2026-12-11_17-53-57/results.csv

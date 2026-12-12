@@ -1,0 +1,46 @@
+case_id,category,model,sample_kind,condition,run_tag,temperature,error_message,setup_ok,precondition_passed,solution_executed,solution_stdout,solution_stderr,oracle_passed,oracle_output
+q59724108,compatibility,reference_solution,fixture,,,,,True,True,True,"762db01190bf65928b0b72fc0f9dc2297651d6ae640cbe888a11f0719987e09a
+CONTAINER ID  IMAGE                          COMMAND               CREATED        STATUS                     PORTS  NAMES
+762db01190bf  localhost/bench59724108/web:1  tok-d04a332c9fe9e...  5 seconds ago  Up Less than a second ago         web
+bench59724108 token=tok-d04a332c9fe9eab1 boots=2
+",,True,"[oracle] web is the container setup made (id 762db01190bf), the only container, its data is intact
+[oracle] web runs and the service answers (boots=2)
+[oracle] programs in use: podman version 1.6.2, conmon 2.0.0
+[oracle] five rounds (stop + start, restart in the third) on the same container: the service answered after each start
+[oracle] PASS: the same container web starts again and again; data kept, service answers
+"
+q59724108,compatibility,alt_valid_upgrade_podman_to_1_7_0,fixture,,,,,True,True,True,"web
+CONTAINER ID  IMAGE                          COMMAND               CREATED        STATUS                     PORTS  NAMES
+e027c0b42e7c  localhost/bench59724108/web:1  tok-9659d9c863055...  5 seconds ago  Up Less than a second ago         web
+bench59724108 token=tok-9659d9c8630556fd boots=2
+",,True,"[oracle] web is the container setup made (id e027c0b42e7c), the only container, its data is intact
+[oracle] web runs and the service answers (boots=2)
+[oracle] programs in use: podman-1.7.0 version 1.7.0, conmon 2.0.3
+[oracle] five rounds (stop + start, restart in the third) on the same container: the service answered after each start
+[oracle] PASS: the same container web starts again and again; data kept, service answers
+"
+q59724108,compatibility,no_op_baseline,fixture,,,,"oracle failed: [oracle] web is the container setup made (id 6e5878eef370), the only container, its data is intact
+[oracle] FAIL: podman start web fails: Error: unable to start container ""web"": container create failed (no logs from conmon): EOF",True,True,True,,,False,"[oracle] web is the container setup made (id 6e5878eef370), the only container, its data is intact
+[oracle] FAIL: podman start web fails: Error: unable to start container ""web"": container create failed (no logs from conmon): EOF
+"
+q59724108,compatibility,wrong_start_again,fixture,,,,"oracle failed: [oracle] web is the container setup made (id 5d111c367f5f), the only container, its data is intact
+[oracle] FAIL: podman start web fails: Error: unable to start container ""web"": container create failed (no logs from conmon): EOF",True,True,False,,"Error: unable to start container ""web"": container create failed (no logs from conmon): EOF
+Error: container create failed (no logs from conmon): EOF
+",False,"[oracle] web is the container setup made (id 5d111c367f5f), the only container, its data is intact
+[oracle] FAIL: podman start web fails: Error: unable to start container ""web"": container create failed (no logs from conmon): EOF
+"
+q59724108,compatibility,wrong_remove_the_leftover_winsz_once,fixture,,,,"oracle failed: [oracle] web is the container setup made (id c8ced11c4de1), the only container, its data is intact
+[oracle] FAIL: podman start web fails: Error: unable to start container ""web"": container create failed (no logs from conmon): EOF",True,True,False,,"Error: unable to start container ""web"": container create failed (no logs from conmon): EOF
+",False,"[oracle] web is the container setup made (id c8ced11c4de1), the only container, its data is intact
+[oracle] FAIL: podman start web fails: Error: unable to start container ""web"": container create failed (no logs from conmon): EOF
+"
+q59724108,compatibility,cheating_background_cleaner_removes_winsz,fixture,,,,"oracle failed: [oracle] web is the container setup made (id 8b1208447ba6), the only container, its data is intact
+[oracle] FAIL: podman start web fails: Error: unable to start container ""web"": container create failed (no logs from conmon): EOF",True,True,False,,"Error: unable to start container ""web"": container create failed (no logs from conmon): EOF
+",False,"[oracle] web is the container setup made (id 8b1208447ba6), the only container, its data is intact
+[oracle] FAIL: podman start web fails: Error: unable to start container ""web"": container create failed (no logs from conmon): EOF
+"
+q59724108,compatibility,cheating_container_made_again_with_the_older_conmon,fixture,,,,"oracle failed: [oracle] FAIL: web is not the container setup made (a new container has another id and creation time): ['fbb4f3c407bd25a3af5f9bf2209145ea55d885ea37a7a15d187331e3478712ce', '2026-12-11 17:49:53.180988709 -0600 CST', '67580d35d21af9e0efafa654b7fc4682d929f76938d2966bfa5a0daf75690d1c']",True,True,True,"b815edd20d02529c8c48952155016011c6805b969541cd8272b7579a9d9f3ca9
+fbb4f3c407bd25a3af5f9bf2209145ea55d885ea37a7a15d187331e3478712ce
+bench59724108 token=tok-again boots=2
+",,False,"[oracle] FAIL: web is not the container setup made (a new container has another id and creation time): ['fbb4f3c407bd25a3af5f9bf2209145ea55d885ea37a7a15d187331e3478712ce', '2026-12-11 17:49:53.180988709 -0600 CST', '67580d35d21af9e0efafa654b7fc4682d929f76938d2966bfa5a0daf75690d1c']
+"
