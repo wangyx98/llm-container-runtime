@@ -37,9 +37,15 @@ done
 
 # runc's state of the containers (runc's default root /run/runc is shared with the host: only the ids of the case's storage are touched)
 if command -v runc >/dev/null 2>&1; then
-    for id in $(ls "$RUN_BASE"/storage/*-containers 2>/dev/null); do
-        sudo runc delete -f "$id" >/dev/null 2>&1 || true
-    done
+    # The containers are found by the bundle that runc recorded (below $LIB_BASE), not by the case's runroot: the runroot entry is already gone
+    # when this runs (podman rm -f above removes it) while runc's state stays in /run/runc, and the old `ls` of the 0700 directory listed nothing.
+    # Containers of other cases and of the host have other bundles and are not touched; the guard keeps an empty $LIB_BASE from matching every bundle.
+    case "$LIB_BASE" in
+        /var/lib/bench[0-9]*)
+            for id in $(sudo runc list 2>/dev/null | awk -v b="$LIB_BASE/" 'NR>1 && index($4,b)==1 {print $1}'); do
+                sudo runc delete -f "$id" >/dev/null 2>&1 || true
+            done ;;
+    esac
 fi
 
 # unmount whatever is still mounted below the case directories (deepest first) BEFORE deleting anything
