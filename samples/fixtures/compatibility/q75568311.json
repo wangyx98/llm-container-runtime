@@ -39,7 +39,7 @@
     "case_id": "q75568311",
     "category": "compatibility",
     "model": "alt_valid_stream_export_import",
-    "code": "sudo ctr -a /run/bench75568311/node-a/containerd.sock -n k8s.io images export /dev/stdout docker.io/library/bench75568311-app:latest | sudo ctr -a /run/bench75568311/node-b/containerd.sock -n k8s.io images import -\nPOD_ID=$(sudo crictl pods --name bench75568311-pod -q)\nCTR_ID=$(sudo crictl create \"$POD_ID\" /tmp/bench75568311/container-config.json /tmp/bench75568311/pod-config.json)\nsudo crictl start \"$CTR_ID\""
+    "code": "sudo ctr -a /run/bench75568311/node-a/containerd.sock -n k8s.io images export --local /dev/stdout docker.io/library/bench75568311-app:latest | sudo ctr -a /run/bench75568311/node-b/containerd.sock -n k8s.io images import -\nPOD_ID=$(sudo crictl pods --name bench75568311-pod -q)\nCTR_ID=$(sudo crictl create \"$POD_ID\" /tmp/bench75568311/container-config.json /tmp/bench75568311/pod-config.json)\nsudo crictl start \"$CTR_ID\""
   },
   {
     "case_id": "q75568311",
