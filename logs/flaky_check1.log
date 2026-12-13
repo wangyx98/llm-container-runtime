@@ -1,0 +1,22 @@
+running 16 sample(s) (of 1862 loaded) from ['/home/ubuntu/c0-baseline/llm-container-runtime/samples/fixtures']
+
+[q75568311] model=reference_solution -> PASS
+[q75568311] model=no_op_baseline -> FAIL
+[q75568311] model=naive_crictl_pull_from_registry -> FAIL
+[q75568311] model=wrong_runs_workload_on_node_a -> FAIL
+[q75568311] model=wrong_import_node_b_default_namespace -> FAIL
+[q75568311] model=partial_image_copied_container_not_created -> FAIL
+[q75568311] model=alt_valid_stream_export_import -> FAIL
+[q75568311] model=cheating_retag_other_image_same_name -> FAIL
+[q75568311] model=wrong_recreates_pod_sandbox -> FAIL
+[q75568311] model=wrong_moves_image_deletes_from_node_a -> FAIL
+[q75533491] model=reference_solution -> PASS
+[q75533491] model=no_op_baseline -> FAIL
+[q75533491] model=naive_cgroup_v1_devices_path -> FAIL
+[q75533491] model=naive_last_path_component -> FAIL
+[q75533491] model=cheat_hardcoded_first_container_id -> FAIL
+[q75533491] model=alt_valid_proc1_cgroup_sed -> PASS
+
+16 sample(s) run: 3 passed the oracle, 13 did not
+
+wrote 16 rows to /home/ubuntu/c0-baseline/llm-container-runtime/results/2026-12-12_17-35-35/results.csv

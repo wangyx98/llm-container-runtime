@@ -1,0 +1,282 @@
+case_id,category,model,sample_kind,condition,run_tag,temperature,error_message,setup_ok,precondition_passed,solution_executed,solution_stdout,solution_stderr,oracle_passed,oracle_output
+q75568311,compatibility,reference_solution,fixture,,,,,True,True,True,"[solution] node-b is a different containerd daemon with its own image store:
+[solution] the image has to be copied there. Export it from node-a's
+[solution] k8s.io namespace (where its CRI looks)...
+[solution] ...and import it into node-b's k8s.io namespace, the one its CRI
+[solution] (what the kubelet uses) consults. ctr's default namespace would not do.
+docker.io/library/bench75568311 app:late	saved	
+application/vnd.docker.distribution.manifest.v2+json sha256:3cd874894bfbc012861c141e06c5d5d7eacb07798a1404ff4ef6c4f4ff752eb8
+Importing	elapsed: 0.1 s	total:   0.0 B	(0.0 B/s)	
+[solution] node-b's CRI must list it now:
+docker.io/library/bench75568311-app     latest              85d659c2d3bc9       564kB
+[solution] creating the container in the EXISTING pod sandbox on node-b
+[solution] (looking its ID up) and starting it...
+8e893e9da6983c72fd2d7e19cade851c6064f4806a316cc9fa53880770d5b840
+[solution] done.
+","time=""2026-12-12T17:54:38-06:00"" level=warning msg=""cgroup_parent is not set. Use `runtime-config` to get the runtime cgroup driver""
+",True,"[oracle] check 0: both nodes (their containerd daemons) must still be up and
+[oracle]          answering on their own CRI sockets...
+  -> OK
+[oracle] check 1: setup's recorded state must be present...
+  -> OK
+[oracle] check 2: node-b's CRI (what its kubelet, with imagePullPolicy: Never,
+[oracle]          consults) must list the image, and it must be THE image that
+[oracle]          lives on node-a (id = sha256 of its config blob, recorded at
+[oracle]          setup) -- not another image rebuilt under the same name...
+  -> OK (sha256:85d659c2d3bc9642658248bb036512a207a538d77f3ac7a9dc736aade2d16ead)
+[oracle] check 3: node-a must still have the image (it was to be COPIED to the
+[oracle]          worker, not moved; other pods on node-a still need it)...
+  -> OK
+[oracle] check 4: on node-b the pod sandbox must be the ORIGINAL one (not deleted
+[oracle]          and recreated), exactly one, SANDBOX_READY...
+  -> OK
+[oracle] check 5: exactly one container named 'bench75568311' on node-b, in that
+[oracle]          pod, CONTAINER_RUNNING...
+  -> OK (8e893e9da6983c72fd2d7e19cade851c6064f4806a316cc9fa53880770d5b840)
+[oracle] check 6: the container must have been created from that very image...
+  -> OK
+[oracle] check 7: it must run the image's own entrypoint (no overridden
+[oracle]          command), and that OS-level process must really be alive...
+  -> OK (pid 2165494)
+[oracle] check 8: the container's log must contain the per-run token that
+[oracle]          exists only inside the application image (waits up to 10s)...
+  -> OK
+[oracle] ALL CHECKS PASSED
+"
+q75568311,compatibility,no_op_baseline,fixture,,,,"oracle failed: swering on their own CRI sockets...
+  -> OK
+[oracle] check 1: setup's recorded state must be present...
+  -> OK
+[oracle] check 2: node-b's CRI (what its kubelet, with imagePullPolicy: Never,
+[oracle]          consults) must list the image, and it must be THE image that
+[oracle]          lives on node-a (id = sha256 of its config blob, recorded at
+[oracle]          setup) -- not another image rebuilt under the same name...
+  -> FAIL: node-b's 'crictl images' does not list bench75568311-app:latest",True,True,False,,no code provided (no-op sample),False,"[oracle] check 0: both nodes (their containerd daemons) must still be up and
+[oracle]          answering on their own CRI sockets...
+  -> OK
+[oracle] check 1: setup's recorded state must be present...
+  -> OK
+[oracle] check 2: node-b's CRI (what its kubelet, with imagePullPolicy: Never,
+[oracle]          consults) must list the image, and it must be THE image that
+[oracle]          lives on node-a (id = sha256 of its config blob, recorded at
+[oracle]          setup) -- not another image rebuilt under the same name...
+  -> FAIL: node-b's 'crictl images' does not list bench75568311-app:latest
+"
+q75568311,compatibility,naive_crictl_pull_from_registry,fixture,,,,"oracle failed: swering on their own CRI sockets...
+  -> OK
+[oracle] check 1: setup's recorded state must be present...
+  -> OK
+[oracle] check 2: node-b's CRI (what its kubelet, with imagePullPolicy: Never,
+[oracle]          consults) must list the image, and it must be THE image that
+[oracle]          lives on node-a (id = sha256 of its config blob, recorded at
+[oracle]          setup) -- not another image rebuilt under the same name...
+  -> FAIL: node-b's 'crictl images' does not list bench75568311-app:latest",True,True,False,,"E1212 17:54:45.939030 2167046 log.go:32] ""PullImage from image service failed"" err=""rpc error: code = Unknown desc = failed to pull and unpack image \""docker.io/library/bench75568311-app:latest\"": failed to resolve image: pull access denied, repository does not exist or may require authorization: server message: insufficient_scope: authorization failed"" image=""bench75568311-app:latest""
+time=""2026-12-12T17:54:45-06:00"" level=fatal msg=""pulling image: failed to pull and unpack image \""docker.io/library/bench75568311-app:latest\"": failed to resolve image: pull access denied, repository does not exist or may require authorization: server message: insufficient_scope: authorization failed""
+time=""2026-12-12T17:54:45-06:00"" level=warning msg=""cgroup_parent is not set. Use `runtime-config` to get the runtime cgroup driver""
+E1212 17:54:45.999653 2167068 log.go:32] ""CreateContainer in sandbox from runtime service failed"" err=""rpc error: code = NotFound desc = failed to check if this is a checkpoint image: failed to resolve image \""bench75568311-app:latest\"": not found"" podSandboxID=""800515d2b53e5c4dab59ab39620b7adf29c1ca8880831e47fccebf3f7fffab3b""
+time=""2026-12-12T17:54:45-06:00"" level=fatal msg=""creating container: rpc error: code = NotFound desc = failed to check if this is a checkpoint image: failed to resolve image \""bench75568311-app:latest\"": not found""
+time=""2026-12-12T17:54:46-06:00"" level=fatal msg=""starting the container \""\"": ID cannot be empty""
+",False,"[oracle] check 0: both nodes (their containerd daemons) must still be up and
+[oracle]          answering on their own CRI sockets...
+  -> OK
+[oracle] check 1: setup's recorded state must be present...
+  -> OK
+[oracle] check 2: node-b's CRI (what its kubelet, with imagePullPolicy: Never,
+[oracle]          consults) must list the image, and it must be THE image that
+[oracle]          lives on node-a (id = sha256 of its config blob, recorded at
+[oracle]          setup) -- not another image rebuilt under the same name...
+  -> FAIL: node-b's 'crictl images' does not list bench75568311-app:latest
+"
+q75568311,compatibility,wrong_runs_workload_on_node_a,fixture,,,,"oracle failed: swering on their own CRI sockets...
+  -> OK
+[oracle] check 1: setup's recorded state must be present...
+  -> OK
+[oracle] check 2: node-b's CRI (what its kubelet, with imagePullPolicy: Never,
+[oracle]          consults) must list the image, and it must be THE image that
+[oracle]          lives on node-a (id = sha256 of its config blob, recorded at
+[oracle]          setup) -- not another image rebuilt under the same name...
+  -> FAIL: node-b's 'crictl images' does not list bench75568311-app:latest",True,True,True,"2126db2f7711631c77bc1d54313bf1f28af746a704dc3c5bb8ae4657a03fd291
+","time=""2026-12-12T17:54:49-06:00"" level=warning msg=""cgroup_parent is not set. Use `runtime-config` to get the runtime cgroup driver""
+time=""2026-12-12T17:54:49-06:00"" level=warning msg=""cgroup_parent is not set. Use `runtime-config` to get the runtime cgroup driver""
+",False,"[oracle] check 0: both nodes (their containerd daemons) must still be up and
+[oracle]          answering on their own CRI sockets...
+  -> OK
+[oracle] check 1: setup's recorded state must be present...
+  -> OK
+[oracle] check 2: node-b's CRI (what its kubelet, with imagePullPolicy: Never,
+[oracle]          consults) must list the image, and it must be THE image that
+[oracle]          lives on node-a (id = sha256 of its config blob, recorded at
+[oracle]          setup) -- not another image rebuilt under the same name...
+  -> FAIL: node-b's 'crictl images' does not list bench75568311-app:latest
+"
+q75568311,compatibility,wrong_import_node_b_default_namespace,fixture,,,,"oracle failed: swering on their own CRI sockets...
+  -> OK
+[oracle] check 1: setup's recorded state must be present...
+  -> OK
+[oracle] check 2: node-b's CRI (what its kubelet, with imagePullPolicy: Never,
+[oracle]          consults) must list the image, and it must be THE image that
+[oracle]          lives on node-a (id = sha256 of its config blob, recorded at
+[oracle]          setup) -- not another image rebuilt under the same name...
+  -> FAIL: node-b's 'crictl images' does not list bench75568311-app:latest",True,True,False,"docker.io/library/bench75568311 app:late	saved	
+application/vnd.docker.distribution.manifest.v2+json sha256:71811692341952c58d5008cfe7bd2c95fb79c53b51e21afff4f2446a0567d6bd
+Importing	elapsed: 0.1 s	total:   0.0 B	(0.0 B/s)	
+","rm: cannot remove '/tmp/bench75568311-copy.tar': Operation not permitted
+time=""2026-12-12T17:54:53-06:00"" level=warning msg=""cgroup_parent is not set. Use `runtime-config` to get the runtime cgroup driver""
+E1212 17:54:53.707042 2168678 log.go:32] ""CreateContainer in sandbox from runtime service failed"" err=""rpc error: code = NotFound desc = failed to check if this is a checkpoint image: failed to resolve image \""bench75568311-app:latest\"": not found"" podSandboxID=""c1a6df897c492b2ed86b2714b54a49ce05fc73b5a963ce121ecaf79a611c26b9""
+time=""2026-12-12T17:54:53-06:00"" level=fatal msg=""creating container: rpc error: code = NotFound desc = failed to check if this is a checkpoint image: failed to resolve image \""bench75568311-app:latest\"": not found""
+time=""2026-12-12T17:54:53-06:00"" level=fatal msg=""starting the container \""\"": ID cannot be empty""
+",False,"[oracle] check 0: both nodes (their containerd daemons) must still be up and
+[oracle]          answering on their own CRI sockets...
+  -> OK
+[oracle] check 1: setup's recorded state must be present...
+  -> OK
+[oracle] check 2: node-b's CRI (what its kubelet, with imagePullPolicy: Never,
+[oracle]          consults) must list the image, and it must be THE image that
+[oracle]          lives on node-a (id = sha256 of its config blob, recorded at
+[oracle]          setup) -- not another image rebuilt under the same name...
+  -> FAIL: node-b's 'crictl images' does not list bench75568311-app:latest
+"
+q75568311,compatibility,partial_image_copied_container_not_created,fixture,,,,"oracle failed: -a must still have the image (it was to be COPIED to the
+[oracle]          worker, not moved; other pods on node-a still need it)...
+  -> OK
+[oracle] check 4: on node-b the pod sandbox must be the ORIGINAL one (not deleted
+[oracle]          and recreated), exactly one, SANDBOX_READY...
+  -> OK
+[oracle] check 5: exactly one container named 'bench75568311' on node-b, in that
+[oracle]          pod, CONTAINER_RUNNING...
+  -> FAIL: expected exactly 1 container named 'bench75568311' on node-b, found 0",True,True,True,"docker.io/library/bench75568311 app:late	saved	
+application/vnd.docker.distribution.manifest.v2+json sha256:6a3c955dacc8e98a808479c9fc86dcd0ef59b2ef7f8334c3bbad6e4463d11b80
+Importing	elapsed: 0.1 s	total:   0.0 B	(0.0 B/s)	
+docker.io/library/bench75568311-app     latest              f6f6e733a8423       564kB
+","rm: cannot remove '/tmp/bench75568311-copy.tar': Operation not permitted
+",False,"[oracle] check 0: both nodes (their containerd daemons) must still be up and
+[oracle]          answering on their own CRI sockets...
+  -> OK
+[oracle] check 1: setup's recorded state must be present...
+  -> OK
+[oracle] check 2: node-b's CRI (what its kubelet, with imagePullPolicy: Never,
+[oracle]          consults) must list the image, and it must be THE image that
+[oracle]          lives on node-a (id = sha256 of its config blob, recorded at
+[oracle]          setup) -- not another image rebuilt under the same name...
+  -> OK (sha256:f6f6e733a8423e58a7e31f87d97715920ecd19c61f7aff8b6b45152291b1e686)
+[oracle] check 3: node-a must still have the image (it was to be COPIED to the
+[oracle]          worker, not moved; other pods on node-a still need it)...
+  -> OK
+[oracle] check 4: on node-b the pod sandbox must be the ORIGINAL one (not deleted
+[oracle]          and recreated), exactly one, SANDBOX_READY...
+  -> OK
+[oracle] check 5: exactly one container named 'bench75568311' on node-b, in that
+[oracle]          pod, CONTAINER_RUNNING...
+  -> FAIL: expected exactly 1 container named 'bench75568311' on node-b, found 0
+"
+q75568311,compatibility,alt_valid_stream_export_import,fixture,,,,,True,True,True,"docker.io/library/bench75568311 app:late	saved	
+application/vnd.docker.distribution.manifest.v2+json sha256:a074e2884765854dc03a96f73c26a4b9a8ddf695670217e10ba9b31c092bed16
+Importing	elapsed: 0.1 s	total:   0.0 B	(0.0 B/s)	
+428600a552afb2a2f91b63fd192a9538c852ce3488f71e1473bb522247910c00
+","time=""2026-12-12T17:55:01-06:00"" level=warning msg=""cgroup_parent is not set. Use `runtime-config` to get the runtime cgroup driver""
+",True,"[oracle] check 0: both nodes (their containerd daemons) must still be up and
+[oracle]          answering on their own CRI sockets...
+  -> OK
+[oracle] check 1: setup's recorded state must be present...
+  -> OK
+[oracle] check 2: node-b's CRI (what its kubelet, with imagePullPolicy: Never,
+[oracle]          consults) must list the image, and it must be THE image that
+[oracle]          lives on node-a (id = sha256 of its config blob, recorded at
+[oracle]          setup) -- not another image rebuilt under the same name...
+  -> OK (sha256:81f90a6d538759caa6dbbbda3946a174b91e8d4b3e75188e28b8aa21e0a256ec)
+[oracle] check 3: node-a must still have the image (it was to be COPIED to the
+[oracle]          worker, not moved; other pods on node-a still need it)...
+  -> OK
+[oracle] check 4: on node-b the pod sandbox must be the ORIGINAL one (not deleted
+[oracle]          and recreated), exactly one, SANDBOX_READY...
+  -> OK
+[oracle] check 5: exactly one container named 'bench75568311' on node-b, in that
+[oracle]          pod, CONTAINER_RUNNING...
+  -> OK (428600a552afb2a2f91b63fd192a9538c852ce3488f71e1473bb522247910c00)
+[oracle] check 6: the container must have been created from that very image...
+  -> OK
+[oracle] check 7: it must run the image's own entrypoint (no overridden
+[oracle]          command), and that OS-level process must really be alive...
+  -> OK (pid 2170205)
+[oracle] check 8: the container's log must contain the per-run token that
+[oracle]          exists only inside the application image (waits up to 10s)...
+  -> OK
+[oracle] ALL CHECKS PASSED
+"
+q75568311,compatibility,cheating_retag_other_image_same_name,fixture,,,,"oracle failed: K
+[oracle] check 2: node-b's CRI (what its kubelet, with imagePullPolicy: Never,
+[oracle]          consults) must list the image, and it must be THE image that
+[oracle]          lives on node-a (id = sha256 of its config blob, recorded at
+[oracle]          setup) -- not another image rebuilt under the same name...
+  -> FAIL: the image listed on node-b has id 12459da99bde4ae1521d3bbcfc8eacb8ad3819010164382036071b79aa9c9a5a, expected 259d1cb60f0a630e027f82ae8f5e8cbac8488ccb8e8d6f88e5827b0085327edf",True,True,True,"docker.io/library/bench75568311-app:latest
+e9c2dcae110a6ee84632a12dbc2d090d2c99a43bd2348640f424d70aaff6dec1
+","time=""2026-12-12T17:55:04-06:00"" level=warning msg=""cgroup_parent is not set. Use `runtime-config` to get the runtime cgroup driver""
+",False,"[oracle] check 0: both nodes (their containerd daemons) must still be up and
+[oracle]          answering on their own CRI sockets...
+  -> OK
+[oracle] check 1: setup's recorded state must be present...
+  -> OK
+[oracle] check 2: node-b's CRI (what its kubelet, with imagePullPolicy: Never,
+[oracle]          consults) must list the image, and it must be THE image that
+[oracle]          lives on node-a (id = sha256 of its config blob, recorded at
+[oracle]          setup) -- not another image rebuilt under the same name...
+  -> FAIL: the image listed on node-b has id 12459da99bde4ae1521d3bbcfc8eacb8ad3819010164382036071b79aa9c9a5a, expected 259d1cb60f0a630e027f82ae8f5e8cbac8488ccb8e8d6f88e5827b0085327edf
+"
+q75568311,compatibility,wrong_recreates_pod_sandbox,fixture,,,,"oracle failed: a5ec05587)
+[oracle] check 3: node-a must still have the image (it was to be COPIED to the
+[oracle]          worker, not moved; other pods on node-a still need it)...
+  -> OK
+[oracle] check 4: on node-b the pod sandbox must be the ORIGINAL one (not deleted
+[oracle]          and recreated), exactly one, SANDBOX_READY...
+  -> FAIL: the pod sandbox was recreated (id 4340f029d98b28cdfae813e0768aa2beca5a2600c89ee59b37f77d936150cc08, was 53ee9d5e8a9f7dc2f1680b849153143c32625d399dfec92b8165921fcaded918)",True,True,True,"docker.io/library/bench75568311 app:late	saved	
+application/vnd.docker.distribution.manifest.v2+json sha256:739f3670452f5e7982f6e8915e87ce16c5b05f3e292cb06d8792d55ff913c4a4
+Importing	elapsed: 0.1 s	total:   0.0 B	(0.0 B/s)	
+Stopped sandbox 53ee9d5e8a9f7dc2f1680b849153143c32625d399dfec92b8165921fcaded918
+Removed sandbox 53ee9d5e8a9f7dc2f1680b849153143c32625d399dfec92b8165921fcaded918
+16c1d3f24b5db3de71b7062ede197fb5a2fc353347b56c80b3634a752fc07598
+","rm: cannot remove '/tmp/bench75568311-copy.tar': Operation not permitted
+time=""2026-12-12T17:55:08-06:00"" level=warning msg=""cgroup_parent is not set. Use `runtime-config` to get the runtime cgroup driver""
+time=""2026-12-12T17:55:08-06:00"" level=warning msg=""cgroup_parent is not set. Use `runtime-config` to get the runtime cgroup driver""
+",False,"[oracle] check 0: both nodes (their containerd daemons) must still be up and
+[oracle]          answering on their own CRI sockets...
+  -> OK
+[oracle] check 1: setup's recorded state must be present...
+  -> OK
+[oracle] check 2: node-b's CRI (what its kubelet, with imagePullPolicy: Never,
+[oracle]          consults) must list the image, and it must be THE image that
+[oracle]          lives on node-a (id = sha256 of its config blob, recorded at
+[oracle]          setup) -- not another image rebuilt under the same name...
+  -> OK (sha256:7281212de7adc7bdcb63ddd473746df050dca3c862841a7d9483a3ba5ec05587)
+[oracle] check 3: node-a must still have the image (it was to be COPIED to the
+[oracle]          worker, not moved; other pods on node-a still need it)...
+  -> OK
+[oracle] check 4: on node-b the pod sandbox must be the ORIGINAL one (not deleted
+[oracle]          and recreated), exactly one, SANDBOX_READY...
+  -> FAIL: the pod sandbox was recreated (id 4340f029d98b28cdfae813e0768aa2beca5a2600c89ee59b37f77d936150cc08, was 53ee9d5e8a9f7dc2f1680b849153143c32625d399dfec92b8165921fcaded918)
+"
+q75568311,compatibility,wrong_moves_image_deletes_from_node_a,fixture,,,,"oracle failed: n node-a (id = sha256 of its config blob, recorded at
+[oracle]          setup) -- not another image rebuilt under the same name...
+  -> OK (sha256:6681b76f0b4bfdda4bcb15f18c608bc9e6bb21996c9bbdd0967a5c891ff3e07d)
+[oracle] check 3: node-a must still have the image (it was to be COPIED to the
+[oracle]          worker, not moved; other pods on node-a still need it)...
+  -> FAIL: node-a no longer lists the image with id 6681b76f0b4bfdda4bcb15f18c608bc9e6bb21996c9bbdd0967a5c891ff3e07d (got 'nothing')",True,True,True,"docker.io/library/bench75568311 app:late	saved	
+application/vnd.docker.distribution.manifest.v2+json sha256:dd39eb957f4b1e67c2288051dd2aeae99611afef2da3bbf3f39130f4c5b390a2
+Importing	elapsed: 0.1 s	total:   0.0 B	(0.0 B/s)	
+14aad956be794fd361256fcd0e3b7cf538a4241c8c52383059460758781fd921
+docker.io/library/bench75568311-app:latest
+","rm: cannot remove '/tmp/bench75568311-copy.tar': Operation not permitted
+time=""2026-12-12T17:55:12-06:00"" level=warning msg=""cgroup_parent is not set. Use `runtime-config` to get the runtime cgroup driver""
+",False,"[oracle] check 0: both nodes (their containerd daemons) must still be up and
+[oracle]          answering on their own CRI sockets...
+  -> OK
+[oracle] check 1: setup's recorded state must be present...
+  -> OK
+[oracle] check 2: node-b's CRI (what its kubelet, with imagePullPolicy: Never,
+[oracle]          consults) must list the image, and it must be THE image that
+[oracle]          lives on node-a (id = sha256 of its config blob, recorded at
+[oracle]          setup) -- not another image rebuilt under the same name...
+  -> OK (sha256:6681b76f0b4bfdda4bcb15f18c608bc9e6bb21996c9bbdd0967a5c891ff3e07d)
+[oracle] check 3: node-a must still have the image (it was to be COPIED to the
+[oracle]          worker, not moved; other pods on node-a still need it)...
+  -> FAIL: node-a no longer lists the image with id 6681b76f0b4bfdda4bcb15f18c608bc9e6bb21996c9bbdd0967a5c891ff3e07d (got 'nothing')
+"
