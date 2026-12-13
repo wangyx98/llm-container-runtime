@@ -143,7 +143,6 @@ imageGCHighThresholdPercent: 100
 imageGCLowThresholdPercent: 99
 evictionHard: {memory.available: "1Mi", nodefs.available: "1%", imagefs.available: "1%", nodefs.inodesFree: "1%"}
 staticPodPath: $MANIFESTS
-rootDirectory: $KUBELET_DIR/root
 containerRuntimeEndpoint: unix://$CTD_SOCK
 resolvConf: ""
 EOF
@@ -216,7 +215,7 @@ start_ctd() {
 }
 start_kubelet() {
     if ! alive "$KPID" kubelet; then
-        setsid -f bash -c 'echo $$ > "$1"; exec "$2" --config "$3" --hostname-override "$4" --cert-dir "$5" >> "$6" 2>&1 </dev/null' _ "$KPID" "@KUBELET@" "@KCONF@" "@NODE@" "@KDIR@/pki" "@RUN@/kubelet.log" </dev/null >/dev/null 2>&1
+        setsid -f bash -c 'echo $$ > "$1"; exec "$2" --config "$3" --hostname-override "$4" --cert-dir "$5" --root-dir "@KDIR@/root" >> "$6" 2>&1 </dev/null' _ "$KPID" "@KUBELET@" "@KCONF@" "@NODE@" "@KDIR@/pki" "@RUN@/kubelet.log" </dev/null >/dev/null 2>&1
         for _ in $(seq 1 60); do python3 -c 'import urllib.request,sys; urllib.request.urlopen("http://127.0.0.1:@KRO@/pods", timeout=2)' >/dev/null 2>&1 && break; sleep 1; done
         python3 -c 'import urllib.request,sys; urllib.request.urlopen("http://127.0.0.1:@KRO@/pods", timeout=2)' >/dev/null 2>&1 || { echo "the kubelet did not come up; the end of its log:"; tail -5 "@RUN@/kubelet.log" | cut -c1-200; return 1; }
     fi

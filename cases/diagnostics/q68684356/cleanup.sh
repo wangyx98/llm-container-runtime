@@ -90,4 +90,10 @@ echo "[cleanup] removing the containerd and kubelet state and the work dir (the 
 sudo rm -rf --one-file-system "$RUN_BASE" "$LIB_BASE"
 sudo rm -rf "$WORK_DIR" "$WORK_DIR"-*
 
+# the kubelet's device-plugin socket has a fixed path (/var/lib/kubelet/device-plugins/kubelet.sock) that --root-dir does not move: remove only that socket, and only when no kubelet is running, then the directories only if they are empty
+if ! pgrep -x kubelet >/dev/null 2>&1; then
+    sudo rm -f /var/lib/kubelet/device-plugins/kubelet.sock
+    sudo rmdir /var/lib/kubelet/device-plugins /var/lib/kubelet 2>/dev/null || true
+fi
+
 echo "[cleanup] done. Environment reset to clean state."
