@@ -38,4 +38,10 @@ sudo rmdir "$DISK" 2>/dev/null
 sudo sh -c "rm -rf /var/log/pods/*b58642878* /var/log/containers/*b58642878*" 2>/dev/null
 sudo rm -rf --one-file-system "$WORK_DIR" "$WORK_DIR"-*
 
+# the kubelet inside k3s keeps a device-plugin socket at a fixed path (/var/lib/kubelet/device-plugins/kubelet.sock) that its root-dir does not move: remove only that socket, and only when no kubelet or k3s process is running, then the directories only if they are empty
+if ! pgrep -x 'kubelet|k3s|k3s-server' >/dev/null 2>&1; then
+    sudo rm -f /var/lib/kubelet/device-plugins/kubelet.sock
+    sudo rmdir /var/lib/kubelet/device-plugins /var/lib/kubelet 2>/dev/null || true
+fi
+
 echo "[cleanup] done. Environment reset to clean state."

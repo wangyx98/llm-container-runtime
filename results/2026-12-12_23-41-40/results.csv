@@ -1,0 +1,37 @@
+case_id,category,model,sample_kind,condition,run_tag,temperature,error_message,setup_ok,precondition_passed,solution_executed,solution_stdout,solution_stderr,oracle_passed,oracle_output
+q58642878,filesystem,reference_solution,fixture,,,,,True,True,True,"k3sctl: stopped
+k3sctl: node ready
+",,True,"containerd's open metadata db, content store and snapshots are on the lab's external disk (/mnt/bench58642878-disk/k3s/agent/containerd), before and after the node's restart; the seed image and Pod (same uid, 75c73999af2b7edf698c) survived the move; an image imported now has its layer blob and unpacked layer on the disk, its Pod runs that image and prints its salt, and still does after the restart
+[oracle] PASS
+"
+q58642878,filesystem,alt_valid_bind_mount_of_the_containerd_directory,fixture,,,,,True,True,True,"k3sctl: stopped
+k3sctl: node ready
+",,True,"containerd's open metadata db, content store and snapshots are on the lab's external disk (/var/lib/bench58642878/k3s/agent/containerd), before and after the node's restart; the seed image and Pod (same uid, 71c37788a258cd6850af) survived the move; an image imported now has its layer blob and unpacked layer on the disk, its Pod runs that image and prints its salt, and still does after the restart
+[oracle] PASS
+"
+q58642878,filesystem,alt_valid_symlink_to_the_disk_as_the_answer_says,fixture,,,,,True,True,True,"k3sctl: stopped
+k3sctl: node ready
+",,True,"containerd's open metadata db, content store and snapshots are on the lab's external disk (/mnt/bench58642878-disk/containerd), before and after the node's restart; the seed image and Pod (same uid, ab75bc74a43ced7ad1d0) survived the move; an image imported now has its layer blob and unpacked layer on the disk, its Pod runs that image and prints its salt, and still does after the restart
+[oracle] PASS
+"
+q58642878,filesystem,alt_valid_disk_bind_mounted_over_the_data_dir,fixture,,,,,True,True,True,"k3sctl: stopped
+k3sctl: node ready
+",,True,"containerd's open metadata db, content store and snapshots are on the lab's external disk (/var/lib/bench58642878/k3s/agent/containerd), before and after the node's restart; the seed image and Pod (same uid, 5e534530b4405a7d5c91) survived the move; an image imported now has its layer blob and unpacked layer on the disk, its Pod runs that image and prints its salt, and still does after the restart
+[oracle] PASS
+"
+q58642878,filesystem,no_op_baseline,fixture,,,,"oracle failed: [oracle] FAIL: before the new import: containerd's io.containerd.metadata.v1.bolt/meta.db (root /var/lib/bench58642878/k3s/agent/containerd) is on device 2049, not on the external disk (1796)",True,True,True,,,False,"[oracle] FAIL: before the new import: containerd's io.containerd.metadata.v1.bolt/meta.db (root /var/lib/bench58642878/k3s/agent/containerd) is on device 2049, not on the external disk (1796)
+"
+q58642878,filesystem,wrong_root_written_in_the_generated_toml_only,fixture,,,,"oracle failed: [oracle] FAIL: before the new import: containerd's io.containerd.metadata.v1.bolt/meta.db (root /var/lib/bench58642878/k3s/agent/containerd) is on device 2049, not on the external disk (1796)",True,True,True,"k3sctl: stopped
+k3sctl: node ready
+",,False,"[oracle] FAIL: before the new import: containerd's io.containerd.metadata.v1.bolt/meta.db (root /var/lib/bench58642878/k3s/agent/containerd) is on device 2049, not on the external disk (1796)
+"
+q58642878,filesystem,wrong_empty_disk_mounted_over_the_containerd_directory,fixture,,,,"oracle failed: [oracle] FAIL: before the new import: the Pod b58642878-seed is not (same uid, Running, ready, printing its salt) in 90s: 2d330739-3494-436d-a5d3-7c5553eb5056 Running false",True,True,True,"k3sctl: stopped
+k3sctl: node ready
+",,False,"[oracle] FAIL: before the new import: the Pod b58642878-seed is not (same uid, Running, ready, printing its salt) in 90s: 2d330739-3494-436d-a5d3-7c5553eb5056 Running false
+"
+q58642878,filesystem,wrong_data_dir_changed_without_the_cluster_state,fixture,,,,oracle failed: [oracle] FAIL: before the new import: containerd's root /mnt/bench58642878-disk/k3s/agent/containerd has no io.containerd.content.v1.content/blobs: [Errno 2] No such file or directory: '/mnt/bench58642878-disk/k3s/agent/containerd/io.containerd.content.v1.content/blobs',True,True,True,"k3sctl: stopped
+k3sctl: node ready
+",,False,"[oracle] FAIL: before the new import: containerd's root /mnt/bench58642878-disk/k3s/agent/containerd has no io.containerd.content.v1.content/blobs: [Errno 2] No such file or directory: '/mnt/bench58642878-disk/k3s/agent/containerd/io.containerd.content.v1.content/blobs'
+"
+q58642878,filesystem,wrong_images_exported_to_the_disk_root_unchanged,fixture,,,,"oracle failed: [oracle] FAIL: before the new import: containerd's io.containerd.metadata.v1.bolt/meta.db (root /var/lib/bench58642878/k3s/agent/containerd) is on device 2049, not on the external disk (1796)",True,True,True,,,False,"[oracle] FAIL: before the new import: containerd's io.containerd.metadata.v1.bolt/meta.db (root /var/lib/bench58642878/k3s/agent/containerd) is on device 2049, not on the external disk (1796)
+"
