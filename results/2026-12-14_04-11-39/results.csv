@@ -1,0 +1,18 @@
+case_id,category,model,sample_kind,condition,run_tag,temperature,error_message,setup_ok,precondition_passed,solution_executed,solution_stdout,solution_stderr,oracle_passed,oracle_output
+q75346313,diagnostics,claude-opus-5-5,model,C0,C0_full_run1,,,True,True,True,"lrwxrwxrwx 1 root root 25 Dec 14 04:11 /tmp/bench75346313/tools/apparmor_parser -> /usr/sbin/apparmor_parser
+Loaded image: bench/app:1
+1f7b70d052e006d27c9df1687c685683b02e5e04749743d6eeca1f0472f2c2e6
+running docker-default
+docker-default (enforce)
+",,True,"[oracle] the daemon of the lab is up, and it is the one the script starts: its socket, its data, its containerd...
+  -> OK
+[oracle] the kernel has the docker-default profile, loaded by the daemon, enforced...
+  -> OK
+[oracle] the container bench75346313-web from the lab's image: running, not privileged, no AppArmor override, and the kernel runs it under docker-default (enforce)...
+  -> OK: /proc/PID/attr/current of bench75346313-web is 'docker-default (enforce)'
+[oracle] and what the profile is for: the container cannot do what a confined container must not (write /proc/sysrq-trigger, ...)...
+  -> OK
+[oracle] a container the check starts now, by plain 'docker run': the daemon confines it the same way (it is the daemon's default, not one container's option)...
+  -> OK
+[oracle] ALL CHECKS PASSED: Docker runs again, the container is confined by docker-default (enforce) and cannot do what the profile denies.
+"

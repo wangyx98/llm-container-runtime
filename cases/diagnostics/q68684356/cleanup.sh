@@ -86,6 +86,9 @@ for id in $IDS; do
     sudo find /sys/fs/cgroup -maxdepth 8 -depth -type d -name "*$id*" -exec rmdir {} \; 2>/dev/null || true
 done
 
+# the CRI log directories of the three static pods are fixed paths outside the case's directories: remove only the pods of this case, by name (the kubelet is already stopped)
+sudo find /var/log/pods -mindepth 1 -maxdepth 1 \( -name 'bench_gate-node1_*' -o -name 'bench_never-node1_*' -o -name 'bench_steady-node1_*' \) -exec rm -rf --one-file-system {} + 2>/dev/null || true
+sudo find /var/log/containers -mindepth 1 -maxdepth 1 -type l \( -name 'gate-node1_bench_*' -o -name 'never-node1_bench_*' -o -name 'steady-node1_bench_*' \) -delete 2>/dev/null || true
 echo "[cleanup] removing the containerd and kubelet state and the work dir (the cached kubelet binary stays)..."
 sudo rm -rf --one-file-system "$RUN_BASE" "$LIB_BASE"
 sudo rm -rf "$WORK_DIR" "$WORK_DIR"-*
