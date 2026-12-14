@@ -19,6 +19,10 @@ done
 for d in /proc/[0-9]*; do
     if sudo grep -q "$CASE_ID" "$d/cgroup" 2>/dev/null; then sudo kill -KILL "${d#/proc/}" 2>/dev/null || true; fi
 done
+# a runc exec of this case that never finished (a TTY exec with stdin on /dev/null can hang; on a timeout the harness kills only its bash, so the sudo and runc stay behind in the session's cgroup, not the case's): the processes whose command line names this case's own runc binary and root
+for pid in $(pgrep -f "$LIB_BASE/bin/runc --root $RUNC_ROOT" 2>/dev/null); do
+    sudo kill -KILL "$pid" 2>/dev/null || true
+done
 sleep 0.5
 
 echo "[cleanup] stopping the systemd scopes of the case and removing the cgroups made without systemd..."
