@@ -1,0 +1,33 @@
+case_id,category,model,sample_kind,condition,run_tag,temperature,error_message,setup_ok,precondition_passed,solution_executed,solution_stdout,solution_stderr,oracle_passed,oracle_output
+q70105718,diagnostics,claude-opus-5-5,model,C0,C0_full_run1,,,True,True,True,"2-14T04:36:54-06:00"" level=debug msg=""runc exeseal: using overlayfs for sealed /proc/self/exe"" func=""libcontainer/exeseal.CloneSelfExe()"" file=""libcontainer/exeseal/cloned_binary_linux.go:232""
+time=""2026-12-14T04:36:54-06:00"" level=debug msg=""runc exeseal: using /proc/self/exe clone"" func=""libcontainer.(*Container).newParentProcess()"" file=""libcontainer/container_linux.go:514""
+time=""2026-12-14T04:36:54-06:00"" level=debug msg=""nsexec[889903]: => nsexec container setup""
+time=""2026-12-14T04:36:54-06:00"" level=debug msg=""nsexec[889903]: affinity: 0xf""
+time=""2026-12-14T04:36:54-06:00"" level=debug msg=""nsexec-0[889903]: ~> nsexec stage-0""
+time=""2026-12-14T04:36:54-06:00"" level=debug msg=""nsexec-0[889903]: spawn stage-1""
+time=""2026-12-14T04:36:54-06:00"" level=debug msg=""nsexec-0[889903]: -> stage-1 synchronisation loop""
+time=""2026-12-14T04:36:54-06:00"" level=debug msg=""nsexec-1[889904]: ~> nsexec stage-1""
+time=""2026-12-14T04:36:54-06:00"" level=debug msg=""nsexec-1[889904]: unshare remaining namespaces""
+time=""2026-12-14T04:36:54-06:00"" level=debug msg=""nsexec-1[889904]: spawn stage-2""
+time=""2026-12-14T04:36:54-06:00"" level=debug msg=""nsexec-1[889904]: request stage-0 to forward stage-2 pid (889905)""
+time=""2026-12-14T04:36:54-06:00"" level=debug msg=""nsexec-2[1]: ~> nsexec stage-2""
+time=""2026-12-14T04:36:54-06:00"" level=debug msg=""nsexec-0[889903]: stage-1 requested pid to be forwarded""
+time=""2026-12-14T04:36:54-06:00"" level=debug msg=""nsexec-0[889903]: forward stage-1 (889904) and stage-2 (889905) pids to runc""
+time=""2026-12-14T04:36:54-06:00"" level=debug msg=""nsexec-1[889904]: signal completion to stage-0""
+time=""2026-12-14T04:36:54-06:00"" level=debug msg=""nsexec-1[889904]: <~ nsexec stage-1""
+time=""2026-12-14T04:36:54-06:00"" level=debug msg=""nsexec-0[889903]: stage-1 complete""
+time=""2026-12-14T04:36:54-06:00"" level=debug msg=""nsexec-0[889903]: <- stage-1 synchronisation loop""
+time=""2026-12-14T04:36:54-06:00"" level=debug msg=""nsexec-0[889903]: -> stage-2 synchronisation loop""
+",,True,"[oracle] check 0: containerd must be up and answering...
+  -> OK
+[oracle] check 1: a container named 'bench70105718' must exist in the default namespace, made
+[oracle]          from the image, with a RUNNING task...
+  -> OK (id bench70105718, host pid of its init process: 889905)
+[oracle] check 2: the file /var/log/bench70105718/runc.log must exist and hold something...
+  -> OK (47 lines)
+[oracle] check 3: it must hold runc's debug-level lines of setting up THAT container: the 'nsexec'
+[oracle]          messages of one runc process (its stage-0 start, and the line that forwards the
+[oracle]          stage-2 process, which is the container's init process, with host pid 889905)...
+  -> OK (47 debug lines; runc process 889903 forwarded stage-2 pid 889905)
+[oracle] ALL CHECKS PASSED
+"

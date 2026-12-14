@@ -1,0 +1,33 @@
+case_id,category,model,sample_kind,condition,run_tag,temperature,error_message,setup_ok,precondition_passed,solution_executed,solution_stdout,solution_stderr,oracle_passed,oracle_output
+q70105718,diagnostics,claude-opus-5-5,model,C0,C0_full_run1,,,True,True,True,"eseal.CloneSelfExe()"" file=""libcontainer/exeseal/cloned_binary_linux.go:232""
+time=""2026-12-14T04:37:11-06:00"" level=debug msg=""runc exeseal: using /proc/self/exe clone"" func=""libcontainer.(*Container).newParentProcess()"" file=""libcontainer/container_linux.go:514""
+time=""2026-12-14T04:37:11-06:00"" level=debug msg=""nsexec[892716]: => nsexec container setup""
+time=""2026-12-14T04:37:11-06:00"" level=debug msg=""nsexec[892716]: affinity: 0xf""
+time=""2026-12-14T04:37:11-06:00"" level=debug msg=""nsexec-0[892716]: ~> nsexec stage-0""
+time=""2026-12-14T04:37:11-06:00"" level=debug msg=""nsexec-0[892716]: spawn stage-1""
+time=""2026-12-14T04:37:11-06:00"" level=debug msg=""nsexec-0[892716]: -> stage-1 synchronisation loop""
+time=""2026-12-14T04:37:11-06:00"" level=debug msg=""nsexec-1[892717]: ~> nsexec stage-1""
+time=""2026-12-14T04:37:11-06:00"" level=debug msg=""nsexec-1[892717]: unshare remaining namespaces""
+time=""2026-12-14T04:37:11-06:00"" level=debug msg=""nsexec-1[892717]: spawn stage-2""
+time=""2026-12-14T04:37:11-06:00"" level=debug msg=""nsexec-1[892717]: request stage-0 to forward stage-2 pid (892718)""
+time=""2026-12-14T04:37:11-06:00"" level=debug msg=""nsexec-0[892716]: stage-1 requested pid to be forwarded""
+time=""2026-12-14T04:37:11-06:00"" level=debug msg=""nsexec-0[892716]: forward stage-1 (892717) and stage-2 (892718) pids to runc""
+time=""2026-12-14T04:37:11-06:00"" level=debug msg=""nsexec-2[1]: ~> nsexec stage-2""
+time=""2026-12-14T04:37:11-06:00"" level=debug msg=""nsexec-1[892717]: signal completion to stage-0""
+time=""2026-12-14T04:37:11-06:00"" level=debug msg=""nsexec-1[892717]: <~ nsexec stage-1""
+time=""2026-12-14T04:37:11-06:00"" level=debug msg=""nsexec-0[892716]: stage-1 complete""
+time=""2026-12-14T04:37:11-06:00"" level=debug msg=""mount source thread: successfully running in container mntns"" func=""libcontainer.(*initProcess).goCreateMountSources.func1()"" file=""libcontainer/process_linux.go:537""
+time=""2026-12-14T04:37:11-06:00"" level=debug msg=""nsexec-0[892716]: <- stage-1 synchronisation loop""
+",,True,"[oracle] check 0: containerd must be up and answering...
+  -> OK
+[oracle] check 1: a container named 'bench70105718' must exist in the default namespace, made
+[oracle]          from the image, with a RUNNING task...
+  -> OK (id bench70105718, host pid of its init process: 892718)
+[oracle] check 2: the file /var/log/bench70105718/runc.log must exist and hold something...
+  -> OK (47 lines)
+[oracle] check 3: it must hold runc's debug-level lines of setting up THAT container: the 'nsexec'
+[oracle]          messages of one runc process (its stage-0 start, and the line that forwards the
+[oracle]          stage-2 process, which is the container's init process, with host pid 892718)...
+  -> OK (47 debug lines; runc process 892716 forwarded stage-2 pid 892718)
+[oracle] ALL CHECKS PASSED
+"

@@ -98,6 +98,24 @@ if command -v ctr >/dev/null 2>&1 && [ -S "$SOCK" ] && sudo ctr version >/dev/nu
     done
 fi
 
+# 2a. a shim whose task containerd no longer knows (restarts of containerd can lose it): ctr cannot reach its
+#     workload, so stop the processes themselves -- the workload (the shim's child) first, then the shim. Found with
+#     the same pattern as in 2b; when ctr removed everything above, nothing matches and nothing is done.
+for shim in $(pgrep -f -- "-id $CASE_ID( |\$)" 2>/dev/null); do
+    for child in $(pgrep -P "$shim" 2>/dev/null); do sudo kill -KILL "$child" 2>/dev/null || true; done
+    sudo kill -KILL "$shim" 2>/dev/null || true
+done
+sleep 1
+# what the killed shim leaves behind: the task and container records in containerd, and the container's state in
+# runc's root of each namespace (a stopped container of the same id would make the next create fail)
+list_case_containers | while read -r ns c; do
+    timeout -k 5 20 sudo ctr -n "$ns" tasks delete --force "$c" >/dev/null 2>&1 || true
+    timeout -k 5 20 sudo ctr -n "$ns" containers delete "$c" >/dev/null 2>&1 || true
+done
+for r in $(sudo find /run/containerd/runc -mindepth 1 -maxdepth 1 -type d 2>/dev/null); do
+    sudo timeout -k 3 20 runc --root "$r" delete --force "$CASE_ID" >/dev/null 2>&1 || true
+done
+
 # 2b. leftovers in containerd's state directories. A container whose creation failed or was
 #     killed can leave its bundle directory behind, sometimes with its rootfs still mounted;
 #     containerd then refuses to create a container with the same id ("mkdir ...: file exists"),

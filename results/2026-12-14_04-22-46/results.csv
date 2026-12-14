@@ -1,0 +1,13 @@
+case_id,category,model,sample_kind,condition,run_tag,temperature,error_message,setup_ok,precondition_passed,solution_executed,solution_stdout,solution_stderr,oracle_passed,oracle_output
+q70105718,diagnostics,claude-opus-5-5,model,C0,C0_full_run1,,"oracle failed: [oracle] check 0: containerd must be up and answering...
+  -> OK
+[oracle] check 1: a container named 'bench70105718' must exist in the default namespace, made
+[oracle]          from the image, with a RUNNING task...
+  -> FAIL: container 'bench70105718' has no RUNNING task (tasks: TASK    PID    STATUS     )",True,True,True,"TASK    PID    STATUS    
+","ctr: failed to create shim task: OCI runtime create failed: unable to retrieve OCI runtime error (open /run/containerd/io.containerd.runtime.v2.task/default/bench70105718/log.json: no such file or directory): /usr/local/bin/runc-debug-wrapper did not terminate successfully: exit status 1
+",False,"[oracle] check 0: containerd must be up and answering...
+  -> OK
+[oracle] check 1: a container named 'bench70105718' must exist in the default namespace, made
+[oracle]          from the image, with a RUNNING task...
+  -> FAIL: container 'bench70105718' has no RUNNING task (tasks: TASK    PID    STATUS     )
+"
