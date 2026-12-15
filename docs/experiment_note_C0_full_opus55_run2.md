@@ -40,4 +40,18 @@ When a response is truncated inside a code fence, the closing fence is missing a
 
 ## Execution results
 
-To be added after the harness run (pass@1, environment-related re-executions, timeouts).
+The VM was rebooted before the run and the pre-run state check was clean (no kubelet/k3s, no containers, no orphans, no bench leftovers).
+
+- pass@1 (oracle passed): 165/205 = 80.5%
+- samples without a verdict (setup or precondition failed): 0
+- solutions that exited non-zero or timed out (not separated here): 30; of these 8 still passed the oracle (q70570825, q71572715, q73434226, q73941545, q74243015, q74317699, q76466526, q76666855)
+- failures: 40; refusals q63752123, q79297389; truncated q65981878, q73712931, q56996594; the rest are not yet analysed
+
+Comparison with run 1 (run 1 counted as 167/205 after re-executing the two environment failures, same code):
+
+- pass in both: 154; fail in both: 27; pass in run 1 only: 13; pass in run 2 only: 11
+- run 1 only: q59763024, q59811664, q65981878, q69088569, q70089899, q71218538, q72120811, q72990088, q73029815, q74677606, q76435593, q77179505, q78400979
+- run 2 only: q49877639, q58642878, q59393496, q62874903, q64540738, q67607380, q70231694, q72298729, q75052934, q76379942, q78814823
+- identical generated code in both runs: 4/205 cases
+
+After the run, two model-made leftovers were found and removed by hand: a directory named `''` in the repository root (three registry host directories created by a model solution) and `/var/lib/bench59763024-fix` (q59763024). Both are products of model solutions, no case script was changed. They are not expected to have affected other cases; this was not verified.
