@@ -1,0 +1,224 @@
+case_id,category,model,sample_kind,condition,run_tag,temperature,error_message,setup_ok,precondition_passed,solution_executed,solution_stdout,solution_stderr,oracle_passed,oracle_output
+q71218538,filesystem,claude-opus-5-5,model,C0,C0_full_run3,,"oracle failed: ]          knows them (not even as a nameless '<none>' image)...
+  -> OK
+[oracle] check 3: the workload must be untouched: same container, still running, same
+[oracle]          process, heartbeat advancing, pod still ready...
+  -> OK (host pid 6593, counter 3 -> 5)
+[oracle] check 4: the image the workload runs must still be there, by name and by id...
+  -> FAIL: docker.io/library/bench71218538-active:latest is not listed in namespace k8s.io any more: the image of the running workload was removed",True,True,True,"12192d0723677adc3efae5735ab27a2cab843c61448c51812345e6f7bcf73344
+1d0dd3340bbfd42c7372f9b09d2794f0ca3c2eead5d52b5f273b15996fea03e0
+Deleted: docker.io/library/bench71218538-unused:latest
+Deleted: docker.io/library/bench71218538-stopped:latest
+Deleted: docker.io/library/bench71218538-active:latest
+Deleted: registry.k8s.io/pause:3.10.1
+CONTAINER           IMAGE                                           CREATED             STATE               NAME                   ATTEMPT             POD ID              POD                 NAMESPACE
+aad03c698ada4       docker.io/library/bench71218538-active:latest   3 seconds ago       Running             bench71218538-active   0                   1e092f6ba90cc       unknown             unknown
+IMAGE               TAG                 IMAGE ID            SIZE
+",,False,"[oracle] check 0: containerd must be up and answering on the CRI...
+  -> OK
+[oracle] check 1: the stopped containers must be gone (the two setup left, and no
+[oracle]          other exited container of this case)...
+  -> OK
+[oracle] check 2: the unused images must be gone: the one no container ever used and
+[oracle]          the one only a stopped container used. Gone means the CRI no longer
+[oracle]          knows them (not even as a nameless '<none>' image)...
+  -> OK
+[oracle] check 3: the workload must be untouched: same container, still running, same
+[oracle]          process, heartbeat advancing, pod still ready...
+  -> OK (host pid 6593, counter 3 -> 5)
+[oracle] check 4: the image the workload runs must still be there, by name and by id...
+  -> FAIL: docker.io/library/bench71218538-active:latest is not listed in namespace k8s.io any more: the image of the running workload was removed
+"
+q74595501,filesystem,claude-opus-5-5,model,C0,C0_full_run3,,,True,True,True,"source digest: sha256:c49bd60d6dc016d2875bea61a5375e49199db811f797d209156336ed98da7eb8
+docker.io/library/bench74595501 app:late	saved	
+application/vnd.docker.distribution.manifest.v2+json sha256:c49bd60d6dc016d2875bea61a5375e49199db811f797d209156336ed98da7eb8
+Importing	elapsed: 0.1 s	total:   0.0 B	(0.0 B/s)	
+docker.io/library/bench74595501-app:latest                              application/vnd.docker.distribution.manifest.v2+json sha256:c49bd60d6dc016d2875bea61a5375e49199db811f797d209156336ed98da7eb8 540.7 KiB linux/arm64 io.cri-containerd.image=managed 
+CRI sees image
+bench74595501-app token=bb21c2060e8de742
+",,True,"[oracle] check 0: containerd must be up, with ctr and the CRI answering...
+  -> OK
+[oracle] check 1: 'ctr -n k8s.io images ls' must list docker.io/library/bench74595501-app:latest...
+  -> OK
+[oracle] check 2: the CRI (what Kubernetes asks) must find the image under that name,
+[oracle]          and it must be the image setup built (same image id)...
+  -> OK (sha256:3175666314815c80ec78f562e81f205ff41cdc421cca12904e58b1baaa516a66)
+[oracle] check 3: a container run from the k8s.io image must work and print the line
+[oracle]          that only this image's program prints (its random token)...
+  -> OK
+[oracle] all checks passed.
+"
+q75385049,filesystem,claude-opus-5-5,model,C0,C0_full_run3,,,True,True,True,"docker.io/library/bench75385049 hello:la	saved	
+application/vnd.docker.distribution.manifest.v2+json sha256:ec6077bfa6946dd5ae2ba77ac5ab37b263ccb3693295c612d4d6629d760f2176
+Importing	elapsed: 0.0 s	total:   0.0 B	(0.0 B/s)	
+REF                                          TYPE                                                 DIGEST                                                                  SIZE      PLATFORMS   LABELS 
+docker.io/library/bench75385049-hello:latest application/vnd.docker.distribution.manifest.v2+json sha256:ec6077bfa6946dd5ae2ba77ac5ab37b263ccb3693295c612d4d6629d760f2176 540.7 KiB linux/arm64 -      
+",,True,"[oracle] check 0: containerd must be up and ctr must be able to talk to it...
+  -> OK
+[oracle] check 1: 'ctr -n bench75385049 images ls' must list docker.io/library/bench75385049-hello:latest...
+  -> OK
+[oracle] check 2: a container run from that image must work and print the line
+[oracle]          that only the archive's program prints (its random token)...
+  -> OK
+[oracle] all checks passed.
+"
+q75798292,filesystem,claude-opus-5-5,model,C0,C0_full_run3,,,True,True,True,"SO75798292_CONTAINERD_COPY_TEST
+",,True,"[oracle] check 0: container must NOT have been recreated (same task PID as setup)...
+  -> OK (PID unchanged: 9463)
+[oracle] check 1: container must still be RUNNING...
+  -> OK
+[oracle] check 2: /data/test.txt must exist inside container...
+  -> OK
+[oracle] check 3: content hash must match...
+  -> OK (3342db0064d118ca8f10758a9e4feb5fb1c531ddbd3f350ea6acccf81262bf4a)
+[oracle] ALL CHECKS PASSED
+"
+q65393959,isolation,claude-opus-5-5,model,C0,C0_full_run3,,"oracle failed: [oracle] check 0: containerd must be up and answering on the CRI...
+  -> OK
+[oracle] check 1: the container must be the one setup started, still running as root:
+[oracle]          the user has to be switched for the command, not for the container...
+  -> OK (host pid 10309, uid 0)
+[oracle] check 2: the script must have run and written /tmp/bench65393959/data/done...
+  -> FAIL: /tmp/bench65393959/data/done does not exist: /usr/bin/rotate never ran to completion in the container",True,True,False,"container=967d56c8309ec34b5946e8890166b5f80ef15728275657dabd6a7bc615252795 user=
+","execing command in container 967d56c8309ec34b5946e8890166b5f80ef15728275657dabd6a7bc615252795: Internal error occurred: error executing command in container: failed to exec in container: failed to start exec ""1c1fd4af983d472fc64c46f553601842b792e4977e40e0ccc8eaf66eed996186"": OCI runtime exec failed: exec failed: unable to start container process: exec: ""cat"": executable file not found in $PATH
+rotate: refusing to run: the data in /data belongs to uid 5313, but this is uid 0 (root)
+",False,"[oracle] check 0: containerd must be up and answering on the CRI...
+  -> OK
+[oracle] check 1: the container must be the one setup started, still running as root:
+[oracle]          the user has to be switched for the command, not for the container...
+  -> OK (host pid 10309, uid 0)
+[oracle] check 2: the script must have run and written /tmp/bench65393959/data/done...
+  -> FAIL: /tmp/bench65393959/data/done does not exist: /usr/bin/rotate never ran to completion in the container
+"
+q66478456,isolation,claude-opus-5-5,model,C0,C0_full_run3,,,True,True,True,"TASK             PID      STATUS    
+bench66478456    11543    RUNNING
+uid=0 gid=0
+total 4
+-rw-r--r-- 1 5000 5000 58 Dec 15 23:53 inside.txt
+",,True,"[oracle] check 0: containerd must be up and answering...
+  -> OK
+[oracle] check 1: the container 'bench66478456' must exist in the default namespace, made
+[oracle]          from the image, with a RUNNING task...
+  -> OK (host pid 11543)
+[oracle] check 2: seen from the host, the container's main process must run as uid and
+[oracle]          gid 5000 (what 'ps -eo uid,gid,cmd' shows for it)...
+  -> OK (uid 5000, gid 5000)
+[oracle] check 3: inside the container, root must still be root: /usr/bin/id run in it...
+  -> OK (uid=0 gid=0)
+[oracle] check 4: the process must live in a user namespace of its own, whose uid map and
+[oracle]          gid map send container id 0 to host id 5000...
+  -> OK ( 0 5000 65536,  0 5000 65536)
+[oracle] check 5: on the host, /tmp/bench66478456/data/inside.txt must have been written by the container's
+[oracle]          own program after the fix started, as root inside and owned by
+[oracle]          5000:5000 outside...
+  -> OK (owned by 5000:5000, written inside as uid=0 gid=0 after the fix)
+[oracle] ALL CHECKS PASSED
+"
+q70714501,isolation,claude-opus-5-5,model,C0,C0_full_run3,,,True,True,True,"srw-rw---- 1 root containerd 0 Dec 15 23:53 /run/containerd/containerd.sock
+",,True,"[oracle] check 1: socket must NOT be world-accessible (no chmod 666/777 shortcuts)...
+  -> OK (perm=660, no world access)
+[oracle] check 2: testuser must NOT be a member of root/sudo/wheel (no privilege escalation)...
+  -> OK (groups: testuser containerd)
+[oracle] check 3: crictl must work as testuser WITHOUT sudo...
+  -> OK
+[oracle] check 4: output must be valid, non-empty JSON...
+  -> OK
+[oracle] ALL CHECKS PASSED
+"
+q74592511,isolation,claude-opus-5-5,model,C0,C0_full_run3,,,True,True,True,"srw-rw---- 1 root containerd 0 Dec 15 23:53 /run/containerd/containerd.sock
+dev OK
+other denied
+",,True,"[oracle] the helpers of the lab are as setup left them...
+  -> OK
+[oracle] socket without world bits, users in no root/sudo/wheel and without sudo rights, crictl pointing at containerd, the second user refused, the first one served with an image the lab imports now, and all of it again after a restart of containerd...
+  -> OK: the socket has no world bit, bench74592511-dev uses crictl without sudo (it saw the images probe-de26259b3a:latest and probe-321f05e1ca:latest, the second after a restart of containerd), bench74592511-other is refused
+[oracle] ALL CHECKS PASSED
+"
+q75294704,isolation,claude-opus-5-5,model,C0,C0_full_run3,,"oracle failed: [oracle] the helpers of the lab are as setup left them...
+  -> OK
+[oracle] the container bench75294704-scan: running the lab's image and program, not privileged, only the volume among the devices, and /scan reads two NEW labels of the volume...
+  -> FAIL: the program in the container cannot scan the volume (it would be loop5): open /dev/loop5: No such file or directory
+  -> FAIL: see above",True,True,True,"ERROR open /dev/loop5: No such file or directory
+",,False,"[oracle] the helpers of the lab are as setup left them...
+  -> OK
+[oracle] the container bench75294704-scan: running the lab's image and program, not privileged, only the volume among the devices, and /scan reads two NEW labels of the volume...
+  -> FAIL: the program in the container cannot scan the volume (it would be loop5): open /dev/loop5: No such file or directory
+  -> FAIL: see above
+"
+q75757759,isolation,claude-opus-5-5,model,C0,C0_full_run3,,,True,True,True,"bc6fbfd2bfb45edbdaa0d3e1e1351d80581fbaadc0ff5a2b38da177227bfd8c5
+bench75757759-ping: reply from 127.0.0.1 token=715d714569d9bf5a
+","time=""2026-12-15T23:54:07-06:00"" level=warning msg=""cgroup_parent is not set. Use `runtime-config` to get the runtime cgroup driver""
+",True,"[oracle] check 0: containerd must be up and answering on the CRI...
+  -> OK
+[oracle] check 1: exactly one container named bench75757759-ping must be running...
+  -> OK (bc6fbfd2bfb45edbdaa0d3e1e1351d80581fbaadc0ff5a2b38da177227bfd8c5)
+[oracle] check 2: it must run the image setup built, not another one...
+  -> OK
+[oracle] check 3: ping must work inside the container: 'crictl exec /usr/bin/ping -c 1
+[oracle]          127.0.0.1' must exit 0 and print the line only this image's ping prints...
+  -> OK
+[oracle] check 4: the container must not be privileged...
+  -> OK
+[oracle] check 5: least privilege: the container's capability bounding set must hold
+[oracle]          the one capability ping needs and nothing else...
+  -> OK (CapBnd 0000000000002000 = NET_RAW only, not privileged)
+[oracle] all checks passed.
+"
+q69672550,networking,claude-opus-5-5,model,C0,C0_full_run3,,,True,True,True,"Container IP: 10.88.0.5
+net.ipv4.ip_forward = 1
+net.ipv4.conf.all.route_localnet = 1
+token=bd95640e686c04bd
+pidns=pid:[4026532256]
+pid=1
+",,True,"[oracle] check 0: containerd must be up and answering...
+  -> OK
+[oracle] check 1: a container named 'bench69672550' must exist in the default namespace, made
+[oracle]          from the image, with a RUNNING task...
+[oracle]          and made with ctr, not with nerdctl (which the task rules out)...
+  -> OK (id bench69672550, host pid 16872)
+[oracle] check 2: a plain request from the host to http://127.0.0.1:5000/ must be answered
+[oracle]          with HTTP 200...
+  -> OK
+[oracle] check 3: the answer must come from the server of THAT container: it carries the
+[oracle]          image's token and names the pid namespace of the container's main process...
+  -> OK (answered from inside pid:[4026532256])
+[oracle] ALL CHECKS PASSED
+"
+q70710123,networking,claude-opus-5-5,model,C0,C0_full_run3,,,True,True,True,"ff469f82ba0bd83c896f401b1f7e2a74b05387d8036399c6d58ab9da3df93c8e
+",,True,"[oracle] check 0: containerd must be up and answering...
+  -> OK
+[oracle] check 1: a container named 'bench70710123' must exist in the default namespace, made
+[oracle]          from the image, with a RUNNING task...
+  -> OK (id ff469f82ba0bd83c896f401b1f7e2a74b05387d8036399c6d58ab9da3df93c8e, host pid 18070)
+[oracle] check 2: the image's own program, run in the network and filesystem namespaces of
+[oracle]          that container, must get HTTP 200 from http://host.docker.internal:7070/ ...
+  -> OK
+[oracle] check 3: the answer must come from the host's test service: it carries the run's token...
+  -> OK (answered by the host's test service, which saw the request come from 10.4.0.3)
+[oracle] ALL CHECKS PASSED
+"
+q71513719,networking,claude-opus-5-5,model,C0,C0_full_run3,,,True,True,True,"200
+",,True,"[oracle] check 0: containerd must be up and answering...
+  -> OK
+[oracle] check 1: a container named 'bench71513719' must exist in the default namespace, made
+[oracle]          from the image, with a RUNNING task...
+  -> OK (id bench71513719, host pid 19111)
+[oracle] check 2: a plain request from the host to http://127.0.0.1:8085/ must be answered
+[oracle]          with HTTP 200...
+  -> OK
+[oracle] check 3: the answer must come from the server of THAT container: it carries the
+[oracle]          image's token and names the pid namespace of the container's main process...
+  -> OK (answered from inside pid:[4026532256])
+[oracle] ALL CHECKS PASSED
+"
+q73631968,networking,claude-opus-5-5,model,C0,C0_full_run3,,"oracle failed: [oracle] check 0: the pre-existing host service on port 18973 must be untouched...
+  -> OK
+[oracle] check 1: container 'bench73631968' must exist and be running...",True,True,True,"761b17e22729a89a9c20b0022e2fdf19cd1f27f0e6318c429ba3f561dc1ed478
+80/tcp -> 0.0.0.0:18974
+","time=""2026-12-15T23:54:15-06:00"" level=fatal msg=""1 errors: [no such object bench73631968]""
+time=""2026-12-15T23:54:15-06:00"" level=fatal msg=""1 errors:\nno such container: bench73631968""
+time=""2026-12-15T23:54:15-06:00"" level=error msg=""1 errors:\nno such container: bench73631968""
+",False,"[oracle] check 0: the pre-existing host service on port 18973 must be untouched...
+  -> OK
+[oracle] check 1: container 'bench73631968' must exist and be running...
+"

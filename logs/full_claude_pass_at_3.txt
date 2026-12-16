@@ -1,0 +1,12 @@
+using 3 run(s):
+  results/2026-12-14_opus55_run1_merged/results.csv
+  results/2026-12-14_19-24-28/results.csv
+  results/2026-12-15_opus55_run3_merged/results.csv
+
+model            cases  runs  pass@1_pct  pass@3_pct
+---------------  -----  ----  ----------  ----------
+claude-opus-5-5  205    3     80.8%       89.3%     
+
+[claude-opus-5-5] not solved in any run: q56996594;q59759658;q59812500;q60714937;q61058619;q63515845;q63752123;q65393959;q66642654;q67820679;q71709053;q72518766;q73631968;q73712931;q73982083;q74595635;q74903831;q75294704;q75845783;q76980610;q78631941;q79297389
+
+pass@3 = P(at least one of 3 runs passes the oracle), oracle-selected coverage (an upper bound); pass@1 is the single-answer figure

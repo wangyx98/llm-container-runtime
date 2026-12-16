@@ -1,0 +1,22 @@
+using 3 run(s):
+  results/2026-12-14_opus55_run1_merged/results.csv
+  results/2026-12-14_19-24-28/results.csv
+  results/2026-12-15_opus55_run3_merged/results.csv
+
+model            category       cases  runs  pass@1_pct  pass@3_pct
+---------------  -------------  -----  ----  ----------  ----------
+claude-opus-5-5  compatibility  58     3     76.4%       86.2%     
+claude-opus-5-5  configuration  38     3     80.7%       92.1%     
+claude-opus-5-5  diagnostics    46     3     92.0%       97.8%     
+claude-opus-5-5  filesystem     34     3     80.4%       91.2%     
+claude-opus-5-5  isolation      12     3     66.7%       66.7%     
+claude-opus-5-5  networking     17     3     76.5%       82.4%     
+
+[claude-opus-5-5/compatibility] not solved in any run: q59759658;q67820679;q71709053;q72518766;q73982083;q74903831;q75845783;q76980610
+[claude-opus-5-5/configuration] not solved in any run: q61058619;q66642654;q74595635
+[claude-opus-5-5/diagnostics] not solved in any run: q63515845
+[claude-opus-5-5/filesystem] not solved in any run: q59812500;q63752123;q73712931
+[claude-opus-5-5/isolation] not solved in any run: q56996594;q65393959;q75294704;q79297389
+[claude-opus-5-5/networking] not solved in any run: q60714937;q73631968;q78631941
+
+pass@3 = P(at least one of 3 runs passes the oracle), oracle-selected coverage (an upper bound); pass@1 is the single-answer figure

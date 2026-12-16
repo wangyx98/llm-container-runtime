@@ -1,0 +1,21 @@
+running 14 sample(s) (of 205 loaded) from ['samples/generated/full/C0/claude-opus-5.5/run3.json']
+
+[q71218538] model=claude-opus-5-5 -> FAIL
+[q74595501] model=claude-opus-5-5 -> PASS
+[q75385049] model=claude-opus-5-5 -> PASS
+[q75798292] model=claude-opus-5-5 -> PASS
+[q65393959] model=claude-opus-5-5 -> FAIL
+[q66478456] model=claude-opus-5-5 -> PASS
+[q70714501] model=claude-opus-5-5 -> PASS
+[q74592511] model=claude-opus-5-5 -> PASS
+[q75294704] model=claude-opus-5-5 -> FAIL
+[q75757759] model=claude-opus-5-5 -> PASS
+[q69672550] model=claude-opus-5-5 -> PASS
+[q70710123] model=claude-opus-5-5 -> PASS
+[q71513719] model=claude-opus-5-5 -> PASS
+[q73631968] model=claude-opus-5-5 -> FAIL
+
+14 sample(s) run: 10 passed the oracle, 4 did not
+
+wrote 14 rows to /home/ubuntu/c0-baseline/llm-container-runtime/results/2026-12-15_23-54-21/results.csv
+FINISHED
