@@ -1,206 +1,206 @@
-case_id,category,run1_pass,run1_kind,run1_reexecuted,run2_pass,run2_kind,run2_reexecuted
-q37420728,compatibility,True,,False,True,,False
-q40403025,compatibility,True,,False,True,,False
-q45937714,configuration,True,,False,True,,False
-q48616250,diagnostics,True,,False,True,,False
-q49877639,configuration,False,oracle failed,False,True,,False
-q50335957,filesystem,True,,False,True,,False
-q53435138,compatibility,True,,False,True,,False
-q54303822,configuration,True,,False,True,,False
-q54365253,compatibility,True,,False,True,,False
-q55103653,compatibility,True,,False,True,,False
-q56632253,compatibility,True,,False,True,,False
-q56751319,diagnostics,True,,False,True,,False
-q56996594,isolation,False,solution exited non-zero or timed out,False,False,"truncated, no text",False
-q57009928,diagnostics,True,,False,True,,False
-q57214133,compatibility,True,,False,True,,False
-q58370120,compatibility,True,,False,True,,False
-q58429514,configuration,True,,False,True,,False
-q58642878,filesystem,False,solution exited non-zero or timed out,False,True,,False
-q59161183,compatibility,True,,False,True,,False
-q59393496,compatibility,False,solution exited non-zero or timed out,False,True,,False
-q59724108,compatibility,True,,False,True,,False
-q59744000,configuration,True,,False,True,,False
-q59759658,compatibility,False,oracle failed,False,False,oracle failed,False
-q59763024,filesystem,True,,False,False,solution exited non-zero or timed out,False
-q59811664,compatibility,True,,False,False,solution exited non-zero or timed out,False
-q59812500,filesystem,False,oracle failed,False,False,oracle failed,False
-q60208766,networking,True,,False,True,,False
-q60714937,networking,False,oracle failed,False,False,oracle failed,False
-q61054998,networking,True,,False,True,,False
-q61055917,diagnostics,True,,False,True,,False
-q61058619,configuration,False,oracle failed,False,False,oracle failed,False
-q61738905,diagnostics,True,,False,True,,False
-q61994952,isolation,True,,False,True,,False
-q62408028,networking,True,,False,True,,False
-q62439583,configuration,True,,False,True,,False
-q62675268,configuration,True,,False,True,,False
-q62874903,compatibility,False,oracle failed,False,True,,False
-q62887953,configuration,True,,False,True,,False
-q63115522,diagnostics,True,,False,True,,False
-q63478550,compatibility,True,,False,True,,False
-q63515845,diagnostics,False,oracle failed,False,False,oracle failed,False
-q63752123,filesystem,False,refusal,False,False,refusal,False
-q64071782,diagnostics,True,,False,True,,False
-q64401699,diagnostics,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
-q64460740,filesystem,True,,False,True,,False
-q64513122,compatibility,True,,False,True,,False
-q64540738,configuration,False,oracle failed,False,True,,False
-q64935442,configuration,True,,False,True,,False
-q65298023,filesystem,True,,False,True,,False
-q65357072,filesystem,True,,False,True,,False
-q65393959,isolation,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
-q65576292,configuration,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
-q65650082,compatibility,True,,False,True,,False
-q65681045,configuration,True,,False,True,,False
-q65724285,networking,True,,False,True,,False
-q65917162,filesystem,True,,False,True,,False
-q65981878,diagnostics,True,,False,False,"truncated, partial text",False
-q66478456,isolation,True,,False,True,,False
-q66512464,compatibility,True,,False,True,,False
-q66547508,isolation,True,,False,True,,False
-q66642654,configuration,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
-q66733729,compatibility,True,,False,True,,False
-q66754136,diagnostics,True,,False,True,,False
-q66762671,compatibility,True,,False,True,,False
-q66960498,filesystem,True,,False,True,,False
-q67171645,filesystem,True,,False,True,,False
-q67171982,compatibility,True,,False,True,,False
-q67371561,compatibility,True,,False,True,,False
-q67480710,diagnostics,True,,False,True,,False
-q67607380,filesystem,False,solution exited non-zero or timed out,False,True,,False
-q67635227,configuration,True,,False,True,,False
-q67820623,diagnostics,True,,False,True,,False
-q67820679,compatibility,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
-q67889258,diagnostics,True,,False,True,,False
-q67990326,filesystem,True,,False,True,,False
-q67990667,diagnostics,True,,False,True,,False
-q68471241,diagnostics,True,,False,True,,False
-q68630845,diagnostics,True,,False,True,,False
-q68630961,compatibility,True,,False,True,,False
-q68660550,filesystem,True,,False,True,,False
-q68684356,diagnostics,True,,False,True,,False
-q68770534,compatibility,True,,False,True,,False
-q69088569,compatibility,True,,True,False,oracle failed,False
-q69103103,configuration,True,,False,True,,False
-q69295491,filesystem,True,,False,True,,False
-q69636534,diagnostics,True,,False,True,,False
-q69672550,networking,True,,False,True,,False
-q70089899,diagnostics,True,,False,False,oracle failed,False
-q70105718,diagnostics,True,,False,True,,False
-q70231694,compatibility,False,solution exited non-zero or timed out,False,True,,False
-q70570825,filesystem,True,,False,True,,False
-q70704948,networking,True,,False,True,,False
-q70710123,networking,True,,False,True,,False
-q70714501,isolation,True,,False,True,,False
-q70936917,filesystem,True,,False,True,,False
-q70948748,diagnostics,True,,False,True,,False
-q70986540,diagnostics,True,,False,True,,False
-q71034357,diagnostics,True,,False,True,,False
-q71218538,filesystem,True,,False,False,oracle failed,False
-q71379578,compatibility,True,,False,True,,False
-q71419398,compatibility,True,,False,True,,False
-q71482106,diagnostics,True,,False,True,,False
-q71499683,compatibility,True,,False,True,,False
-q71513719,networking,True,,False,True,,False
-q71557667,compatibility,True,,False,True,,False
-q71572715,compatibility,True,,False,True,,False
-q71582111,diagnostics,True,,False,True,,False
-q71584810,diagnostics,True,,False,True,,False
-q71671179,networking,True,,False,True,,False
-q71705752,diagnostics,True,,False,True,,False
-q71709053,compatibility,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
-q71901193,filesystem,True,,False,True,,False
-q72094271,configuration,True,,False,True,,False
-q72120811,compatibility,True,,False,False,oracle failed,False
-q72183367,configuration,True,,False,True,,False
-q72228017,filesystem,True,,False,True,,False
-q72298729,configuration,False,solution exited non-zero or timed out,False,True,,False
-q72361508,diagnostics,True,,False,True,,False
-q72419513,configuration,True,,False,True,,False
-q72518766,compatibility,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
-q72528378,networking,False,oracle failed,False,False,oracle failed,False
-q72541317,diagnostics,True,,False,True,,False
-q72753140,compatibility,True,,False,True,,False
-q72879219,configuration,True,,False,True,,False
-q72968351,isolation,True,,False,True,,False
-q72990088,filesystem,True,,False,False,solution exited non-zero or timed out,False
-q73029815,compatibility,True,,False,False,solution exited non-zero or timed out,False
-q73123230,diagnostics,True,,False,True,,False
-q73176776,diagnostics,True,,False,True,,False
-q73329982,filesystem,True,,False,True,,False
-q73341204,diagnostics,True,,False,True,,False
-q73394153,networking,True,,False,True,,False
-q73415766,configuration,True,,False,True,,False
-q73415919,diagnostics,True,,False,True,,False
-q73420677,compatibility,True,,False,True,,False
-q73434226,compatibility,True,,False,True,,False
-q73550556,diagnostics,True,,False,True,,False
-q73631968,networking,False,oracle failed,False,False,oracle failed,False
-q73712931,filesystem,False,"truncated, no text",False,False,"truncated, no text",False
-q73910486,configuration,True,,False,True,,False
-q73941545,filesystem,True,,False,True,,False
-q73971174,diagnostics,True,,False,True,,False
-q73982083,compatibility,False,solution exited non-zero or timed out,False,False,oracle failed,False
-q74243015,networking,True,,False,True,,False
-q74310243,diagnostics,True,,False,True,,False
-q74317699,compatibility,True,,False,True,,False
-q74546773,filesystem,True,,False,True,,False
-q74562978,configuration,True,,False,True,,False
-q74592511,isolation,True,,False,True,,False
-q74595501,filesystem,True,,False,True,,False
-q74595635,configuration,False,solution exited non-zero or timed out,False,False,oracle failed,False
-q74677606,compatibility,True,,False,False,oracle failed,False
-q74685092,compatibility,True,,False,True,,False
-q74804543,diagnostics,True,,False,True,,False
-q74849789,configuration,True,,False,True,,False
-q74903831,compatibility,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
-q75009921,diagnostics,True,,False,True,,False
-q75052934,filesystem,False,oracle failed,False,True,,False
-q75294704,isolation,False,oracle failed,False,False,oracle failed,False
-q75346313,diagnostics,True,,True,True,,False
-q75385049,filesystem,True,,False,True,,False
-q75533491,diagnostics,True,,False,True,,False
-q75568311,compatibility,True,,False,True,,False
-q75622952,diagnostics,True,,False,True,,False
-q75697723,filesystem,True,,False,True,,False
-q75716847,filesystem,True,,False,True,,False
-q75757759,isolation,True,,False,True,,False
-q75798292,filesystem,True,,False,True,,False
-q75817724,configuration,True,,False,True,,False
-q75845783,compatibility,False,oracle failed,False,False,solution exited non-zero or timed out,False
-q76119356,diagnostics,True,,False,True,,False
-q76134722,filesystem,True,,False,True,,False
-q76136482,configuration,True,,False,True,,False
-q76379942,configuration,False,solution exited non-zero or timed out,False,True,,False
-q76424192,filesystem,True,,False,True,,False
-q76435593,configuration,True,,False,False,oracle failed,False
-q76466526,compatibility,True,,False,True,,False
-q76534717,compatibility,True,,False,True,,False
-q76608572,isolation,True,,False,True,,False
-q76627556,filesystem,True,,False,True,,False
-q76666855,compatibility,True,,False,True,,False
-q76729881,configuration,True,,False,True,,False
-q76836830,compatibility,True,,False,True,,False
-q76980610,compatibility,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
-q77040211,compatibility,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
-q77044676,compatibility,True,,False,True,,False
-q77057367,configuration,True,,False,True,,False
-q77179505,diagnostics,True,,False,False,oracle failed,False
-q77221042,compatibility,True,,False,True,,False
-q77342162,configuration,True,,False,True,,False
-q77579349,compatibility,True,,False,True,,False
-q77602468,configuration,True,,False,True,,False
-q77663923,compatibility,True,,False,True,,False
-q77827486,configuration,True,,False,True,,False
-q78018481,configuration,True,,False,True,,False
-q78132064,configuration,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
-q78400979,compatibility,True,,False,False,solution exited non-zero or timed out,False
-q78402595,configuration,True,,False,True,,False
-q78432931,diagnostics,True,,False,True,,False
-q78631941,networking,False,oracle failed,False,False,oracle failed,False
-q78687277,diagnostics,True,,False,True,,False
-q78814823,compatibility,False,oracle failed,False,True,,False
-q78821163,networking,True,,False,True,,False
-q79297389,isolation,False,refusal,False,False,refusal,False
-q79305194,networking,True,,False,True,,False
+case_id,category,run1_pass,run1_kind,run1_reexecuted,run2_pass,run2_kind,run2_reexecuted,run3_pass,run3_kind,run3_reexecuted
+q37420728,compatibility,True,,False,True,,False,False,solution exited non-zero or timed out,False
+q40403025,compatibility,True,,False,True,,False,True,,False
+q45937714,configuration,True,,False,True,,False,True,,False
+q48616250,diagnostics,True,,False,True,,False,True,,False
+q49877639,configuration,False,oracle failed,False,True,,False,False,solution exited non-zero or timed out,False
+q50335957,filesystem,True,,False,True,,False,True,,False
+q53435138,compatibility,True,,False,True,,False,True,,False
+q54303822,configuration,True,,False,True,,False,True,,False
+q54365253,compatibility,True,,False,True,,False,True,,False
+q55103653,compatibility,True,,False,True,,False,True,,False
+q56632253,compatibility,True,,False,True,,False,True,,False
+q56751319,diagnostics,True,,False,True,,False,True,,False
+q56996594,isolation,False,solution exited non-zero or timed out,False,False,"truncated, no text",False,False,oracle failed,False
+q57009928,diagnostics,True,,False,True,,False,True,,False
+q57214133,compatibility,True,,False,True,,False,True,,False
+q58370120,compatibility,True,,False,True,,False,True,,False
+q58429514,configuration,True,,False,True,,False,True,,False
+q58642878,filesystem,False,solution exited non-zero or timed out,False,True,,False,False,solution exited non-zero or timed out,False
+q59161183,compatibility,True,,False,True,,False,True,,False
+q59393496,compatibility,False,solution exited non-zero or timed out,False,True,,False,False,oracle failed,False
+q59724108,compatibility,True,,False,True,,False,True,,False
+q59744000,configuration,True,,False,True,,False,True,,False
+q59759658,compatibility,False,oracle failed,False,False,oracle failed,False,False,oracle failed,False
+q59763024,filesystem,True,,False,False,solution exited non-zero or timed out,False,True,,False
+q59811664,compatibility,True,,False,False,solution exited non-zero or timed out,False,True,,False
+q59812500,filesystem,False,oracle failed,False,False,oracle failed,False,False,solution exited non-zero or timed out,False
+q60208766,networking,True,,False,True,,False,True,,False
+q60714937,networking,False,oracle failed,False,False,oracle failed,False,False,oracle failed,False
+q61054998,networking,True,,False,True,,False,True,,False
+q61055917,diagnostics,True,,False,True,,False,True,,False
+q61058619,configuration,False,oracle failed,False,False,oracle failed,False,False,oracle failed,False
+q61738905,diagnostics,True,,False,True,,False,True,,False
+q61994952,isolation,True,,False,True,,False,True,,False
+q62408028,networking,True,,False,True,,False,True,,False
+q62439583,configuration,True,,False,True,,False,True,,False
+q62675268,configuration,True,,False,True,,False,True,,False
+q62874903,compatibility,False,oracle failed,False,True,,False,False,oracle failed,False
+q62887953,configuration,True,,False,True,,False,True,,False
+q63115522,diagnostics,True,,False,True,,False,False,oracle failed,False
+q63478550,compatibility,True,,False,True,,False,True,,False
+q63515845,diagnostics,False,oracle failed,False,False,oracle failed,False,False,oracle failed,False
+q63752123,filesystem,False,refusal,False,False,refusal,False,False,refusal,False
+q64071782,diagnostics,True,,False,True,,False,True,,False
+q64401699,diagnostics,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,True,,False
+q64460740,filesystem,True,,False,True,,False,False,oracle failed,False
+q64513122,compatibility,True,,False,True,,False,True,,False
+q64540738,configuration,False,oracle failed,False,True,,False,False,oracle failed,False
+q64935442,configuration,True,,False,True,,False,True,,False
+q65298023,filesystem,True,,False,True,,False,True,,False
+q65357072,filesystem,True,,False,True,,False,True,,False
+q65393959,isolation,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,True
+q65576292,configuration,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,True,,False
+q65650082,compatibility,True,,False,True,,False,True,,False
+q65681045,configuration,True,,False,True,,False,True,,False
+q65724285,networking,True,,False,True,,False,True,,False
+q65917162,filesystem,True,,False,True,,False,True,,False
+q65981878,diagnostics,True,,False,False,"truncated, partial text",False,False,oracle failed,False
+q66478456,isolation,True,,False,True,,False,True,,True
+q66512464,compatibility,True,,False,True,,False,True,,False
+q66547508,isolation,True,,False,True,,False,True,,False
+q66642654,configuration,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q66733729,compatibility,True,,False,True,,False,True,,False
+q66754136,diagnostics,True,,False,True,,False,True,,False
+q66762671,compatibility,True,,False,True,,False,True,,False
+q66960498,filesystem,True,,False,True,,False,True,,False
+q67171645,filesystem,True,,False,True,,False,True,,False
+q67171982,compatibility,True,,False,True,,False,True,,False
+q67371561,compatibility,True,,False,True,,False,True,,False
+q67480710,diagnostics,True,,False,True,,False,True,,False
+q67607380,filesystem,False,solution exited non-zero or timed out,False,True,,False,True,,False
+q67635227,configuration,True,,False,True,,False,True,,False
+q67820623,diagnostics,True,,False,True,,False,True,,False
+q67820679,compatibility,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q67889258,diagnostics,True,,False,True,,False,True,,False
+q67990326,filesystem,True,,False,True,,False,True,,False
+q67990667,diagnostics,True,,False,True,,False,True,,False
+q68471241,diagnostics,True,,False,True,,False,True,,False
+q68630845,diagnostics,True,,False,True,,False,True,,False
+q68630961,compatibility,True,,False,True,,False,True,,False
+q68660550,filesystem,True,,False,True,,False,True,,False
+q68684356,diagnostics,True,,False,True,,False,True,,False
+q68770534,compatibility,True,,False,True,,False,True,,False
+q69088569,compatibility,True,,True,False,oracle failed,False,False,oracle failed,False
+q69103103,configuration,True,,False,True,,False,True,,False
+q69295491,filesystem,True,,False,True,,False,True,,False
+q69636534,diagnostics,True,,False,True,,False,True,,False
+q69672550,networking,True,,False,True,,False,True,,True
+q70089899,diagnostics,True,,False,False,oracle failed,False,False,oracle failed,False
+q70105718,diagnostics,True,,False,True,,False,True,,False
+q70231694,compatibility,False,solution exited non-zero or timed out,False,True,,False,True,,False
+q70570825,filesystem,True,,False,True,,False,True,,False
+q70704948,networking,True,,False,True,,False,True,,False
+q70710123,networking,True,,False,True,,False,True,,True
+q70714501,isolation,True,,False,True,,False,True,,True
+q70936917,filesystem,True,,False,True,,False,True,,False
+q70948748,diagnostics,True,,False,True,,False,True,,False
+q70986540,diagnostics,True,,False,True,,False,True,,False
+q71034357,diagnostics,True,,False,True,,False,True,,False
+q71218538,filesystem,True,,False,False,oracle failed,False,False,oracle failed,True
+q71379578,compatibility,True,,False,True,,False,True,,False
+q71419398,compatibility,True,,False,True,,False,True,,False
+q71482106,diagnostics,True,,False,True,,False,True,,False
+q71499683,compatibility,True,,False,True,,False,True,,False
+q71513719,networking,True,,False,True,,False,True,,True
+q71557667,compatibility,True,,False,True,,False,True,,False
+q71572715,compatibility,True,,False,True,,False,True,,False
+q71582111,diagnostics,True,,False,True,,False,True,,False
+q71584810,diagnostics,True,,False,True,,False,True,,False
+q71671179,networking,True,,False,True,,False,True,,False
+q71705752,diagnostics,True,,False,True,,False,True,,False
+q71709053,compatibility,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q71901193,filesystem,True,,False,True,,False,True,,False
+q72094271,configuration,True,,False,True,,False,True,,False
+q72120811,compatibility,True,,False,False,oracle failed,False,True,,False
+q72183367,configuration,True,,False,True,,False,True,,False
+q72228017,filesystem,True,,False,True,,False,True,,False
+q72298729,configuration,False,solution exited non-zero or timed out,False,True,,False,False,solution exited non-zero or timed out,False
+q72361508,diagnostics,True,,False,True,,False,True,,False
+q72419513,configuration,True,,False,True,,False,True,,False
+q72518766,compatibility,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q72528378,networking,False,oracle failed,False,False,oracle failed,False,True,,False
+q72541317,diagnostics,True,,False,True,,False,True,,False
+q72753140,compatibility,True,,False,True,,False,True,,False
+q72879219,configuration,True,,False,True,,False,True,,False
+q72968351,isolation,True,,False,True,,False,True,,False
+q72990088,filesystem,True,,False,False,solution exited non-zero or timed out,False,True,,False
+q73029815,compatibility,True,,False,False,solution exited non-zero or timed out,False,True,,False
+q73123230,diagnostics,True,,False,True,,False,True,,False
+q73176776,diagnostics,True,,False,True,,False,True,,False
+q73329982,filesystem,True,,False,True,,False,True,,False
+q73341204,diagnostics,True,,False,True,,False,True,,False
+q73394153,networking,True,,False,True,,False,True,,False
+q73415766,configuration,True,,False,True,,False,True,,False
+q73415919,diagnostics,True,,False,True,,False,True,,False
+q73420677,compatibility,True,,False,True,,False,True,,False
+q73434226,compatibility,True,,False,True,,False,True,,False
+q73550556,diagnostics,True,,False,True,,False,True,,False
+q73631968,networking,False,oracle failed,False,False,oracle failed,False,False,oracle failed,True
+q73712931,filesystem,False,"truncated, no text",False,False,"truncated, no text",False,False,"truncated, no text",False
+q73910486,configuration,True,,False,True,,False,True,,False
+q73941545,filesystem,True,,False,True,,False,True,,False
+q73971174,diagnostics,True,,False,True,,False,True,,False
+q73982083,compatibility,False,solution exited non-zero or timed out,False,False,oracle failed,False,False,solution exited non-zero or timed out,False
+q74243015,networking,True,,False,True,,False,True,,False
+q74310243,diagnostics,True,,False,True,,False,True,,False
+q74317699,compatibility,True,,False,True,,False,True,,False
+q74546773,filesystem,True,,False,True,,False,True,,False
+q74562978,configuration,True,,False,True,,False,True,,False
+q74592511,isolation,True,,False,True,,False,True,,True
+q74595501,filesystem,True,,False,True,,False,True,,True
+q74595635,configuration,False,solution exited non-zero or timed out,False,False,oracle failed,False,False,oracle failed,False
+q74677606,compatibility,True,,False,False,oracle failed,False,True,,False
+q74685092,compatibility,True,,False,True,,False,True,,False
+q74804543,diagnostics,True,,False,True,,False,True,,False
+q74849789,configuration,True,,False,True,,False,True,,False
+q74903831,compatibility,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q75009921,diagnostics,True,,False,True,,False,True,,False
+q75052934,filesystem,False,oracle failed,False,True,,False,False,refusal,False
+q75294704,isolation,False,oracle failed,False,False,oracle failed,False,False,oracle failed,True
+q75346313,diagnostics,True,,True,True,,False,True,,False
+q75385049,filesystem,True,,False,True,,False,True,,True
+q75533491,diagnostics,True,,False,True,,False,True,,False
+q75568311,compatibility,True,,False,True,,False,True,,False
+q75622952,diagnostics,True,,False,True,,False,True,,False
+q75697723,filesystem,True,,False,True,,False,False,oracle failed,False
+q75716847,filesystem,True,,False,True,,False,True,,False
+q75757759,isolation,True,,False,True,,False,True,,True
+q75798292,filesystem,True,,False,True,,False,True,,True
+q75817724,configuration,True,,False,True,,False,True,,False
+q75845783,compatibility,False,oracle failed,False,False,solution exited non-zero or timed out,False,False,oracle failed,False
+q76119356,diagnostics,True,,False,True,,False,True,,False
+q76134722,filesystem,True,,False,True,,False,True,,False
+q76136482,configuration,True,,False,True,,False,True,,False
+q76379942,configuration,False,solution exited non-zero or timed out,False,True,,False,True,,False
+q76424192,filesystem,True,,False,True,,False,True,,False
+q76435593,configuration,True,,False,False,oracle failed,False,True,,False
+q76466526,compatibility,True,,False,True,,False,True,,False
+q76534717,compatibility,True,,False,True,,False,True,,False
+q76608572,isolation,True,,False,True,,False,True,,False
+q76627556,filesystem,True,,False,True,,False,True,,False
+q76666855,compatibility,True,,False,True,,False,True,,False
+q76729881,configuration,True,,False,True,,False,True,,False
+q76836830,compatibility,True,,False,True,,False,True,,False
+q76980610,compatibility,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q77040211,compatibility,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,True,,False
+q77044676,compatibility,True,,False,True,,False,True,,False
+q77057367,configuration,True,,False,True,,False,True,,False
+q77179505,diagnostics,True,,False,False,oracle failed,False,True,,False
+q77221042,compatibility,True,,False,True,,False,True,,False
+q77342162,configuration,True,,False,True,,False,True,,False
+q77579349,compatibility,True,,False,True,,False,True,,False
+q77602468,configuration,True,,False,True,,False,True,,False
+q77663923,compatibility,True,,False,True,,False,True,,False
+q77827486,configuration,True,,False,True,,False,True,,False
+q78018481,configuration,True,,False,True,,False,False,oracle failed,False
+q78132064,configuration,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,True,,False
+q78400979,compatibility,True,,False,False,solution exited non-zero or timed out,False,True,,False
+q78402595,configuration,True,,False,True,,False,True,,False
+q78432931,diagnostics,True,,False,True,,False,True,,False
+q78631941,networking,False,oracle failed,False,False,oracle failed,False,False,oracle failed,False
+q78687277,diagnostics,True,,False,True,,False,True,,False
+q78814823,compatibility,False,oracle failed,False,True,,False,False,oracle failed,False
+q78821163,networking,True,,False,True,,False,False,oracle failed,False
+q79297389,isolation,False,refusal,False,False,refusal,False,False,refusal,False
+q79305194,networking,True,,False,True,,False,True,,False

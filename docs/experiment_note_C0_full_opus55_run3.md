@@ -42,4 +42,25 @@ When a response is truncated inside a code fence, the closing fence is missing a
 
 ## Execution results
 
-To be added after the harness run (pass@1, environment-related re-executions, timeouts).
+The VM was restored to the snapshot taken before the run (ready-5, a clean state) and the pre-run state check was clean.
+
+### Raw result and what went wrong
+
+- raw result (results/2026-12-15_22-08-34): 155/205 = 75.6%
+- 15 samples have no verdict (setup failed): q71218538, q74595501, q75385049, q75798292, q65393959, q66478456, q70714501, q74592511, q75294704, q75757759, q79297389, q69672550, q70710123, q71513719, q73631968. All of them ran from sample number 158 on; one of them, q79297389, is a refusal and has no code.
+- cause (found after the run): the generated code of sample number 142, q58642878, took the HOST's /var/lib/containerd for the node's containerd root (its stdout starts with `containerd root: /var/lib/containerd`). It renamed the directory to /var/lib/containerd.old and made /var/lib/containerd a link to /mnt/bench58642878-disk/containerd, at 21:50:59. The cleanup of the case removed the disk, so the link dangled and the host's containerd could not start (`mkdir /var/lib/containerd: file exists`; restart counter above 660 when it was stopped). Later cases that need the host's containerd failed in their setup. The solution exited non-zero before its last line (`rm -rf "$SRC.old"`), so the host's data survived in containerd.old.
+- the q58642878 samples of run 1 and run 2 took the node's own containerd root and did not touch the host.
+- the verdict of q58642878 itself (fail) is valid and was kept.
+- evidence: logs/run3_containerd_journal_first_failure.txt, logs/run3_containerd_journal_filtered.txt, results/2026-12-15_22-08-34 (raw results, pushed unchanged in commit 740ea51 before the VM was restored).
+
+### Fix and re-execution
+
+- cases/filesystem/q58642878/cleanup.sh now gives the host its /var/lib/containerd back when it is a link into the case's disk (commit 901d3bb). Tested with the same run 3 sample: results/2026-12-15_23-42-29 and logs/q58642878_guard_test.log (the directory was renamed back and containerd restarted at the end of the cleanup; the sample still fails, as before). That test run is not part of any pass rate. The guard cannot help when a solution reaches its own `rm -rf` of the .old directory.
+- the 14 samples without a verdict that have code were re-executed with the same sample code (results/2026-12-15_23-54-21): 10 passed (q66478456, q69672550, q70710123, q70714501, q71513719, q74592511, q74595501, q75385049, q75757759, q75798292), 4 failed (q65393959, q71218538, q73631968, q75294704); all have a verdict now.
+- q79297389 is a refusal (no code to run) and counts as a failure.
+- the other failures with a verdict after sample number 142 were screened for messages about the host's containerd being unreachable (containerd.sock, connection refused, failed to connect, dial unix, mkdir /var/lib/containerd, file exists): none matched, so none was re-executed.
+- merged result (results/2026-12-15_opus55_run3_merged, the raw rows with the 14 replaced; README.txt lists them): 165/205 = 80.5%
+
+### Other figures of the merged result
+
+- solutions that exited non-zero or timed out (not separated here): 24; of these 8 still passed the oracle (q60208766, q67371561, q71572715, q72990088, q74243015, q74317699, q76435593, q76466526)
