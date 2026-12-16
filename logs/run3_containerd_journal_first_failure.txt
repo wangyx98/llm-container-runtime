@@ -1,0 +1,13 @@
+Dec 15 21:54:57 bench containerd[257862]: time="2026-12-15T21:54:57.076531190-06:00" level=error msg="Status failed" error="rpc error: code = Unknown desc = mkdir /var/lib/containerd: file exists"
+Dec 15 21:54:57 bench containerd[257862]: time="2026-12-15T21:54:57.125254706-06:00" level=error msg="Status failed" error="rpc error: code = Unknown desc = mkdir /var/lib/containerd: file exists"
+Dec 15 21:54:57 bench systemd[1]: Stopping containerd container runtime...
+Dec 15 21:54:57 bench containerd[257862]: time="2026-12-15T21:54:57.180831637-06:00" level=info msg="Stop CRI service"
+Dec 15 21:54:57 bench containerd[257862]: time="2026-12-15T21:54:57.181085060-06:00" level=info msg="Stop CRI service"
+Dec 15 21:54:57 bench containerd[257862]: time="2026-12-15T21:54:57.181153020-06:00" level=info msg="Event monitor stopped"
+Dec 15 21:54:57 bench containerd[257862]: time="2026-12-15T21:54:57.181163354-06:00" level=info msg="Stream server stopped"
+Dec 15 21:54:57 bench systemd[1]: containerd.service: Deactivated successfully.
+Dec 15 21:54:57 bench systemd[1]: Stopped containerd container runtime.
+Dec 15 21:54:57 bench systemd[1]: containerd.service: Consumed 3.286s CPU time.
+Dec 15 21:54:57 bench systemd[1]: Starting containerd container runtime...
+Dec 15 21:54:57 bench containerd[494700]: containerd: mkdir /var/lib/containerd: file exists
+Dec 15 21:54:57 bench systemd[1]: containerd.service: Main process exited, code=exited, status=1/FAILURE
