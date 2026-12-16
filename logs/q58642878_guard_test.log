@@ -1,0 +1,8 @@
+running 1 sample(s) (of 205 loaded) from ['samples/generated/full/C0/claude-opus-5.5/run3.json']
+
+[q58642878] model=claude-opus-5-5 -> FAIL
+
+1 sample(s) run: 0 passed the oracle, 1 did not
+
+wrote 1 rows to /home/ubuntu/c0-baseline/llm-container-runtime/results/2026-12-15_23-42-29/results.csv
+FINISHED

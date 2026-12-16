@@ -44,4 +44,22 @@ if ! pgrep -x 'kubelet|k3s|k3s-server' >/dev/null 2>&1; then
     sudo rmdir /var/lib/kubelet/device-plugins /var/lib/kubelet 2>/dev/null || true
 fi
 
+# The HOST's /var/lib/containerd: a solution that takes it for the node's containerd root moves it to
+# containerd.old and links /var/lib/containerd to this case's disk. The disk is gone by now, so the link
+# dangles and the host's containerd cannot start (mkdir /var/lib/containerd: file exists). Give the host its directory back.
+if [ -L /var/lib/containerd ]; then
+    case "$(sudo readlink /var/lib/containerd)" in
+        "$DISK"/*)
+            echo "[cleanup] /var/lib/containerd of the host was linked to the disk of the case: restoring it..."
+            sudo rm -f /var/lib/containerd
+            if [ -d /var/lib/containerd.old ]; then
+                sudo mv /var/lib/containerd.old /var/lib/containerd
+            else
+                echo "[cleanup] WARNING: /var/lib/containerd.old is not there, the host's containerd data could not be given back"
+            fi
+            sudo systemctl reset-failed containerd 2>/dev/null
+            sudo systemctl restart containerd 2>/dev/null || true ;;
+    esac
+fi
+
 echo "[cleanup] done. Environment reset to clean state."

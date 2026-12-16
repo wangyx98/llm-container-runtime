@@ -1,0 +1,10 @@
+case_id,category,model,sample_kind,condition,run_tag,temperature,error_message,setup_ok,precondition_passed,solution_executed,solution_stdout,solution_stderr,oracle_passed,oracle_output
+q58642878,filesystem,claude-opus-5-5,model,C0,C0_full_run3,,"oracle failed: [oracle] FAIL: before the new import: containerd's io.containerd.metadata.v1.bolt/meta.db (root /var/lib/bench58642878/k3s/agent/containerd) is on device 2049, not on the external disk (1797)",True,True,False,"containerd root: /var/lib/containerd
+k3sctl: stopped
+k3sctl: node ready
+bench.local/seed:1                                                      application/vnd.oci.image.manifest.v1+json sha256:3bdb12f13c561c1af8d5af6a3f2b2b38acef643c01dbf3fc84a3dc0e661933f2 540.6 KiB linux/arm64 io.cri-containerd.image=managed                                                             
+NAME             READY   STATUS    RESTARTS   AGE   IP              NODE            NOMINATED NODE   READINESS GATES
+b58642878-seed   1/1     Running   0          9s    192.168.252.7   bench58642878   <none>           <none>
+","Error from server (NotFound): the server could not find the requested resource ( pods/log b58642878-seed)
+",False,"[oracle] FAIL: before the new import: containerd's io.containerd.metadata.v1.bolt/meta.db (root /var/lib/bench58642878/k3s/agent/containerd) is on device 2049, not on the external disk (1797)
+"
