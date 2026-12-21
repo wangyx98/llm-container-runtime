@@ -1,0 +1,177 @@
+3b0b7f9b14b2de772d52333e05f8edaab6ee1a0a1918c3cb2c6996f27678ba07  gen.py
+e0bb317ab4774f3201e34b2f17b854d4ce500d2d0b23747bcf7d727b1ae88b35  job_body.sh
+eba14628d599e2d82d1e69b6afa6335abeaf5ccdc07d2b37cce2061b738241c0  prompts_C0.jsonl
+
+The following have been reloaded with a version change:
+  1) gcc/4.8.5 => gcc/10.5.0
+
+=== environment ===
+Mon Dec 21 15:43:43 CST 2026
+node606
+PATH=/tools/python-3.12.12vllm/bin:/tools/sqlite-3.34.1/bin:/tools/gcc-10.5.0/bin:/tools/openssl-1.1.1b/bin:/tools/openssl-1.1.1b:/cm/shared/apps/slurm/current/sbin:/cm/shared/apps/slurm/current/bin:/usr/bin:/usr/local/bin:/usr/local/sbin:/usr/sbin:/opt/dell/srvadmin/bin:/home/yuw0009/.local/bin:/home/yuw0009/bin:/usr/bin:/usr/local/bin:/cm/local/apps/cuda/libs/current/bin
+
+Currently Loaded Modules:
+  1) DefaultModules   4) gmp/6.2.0    7) gcc/10.5.0
+  2) slurm/current    5) mpfr/4.1.0   8) sqlite/3.34.1
+  3) openssl/1.1.1b   6) mpc/1.2.0    9) python/3.12.12vllm
+Mon Dec 21 15:43:47 2026       
++---------------------------------------------------------------------------------------+
+| NVIDIA-SMI 535.54.03              Driver Version: 535.54.03    CUDA Version: 12.2     |
+|-----------------------------------------+----------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id        Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |         Memory-Usage | GPU-Util  Compute M. |
+|                                         |                      |               MIG M. |
+|=========================================+======================+======================|
+|   0  Tesla T4                       Off | 00000000:3B:00.0 Off |                    0 |
+| N/A   53C    P0              29W /  70W |      2MiB / 15360MiB |      0%      Default |
+|                                         |                      |                  N/A |
++-----------------------------------------+----------------------+----------------------+
+|   1  Tesla T4                       Off | 00000000:D8:00.0 Off |                    0 |
+| N/A   51C    P0              28W /  70W |      2MiB / 15360MiB |      6%      Default |
+|                                         |                      |                  N/A |
++-----------------------------------------+----------------------+----------------------+
+                                                                                         
++---------------------------------------------------------------------------------------+
+| Processes:                                                                            |
+|  GPU   GI   CI        PID   Type   Process name                            GPU Memory |
+|        ID   ID                                                             Usage      |
+|=======================================================================================|
+|  No running processes found                                                           |
++---------------------------------------------------------------------------------------+
+crw-rw-rw- 1 root root 195,   0 Sep 11  2023 /dev/nvidia0
+crw-rw-rw- 1 root root 195,   1 Sep 11  2023 /dev/nvidia1
+crw-rw-rw- 1 root root 195, 255 Sep 11  2023 /dev/nvidiactl
+crw-rw-rw- 1 root root 223,   0 Aug 20 13:36 /dev/nvidia-uvm
+crw-rw-rw- 1 root root 223,   1 Aug 20 13:36 /dev/nvidia-uvm-tools
+
+/dev/nvidia-caps:
+total 0
+cr-------- 1 root root 233, 1 Aug 20 13:36 nvidia-cap1
+cr--r--r-- 1 root root 233, 2 Aug 20 13:36 nvidia-cap2
+NVRM version: NVIDIA UNIX x86_64 Kernel Module  535.54.03  Tue Jun  6 22:20:39 UTC 2023
+GCC version:  gcc version 10.5.0 (GCC) 
+driver: NVRM version: NVIDIA UNIX x86_64 Kernel Module  535.54.03  Tue Jun  6 22:20:39 UTC 2023 (major=535)
+CUDA_VISIBLE_DEVICES=0,1 SLURM_JOB_GPUS=0,1 SLURM_GPUS_ON_NODE=2 SLURM_JOB_PARTITION=gpu2
+Partition=gpu2
+NodeList=node606
+AllocTRES=cpu=8,mem=64G,node=1,billing=8,gres/gpu=2,gres/gpu:tesla=2
+TresPerNode=gres/gpu:tesla:2
+visible GPUs: 2
+INFO 12-21 15:45:48 [__init__.py:239] Automatically detected platform cuda.
+torch 2.6.0+cu124 cuda 12.4 vllm 0.8.5.post1
+cuda available True gpus 2
+=== smoke test, config B ===
+INFO 12-21 15:48:26 [__init__.py:239] Automatically detected platform cuda.
+`torch_dtype` is deprecated! Use `dtype` instead!
+WARNING 12-21 15:49:03 [config.py:2972] Casting torch.bfloat16 to torch.float16.
+INFO 12-21 15:51:29 [config.py:717] This model supports multiple tasks: {'generate', 'reward', 'score', 'classify', 'embed'}. Defaulting to 'generate'.
+WARNING 12-21 15:51:29 [cuda.py:93] To see benefits of async output processing, enable CUDA graph. Since, enforce-eager is enabled, async output processor cannot be used
+INFO 12-21 15:51:29 [llm_engine.py:240] Initializing a V0 LLM engine (v0.8.5.post1) with config: model='/home/yuw0009/hf/hub/models--Qwen--Qwen2.5-Coder-7B-Instruct/snapshots/c03e6d358207e414f1eca0bb1891e29f1db0e242', speculative_config=None, tokenizer='/home/yuw0009/hf/hub/models--Qwen--Qwen2.5-Coder-7B-Instruct/snapshots/c03e6d358207e414f1eca0bb1891e29f1db0e242', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, override_neuron_config=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.float16, max_seq_len=16384, download_dir=None, load_format=LoadFormat.AUTO, tensor_parallel_size=2, pipeline_parallel_size=1, disable_custom_all_reduce=True, quantization=None, enforce_eager=True, kv_cache_dtype=auto,  device_config=cuda, decoding_config=DecodingConfig(guided_decoding_backend='xgrammar', reasoning_backend=None), observability_config=ObservabilityConfig(show_hidden_metrics=False, otlp_traces_endpoint=None, collect_model_forward_time=False, collect_model_execute_time=False), seed=20261216, served_model_name=/home/yuw0009/hf/hub/models--Qwen--Qwen2.5-Coder-7B-Instruct/snapshots/c03e6d358207e414f1eca0bb1891e29f1db0e242, num_scheduler_steps=1, multi_step_stream_outputs=True, enable_prefix_caching=None, chunked_prefill_enabled=False, use_async_output_proc=False, disable_mm_preprocessor_cache=False, mm_processor_kwargs=None, pooler_config=None, compilation_config={"splitting_ops":[],"compile_sizes":[],"cudagraph_capture_sizes":[],"max_capture_size":0}, use_cached_outputs=False, 
+WARNING 12-21 15:51:33 [multiproc_worker_utils.py:306] Reducing Torch parallelism from 8 threads to 1 to avoid unnecessary CPU contention. Set OMP_NUM_THREADS in the external environment to tune this value as needed.
+INFO 12-21 15:51:36 [cuda.py:228] Using XFormers backend.
+INFO 12-21 15:53:13 [__init__.py:239] Automatically detected platform cuda.
+[1;36m(VllmWorkerProcess pid=173101)[0;0m INFO 12-21 15:53:31 [multiproc_worker_utils.py:225] Worker ready; awaiting tasks
+[1;36m(VllmWorkerProcess pid=173101)[0;0m INFO 12-21 15:53:38 [cuda.py:228] Using XFormers backend.
+INFO 12-21 15:53:40 [utils.py:1055] Found nccl from library libnccl.so.2
+[1;36m(VllmWorkerProcess pid=173101)[0;0m INFO 12-21 15:53:40 [utils.py:1055] Found nccl from library libnccl.so.2
+INFO 12-21 15:53:40 [pynccl.py:69] vLLM is using nccl==2.21.5
+[1;36m(VllmWorkerProcess pid=173101)[0;0m INFO 12-21 15:53:40 [pynccl.py:69] vLLM is using nccl==2.21.5
+INFO 12-21 15:53:40 [shm_broadcast.py:266] vLLM message queue communication handle: Handle(local_reader_ranks=[1], buffer_handle=(1, 4194304, 6, 'psm_f1ffe31c'), local_subscribe_addr='ipc:///tmp/a1f23ee8-bbe3-4730-bc01-4471fb2de0c8', remote_subscribe_addr=None, remote_addr_ipv6=False)
+[1;36m(VllmWorkerProcess pid=173101)[0;0m INFO 12-21 15:53:40 [parallel_state.py:1004] rank 1 in world size 2 is assigned as DP rank 0, PP rank 0, TP rank 1
+INFO 12-21 15:53:40 [parallel_state.py:1004] rank 0 in world size 2 is assigned as DP rank 0, PP rank 0, TP rank 0
+INFO 12-21 15:53:40 [model_runner.py:1108] Starting to load model /home/yuw0009/hf/hub/models--Qwen--Qwen2.5-Coder-7B-Instruct/snapshots/c03e6d358207e414f1eca0bb1891e29f1db0e242...
+[1;36m(VllmWorkerProcess pid=173101)[0;0m INFO 12-21 15:53:40 [model_runner.py:1108] Starting to load model /home/yuw0009/hf/hub/models--Qwen--Qwen2.5-Coder-7B-Instruct/snapshots/c03e6d358207e414f1eca0bb1891e29f1db0e242...
+Loading safetensors checkpoint shards:   0% Completed | 0/4 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards:  25% Completed | 1/4 [00:12<00:37, 12.64s/it]
+Loading safetensors checkpoint shards:  50% Completed | 2/4 [00:27<00:28, 14.03s/it]
+Loading safetensors checkpoint shards:  75% Completed | 3/4 [00:31<00:09,  9.41s/it]
+Loading safetensors checkpoint shards: 100% Completed | 4/4 [00:48<00:00, 12.19s/it]
+Loading safetensors checkpoint shards: 100% Completed | 4/4 [00:48<00:00, 12.00s/it]
+
+[1;36m(VllmWorkerProcess pid=173101)[0;0m INFO 12-21 15:54:29 [loader.py:458] Loading weights took 48.05 seconds
+INFO 12-21 15:54:29 [loader.py:458] Loading weights took 48.06 seconds
+[1;36m(VllmWorkerProcess pid=173101)[0;0m INFO 12-21 15:54:29 [model_runner.py:1140] Model loading took 7.1217 GiB and 48.383448 seconds
+INFO 12-21 15:54:29 [model_runner.py:1140] Model loading took 7.1217 GiB and 48.391218 seconds
+[1;36m(VllmWorkerProcess pid=173101)[0;0m INFO 12-21 15:55:12 [worker.py:287] Memory profiling takes 43.14 seconds
+[1;36m(VllmWorkerProcess pid=173101)[0;0m INFO 12-21 15:55:12 [worker.py:287] the current vLLM instance can use total_gpu_memory (14.58GiB) x gpu_memory_utilization (0.90) = 13.12GiB
+[1;36m(VllmWorkerProcess pid=173101)[0;0m INFO 12-21 15:55:12 [worker.py:287] model weights take 7.12GiB; non_torch_memory takes 0.10GiB; PyTorch activation peak memory takes 1.42GiB; the rest of the memory reserved for KV Cache is 4.47GiB.
+INFO 12-21 15:55:12 [worker.py:287] Memory profiling takes 43.26 seconds
+INFO 12-21 15:55:12 [worker.py:287] the current vLLM instance can use total_gpu_memory (14.58GiB) x gpu_memory_utilization (0.90) = 13.12GiB
+INFO 12-21 15:55:12 [worker.py:287] model weights take 7.12GiB; non_torch_memory takes 0.10GiB; PyTorch activation peak memory takes 1.50GiB; the rest of the memory reserved for KV Cache is 4.40GiB.
+INFO 12-21 15:55:13 [executor_base.py:112] # cuda blocks: 10299, # CPU blocks: 9362
+INFO 12-21 15:55:13 [executor_base.py:117] Maximum concurrency for 16384 tokens per request: 10.06x
+INFO 12-21 15:55:16 [llm_engine.py:437] init engine (profile, create kv cache, warmup model) took 46.80 seconds
+prompt tokens: max=1341 mean=1069
+run 1: 0 done, 5 to do
+INFO 12-21 15:55:17 [chat_utils.py:397] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+run 1 finished: 5 records, finish_reason = {'stop': 5}
+/tools/python-3.12.12vllm/lib/python3.12/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+[rank0]:[W1221 15:55:34.524726981 ProcessGroupNCCL.cpp:1496] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+--- smoke sample q37420728 stop 148 tokens ---
+```bash
+sudo sed -i 's/command.CombinedOutput()/command.StdoutPipe(); command.StderrPipe(); command.Start(); <-command.Process.WaitChan(); duration := int64(time.Since(start) / time.Millisecond); fmt.Println(duration); fmt.Println(command.Err()); io.Copy(ioutil.Discard, command.Stdout); io.Copy(ioutil.Discard, command.Stderr); os.Exit(0)/' /var/lib/bench37420728/src/main.go
+sudo /var/lib/bench37420728/bin/build /var/lib/bench37420728/src/main.go /var/lib/bench37420728/bin/runner
+```
+--- smoke sample q40403025 stop 19 tokens ---
+```bash
+sudo runc start bench40403025
+```
+=== using config B ===
+INFO 12-21 15:57:30 [__init__.py:239] Automatically detected platform cuda.
+`torch_dtype` is deprecated! Use `dtype` instead!
+WARNING 12-21 15:57:58 [config.py:2972] Casting torch.bfloat16 to torch.float16.
+INFO 12-21 16:00:25 [config.py:717] This model supports multiple tasks: {'generate', 'reward', 'classify', 'embed', 'score'}. Defaulting to 'generate'.
+WARNING 12-21 16:00:25 [cuda.py:93] To see benefits of async output processing, enable CUDA graph. Since, enforce-eager is enabled, async output processor cannot be used
+INFO 12-21 16:00:25 [llm_engine.py:240] Initializing a V0 LLM engine (v0.8.5.post1) with config: model='/home/yuw0009/hf/hub/models--Qwen--Qwen2.5-Coder-7B-Instruct/snapshots/c03e6d358207e414f1eca0bb1891e29f1db0e242', speculative_config=None, tokenizer='/home/yuw0009/hf/hub/models--Qwen--Qwen2.5-Coder-7B-Instruct/snapshots/c03e6d358207e414f1eca0bb1891e29f1db0e242', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, override_neuron_config=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.float16, max_seq_len=16384, download_dir=None, load_format=LoadFormat.AUTO, tensor_parallel_size=2, pipeline_parallel_size=1, disable_custom_all_reduce=True, quantization=None, enforce_eager=True, kv_cache_dtype=auto,  device_config=cuda, decoding_config=DecodingConfig(guided_decoding_backend='xgrammar', reasoning_backend=None), observability_config=ObservabilityConfig(show_hidden_metrics=False, otlp_traces_endpoint=None, collect_model_forward_time=False, collect_model_execute_time=False), seed=20261216, served_model_name=/home/yuw0009/hf/hub/models--Qwen--Qwen2.5-Coder-7B-Instruct/snapshots/c03e6d358207e414f1eca0bb1891e29f1db0e242, num_scheduler_steps=1, multi_step_stream_outputs=True, enable_prefix_caching=None, chunked_prefill_enabled=False, use_async_output_proc=False, disable_mm_preprocessor_cache=False, mm_processor_kwargs=None, pooler_config=None, compilation_config={"splitting_ops":[],"compile_sizes":[],"cudagraph_capture_sizes":[],"max_capture_size":0}, use_cached_outputs=False, 
+WARNING 12-21 16:00:30 [multiproc_worker_utils.py:306] Reducing Torch parallelism from 8 threads to 1 to avoid unnecessary CPU contention. Set OMP_NUM_THREADS in the external environment to tune this value as needed.
+INFO 12-21 16:00:32 [cuda.py:228] Using XFormers backend.
+INFO 12-21 16:02:11 [__init__.py:239] Automatically detected platform cuda.
+[1;36m(VllmWorkerProcess pid=174737)[0;0m INFO 12-21 16:02:31 [multiproc_worker_utils.py:225] Worker ready; awaiting tasks
+[1;36m(VllmWorkerProcess pid=174737)[0;0m INFO 12-21 16:02:39 [cuda.py:228] Using XFormers backend.
+[1;36m(VllmWorkerProcess pid=174737)[0;0m INFO 12-21 16:02:41 [utils.py:1055] Found nccl from library libnccl.so.2
+INFO 12-21 16:02:41 [utils.py:1055] Found nccl from library libnccl.so.2
+[1;36m(VllmWorkerProcess pid=174737)[0;0m INFO 12-21 16:02:41 [pynccl.py:69] vLLM is using nccl==2.21.5
+INFO 12-21 16:02:41 [pynccl.py:69] vLLM is using nccl==2.21.5
+INFO 12-21 16:02:41 [shm_broadcast.py:266] vLLM message queue communication handle: Handle(local_reader_ranks=[1], buffer_handle=(1, 4194304, 6, 'psm_d0a44740'), local_subscribe_addr='ipc:///tmp/f417d203-272e-4f8e-8af5-bea0319207c7', remote_subscribe_addr=None, remote_addr_ipv6=False)
+[1;36m(VllmWorkerProcess pid=174737)[0;0m INFO 12-21 16:02:41 [parallel_state.py:1004] rank 1 in world size 2 is assigned as DP rank 0, PP rank 0, TP rank 1
+INFO 12-21 16:02:41 [parallel_state.py:1004] rank 0 in world size 2 is assigned as DP rank 0, PP rank 0, TP rank 0
+INFO 12-21 16:02:42 [model_runner.py:1108] Starting to load model /home/yuw0009/hf/hub/models--Qwen--Qwen2.5-Coder-7B-Instruct/snapshots/c03e6d358207e414f1eca0bb1891e29f1db0e242...
+[1;36m(VllmWorkerProcess pid=174737)[0;0m INFO 12-21 16:02:42 [model_runner.py:1108] Starting to load model /home/yuw0009/hf/hub/models--Qwen--Qwen2.5-Coder-7B-Instruct/snapshots/c03e6d358207e414f1eca0bb1891e29f1db0e242...
+Loading safetensors checkpoint shards:   0% Completed | 0/4 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards:  25% Completed | 1/4 [00:14<00:44, 14.78s/it]
+Loading safetensors checkpoint shards:  50% Completed | 2/4 [00:30<00:30, 15.49s/it]
+Loading safetensors checkpoint shards:  75% Completed | 3/4 [00:34<00:10, 10.34s/it]
+Loading safetensors checkpoint shards: 100% Completed | 4/4 [00:51<00:00, 12.73s/it]
+Loading safetensors checkpoint shards: 100% Completed | 4/4 [00:51<00:00, 12.84s/it]
+
+INFO 12-21 16:03:33 [loader.py:458] Loading weights took 51.41 seconds
+[1;36m(VllmWorkerProcess pid=174737)[0;0m INFO 12-21 16:03:33 [loader.py:458] Loading weights took 51.44 seconds
+INFO 12-21 16:03:34 [model_runner.py:1140] Model loading took 7.1217 GiB and 51.698465 seconds
+[1;36m(VllmWorkerProcess pid=174737)[0;0m INFO 12-21 16:03:34 [model_runner.py:1140] Model loading took 7.1217 GiB and 51.728581 seconds
+[1;36m(VllmWorkerProcess pid=174737)[0;0m INFO 12-21 16:04:18 [worker.py:287] Memory profiling takes 44.50 seconds
+[1;36m(VllmWorkerProcess pid=174737)[0;0m INFO 12-21 16:04:18 [worker.py:287] the current vLLM instance can use total_gpu_memory (14.58GiB) x gpu_memory_utilization (0.90) = 13.12GiB
+[1;36m(VllmWorkerProcess pid=174737)[0;0m INFO 12-21 16:04:18 [worker.py:287] model weights take 7.12GiB; non_torch_memory takes 0.10GiB; PyTorch activation peak memory takes 1.42GiB; the rest of the memory reserved for KV Cache is 4.47GiB.
+INFO 12-21 16:04:18 [worker.py:287] Memory profiling takes 44.56 seconds
+INFO 12-21 16:04:18 [worker.py:287] the current vLLM instance can use total_gpu_memory (14.58GiB) x gpu_memory_utilization (0.90) = 13.12GiB
+INFO 12-21 16:04:18 [worker.py:287] model weights take 7.12GiB; non_torch_memory takes 0.10GiB; PyTorch activation peak memory takes 1.50GiB; the rest of the memory reserved for KV Cache is 4.40GiB.
+INFO 12-21 16:04:19 [executor_base.py:112] # cuda blocks: 10299, # CPU blocks: 9362
+INFO 12-21 16:04:19 [executor_base.py:117] Maximum concurrency for 16384 tokens per request: 10.06x
+INFO 12-21 16:04:22 [llm_engine.py:437] init engine (profile, create kv cache, warmup model) took 48.13 seconds
+prompt tokens: max=1835 mean=970
+run 1: 0 done, 205 to do
+INFO 12-21 16:04:23 [chat_utils.py:397] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+run 1 finished: 205 records, finish_reason = {'stop': 203, 'length': 2}
+run 2: 0 done, 205 to do
+run 2 finished: 205 records, finish_reason = {'stop': 202, 'length': 3}
+run 3: 0 done, 205 to do
+run 3 finished: 205 records, finish_reason = {'stop': 204, 'length': 1}
+INFO 12-21 16:25:43 [multiproc_worker_utils.py:124] Killing local vLLM worker processes
+/tools/python-3.12.12vllm/lib/python3.12/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+[rank0]:[W1221 16:25:43.105791282 ProcessGroupNCCL.cpp:1496] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+    205 out/run1.jsonl
+    205 out/run2.jsonl
+    205 out/run3.jsonl
+    615 total
+Mon Dec 21 16:25:48 CST 2026
