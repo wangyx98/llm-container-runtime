@@ -93,18 +93,29 @@ llm-container-runtime-benchmark/
 │   │       └── <case_id>.json    # cheat_*, alt_valid_* ... (a JSON list of samples)
 │   └── generated/                # real LLM outputs, one auto-named file per run (see below):
 │       ├── <provider>__<model>__<timestamp>.json
-│       └── pilot/<C0|C1>/<label>/run<k>.json      # one file per independent run (pilot_run.sh)
+│       ├── pilot/<C0|C1>/<label>/run<k>.json      # one file per independent run (pilot_run.sh)
+│       └── full/C0/<model-dir>/run<k>.json    # full C0 evaluation (all cases): one file per independent run
 │
 ├── results/
 │   ├── <timestamp>/results.csv  # run_benchmark.py writes here, one folder per run
+│   ├── <date>_<model>_run<k>_merged/results.csv  # raw result with re-executed samples substituted (README.txt lists them)
 │   ├── manifest.tsv             # pilot_run.sh: condition, label, run number, results.csv path
 │   └── pilot_<COND>_report/     # summarize_pilot.py / analyze_passes.py output
+│
+├── hpc/                          # open-weight models: text is generated on an HPC cluster, scoring stays here
+│   ├── prompts_C0.jsonl          # the 205 C0 prompts sent to the cluster
+│   ├── import_hpc_samples.py     # raw cluster output -> samples/generated/full/C0/<model-dir>/run<k>.json
+│   └── raw/<model-dir>/          # unmodified cluster output (out/run<k>.jsonl), job log, gen.py, job script
 │
 ├── snapshots/C1/                 # <case_id>.txt environment snapshots (make_snapshots.py)
 ├── docs/
 │   ├── task_authoring_checklist.md
+│   ├── hpc_easley_setup.md        # open-weight generation on the HPC: environment, parameters, pitfalls
+│   ├── experiment_note_C0_full_<model>_run<k>.md   # one record per full run: sample state, execution, fixes, merged result
+│   ├── results_C0_<model>.md      # result tables of one model's full C0 evaluation (+ _per_case.csv)
 │   └── pilot_C0_failure_summary.md   # failure causes of the C0 pilot (E/K/R/O + validity flag B)
 │
+├── logs/                         # generation and harness logs, pass@k outputs of the full runs
 ├── requirements.txt
 ├── generate_llm_samples.py       # calls a real LLM API (Claude/GPT/HF/OpenAI-compatible) on
 │                                  # each case's task.txt, writes samples/generated/...
@@ -131,6 +142,10 @@ llm-container-runtime-benchmark/
 Empty category folders under `cases/` (nothing to test there yet) keep a
 `.gitkeep` placeholder so the taxonomy is visible in the repo even before
 every category has a case in it.
+
+`docs/q<id>-<topic>[-<status>].md` are per-question notes: a question that was reviewed but is not
+(yet) a case, or a case that needs a remark. The suffix (`not-collected`, `deferred`, `excluded`)
+says what was decided; the note says why.
 
 ## Running
 
@@ -401,6 +416,75 @@ attached to the sample through cleanup → setup → precondition →
   "model not supported by this provider" style error, try
   `--hf-provider hf-inference` explicitly or check the model's page on
   huggingface.co for which Inference Providers currently serve it.
+
+## Full evaluation of one model (all cases, condition C0, three runs)
+
+One model is evaluated on every collected case with the C0 prompt (the task text plus the
+passwordless-`sudo` sentence), in three independent runs, with no iteration and no feedback from
+the harness. Every model goes through the same steps; only step 1 differs.
+
+1. **Generate** one sample file per run: `samples/generated/full/C0/<model-dir>/run<k>.json`.
+   - API models: `generate_llm_samples.py` (see `--help`).
+   - Open-weight models: the text is generated on an HPC cluster and imported with
+     `hpc/import_hpc_samples.py` (environment, parameters and pitfalls: `docs/hpc_easley_setup.md`).
+     The import checks every raw record against `hpc/prompts_C0.jsonl` and applies the same
+     `extract_code` as the API path; it refuses to overwrite an existing file.
+2. **Prepare the VM.** Run the host check below; it must be clean before every run. Push your work
+   first: restoring a snapshot discards the VM's current state, including results that are not
+   pushed. If the check is not clean, restore the clean snapshot, pull, and check again.
+3. **Run the harness**, one run at a time, inside `tmux` (see the rules under "Running the pilot"):
+
+   ```bash
+   python3 run_benchmark.py --samples samples/generated/full/C0/<model-dir>/run<k>.json
+   ```
+
+4. **Check the run.** Run the host check again. A solution can damage the host (in one run a
+   solution replaced the host's `/var/lib/containerd`, and every later case that needs the host's
+   containerd failed in its setup). Look for samples without a verdict (`setup_ok` false). Do not
+   edit the raw result: re-execute only those samples with the same code, write the merged result
+   to `results/<date>_<model>_run<k>_merged/` (its `README.txt` lists the replaced rows) and record
+   it in `docs/experiment_note_C0_full_<model>_run<k>.md`.
+5. **Score.** Every `results.csv` is one independent run:
+
+   ```bash
+   python3 compute_pass_at_1.py results/<run dir>/results.csv > logs/full_<model>_run<k>_compute.txt
+   python3 compute_pass_at_3.py <run1 results.csv> <run2 results.csv> <run3 results.csv> | tee logs/full_<model>_pass_at_3.txt
+   python3 compute_pass_at_3.py --by-category <run1 results.csv> <run2 results.csv> <run3 results.csv> | tee logs/full_<model>_pass_at_3_by_category.txt
+   ```
+
+**Host check** (read-only). The output of a freshly restored clean snapshot is the reference.
+A link at `/var/lib/containerd`, a `/var/lib/containerd.old`, a containerd that is not `active`,
+or any `bench*` leftover means the host is damaged.
+
+```bash
+ls -ld /var/lib/containerd; ls -d /var/lib/containerd.old 2>&1
+systemctl is-active containerd
+ls -d /var/lib/kubelet 2>&1
+echo "runc containers: $(sudo runc list -q 2>/dev/null | wc -l)"
+echo "k8s procs: $(pgrep -cx 'kubelet|k3s|k3s-server')"
+echo "app procs: $(pgrep -cx app)"
+echo "bench leftovers:"; sudo find /var/lib /tmp /run -maxdepth 1 -name 'bench*'
+echo "orphans:"; ps -eo pid,ppid,etime,cmd | awk '$2==1' | grep -E 'sudo|runc|ctr |crictl|nerdctl|podman|docker'
+```
+
+### Reproducibility
+
+- **Samples.** Each sample records the model id, provider, condition, `privilege_note`, `tag`,
+  temperature, `max_tokens`, `finish_reason` and the unmodified `raw_response`. Open-weight samples
+  also record `seed`, `top_p`, `top_k`, `repetition_penalty`, `model_commit` (the exact weights),
+  `vllm_version`, `torch_version`, `dtype`, `tensor_parallel_size`, `enforce_eager`, `slurm_job_id`
+  and `host`. `finish_reason` values differ between providers (Anthropic: `end_turn` / `length` /
+  `refusal`; vLLM: `stop` / `length`).
+- **Prompts.** `hpc/prompts_C0.jsonl` is the exact C0 text sent to the open-weight models (205 cases,
+  sha256 `eba14628d599e2d82d1e69b6afa6335abeaf5ccdc07d2b37cce2061b738241c0`).
+- **Open-weight sampling.** The settings of the model card (temperature, `top_p`, `top_k`,
+  repetition penalty), `max_tokens` 8192, and one fixed seed per (run, case); details in
+  `docs/hpc_easley_setup.md`.
+- **Code extraction.** `extract_code` is not changed between runs, so all runs are processed
+  identically. A response cut off inside a code fence has no closing fence: the whole response,
+  opening fence included, is executed as it is. Such a script is cut off mid-block and fails either way.
+- **Harness side.** The experiment note of each run records the VM snapshot it started from and the
+  result of the host check.
 
 ## Pilot experiment: C0 baseline, repeated runs, C1 environment snapshot
 
