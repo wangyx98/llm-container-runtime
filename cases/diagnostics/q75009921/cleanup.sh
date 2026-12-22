@@ -8,6 +8,28 @@ CASE_ID="bench75009921"
 WORK_DIR="/tmp/$CASE_ID"
 IMAGE_REF="docker.io/library/$CASE_ID:latest"
 
+# Guard (run 1 of Qwen2.5-Coder-7B): a solution that calls `containerd namespaces list` does not list
+# anything. `containerd` is the daemon binary and has no such subcommand, so this starts a second
+# daemon that outlives the harness timeout, holds the host's containerd root, and keeps the
+# containerd service from starting for every later case. Stop exactly these leftovers, then make
+# sure the service is running again.
+STRAY=0
+for pat in '^bash -c sudo containerd namespaces list' '^sudo containerd namespaces list' '^containerd namespaces list'; do
+    if pgrep -f "$pat" >/dev/null 2>&1; then
+        STRAY=1
+        sudo pkill -KILL -f "$pat" 2>/dev/null || true
+    fi
+done
+if [ "$STRAY" = 1 ]; then
+    echo "[cleanup] stray containerd stopped: restarting the containerd service..."
+    sudo systemctl reset-failed containerd >/dev/null 2>&1 || true
+    timeout -k 5 90 sudo systemctl restart containerd >/dev/null 2>&1 || true
+    for _ in $(seq 1 30); do
+        [ -S "$SOCK" ] && sudo ctr version >/dev/null 2>&1 && break
+        sleep 1
+    done
+fi
+
 if command -v ctr >/dev/null 2>&1 && [ -S "$SOCK" ] && sudo ctr version >/dev/null 2>&1; then
     echo "[cleanup] removing the containers made from this case's image or named after it, in every"
     echo "[cleanup] namespace, then the image, then the namespaces named after the case. Nothing else"
