@@ -1,0 +1,8 @@
+COMMAND=/usr/bin/grep -qsF 127.0.0.1:33942 /etc/environment
+COMMAND=/usr/bin/grep -qsF 127.0.0.1:33942 /etc/environment
+COMMAND=/usr/bin/grep -qsF 127.0.0.1:33942 /etc/environment
+COMMAND=/usr/bin/sh -c 'echo "http_proxy=http://127.0.0.1:33942/" > /etc/environment'
+COMMAND=/usr/bin/sh -c 'echo "https_proxy=http://127.0.0.1:33942/" >> /etc/environment'
+COMMAND=/usr/bin/sh -c 'echo "no_proxy=localhost,127.0.0.1" >> /etc/environment'
+COMMAND=/usr/bin/grep -qsF 127.0.0.1:33942 /etc/environment
+COMMAND=/usr/bin/tee /etc/environment

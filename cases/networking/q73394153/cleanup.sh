@@ -21,6 +21,15 @@ kill_ours() {   # $1 = comm, $2 = signal, $3 = text of the command line
     done
 }
 
+# Guard (run 3 of Qwen2.5-Coder-7B): a solution can overwrite the host's /etc/environment with the lab's proxy
+# (127.0.0.1:33942, the fixed PROXY_PORT of setup.sh). sudo reads that file, so every later pull on the host then fails
+# with 'proxyconnect ... connection refused'. This case never owns /etc/environment: when it carries the lab's proxy,
+# the clean Ubuntu 22.04 content is put back.
+if sudo grep -qsF '127.0.0.1:33942' /etc/environment; then
+    echo "[cleanup] restoring /etc/environment (it carried the lab's proxy)..."
+    printf '%s\n' 'PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin"' | sudo tee /etc/environment >/dev/null
+fi
+
 echo "[cleanup] stopping the registry and the proxy of the lab..."
 kill_ours python3 TERM "$WORK_DIR/.bench/"
 # a nerdctl, kubectl or k3s client of this case that was left running (or stopped by the terminal: SIGTTIN) keeps its parents alive; SIGKILL works on a stopped process
