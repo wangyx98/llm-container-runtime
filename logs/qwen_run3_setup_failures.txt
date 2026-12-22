@@ -1,0 +1,29 @@
+#136 q75346313
+setup.sh failed:  (idempotency)...
+[setup] ERROR: another Docker daemon is running (pid 107284: dockerd --containerd=/run/containerd/containerd.sock ).
+[setup]        This case unloads the docker-default AppArmor profile from the kernel; stop that daemon first (for example: sudo systemctl stop docker docker.socket). 
+
+#201 q73631968
+setup.sh failed.
+--- stdout (tail) ---
+[setup] ensuring nerdctl is installed...
+[setup] ensuring CNI plugins (bridge/portmap/etc) are installed...
+[setup] resetting work dir and any leftover state (idempotency)...
+[setup] starting the pre-existing host service that is already squatting on
+[setup] port 18973 (mirrors the SO scenario, where 'limactl' was already
+[setup] listening on the port nerdctl was told to publish to)...
+[setup] confirming the pre-existing service really is listening on 18973...
+  -> OK
+[setup] pulling docker.io/library/busybox:1.36 ...
+--- stderr (tail) ---
+yconnect tcp: dial tcp 127.0.0.1:33942: connect: connection refused"
+time="2026-12-22T02:26:38-06:00" level=info msg="Hint: you may want to try --insecure-registry to allow plain HTTP (if you are in a trusted network)"
+time="2026-12-22T02:26:38-06:00" level=fatal msg="failed to resolve reference \"docker.io/library/busybox:1.36\": failed to do request: Head \"https://registry-1.docker.io/v2/library/busybox/manifests/1.36\": proxyconnect tcp: dial tcp 127.0.0.1:33942: connect: connection refused"
+
+#203 q78631941
+setup.sh failed: rd...
+soci-snapshotter-grpc started (pid 876938)
+[setup] the registry (plain HTTP, in a network namespace of its own that the host reaches through a veth pair), the image app:seed (one layer of ~48 MiB with a SOCI index) and the container made by the program...
+[setup] ERROR: the lab did not come up ct: connection refused" host="10.78.63.2:5000"
+2026/12/22 02:27:01 pull 10.78.63.2:5000/app:seed: failed to resolve reference "10.78.63.2:5000/app:seed": failed to do request: Head "http://10.78.63.2:5000/v2/app/manifests/seed": proxyconnect tcp: dial tcp 127.0.0.1:33942: connect: connection refused
+

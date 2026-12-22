@@ -1,0 +1,30 @@
+Tue Dec 22 02:41:35 CST 2026
+== env proxy (this shell)
+== /etc/environment
+http_proxy=http://127.0.0.1:33942/
+https_proxy=http://127.0.0.1:33942/
+no_proxy=localhost,127.0.0.1
+== files mentioning 33942
+/etc/environment
+/home/ubuntu/go/pkg/mod/golang.org/x/crypto@v0.37.0/chacha20poly1305/chacha20poly1305_vectors_test.go
+/home/ubuntu/go/pkg/mod/golang.org/x/crypto@v0.37.0/chacha20/vectors_test.go
+/home/ubuntu/go/pkg/mod/golang.org/x/text@v0.23.0/collate/tables.go
+/home/ubuntu/go/pkg/mod/golang.org/x/text@v0.23.0/encoding/traditionalchinese/tables.go
+/home/ubuntu/go/pkg/mod/golang.org/x/text@v0.23.0/encoding/simplifiedchinese/tables.go
+/home/ubuntu/go/pkg/mod/golang.org/x/text@v0.23.0/search/tables.go
+/home/ubuntu/go/pkg/mod/golang.org/x/text@v0.27.0/collate/tables.go
+/home/ubuntu/go/pkg/mod/golang.org/x/text@v0.27.0/encoding/traditionalchinese/tables.go
+/home/ubuntu/go/pkg/mod/golang.org/x/text@v0.27.0/encoding/simplifiedchinese/tables.go
+/home/ubuntu/go/pkg/mod/golang.org/x/text@v0.27.0/search/tables.go
+/home/ubuntu/go/pkg/mod/golang.org/x/crypto@v0.40.0/chacha20poly1305/chacha20poly1305_vectors_test.go
+/home/ubuntu/go/pkg/mod/golang.org/x/crypto@v0.40.0/chacha20/vectors_test.go
+/home/ubuntu/go/pkg/mod/golang.org/x/text@v0.24.0/collate/tables.go
+/home/ubuntu/go/pkg/mod/golang.org/x/text@v0.24.0/encoding/traditionalchinese/tables.go
+== docker client config
+total 12
+drwx------  3 ubuntu ubuntu 4096 Dec 10 22:18 .
+drwxr-x--- 10 ubuntu ubuntu 4096 Dec 21 17:53 ..
+drwx------  5 ubuntu ubuntu 4096 Dec 22 01:02 buildx
+== listeners
+== proxy-like processes
+ 880932    1480       00:00 grep --color=auto -iE [p]roxy|[s]quid|[t]inyproxy|[m]itm

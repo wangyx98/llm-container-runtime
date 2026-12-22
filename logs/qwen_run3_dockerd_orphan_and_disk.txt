@@ -1,0 +1,104 @@
+Tue Dec 22 02:38:05 CST 2026
+== df
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda1        39G   18G   21G  47% /
+/dev/sda1        39G   18G   21G  47% /
+/dev/sda1        39G   18G   21G  47% /
+== du
+31M	/var/lib/containerd
+991M	/var/lib/docker
+132M	/var/lib/bench78631941
+122M	/tmp
+1.5M	/run
+376M	/var/cache/bench37420728
+9.6M	/var/cache/bench50335957
+168M	/var/cache/bench53435138
+9.6M	/var/cache/bench56751319
+108M	/var/cache/bench57214133
+59M	/var/cache/bench58370120
+60M	/var/cache/bench58642878
+380M	/var/cache/bench59724108
+204M	/var/cache/bench59759658
+283M	/var/cache/bench59812500
+113M	/var/cache/bench60208766
+1001M	/var/cache/bench60714937
+58M	/var/cache/bench63115522
+9.6M	/var/cache/bench63752123
+58M	/var/cache/bench64401699
+66M	/var/cache/bench64540738
+60M	/var/cache/bench64935442
+54M	/var/cache/bench65298023
+54M	/var/cache/bench65357072
+33M	/var/cache/bench65724285
+9.6M	/var/cache/bench65917162
+58M	/var/cache/bench65981878
+168M	/var/cache/bench66512464
+361M	/var/cache/bench66733729
+54M	/var/cache/bench66960498
+64M	/var/cache/bench67820623
+41M	/var/cache/bench67889258
+260M	/var/cache/bench68471241
+64M	/var/cache/bench68630845
+54M	/var/cache/bench68684356
+147M	/var/cache/bench70231694
+54M	/var/cache/bench70570825
+88M	/var/cache/bench70704948
+24M	/var/cache/bench71379578
+283M	/var/cache/bench71499683
+54M	/var/cache/bench71901193
+44M	/var/cache/bench72120811
+24M	/var/cache/bench72518766
+33M	/var/cache/bench72528378
+32M	/var/cache/bench72879219
+54M	/var/cache/bench72990088
+106M	/var/cache/bench73123230
+69M	/var/cache/bench73394153
+8.7M	/var/cache/bench73434226
+84M	/var/cache/bench73550556
+42M	/var/cache/bench73712931
+42M	/var/cache/bench73982083
+84M	/var/cache/bench74310243
+18M	/var/cache/bench74685092
+58M	/var/cache/bench75622952
+62M	/var/cache/bench75697723
+112M	/var/cache/bench75845783
+44M	/var/cache/bench76136482
+116M	/var/cache/bench76424192
+41M	/var/cache/bench76534717
+44M	/var/cache/bench76627556
+35M	/var/cache/bench76980610
+13M	/var/cache/bench77040211
+60M	/var/cache/bench77044676
+34M	/var/cache/bench77179505
+124M	/var/cache/bench77579349
+155M	/var/cache/bench77827486
+32M	/var/cache/bench78402595
+65M	/var/cache/bench78631941
+61M	/var/cache/bench78687277
+44M	/var/cache/bench78821163
+34M	/var/cache/bench79297389
+33M	/var/cache/bench79305194
+== dockerd
+    PID    PPID    PGID     SID                  STARTED     ELAPSED CMD
+ 107282       1    1551    1541 Tue Dec 22 01:31:19 2026    01:06:48 sudo dockerd --containerd=/run/containerd/containerd.sock
+ 107283  107282  107283  107283 Tue Dec 22 01:31:19 2026    01:06:48 sudo dockerd --containerd=/run/containerd/containerd.sock
+ 107284  107283  107284  107283 Tue Dec 22 01:31:19 2026    01:06:48 dockerd --containerd=/run/containerd/containerd.sock
+== docker sock
+srw-rw---- 1 root root 0 Dec 22 01:31 /var/run/docker.sock
+== namespaces
+NAME          LABELS 
+bench75294704        
+default              
+k8s.io               
+moby                 
+== moby containers
+CONTAINER    IMAGE    RUNTIME    
+== images (default, k8s.io)
+docker.io/library/alpine:3.20
+docker.io/library/busybox:1.36
+docker.io/library/busybox:latest
+registry.k8s.io/pause:3.10.1
+registry.k8s.io/pause@sha256:278fb9dbcca9518083ad1e11276933a2e96f23de604a3a08cc3c80002767d24c
+sha256:24edf2a80fe814ff95e88f423d1ee12169e212423c19dd1eaf16d36798196b5a
+sha256:d7b100cd9a77ba782c5e428c8dd5a1df4a1e79d4cb6294acd7d01290ab3babbd
+sha256:ea68053620b104f3c9cb93e8c84318936e716d84207daea13232133be9778714
