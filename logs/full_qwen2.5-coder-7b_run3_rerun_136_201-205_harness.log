@@ -1,0 +1,13 @@
+running 6 sample(s) (of 6 loaded) from ['samples/generated/full/C0/qwen2.5-coder-7b-instruct/run3_rerun_136_201-205.json']
+
+[q75346313] model=Qwen/Qwen2.5-Coder-7B-Instruct -> FAIL
+[q73631968] model=Qwen/Qwen2.5-Coder-7B-Instruct -> FAIL
+[q74243015] model=Qwen/Qwen2.5-Coder-7B-Instruct -> PASS
+[q78631941] model=Qwen/Qwen2.5-Coder-7B-Instruct -> FAIL
+[q78821163] model=Qwen/Qwen2.5-Coder-7B-Instruct -> FAIL
+[q79305194] model=Qwen/Qwen2.5-Coder-7B-Instruct -> FAIL
+
+6 sample(s) run: 1 passed the oracle, 5 did not
+
+wrote 6 rows to /home/ubuntu/c0-baseline/llm-container-runtime/results/2026-12-22_03-10-41/results.csv
+FINISHED exit=0 Tue Dec 22 03:10:41 CST 2026
