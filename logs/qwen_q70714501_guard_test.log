@@ -1,0 +1,8 @@
+running 1 sample(s) (of 1 loaded) from ['/tmp/guardtest_q70714501.json']
+
+[q70714501] model=Qwen/Qwen2.5-Coder-7B-Instruct -> FAIL
+
+1 sample(s) run: 0 passed the oracle, 1 did not
+
+wrote 1 rows to /home/ubuntu/c0-baseline/llm-container-runtime/results/2026-12-21_23-02-55/results.csv
+FINISHED exit=0 Mon Dec 21 23:02:56 CST 2026
