@@ -109,7 +109,12 @@ def write_csv(results: list[dict], out_path: Path):
     with open(out_path, "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=fieldnames)
         writer.writeheader()
-        writer.writerows(results)
+        # captured output can contain NUL bytes; csv.writer raises "need to escape, but no
+        # escapechar set" on them with Python < 3.11 and the whole result file would be lost
+        writer.writerows([
+            {k: (v.replace("\x00", "\\x00") if isinstance(v, str) else v) for k, v in row.items()}
+            for row in results
+        ])
 
     print(f"\nwrote {len(results)} rows to {out_path}")
 
