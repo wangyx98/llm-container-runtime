@@ -1,0 +1,7 @@
+== orphan found after run2 (post-run check, Tue Dec 22 00:53:06 CST 2026)
+    PID    PPID    PGID     SID                  STARTED     ELAPSED TT       USER     CMD
+ 770035       1    1536    1526 Tue Dec 22 00:24:43 2026       28:23 pts/1    root     sudo journalctl -u registry -f
+== processes with 'journalctl' in the command line
+ 770035       1       28:23 sudo journalctl -u registry -f
+ 770037  770035       28:23 sudo journalctl -u registry -f
+ 770038  770037       28:23 journalctl -u registry -f
