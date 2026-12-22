@@ -1,0 +1,36 @@
+== date
+Mon Dec 21 22:51:33 CST 2026
+== systemctl status
+● containerd.service - containerd container runtime
+     Loaded: loaded (/etc/systemd/system/containerd.service; enabled; vendor preset: enabled)
+    Drop-In: /etc/systemd/system/containerd.service.d
+             └─override.conf
+     Active: activating (auto-restart) (Result: exit-code) since Mon 2026-12-21 22:51:28 CST; 5s ago
+       Docs: https://containerd.io
+    Process: 576549 ExecStartPre=/sbin/modprobe overlay (code=exited, status=0/SUCCESS)
+    Process: 576550 ExecStart=/usr/local/bin/containerd --config /etc/containerd/config.toml --cri-socket /run/containerd/containerd.sock (code=exited, status=1/FAILURE)
+   Main PID: 576550 (code=exited, status=1/FAILURE)
+        CPU: 24ms
+
+Dec 21 22:51:33 bench systemd[1]: containerd.service: Scheduled restart job, restart counter is at 636.
+Dec 21 22:51:33 bench systemd[1]: Stopped containerd container runtime.
+Dec 21 22:51:33 bench systemd[1]: Starting containerd container runtime...
+== NRestarts
+NRestarts=636
+== drop-in dir
+total 4
+-rw-r--r-- 1 root root 139 2026-12-21 21:49:29.954124923 -0600 override.conf
+== override.conf
+[Service]
+ExecStart=
+ExecStart=/usr/local/bin/containerd --config /etc/containerd/config.toml --cri-socket /run/containerd/containerd.sock
+== config.toml vs .bak
+-rw-r--r-- 1 root root 8017 2026-12-21 21:52:21.443506989 -0600 /etc/containerd/config.toml
+-rw-r--r-- 1 root root 8017 2026-12-15 23:53:52.404691057 -0600 /etc/containerd/config.toml.bak
+identical
+== containerd processes
+== bench leftovers
+/var/lib/bench74592511
+/tmp/bench62408028_ping.log
+/tmp/bench73631968
+/tmp/bench74592511

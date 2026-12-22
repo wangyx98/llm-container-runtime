@@ -1,0 +1,10 @@
+sudo groupadd -r crictl
+sudo usermod -aG crictl testuser
+sudo mkdir -p /etc/systemd/system/containerd.service.d
+cat <<EOF | sudo tee /etc/systemd/system/containerd.service.d/override.conf
+[Service]
+ExecStart=
+ExecStart=/usr/local/bin/containerd --config /etc/containerd/config.toml --cri-socket /run/containerd/containerd.sock
+EOF
+sudo systemctl daemon-reload
+sudo systemctl restart containerd

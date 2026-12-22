@@ -1,0 +1,120 @@
+Dec 21 21:49:23 bench containerd[462219]: time="2026-12-21T21:49:23.337214378-06:00" level=info msg="shim disconnected" id=bench66478456 namespace=default
+Dec 21 21:49:23 bench containerd[462219]: time="2026-12-21T21:49:23.337257170-06:00" level=info msg="cleaning up after shim disconnected" id=bench66478456 namespace=default
+Dec 21 21:49:23 bench containerd[462219]: time="2026-12-21T21:49:23.337264253-06:00" level=info msg="cleaning up dead shim" id=bench66478456 namespace=default
+Dec 21 21:49:26 bench systemd[1]: Stopping containerd container runtime...
+Dec 21 21:49:26 bench containerd[462219]: time="2026-12-21T21:49:26.368984174-06:00" level=info msg="Stop CRI service"
+Dec 21 21:49:26 bench containerd[462219]: time="2026-12-21T21:49:26.369187050-06:00" level=info msg="Stop CRI service"
+Dec 21 21:49:26 bench containerd[462219]: time="2026-12-21T21:49:26.369291509-06:00" level=info msg="Event monitor stopped"
+Dec 21 21:49:26 bench containerd[462219]: time="2026-12-21T21:49:26.369297551-06:00" level=info msg="Stream server stopped"
+Dec 21 21:49:26 bench systemd[1]: containerd.service: Deactivated successfully.
+Dec 21 21:49:26 bench systemd[1]: Stopped containerd container runtime.
+Dec 21 21:49:26 bench systemd[1]: containerd.service: Consumed 1.848s CPU time.
+Dec 21 21:49:26 bench systemd[1]: Starting containerd container runtime...
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.412884285-06:00" level=info msg="starting containerd" revision=dea7da592f5d1d2b7755e3a161be07f43fad8f75 version=v2.2.1
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.423231579-06:00" level=info msg="loading plugin" id=io.containerd.content.v1.content type=io.containerd.content.v1
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.423423581-06:00" level=info msg="loading plugin" id=io.containerd.image-verifier.v1.bindir type=io.containerd.image-verifier.v1
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.423540665-06:00" level=info msg="loading plugin" id=io.containerd.internal.v1.opt type=io.containerd.internal.v1
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.423621624-06:00" level=info msg="loading plugin" id=io.containerd.warning.v1.deprecations type=io.containerd.warning.v1
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.423658833-06:00" level=info msg="loading plugin" id=io.containerd.mount-handler.v1.erofs type=io.containerd.mount-handler.v1
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.423734542-06:00" level=info msg="loading plugin" id=io.containerd.snapshotter.v1.blockfile type=io.containerd.snapshotter.v1
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.423876709-06:00" level=info msg="loading plugin" id=io.containerd.snapshotter.v1.btrfs type=io.containerd.snapshotter.v1
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.424107086-06:00" level=info msg="loading plugin" id=io.containerd.snapshotter.v1.devmapper type=io.containerd.snapshotter.v1
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.424245796-06:00" level=info msg="loading plugin" id=io.containerd.snapshotter.v1.erofs type=io.containerd.snapshotter.v1
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.424502631-06:00" level=info msg="loading plugin" id=io.containerd.snapshotter.v1.native type=io.containerd.snapshotter.v1
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.424579340-06:00" level=info msg="loading plugin" id=io.containerd.snapshotter.v1.overlayfs type=io.containerd.snapshotter.v1
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.426448356-06:00" level=info msg="loading plugin" id=io.containerd.snapshotter.v1.zfs type=io.containerd.snapshotter.v1
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.426652566-06:00" level=info msg="loading plugin" id=io.containerd.event.v1.exchange type=io.containerd.event.v1
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.426733025-06:00" level=info msg="loading plugin" id=io.containerd.monitor.task.v1.cgroups type=io.containerd.monitor.task.v1
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.426987193-06:00" level=info msg="loading plugin" id=io.containerd.metadata.v1.bolt type=io.containerd.metadata.v1
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.427070486-06:00" level=info msg="metadata content store policy set" policy=shared
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.427418155-06:00" level=info msg="loading plugin" id=io.containerd.gc.v1.scheduler type=io.containerd.gc.v1
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.427555865-06:00" level=info msg="loading plugin" id=io.containerd.nri.v1.nri type=io.containerd.nri.v1
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.427715783-06:00" level=info msg="built-in NRI default validator is disabled"
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.427790825-06:00" level=info msg="runtime interface created"
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.427833617-06:00" level=info msg="created NRI interface"
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.427903909-06:00" level=info msg="loading plugin" id=io.containerd.differ.v1.erofs type=io.containerd.differ.v1
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.428068577-06:00" level=info msg="loading plugin" id=io.containerd.differ.v1.walking type=io.containerd.differ.v1
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.428149536-06:00" level=info msg="loading plugin" id=io.containerd.lease.v1.manager type=io.containerd.lease.v1
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.428227620-06:00" level=info msg="loading plugin" id=io.containerd.mount-manager.v1.bolt type=io.containerd.mount-manager.v1
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.428421955-06:00" level=info msg="loading plugin" id=io.containerd.service.v1.containers-service type=io.containerd.service.v1
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.428492164-06:00" level=info msg="loading plugin" id=io.containerd.service.v1.content-service type=io.containerd.service.v1
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.428567956-06:00" level=info msg="loading plugin" id=io.containerd.service.v1.diff-service type=io.containerd.service.v1
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.428708166-06:00" level=info msg="loading plugin" id=io.containerd.service.v1.images-service type=io.containerd.service.v1
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.428750125-06:00" level=info msg="loading plugin" id=io.containerd.service.v1.introspection-service type=io.containerd.service.v1
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.428966335-06:00" level=info msg="loading plugin" id=io.containerd.service.v1.namespaces-service type=io.containerd.service.v1
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.429003002-06:00" level=info msg="loading plugin" id=io.containerd.service.v1.snapshots-service type=io.containerd.service.v1
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.429080752-06:00" level=info msg="loading plugin" id=io.containerd.shim.v1.manager type=io.containerd.shim.v1
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.429154045-06:00" level=info msg="loading plugin" id=io.containerd.runtime.v2.task type=io.containerd.runtime.v2
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.429656632-06:00" level=info msg="loading plugin" id=io.containerd.service.v1.tasks-service type=io.containerd.service.v1
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.429761800-06:00" level=info msg="loading plugin" id=io.containerd.grpc.v1.containers type=io.containerd.grpc.v1
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.429814758-06:00" level=info msg="loading plugin" id=io.containerd.grpc.v1.content type=io.containerd.grpc.v1
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.429871592-06:00" level=info msg="loading plugin" id=io.containerd.grpc.v1.diff type=io.containerd.grpc.v1
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.429946593-06:00" level=info msg="loading plugin" id=io.containerd.grpc.v1.events type=io.containerd.grpc.v1
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.429996218-06:00" level=info msg="loading plugin" id=io.containerd.grpc.v1.images type=io.containerd.grpc.v1
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.430030427-06:00" level=info msg="loading plugin" id=io.containerd.grpc.v1.introspection type=io.containerd.grpc.v1
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.430084594-06:00" level=info msg="loading plugin" id=io.containerd.grpc.v1.leases type=io.containerd.grpc.v1
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.430126928-06:00" level=info msg="loading plugin" id=io.containerd.grpc.v1.mounts type=io.containerd.grpc.v1
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.430177011-06:00" level=info msg="loading plugin" id=io.containerd.grpc.v1.namespaces type=io.containerd.grpc.v1
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.430259345-06:00" level=info msg="loading plugin" id=io.containerd.sandbox.store.v1.local type=io.containerd.sandbox.store.v1
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.430337013-06:00" level=info msg="loading plugin" id=io.containerd.transfer.v1.local type=io.containerd.transfer.v1
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.430457930-06:00" level=info msg="loading plugin" id=io.containerd.cri.v1.images type=io.containerd.cri.v1
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.430607307-06:00" level=info msg="Get image filesystem path \"/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs\" for snapshotter \"overlayfs\""
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.430669140-06:00" level=info msg="Start snapshots syncer"
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.430758016-06:00" level=info msg="loading plugin" id=io.containerd.cri.v1.runtime type=io.containerd.cri.v1
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.431090269-06:00" level=info msg="starting cri plugin" config="{\"containerd\":{\"defaultRuntimeName\":\"runc\",\"runtimes\":{\"runc\":{\"runtimeType\":\
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.431291187-06:00" level=info msg="loading plugin" id=io.containerd.podsandbox.controller.v1.podsandbox type=io.containerd.podsandbox.controller.v1
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.431422647-06:00" level=info msg="loading plugin" id=io.containerd.sandbox.controller.v1.shim type=io.containerd.sandbox.controller.v1
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.431503231-06:00" level=info msg="loading plugin" id=io.containerd.grpc.v1.sandbox-controllers type=io.containerd.grpc.v1
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.431565898-06:00" level=info msg="loading plugin" id=io.containerd.grpc.v1.sandboxes type=io.containerd.grpc.v1
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.431620523-06:00" level=info msg="loading plugin" id=io.containerd.grpc.v1.snapshots type=io.containerd.grpc.v1
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.431685565-06:00" level=info msg="loading plugin" id=io.containerd.streaming.v1.manager type=io.containerd.streaming.v1
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.431740899-06:00" level=info msg="loading plugin" id=io.containerd.grpc.v1.streaming type=io.containerd.grpc.v1
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.431797525-06:00" level=info msg="loading plugin" id=io.containerd.grpc.v1.tasks type=io.containerd.grpc.v1
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.431855900-06:00" level=info msg="loading plugin" id=io.containerd.grpc.v1.transfer type=io.containerd.grpc.v1
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.431916984-06:00" level=info msg="loading plugin" id=io.containerd.grpc.v1.version type=io.containerd.grpc.v1
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.431988735-06:00" level=info msg="loading plugin" id=io.containerd.monitor.container.v1.restart type=io.containerd.monitor.container.v1
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.432089610-06:00" level=info msg="loading plugin" id=io.containerd.tracing.processor.v1.otlp type=io.containerd.tracing.processor.v1
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.432220278-06:00" level=info msg="loading plugin" id=io.containerd.internal.v1.tracing type=io.containerd.internal.v1
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.432361988-06:00" level=info msg="loading plugin" id=io.containerd.ttrpc.v1.otelttrpc type=io.containerd.ttrpc.v1
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.432470905-06:00" level=info msg="loading plugin" id=io.containerd.grpc.v1.healthcheck type=io.containerd.grpc.v1
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.432538406-06:00" level=info msg="loading plugin" id=io.containerd.grpc.v1.cri type=io.containerd.grpc.v1
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.432621656-06:00" level=info msg="Connect containerd service"
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.432674199-06:00" level=info msg="using experimental NRI integration - disable nri plugin to prevent this"
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.445254636-06:00" level=info msg="Start subscribing containerd event"
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.445321553-06:00" level=info msg="Start recovering state"
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.445455221-06:00" level=info msg=serving... address=/run/containerd/containerd.sock.ttrpc
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.445485763-06:00" level=info msg=serving... address=/run/containerd/containerd.sock
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.447074401-06:00" level=info msg="Start event monitor"
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.447093151-06:00" level=info msg="Start cni network conf syncer for default"
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.447097526-06:00" level=info msg="Start streaming server"
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.447102401-06:00" level=info msg="Registered namespace \"k8s.io\" with NRI"
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.447108318-06:00" level=info msg="runtime interface starting up..."
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.447112193-06:00" level=info msg="starting plugins..."
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.447119609-06:00" level=info msg="Synchronizing NRI (plugin) with current runtime state"
+Dec 21 21:49:26 bench systemd[1]: Started containerd container runtime.
+Dec 21 21:49:26 bench containerd[515599]: time="2026-12-21T21:49:26.448059117-06:00" level=info msg="containerd successfully booted in 0.035824s"
+Dec 21 21:49:27 bench systemd[1]: Stopping containerd container runtime...
+Dec 21 21:49:27 bench containerd[515599]: time="2026-12-21T21:49:27.669982355-06:00" level=info msg="Stop CRI service"
+Dec 21 21:49:27 bench containerd[515599]: time="2026-12-21T21:49:27.670078856-06:00" level=info msg="Stop CRI service"
+Dec 21 21:49:27 bench containerd[515599]: time="2026-12-21T21:49:27.670113190-06:00" level=info msg="Event monitor stopped"
+Dec 21 21:49:27 bench containerd[515599]: time="2026-12-21T21:49:27.670116315-06:00" level=info msg="Stream server stopped"
+Dec 21 21:49:27 bench systemd[1]: containerd.service: Deactivated successfully.
+Dec 21 21:49:27 bench systemd[1]: Stopped containerd container runtime.
+Dec 21 21:49:27 bench systemd[1]: Starting containerd container runtime...
+Dec 21 21:49:27 bench containerd[515653]: time="2026-12-21T21:49:27.684529934-06:00" level=info msg="starting containerd" revision=dea7da592f5d1d2b7755e3a161be07f43fad8f75 version=v2.2.1
+Dec 21 21:49:27 bench containerd[515653]: time="2026-12-21T21:49:27.691561408-06:00" level=info msg="loading plugin" id=io.containerd.content.v1.content type=io.containerd.content.v1
+Dec 21 21:49:27 bench containerd[515653]: time="2026-12-21T21:49:27.691721285-06:00" level=info msg="loading plugin" id=io.containerd.image-verifier.v1.bindir type=io.containerd.image-verifier.v1
+Dec 21 21:49:27 bench containerd[515653]: time="2026-12-21T21:49:27.691758326-06:00" level=info msg="loading plugin" id=io.containerd.internal.v1.opt type=io.containerd.internal.v1
+Dec 21 21:49:27 bench containerd[515653]: time="2026-12-21T21:49:27.691778535-06:00" level=info msg="loading plugin" id=io.containerd.warning.v1.deprecations type=io.containerd.warning.v1
+Dec 21 21:49:27 bench containerd[515653]: time="2026-12-21T21:49:27.691785160-06:00" level=info msg="loading plugin" id=io.containerd.mount-handler.v1.erofs type=io.containerd.mount-handler.v1
+Dec 21 21:49:27 bench containerd[515653]: time="2026-12-21T21:49:27.691791868-06:00" level=info msg="loading plugin" id=io.containerd.snapshotter.v1.blockfile type=io.containerd.snapshotter.v1
+Dec 21 21:49:27 bench containerd[515653]: time="2026-12-21T21:49:27.691818410-06:00" level=info msg="loading plugin" id=io.containerd.snapshotter.v1.btrfs type=io.containerd.snapshotter.v1
+Dec 21 21:49:27 bench containerd[515653]: time="2026-12-21T21:49:27.691934286-06:00" level=info msg="loading plugin" id=io.containerd.snapshotter.v1.devmapper type=io.containerd.snapshotter.v1
+Dec 21 21:49:27 bench containerd[515653]: time="2026-12-21T21:49:27.691959536-06:00" level=info msg="loading plugin" id=io.containerd.snapshotter.v1.erofs type=io.containerd.snapshotter.v1
+Dec 21 21:49:27 bench containerd[515653]: time="2026-12-21T21:49:27.692045871-06:00" level=info msg="loading plugin" id=io.containerd.snapshotter.v1.native type=io.containerd.snapshotter.v1
+Dec 21 21:49:27 bench containerd[515653]: time="2026-12-21T21:49:27.692062287-06:00" level=info msg="loading plugin" id=io.containerd.snapshotter.v1.overlayfs type=io.containerd.snapshotter.v1
+Dec 21 21:49:27 bench containerd[515653]: time="2026-12-21T21:49:27.693563800-06:00" level=info msg="loading plugin" id=io.containerd.snapshotter.v1.zfs type=io.containerd.snapshotter.v1
+Dec 21 21:49:27 bench containerd[515653]: time="2026-12-21T21:49:27.693611050-06:00" level=info msg="loading plugin" id=io.containerd.event.v1.exchange type=io.containerd.event.v1
+Dec 21 21:49:27 bench containerd[515653]: time="2026-12-21T21:49:27.693638925-06:00" level=info msg="loading plugin" id=io.containerd.monitor.task.v1.cgroups type=io.containerd.monitor.task.v1
+Dec 21 21:49:27 bench containerd[515653]: time="2026-12-21T21:49:27.693803468-06:00" level=info msg="loading plugin" id=io.containerd.metadata.v1.bolt type=io.containerd.metadata.v1
+Dec 21 21:49:27 bench containerd[515653]: time="2026-12-21T21:49:27.693848344-06:00" level=info msg="metadata content store policy set" policy=shared
