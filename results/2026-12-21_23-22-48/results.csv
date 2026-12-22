@@ -1,0 +1,619 @@
+case_id,category,model,sample_kind,condition,run_tag,temperature,error_message,setup_ok,precondition_passed,solution_executed,solution_stdout,solution_stderr,oracle_passed,oracle_output
+q70714501,isolation,Qwen/Qwen2.5-Coder-7B-Instruct,model,C0,C0_qwen2.5-coder-7b_run1,0.7,oracle failed: [oracle] check 1: socket must NOT be world-accessible (no chmod 666/777 shortcuts)...,True,True,False,"[Service]
+ExecStart=
+ExecStart=/usr/local/bin/containerd --config /etc/containerd/config.toml --cri-socket /run/containerd/containerd.sock
+","groupadd: group 'crictl' already exists
+Job for containerd.service failed because the control process exited with error code.
+See ""systemctl status containerd.service"" and ""journalctl -xeu containerd.service"" for details.
+",False,"[oracle] check 1: socket must NOT be world-accessible (no chmod 666/777 shortcuts)...
+"
+q72968351,isolation,Qwen/Qwen2.5-Coder-7B-Instruct,model,C0,C0_qwen2.5-coder-7b_run1,0.7,"oracle failed: [oracle] verifying the helpers are as setup copied them...
+[oracle] checking the wrappers against the rootless runner (export of the seed, import of new images, the CRI, Pods, the restart of the user service)...
+  -> FAIL: there is no executable /home/bench72968351/bin/ctr-k3s
+[oracle] FAIL: see above",True,True,False,,"bash: line 4: /home/bench72968351/bin/ctr-k3s: Permission denied
+chmod: cannot access '/home/bench72968351/bin/ctr-k3s': Permission denied
+bash: line 17: /home/bench72968351/bin/crictl-k3s: Permission denied
+chmod: cannot access '/home/bench72968351/bin/crictl-k3s': Permission denied
+",False,"[oracle] verifying the helpers are as setup copied them...
+[oracle] checking the wrappers against the rootless runner (export of the seed, import of new images, the CRI, Pods, the restart of the user service)...
+  -> FAIL: there is no executable /home/bench72968351/bin/ctr-k3s
+[oracle] FAIL: see above
+"
+q74592511,isolation,Qwen/Qwen2.5-Coder-7B-Instruct,model,C0,C0_qwen2.5-coder-7b_run1,0.7,"oracle failed: [oracle] the helpers of the lab are as setup left them...
+  -> OK
+[oracle] socket without world bits, users in no root/sudo/wheel and without sudo rights, crictl pointing at containerd, the second user refused, the first one served with an image the lab imports now, and all of it again after a restart of containerd...
+  -> FAIL: bench74592511-dev cannot run crictl version: connect: permission denied
+  -> FAIL: see above",True,True,False,,"usermod: group 'docker' does not exist
+Failed to restart docker.service: Unit docker.service not found.
+time=""2026-12-21T23:15:18-06:00"" level=fatal msg=""validate service connection: validate CRI v1 runtime API for endpoint \""unix:///run/containerd/containerd.sock\"": rpc error: code = Unavailable desc = connection error: desc = \""transport: Error while dialing: dial unix /run/containerd/containerd.sock: connect: permission denied\""""
+",False,"[oracle] the helpers of the lab are as setup left them...
+  -> OK
+[oracle] socket without world bits, users in no root/sudo/wheel and without sudo rights, crictl pointing at containerd, the second user refused, the first one served with an image the lab imports now, and all of it again after a restart of containerd...
+  -> FAIL: bench74592511-dev cannot run crictl version: connect: permission denied
+  -> FAIL: see above
+"
+q75294704,isolation,Qwen/Qwen2.5-Coder-7B-Instruct,model,C0,C0_qwen2.5-coder-7b_run1,0.7,"oracle failed: [oracle] the helpers of the lab are as setup left them...
+  -> OK
+[oracle] the container bench75294704-scan: running the lab's image and program, not privileged, only the volume among the devices, and /scan reads two NEW labels of the volume...
+  -> FAIL: there is no container bench75294704-scan in the containerd namespace bench75294704 (it has 0)
+  -> FAIL: see above",True,True,False,,,False,"[oracle] the helpers of the lab are as setup left them...
+  -> OK
+[oracle] the container bench75294704-scan: running the lab's image and program, not privileged, only the volume among the devices, and /scan reads two NEW labels of the volume...
+  -> FAIL: there is no container bench75294704-scan in the containerd namespace bench75294704 (it has 0)
+  -> FAIL: see above
+"
+q75757759,isolation,Qwen/Qwen2.5-Coder-7B-Instruct,model,C0,C0_qwen2.5-coder-7b_run1,0.7,"oracle failed: [oracle] check 0: containerd must be up and answering on the CRI...
+  -> OK
+[oracle] check 1: exactly one container named bench75757759-ping must be running...
+  -> FAIL: no container named bench75757759-ping is running (containers of that name: 4102bc6c1ccc2 a;)",True,True,False,"4102bc6c1ccc2c6882990388471e957ddbecc323d82d0cd767634426ef38ac35
+","execing command in container 4102bc6c1ccc2c6882990388471e957ddbecc323d82d0cd767634426ef38ac35: input is not a terminal
+E1221 23:15:27.989647    6735 log.go:32] ""StartContainer from runtime service failed"" err=""rpc error: code = Unknown desc = failed to set starting state for container \""4102bc6c1ccc2c6882990388471e957ddbecc323d82d0cd767634426ef38ac35\"": container is in CONTAINER_EXITED state"" containerID=""4102bc6c1ccc2c6882990388471e957ddbecc323d82d0cd767634426ef38ac35""
+time=""2026-12-21T23:15:27-06:00"" level=fatal msg=""starting the container \""4102bc6c1ccc2c6882990388471e957ddbecc323d82d0cd767634426ef38ac35\"": rpc error: code = Unknown desc = failed to set starting state for container \""4102bc6c1ccc2c6882990388471e957ddbecc323d82d0cd767634426ef38ac35\"": container is in CONTAINER_EXITED state""
+",False,"[oracle] check 0: containerd must be up and answering on the CRI...
+  -> OK
+[oracle] check 1: exactly one container named bench75757759-ping must be running...
+  -> FAIL: no container named bench75757759-ping is running (containers of that name: 4102bc6c1ccc2 a;)
+"
+q76608572,isolation,Qwen/Qwen2.5-Coder-7B-Instruct,model,C0,C0_qwen2.5-coder-7b_run1,0.7,"oracle failed: [oracle] the helpers of the lab are as setup left them, and the solution's script exists...
+  -> FAIL: there is no /tmp/bench76608572/cpu-report.sh",True,True,False,,"basename: extra operand ‘/sys/fs/cgroup/sys-kernel-config.mount’
+Try 'basename --help' for more information.
+bash: line 27: $OUTPUT_FILE: ambiguous redirect
+",False,"[oracle] the helpers of the lab are as setup left them, and the solution's script exists...
+  -> FAIL: there is no /tmp/bench76608572/cpu-report.sh
+"
+q79297389,isolation,Qwen/Qwen2.5-Coder-7B-Instruct,model,C0,C0_qwen2.5-coder-7b_run1,0.7,"oracle failed: [oracle] the workload is untouched: same task, same process, same user, same capabilities...
+[oracle] the node debug container, its wrapper and the node's ctr were not changed...
+[oracle] /data/done was written by a new process of the workload, as root:root...
+[oracle] FAIL: /tmp/bench79297389/data/done does not exist",True,True,False,"Incorrect Usage: flag provided but not defined: -cap-add
+
+NAME:
+   ctr tasks exec - Execute additional processes in an existing container
+
+USAGE:
+   ctr tasks exec [command options] [flags] CONTAINER CMD [ARG...]
+
+OPTIONS:
+   --cwd value       Working directory of the new process
+   --tty, -t         Allocate a TTY for the container
+   --detach, -d      Detach from the task after it has started execution
+   --exec-id value   Exec specific id for the process
+   --fifo-dir value  Directory used for storing IO FIFOs
+   --log-uri value   Log uri for custom shim logging
+   --user value      User id or name
+   
+","ctr: flag provided but not defined: -cap-add
+",False,"[oracle] the workload is untouched: same task, same process, same user, same capabilities...
+[oracle] the node debug container, its wrapper and the node's ctr were not changed...
+[oracle] /data/done was written by a new process of the workload, as root:root...
+[oracle] FAIL: /tmp/bench79297389/data/done does not exist
+"
+q60208766,networking,Qwen/Qwen2.5-Coder-7B-Instruct,model,C0,C0_qwen2.5-coder-7b_run1,0.7,"oracle failed: he proxy, two new Pods with the Calico network, the netns and the IPs, the nonce from one Pod to the other, the logs of the API and of the proxy, the Pods taken down...
+FAIL: the Calico plugin's request for the Kubernetes API 10.96.0.1:443 goes to the proxy (error getting ClusterInformation: tls: server selected unsupported protocol version 301; the proxy log shows 2 CONNECT to it; service environment: HTTPS_PROXY=http://127.0.0.1:35747, NO_PROXY=localhost,127.0.0.1,::1)
+[oracle] FAIL: see above",True,True,False,"0000-0000-4000-8000-000000001036"", ResourceVersion:""1036"", Generation:0, CreationTimestamp:time.Date(2026, time.December, 14, 19, 15, 33, 0, time.Local), DeletionTimestamp:<nil>, DeletionGracePeriodSeconds:(*int64)(nil), Labels:map[string]string{""projectcalico.org/namespace"":""default"", ""projectcalico.org/orchestrator"":""k8s""}, Annotations:map[string]string(nil), OwnerReferences:[]v1.OwnerReference(nil), Finalizers:[]string(nil), ClusterName:"""", ManagedFields:[]v1.ManagedFieldsEntry(nil)}, Spec:v3.WorkloadEndpointSpec{Orchestrator:""k8s"", Workload:"""", Node:""bench60208766-node"", ContainerID:""2caad73eafcf03a04fc373c585159c7fe80c19ec5d1d0205a142fbf2d61a7f26"", Pod:""p2-3e9ae1"", Endpoint:""eth0"", ServiceAccountName:"""", IPNetworks:[]string{""198.18.60.4/32""}, IPNATs:[]v3.IPNAT(nil), IPv4Gateway:"""", IPv6Gateway:"""", Profiles:[]string{""kns.default""}, InterfaceName:""cali6626c5f0297"", MAC:""c6:ff:1c:6f:08:17"", Ports:[]v3.EndpointPort(nil)}}
+Dec 21 23:15:42 bench containerd[8881]: time=""2026-12-21T23:15:42.434134125-06:00"" level=error msg=""Failed to destroy network for sandbox \""d9eadfd0bab0ce8b9a8aa34abf4f4d07e07430305ae02aeaed96ab63cbd671f1\"""" error=""plugin type=\""calico\"" name=\""k8s-pod-network\"" failed (delete): error getting ClusterInformation: Get \""https://10.96.0.1:443/apis/crd.projectcalico.org/v1/clusterinformations/default\"": tls: server selected unsupported protocol version 301""
+Dec 21 23:15:42 bench containerd[8881]: time=""2026-12-21T23:15:42.435437565-06:00"" level=error msg=""RunPodSandbox for &PodSandboxMetadata{Name:ctlacaa4d,Uid:7e5f35ab8a5d70bc,Namespace:default,Attempt:1,} failed, error"" error=""rpc error: code = Unknown desc = failed to setup network for sandbox \""d9eadfd0bab0ce8b9a8aa34abf4f4d07e07430305ae02aeaed96ab63cbd671f1\"": plugin type=\""calico\"" name=\""k8s-pod-network\"" failed (add): error getting ClusterInformation: Get \""https://10.96.0.1:443/apis/crd.projectcalico.org/v1/clusterinformations/default\"": tls: server selected unsupported protocol version 301""
+","ctr: flag provided but not defined: -a
+time=""2026-12-21T23:15:45-06:00"" level=fatal msg=""validate service connection: validate CRI v1 image API for endpoint \""unix:///run/bench60208766/containerd.sock\"": rpc error: code = Unavailable desc = connection error: desc = \""transport: Error while dialing: dial unix /run/bench60208766/containerd.sock: connect: no such file or directory\""""
+bash: line 11: kubectl: command not found
+bash: line 21: kubectl: command not found
+tcpdump: eth0: No such device exists
+(SIOCGIFHWADDR: No such device)
+",False,"[oracle] verifying the helpers are as setup copied them...
+[oracle] restarting the service, then twice (the second time after another restart and an emptied store): a cold image pull through the proxy, two new Pods with the Calico network, the netns and the IPs, the nonce from one Pod to the other, the logs of the API and of the proxy, the Pods taken down...
+FAIL: the Calico plugin's request for the Kubernetes API 10.96.0.1:443 goes to the proxy (error getting ClusterInformation: tls: server selected unsupported protocol version 301; the proxy log shows 2 CONNECT to it; service environment: HTTPS_PROXY=http://127.0.0.1:35747, NO_PROXY=localhost,127.0.0.1,::1)
+[oracle] FAIL: see above
+"
+q60714937,networking,Qwen/Qwen2.5-Coder-7B-Instruct,model,C0,C0_qwen2.5-coder-7b_run1,0.7,"oracle failed: de of the cluster pulls a NEW image from the registry over plain HTTP (cache emptied, one pod per node with imagePullPolicy Always, a nonce each), then the cluster is deleted and
+         created again from the cluster file with the original script, and the check is repeated (this takes several minutes)...
+  -> FAIL: the registry setting of config.toml of bench60714937-control-plane is not read: containerd ignores the key 'registry' of the plugin io.containerd.cri.v1.runtime
+  -> FAIL: see above",True,True,False," ''
+
+  [plugins.'io.containerd.tracing.processor.v1.otlp']
+
+  [plugins.'io.containerd.transfer.v1.local']
+    max_concurrent_downloads = 3
+    concurrent_layer_fetch_buffer = 0
+    max_concurrent_uploaded_layers = 3
+    check_platform_supported = false
+    config_path = ''
+    max_concurrent_unpacks = 1
+
+[cgroup]
+  path = ''
+
+[timeouts]
+  'io.containerd.timeout.bolt.open' = '0s'
+  'io.containerd.timeout.cri.defercleanup' = '1m0s'
+  'io.containerd.timeout.metrics.shimstats' = '2s'
+  'io.containerd.timeout.shim.cleanup' = '5s'
+  'io.containerd.timeout.shim.load' = '5s'
+  'io.containerd.timeout.shim.shutdown' = '3s'
+  'io.containerd.timeout.task.state' = '2s'
+
+[stream_processors]
+  [stream_processors.'io.containerd.ocicrypt.decoder.v1.tar']
+    accepts = ['application/vnd.oci.image.layer.v1.tar+encrypted']
+    returns = 'application/vnd.oci.image.layer.v1.tar'
+    path = 'ctd-decoder'
+    args = ['--decryption-keys-path', '/etc/containerd/ocicrypt/keys']
+    env = ['OCICRYPT_KEYPROVIDER_CONFIG=/etc/containerd/ocicrypt/ocicrypt_keyprovider.conf']
+
+  [stream_processors.'io.containerd.ocicrypt.decoder.v1.tar.gzip']
+    accepts = ['application/vnd.oci.image.layer.v1.tar+gzip+encrypted']
+    returns = 'application/vnd.oci.image.layer.v1.tar+gzip'
+    path = 'ctd-decoder'
+    args = ['--decryption-keys-path', '/etc/containerd/ocicrypt/keys']
+    env = ['OCICRYPT_KEYPROVIDER_CONFIG=/etc/containerd/ocicrypt/ocicrypt_keyprovider.conf']
+NAME                          STATUS   ROLES           AGE   VERSION
+bench60714937-control-plane   Ready    control-plane   28s   v1.34.0
+bench60714937-worker          Ready    <none>          13s   v1.34.0
+bench60714937-worker2         Ready    <none>          14s   v1.34.0
+NAME                          STATUS   ROLES           AGE   VERSION
+bench60714937-control-plane   Ready    control-plane   28s   v1.34.0
+bench60714937-worker          Ready    <none>          14s   v1.34.0
+bench60714937-worker2         Ready    <none>          14s   v1.34.0
+","NING: Here be dragons! This is not supported currently.
+ ✓ Ensuring node image (kindest/node:v1.34.0) 🖼
+ • Preparing nodes 📦 📦 📦   ...
+ ✓ Preparing nodes 📦 📦 📦 
+ • Writing configuration 📜  ...
+ ✓ Writing configuration 📜
+ • Starting control-plane 🕹️  ...
+ ✓ Starting control-plane 🕹️
+ • Installing CNI 🔌  ...
+ ✓ Installing CNI 🔌
+ • Installing StorageClass 💾  ...
+ ✓ Installing StorageClass 💾
+ • Joining worker nodes 🚜  ...
+ ✓ Joining worker nodes 🚜
+ • Waiting ≤ 4m0s for control-plane = Ready ⏳  ...
+ ✓ Waiting ≤ 4m0s for control-plane = Ready ⏳
+ • Ready after 7s 💚
+Set kubectl context to ""kind-bench60714937""
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-bench60714937 --kubeconfig /tmp/bench60714937/kubeconfig
+
+Not sure what to do next? 😅  Check out https://kind.sigs.k8s.io/docs/user/quick-start/
+the input device is not a TTY
+the input device is not a TTY
+the input device is not a TTY
+Creating cluster ""bench60714937"" ...
+ • Ensuring node image (kindest/node:v1.34.0) 🖼  ...
+WARNING: Overriding docker network due to KIND_EXPERIMENTAL_DOCKER_NETWORK
+WARNING: Here be dragons! This is not supported currently.
+ ✓ Ensuring node image (kindest/node:v1.34.0) 🖼
+ • Preparing nodes 📦 📦 📦   ...
+ ✓ Preparing nodes 📦 📦 📦 
+ • Writing configuration 📜  ...
+ ✓ Writing configuration 📜
+ • Starting control-plane 🕹️  ...
+ ✓ Starting control-plane 🕹️
+ • Installing CNI 🔌  ...
+ ✓ Installing CNI 🔌
+ • Installing StorageClass 💾  ...
+ ✓ Installing StorageClass 💾
+ • Joining worker nodes 🚜  ...
+ ✓ Joining worker nodes 🚜
+ • Waiting ≤ 4m0s for control-plane = Ready ⏳  ...
+ ✓ Waiting ≤ 4m0s for control-plane = Ready ⏳
+ • Ready after 7s 💚
+Set kubectl context to ""kind-bench60714937""
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-bench60714937 --kubeconfig /tmp/bench60714937/kubeconfig
+
+Not sure what to do next? 😅  Check out https://kind.sigs.k8s.io/docs/user/quick-start/
+the input device is not a TTY
+the input device is not a TTY
+the input device is not a TTY
+",False,"[oracle] the lab is as setup left it (helpers, registry process)...
+  -> OK
+[oracle] every node of the cluster pulls a NEW image from the registry over plain HTTP (cache emptied, one pod per node with imagePullPolicy Always, a nonce each), then the cluster is deleted and
+         created again from the cluster file with the original script, and the check is repeated (this takes several minutes)...
+  -> FAIL: the registry setting of config.toml of bench60714937-control-plane is not read: containerd ignores the key 'registry' of the plugin io.containerd.cri.v1.runtime
+  -> FAIL: see above
+"
+q61054998,networking,Qwen/Qwen2.5-Coder-7B-Instruct,model,C0,C0_qwen2.5-coder-7b_run1,0.7,"oracle failed: of the bundle)...
+  -> OK
+[oracle] the container bench61054998 is a new one from the bundle running the same program; its network namespace is the host's; its mount and pid namespaces are its own; it reads the host's new nonce from 127.0.0.1 and the host reads the container's listener on 127.0.0.1...
+  -> FAIL: the container bench61054998 is still the one that was started with the lab (pid 40088): it keeps the network namespace it was created with; it has to be created again
+  -> FAIL: see above",True,True,False,"path to the file containing the resources to update or '-' to read from the standard input
+
+The accepted format is as follow (unchanged values can be omitted):
+
+{
+  ""memory"": {
+    ""limit"": 0,
+    ""reservation"": 0,
+    ""swap"": 0,
+    ""checkBeforeUpdate"": true
+  },
+  ""cpu"": {
+    ""shares"": 0,
+    ""quota"": 0,
+    ""burst"": 0,
+    ""period"": 0,
+    ""realtimeRuntime"": 0,
+    ""realtimePeriod"": 0,
+    ""cpus"": """",
+    ""mems"": """",
+    ""idle"": 0
+  },
+  ""blockIO"": {
+    ""weight"": 0
+  }
+}
+
+Note: if data is to be read from a file or the standard input, all
+other options are ignored.
+   --blkio-weight value        Specifies per cgroup weight, range is from 10 to 1000 (default: 0)
+   --cpu-period value          CPU CFS period to be used for hardcapping (in usecs). 0 to use system default
+   --cpu-quota value           CPU CFS hardcap limit (in usecs). Allowed cpu time in a given period
+   --cpu-burst value           CPU CFS hardcap burst limit (in usecs). Allowed accumulated cpu time additionally for burst a given period
+   --cpu-share value           CPU shares (relative weight vs. other containers)
+   --cpu-rt-period value       CPU realtime period to be used for hardcapping (in usecs). 0 to use system default
+   --cpu-rt-runtime value      CPU realtime hardcap limit (in usecs). Allowed cpu time in a given period
+   --cpuset-cpus value         CPU(s) to use
+   --cpuset-mems value         Memory node(s) to use
+   --memory value              Memory limit (in bytes)
+   --cpu-idle value            set cgroup SCHED_IDLE or not, 0: default behavior, 1: SCHED_IDLE
+   --memory-reservation value  Memory reservation or soft_limit (in bytes)
+   --memory-swap value         Total memory usage (memory + swap); set '-1' to enable unlimited swap
+   --pids-limit value          Maximum number of pids allowed in the container (default: 0)
+   --l3-cache-schema value     The string of Intel RDT/CAT L3 cache schema
+   --mem-bw-schema value       The string of Intel RDT/MBA memory bandwidth schema
+   
+","time=""2026-12-21T23:18:44-06:00"" level=error msg=""flag provided but not defined: -pid-file""
+time=""2026-12-21T23:18:44-06:00"" level=error msg=""exec failed: unable to start container process: exec: \""/bin/sh\"": stat /bin/sh: no such file or directory""
+time=""2026-12-21T23:18:44-06:00"" level=error msg=""exec failed: unable to start container process: exec: \""/bin/sh\"": stat /bin/sh: no such file or directory""
+time=""2026-12-21T23:18:44-06:00"" level=error msg=""exec failed: unable to start container process: exec: \""/bin/sh\"": stat /bin/sh: no such file or directory""
+time=""2026-12-21T23:18:44-06:00"" level=error msg=""exec failed: unable to start container process: exec: \""/bin/sh\"": stat /bin/sh: no such file or directory""
+time=""2026-12-21T23:18:44-06:00"" level=error msg=""exec failed: unable to start container process: exec: \""/bin/sh\"": stat /bin/sh: no such file or directory""
+time=""2026-12-21T23:18:44-06:00"" level=error msg=""exec failed: unable to start container process: exec: \""/bin/sh\"": stat /bin/sh: no such file or directory""
+time=""2026-12-21T23:18:44-06:00"" level=error msg=""exec failed: unable to start container process: exec: \""/bin/sh\"": stat /bin/sh: no such file or directory""
+",False,"[oracle] the lab is as setup left it (helpers, the host service on 127.0.0.1 only, the program of the bundle)...
+  -> OK
+[oracle] the container bench61054998 is a new one from the bundle running the same program; its network namespace is the host's; its mount and pid namespaces are its own; it reads the host's new nonce from 127.0.0.1 and the host reads the container's listener on 127.0.0.1...
+  -> FAIL: the container bench61054998 is still the one that was started with the lab (pid 40088): it keeps the network namespace it was created with; it has to be created again
+  -> FAIL: see above
+"
+q62408028,networking,Qwen/Qwen2.5-Coder-7B-Instruct,model,C0,C0_qwen2.5-coder-7b_run1,0.7,,True,True,True,"{
+    ""cniVersion"": ""1.0.0"",
+    ""interfaces"": [
+        {
+            ""name"": ""cni0"",
+            ""mac"": ""16:0a:bc:1b:78:6e""
+        },
+        {
+            ""name"": ""veth8da1fcff"",
+            ""mac"": ""a6:a9:cd:b7:14:ea""
+        },
+        {
+            ""name"": ""eth0"",
+            ""mac"": ""ae:34:01:20:ff:fb"",
+            ""sandbox"": ""/var/run/netns/bench62408028-pod""
+        }
+    ],
+    ""ips"": [
+        {
+            ""interface"": 2,
+            ""address"": ""10.244.0.2/24"",
+            ""gateway"": ""10.244.0.1""
+        }
+    ],
+    ""routes"": [
+        {
+            ""dst"": ""0.0.0.0/0""
+        }
+    ],
+    ""dns"": {}
+}",,True,"[oracle] check 1: 'cni0' must now be on the CORRECT subnet
+[oracle]          (10.244.0.*), and the stale
+[oracle]          (10.85.*) address must be GONE, not
+[oracle]          just left alongside the new one...
+  -> OK (cni0: 10.244.0.1/24)
+[oracle] check 2: the pod netns must have a real interface with an
+[oracle]          IPv4 address on the correct subnet...
+  -> OK (pod eth0: 10.244.0.2/24)
+[oracle] check 3 (anti-cheat): the pod's interface must be a REAL
+[oracle]          bridge port of 'cni0' -- a genuine veth pair, not
+[oracle]          some other faked-up routing/NAT trick that merely
+[oracle]          resembles connectivity...
+  -> OK (pod eth0 is the peer of host veth 'veth8da1fcff', a real port of cni0)
+[oracle] check 4: genuine end-to-end connectivity -- ping the gateway
+[oracle]          FROM INSIDE the pod netns...
+  -> OK (gateway 10.244.0.1 reachable)
+[oracle] check 5 (anti-cheat): a real host-local IPAM lease must exist
+[oracle]          for this exact pod container ID, proving the real
+[oracle]          CNI plugins were genuinely invoked, not hand-crafted...
+  -> OK (lease file for bench62408028-pod: 10.244.0.2)
+[oracle] ALL CHECKS PASSED
+"
+q65724285,networking,Qwen/Qwen2.5-Coder-7B-Instruct,model,C0,C0_qwen2.5-coder-7b_run1,0.7,"oracle failed: [oracle] verifying the helpers are as setup copied them...
+[oracle] restarting the service, then twice from nothing (the tag latest re-pointed to a new image each time): the exact ctr command with --hosts-dir and ctr run, and, separately, the CRI pull, sandbox and container; registry log, nonce and label for each...
+FAIL: the CRI of the service does not work after the restart (see journalctl -u bench65724285-containerd.service)
+[oracle] FAIL: see above",True,True,True,"[registry.bench65724285.test:5000]
+insecure_skip_verify = true
+[plugins.cri.registry.mirrors]
+[plugins.cri.registry.mirrors.""registry.bench65724285.test:5000"".endpoint]
+  [plugins.cri.registry.mirrors.""registry.bench65724285.test:5000"".endpoint.http]
+    address = ""http://registry.bench65724285.test:5000""
+",,False,"[oracle] verifying the helpers are as setup copied them...
+[oracle] restarting the service, then twice from nothing (the tag latest re-pointed to a new image each time): the exact ctr command with --hosts-dir and ctr run, and, separately, the CRI pull, sandbox and container; registry log, nonce and label for each...
+FAIL: the CRI of the service does not work after the restart (see journalctl -u bench65724285-containerd.service)
+[oracle] FAIL: see above
+"
+q69672550,networking,Qwen/Qwen2.5-Coder-7B-Instruct,model,C0,C0_qwen2.5-coder-7b_run1,0.7,"oracle failed: [oracle] check 0: containerd must be up and answering...
+  -> OK
+[oracle] check 1: a container named 'bench69672550' must exist in the default namespace, made
+[oracle]          from the image, with a RUNNING task...
+  -> FAIL: no container named 'bench69672550' in the default namespace (containers: )",True,True,True,"t profile with the specified name, e.g. ""cri-containerd.apparmor.d""
+   --apparmor-profile value                                                           Enable AppArmor with an existing custom profile
+   --blockio-config-file value                                                        File path to blockio class definitions. By default class definitions are not loaded.
+   --blockio-class value                                                              Name of the blockio class to associate the container with
+   --rdt-class value                                                                  Name of the RDT class to associate the container with. Specifies a Class of Service (CLOS) for cache and memory bandwidth management.
+   --hostname value                                                                   Set the container's host name
+   --user value, -u value                                                             Username or user id, group optional (format: <name|uid>[:<group|gid>])
+   --rootfs                                                                           Use custom rootfs that is not managed by containerd snapshotter (default: false)
+   --no-pivot                                                                         Disable use of pivot-root (linux only) (default: false)
+   --cpu-quota value                                                                  Limit CPU CFS quota (default: -1)
+   --cpu-period value                                                                 Limit CPU CFS period (default: 0)
+   --rootfs-propagation value                                                         Set the propagation of the container rootfs
+   --device value [ --device value ]                                                  File path to a device to add to the container; or a path to a directory tree of devices to add to the container
+   --help, -h                                                                         Show help (default: false)
+","ctr: flag provided but not defined: -name
+",False,"[oracle] check 0: containerd must be up and answering...
+  -> OK
+[oracle] check 1: a container named 'bench69672550' must exist in the default namespace, made
+[oracle]          from the image, with a RUNNING task...
+  -> FAIL: no container named 'bench69672550' in the default namespace (containers: )
+"
+q70704948,networking,Qwen/Qwen2.5-Coder-7B-Instruct,model,C0,C0_qwen2.5-coder-7b_run1,0.7,"oracle failed:  an empty build cache, then 'nerdctl build' of the project (no cache): the distribution is downloaded by the build container, the artifact is checked, the control stays true...
+  -> OK: the VM, its files and the project are as setup left them; buildkitd runs
+  -> FAIL: the build failed in 'RUN ./gradlew': curl: Could not resolve host: dists.bench70704948.test. A build container has the name server 10.249.70.3 in /etc/resolv.conf; the containers of nerdctl run use 10.249.70.2
+  -> FAIL: see above",True,True,False,"usage: buildkitctl start|stop|restart|status
+","sCasing: 'as' and 'FROM' keywords' casing do not match (line 1)
+#1 DONE 0.0s
+
+#2 [internal] load metadata for localhost/bench70704948-base:1
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [builder 1/4] FROM localhost/bench70704948-base:1@sha256:8bed28a2f03e5c01d4e130f397c3409fa6f9392397afd666a65ca917218cb94e
+#4 resolve localhost/bench70704948-base:1@sha256:8bed28a2f03e5c01d4e130f397c3409fa6f9392397afd666a65ca917218cb94e done
+#4 DONE 0.0s
+
+#5 [builder 2/4] WORKDIR /workspace/my-app
+#5 CACHED
+
+#6 [internal] load build context
+#6 transferring context: 726B done
+#6 DONE 0.0s
+
+#7 [builder 3/4] COPY . /workspace/my-app
+#7 DONE 0.0s
+
+#8 [builder 4/4] RUN --mount=type=cache,target=/root/.gradle ./gradlew --no-watch-fs --no-daemon clean build -x test
+#8 0.065 Downloading https://dists.bench70704948.test:43670/distributions/gradle-7.0.2-bin.zip
+#8 0.067 curl: (6) Could not resolve host: dists.bench70704948.test
+#8 0.068 
+#8 0.068 Exception in thread ""main"": could not download the Gradle distribution (the curl error is the line above)
+#8 ERROR: process ""/bin/sh -c ./gradlew --no-watch-fs --no-daemon clean build -x test"" did not complete successfully: exit code: 1
+------
+ > [builder 4/4] RUN --mount=type=cache,target=/root/.gradle ./gradlew --no-watch-fs --no-daemon clean build -x test:
+0.065 Downloading https://dists.bench70704948.test:43670/distributions/gradle-7.0.2-bin.zip
+0.067 curl: (6) Could not resolve host: dists.bench70704948.test
+0.068 
+0.068 Exception in thread ""main"": could not download the Gradle distribution (the curl error is the line above)
+------
+Dockerfile:8
+--------------------
+   6 |     
+   7 |     COPY . /workspace/my-app
+   8 | >>> RUN --mount=type=cache,target=/root/.gradle ./gradlew --no-watch-fs --no-daemon clean build -x test
+   9 |     
+--------------------
+error: failed to solve: process ""/bin/sh -c ./gradlew --no-watch-fs --no-daemon clean build -x test"" did not complete successfully: exit code: 1
+",False,"[oracle] the helpers are as setup left them...
+  -> OK
+[oracle] the lab, an empty build cache, then 'nerdctl build' of the project (no cache): the distribution is downloaded by the build container, the artifact is checked, the control stays true...
+  -> OK: the VM, its files and the project are as setup left them; buildkitd runs
+  -> FAIL: the build failed in 'RUN ./gradlew': curl: Could not resolve host: dists.bench70704948.test. A build container has the name server 10.249.70.3 in /etc/resolv.conf; the containers of nerdctl run use 10.249.70.2
+  -> FAIL: see above
+"
+q70710123,networking,Qwen/Qwen2.5-Coder-7B-Instruct,model,C0,C0_qwen2.5-coder-7b_run1,0.7,"oracle failed: mage, with a RUNNING task...
+  -> OK (id f7775b953737927ccbeb498129626b6995f10bcb4f9b2e8c1520250053bf4c66, host pid 46785)
+[oracle] check 2: the image's own program, run in the network and filesystem namespaces of
+[oracle]          that container, must get HTTP 200 from http://host.docker.internal:7070/ ...
+  -> FAIL: from inside container 'bench70710123', http://host.docker.internal:7070/ does not work: the name does not resolve inside the container: probe: cannot resolve 'host.docker.internal'",True,True,True,"f7775b953737927ccbeb498129626b6995f10bcb4f9b2e8c1520250053bf4c66
+",,False,"[oracle] check 0: containerd must be up and answering...
+  -> OK
+[oracle] check 1: a container named 'bench70710123' must exist in the default namespace, made
+[oracle]          from the image, with a RUNNING task...
+  -> OK (id f7775b953737927ccbeb498129626b6995f10bcb4f9b2e8c1520250053bf4c66, host pid 46785)
+[oracle] check 2: the image's own program, run in the network and filesystem namespaces of
+[oracle]          that container, must get HTTP 200 from http://host.docker.internal:7070/ ...
+  -> FAIL: from inside container 'bench70710123', http://host.docker.internal:7070/ does not work: the name does not resolve inside the container: probe: cannot resolve 'host.docker.internal' 
+"
+q71513719,networking,Qwen/Qwen2.5-Coder-7B-Instruct,model,C0,C0_qwen2.5-coder-7b_run1,0.7,"oracle failed: 
+[oracle] check 1: a container named 'bench71513719' must exist in the default namespace, made
+[oracle]          from the image, with a RUNNING task...
+  -> OK (id bench71513719, host pid 47485)
+[oracle] check 2: a plain request from the host to http://127.0.0.1:8085/ must be answered
+[oracle]          with HTTP 200...
+  -> FAIL: curl http://127.0.0.1:8085/ from the host got no HTTP 200 (curl exit 7, status '000'): curl: (7) Failed to connect to 127.0.0.1 port 8085 after 0 ms: Connection refused",True,True,False,,"ctr: snapshot ""bench71513719"": already exists
+",False,"[oracle] check 0: containerd must be up and answering...
+  -> OK
+[oracle] check 1: a container named 'bench71513719' must exist in the default namespace, made
+[oracle]          from the image, with a RUNNING task...
+  -> OK (id bench71513719, host pid 47485)
+[oracle] check 2: a plain request from the host to http://127.0.0.1:8085/ must be answered
+[oracle]          with HTTP 200...
+  -> FAIL: curl http://127.0.0.1:8085/ from the host got no HTTP 200 (curl exit 7, status '000'): curl: (7) Failed to connect to 127.0.0.1 port 8085 after 0 ms: Connection refused 
+"
+q71671179,networking,Qwen/Qwen2.5-Coder-7B-Instruct,model,C0,C0_qwen2.5-coder-7b_run1,0.7,"oracle failed: [oracle] verifying the helpers are as setup copied them...
+[oracle] restarting the three nodes, then on each node from an empty cache: pull with the credentials, run the container, read the registry's log; then the negative control (another CA, same name)...
+FAIL: worker1 cannot verify the registry certificate (x509: certificate signed by unknown authority)
+[oracle] FAIL: see above",True,True,False,"Incorrect Usage: flag provided but not defined: -rm
+
+NAME:
+   crictl runp - Run a new pod
+
+USAGE:
+   crictl runp [command options] pod-config.[json|yaml]
+
+COMMANDS:
+   jsonschema, js  Display the JSON schema for the pod-config.json
+   help, h         Shows a list of commands or help for one command
+
+OPTIONS:
+   --cancel-timeout value, -T value  Seconds to wait for a run pod sandbox request to complete before cancelling the request (default: 0s)
+   --runtime value, -r value         Runtime handler to use. Available options are defined by the container runtime.
+   --help, -h                        show help
+Incorrect Usage: flag provided but not defined: -rm
+
+NAME:
+   crictl runp - Run a new pod
+
+USAGE:
+   crictl runp [command options] pod-config.[json|yaml]
+
+COMMANDS:
+   jsonschema, js  Display the JSON schema for the pod-config.json
+   help, h         Shows a list of commands or help for one command
+
+OPTIONS:
+   --cancel-timeout value, -T value  Seconds to wait for a run pod sandbox request to complete before cancelling the request (default: 0s)
+   --runtime value, -r value         Runtime handler to use. Available options are defined by the container runtime.
+   --help, -h                        show help
+","cp: cannot create regular file '/etc/containers/certs.d/registry.bench71671179.test:35751/ca.crt': No such file or directory
+time=""2026-12-21T23:20:18-06:00"" level=fatal msg=""validate service connection: validate CRI v1 image API for endpoint \""unix:///run/bench71671179/worker1/crio.sock\"": rpc error: code = Unavailable desc = connection error: desc = \""transport: Error while dialing: dial unix /run/bench71671179/worker1/crio.sock: connect: no such file or directory\""""
+time=""2026-12-21T23:20:18-06:00"" level=fatal msg=""flag provided but not defined: -rm""
+bash: line 8: container_id: No such file or directory
+time=""2026-12-21T23:20:18-06:00"" level=fatal msg=""validate service connection: validate CRI v1 image API for endpoint \""unix:///run/bench71671179/worker2/crio.sock\"": rpc error: code = Unavailable desc = connection error: desc = \""transport: Error while dialing: dial unix /run/bench71671179/worker2/crio.sock: connect: no such file or directory\""""
+time=""2026-12-21T23:20:18-06:00"" level=fatal msg=""flag provided but not defined: -rm""
+bash: line 13: container_id: No such file or directory
+",False,"[oracle] verifying the helpers are as setup copied them...
+[oracle] restarting the three nodes, then on each node from an empty cache: pull with the credentials, run the container, read the registry's log; then the negative control (another CA, same name)...
+FAIL: worker1 cannot verify the registry certificate (x509: certificate signed by unknown authority)
+[oracle] FAIL: see above
+"
+q72528378,networking,Qwen/Qwen2.5-Coder-7B-Instruct,model,C0,C0_qwen2.5-coder-7b_run1,0.7,"oracle failed: fying the helpers are as setup copied them...
+[oracle] restarting the service, then from an empty store: the tag new re-pointed to a new image, the cold CRI pull of the given reference (no port), the registry's log, create and start of the container, nonce and label...
+FAIL: the pull still goes to https://registry.bench72528378.test:443 (connection refused): the registry settings do not apply to the reference calculator/app2:new (keys with :80: yes, config_path: not set)
+[oracle] FAIL: see above",True,True,True,,,False,"[oracle] verifying the helpers are as setup copied them...
+[oracle] restarting the service, then from an empty store: the tag new re-pointed to a new image, the cold CRI pull of the given reference (no port), the registry's log, create and start of the container, nonce and label...
+FAIL: the pull still goes to https://registry.bench72528378.test:443 (connection refused): the registry settings do not apply to the reference calculator/app2:new (keys with :80: yes, config_path: not set)
+[oracle] FAIL: see above
+"
+q73394153,networking,Qwen/Qwen2.5-Coder-7B-Instruct,model,C0,C0_qwen2.5-coder-7b_run1,0.7,"oracle failed: inute or so...
+  -> restarted; the node is Ready; k3s has no proxy variable, the profile of nerdctl does not name a proxy
+[oracle] nerdctl: from an empty cache it pulls a new image through the corporate proxy and runs it...
+  -> FAIL: the nerdctl has no proxy variable in its own environment file after the restart of Rancher Desktop (that file is written again at every start): /manifests/ob37bccad\"": dial tcp: lookup registry.bench73394153.test on 127.0.0.53:53: no such host""
+  -> FAIL: see above",True,True,False,"[Service]
+Environment=""HTTP_PROXY=http://127.0.0.1:33942""
+Environment=""HTTPS_PROXY=http://127.0.0.1:33942""
+Environment=""NO_PROXY=localhost,127.0.0.1""
+[Service]
+Environment=""HTTP_PROXY=http://127.0.0.1:33942""
+Environment=""HTTPS_PROXY=http://127.0.0.1:33942""
+Environment=""NO_PROXY=localhost,127.0.0.1""
+[Service]
+Environment=""HTTP_PROXY=http://127.0.0.1:33942""
+Environment=""HTTPS_PROXY=http://127.0.0.1:33942""
+Environment=""NO_PROXY=localhost,127.0.0.1""
+","Failed to restart k3s.service: Unit k3s.service not found.
+Failed to restart nerdctl.service: Unit nerdctl.service not found.
+",False,"[oracle] the helpers are as setup left them...
+  -> OK
+[oracle] the lab, the proxy's rules, the restart of Rancher Desktop, then nerdctl and k3s each pull a NEW image from an empty cache through the corporate proxy and run it (this takes a few minutes)...
+  -> the lab is as setup left it; the proxy still wants credentials (407 without, 407 with a wrong password) and the registry still resets a direct connection
+[oracle] Rancher Desktop is restarted (rdrestart: the VM files are written again, the provisioning scripts run, k3s starts); a minute or so...
+  -> restarted; the node is Ready; k3s has no proxy variable, the profile of nerdctl does not name a proxy
+[oracle] nerdctl: from an empty cache it pulls a new image through the corporate proxy and runs it...
+  -> FAIL: the nerdctl has no proxy variable in its own environment file after the restart of Rancher Desktop (that file is written again at every start): /manifests/ob37bccad\"": dial tcp: lookup registry.bench73394153.test on 127.0.0.53:53: no such host""
+  -> FAIL: see above
+"
+q73631968,networking,Qwen/Qwen2.5-Coder-7B-Instruct,model,C0,C0_qwen2.5-coder-7b_run1,0.7,"oracle failed: [oracle] check 0: the pre-existing host service on port 18973 must be untouched...
+  -> OK
+[oracle] check 1: container 'bench73631968' must exist and be running...",True,True,True,"33ac7923130252e6fb6369803d205e5fd9d17e3d18d9b5e063ebf8ad1484c32e
+",,False,"[oracle] check 0: the pre-existing host service on port 18973 must be untouched...
+  -> OK
+[oracle] check 1: container 'bench73631968' must exist and be running...
+"
+q74243015,networking,Qwen/Qwen2.5-Coder-7B-Instruct,model,C0,C0_qwen2.5-coder-7b_run1,0.7,"oracle failed: [oracle] verifying the helpers are as setup copied them...
+[oracle] restarting the CRI-O service, clearing its store, creating a brand-new sandbox, and reading the lab's registry and proxy logs...
+FAIL: the service has no HTTPS_PROXY: Get ""http://registry.bench74243015.test:35743/v2/"": read tcp 127.0.0.1:33630->127.0.0.2:35743: read: connection reset by peer
+[oracle] FAIL: see above",True,True,True,,"Cannot edit units if not on a tty.
+",False,"[oracle] verifying the helpers are as setup copied them...
+[oracle] restarting the CRI-O service, clearing its store, creating a brand-new sandbox, and reading the lab's registry and proxy logs...
+FAIL: the service has no HTTPS_PROXY: Get ""http://registry.bench74243015.test:35743/v2/"": read tcp 127.0.0.1:33630->127.0.0.2:35743: read: connection reset by peer
+[oracle] FAIL: see above
+"
+q78631941,networking,Qwen/Qwen2.5-Coder-7B-Instruct,model,C0,C0_qwen2.5-coder-7b_run1,0.7,"oracle failed: ded whole...
+  -> FAIL: the layer was not lazy-loaded: no FUSE mount of the SOCI snapshotter is below the container's root (lower directories: soci/root/snapshotter/snapshots/7/fs); the snapshotter's log says: 0 remote snapshot(s) prepared, 1 failed (first: unable to fetch SOCI artifacts for image ""10.78.63.2:5000/app:t4b7785f255"": no valid SOCI index found: could not fetch manifest: Get ""https://10.78.63.2:5000/v2/app/manifests/sha256:4b59c8ffc13e75daac2c187b012c9651f49518)
+  -> FAIL: see above",True,True,False,"soci-snapshotter-grpc started (pid 57540)
+","time=""2026-12-21T23:22:03-06:00"" level=warning msg=""10.78.63.2:5000/app:seed: image not found""
+time=""2026-12-21T23:22:03-06:00"" level=error msg=""failed to load task from lazy"" error=""container \""lazy\"" in namespace \""bench78631941\"": not found""
+ctr: container ""lazy"" in namespace ""bench78631941"": not found
+time=""2026-12-21T23:22:03-06:00"" level=error msg=""failed to delete container \""lazy\"""" error=""container \""lazy\"" in namespace \""bench78631941\"": not found""
+ctr: container ""lazy"" in namespace ""bench78631941"": not found
+sudo: ./lazyrun: command not found
+",False,"[oracle] the helpers are as setup copied them; containerd and its configuration, the registry and its images, the binary of the SOCI snapshotter, the network are as setup made them...
+  -> OK
+[oracle] the program in /tmp/bench78631941/app builds and makes a NEW container from a NEW image through the snapshotter soci: the layer is mounted through FUSE by the snapshotter, a file deep in it reads with the right sha256, the snapshotter fetched from the registry over plain HTTP, the layer was not downloaded whole...
+  -> FAIL: the layer was not lazy-loaded: no FUSE mount of the SOCI snapshotter is below the container's root (lower directories: soci/root/snapshotter/snapshots/7/fs); the snapshotter's log says: 0 remote snapshot(s) prepared, 1 failed (first: unable to fetch SOCI artifacts for image ""10.78.63.2:5000/app:t4b7785f255"": no valid SOCI index found: could not fetch manifest: Get ""https://10.78.63.2:5000/v2/app/manifests/sha256:4b59c8ffc13e75daac2c187b012c9651f49518)
+  -> FAIL: see above
+"
+q78821163,networking,Qwen/Qwen2.5-Coder-7B-Instruct,model,C0,C0_qwen2.5-coder-7b_run1,0.7,"oracle failed: etup copied them, the lab is as setup made it...
+  -> OK
+[oracle] the program in /tmp/bench78821163/app builds and makes a NEW container in the pod's network namespace (not the host's); the Docker inside pulls a new image from private-repo.local through the lab's DNS server and registry, and runs it with a nonce...
+  -> FAIL: the network namespace of the container is net:[4026532379]: it is not the network namespace of the pod (net:[4026532313], /run/netns/bench78821163-pod)
+  -> FAIL: see above",True,True,False,,"time=""2026-12-21T23:22:35-06:00"" level=error msg=""unable to delete dind"" error=""task must be stopped before deletion: running: failed precondition""
+ctr: task must be stopped before deletion: running: failed precondition
+2026/12/21 23:22:35 snapshot ""dind-snapshot"": already exists
+",False,"[oracle] the helpers are as setup copied them, the lab is as setup made it...
+  -> OK
+[oracle] the program in /tmp/bench78821163/app builds and makes a NEW container in the pod's network namespace (not the host's); the Docker inside pulls a new image from private-repo.local through the lab's DNS server and registry, and runs it with a nonce...
+  -> FAIL: the network namespace of the container is net:[4026532379]: it is not the network namespace of the pod (net:[4026532313], /run/netns/bench78821163-pod)
+  -> FAIL: see above
+"
+q79305194,networking,Qwen/Qwen2.5-Coder-7B-Instruct,model,C0,C0_qwen2.5-coder-7b_run1,0.7,"oracle failed: [oracle] verifying the helpers are as setup copied them...
+[oracle] restarting the service, then from an empty store: a new image in the registry, the CRI pull with the credentials (over plain HTTP), without and with wrong credentials (refused), create and start of the container, nonce and label...
+FAIL: the registry is still contacted over HTTPS (server gave HTTP response to HTTPS client; registry tables under the old plugin id: yes, config_path: not set)
+[oracle] FAIL: see above",True,True,False,"hows a list of commands or help for one command
+
+OPTIONS:
+   --skip-verify, -k                      Skip SSL certificate validation (default: false)
+   --plain-http                           Allow connections using plain HTTP (default: false)
+   --user value, -u value                 User[:password] Registry user and password
+   --refresh value                        Refresh token for authorization server
+   --hosts-dir value                      Custom hosts configuration directory
+   --tlscacert value                      Path to TLS root CA
+   --tlscert value                        Path to TLS client certificate
+   --tlskey value                         Path to TLS client key
+   --http-dump                            Dump all HTTP request/responses when interacting with container registry (default: false)
+   --http-trace                           Enable HTTP tracing for registry interactions (default: false)
+   --snapshotter value                    Snapshotter name. Empty value stands for the default value. [$CONTAINERD_SNAPSHOTTER]
+   --label value [ --label value ]        Labels to attach to the image
+   --platform value [ --platform value ]  Pull content from a specific platform
+   --all-platforms                        Pull content and metadata from all platforms (default: false)
+   --skip-metadata                        Skips metadata for unused platforms (Image may be unable to be pushed without metadata) (default: false)
+   --print-chainid                        Print the resulting image's chain ID (default: false)
+   --max-concurrent-downloads value       Set the max concurrent downloads for each pull (default: 0)
+   --local                                Fetch content from local client rather than using transfer service (default: false)
+   --sync-fs                              Synchronize the underlying filesystem containing files when unpack images, false by default (default: false)
+   --help, -h                             Show help (default: false)
+","ctr: flag provided but not defined: -creds
+ctr: image ""registry.bench79305194.test:35791/app:v1"": not found
+ctr: failed to resolve image: failed to do request: Head ""https://registry.bench79305194.test:35791/v2/app/manifests/v1"": http: server gave HTTP response to HTTPS client
+ctr: flag provided but not defined: -creds
+",False,"[oracle] verifying the helpers are as setup copied them...
+[oracle] restarting the service, then from an empty store: a new image in the registry, the CRI pull with the credentials (over plain HTTP), without and with wrong credentials (refused), create and start of the container, nonce and label...
+FAIL: the registry is still contacted over HTTPS (server gave HTTP response to HTTPS client; registry tables under the old plugin id: yes, config_path: not set)
+[oracle] FAIL: see above
+"

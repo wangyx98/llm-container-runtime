@@ -1,0 +1,31 @@
+running 24 sample(s) (of 24 loaded) from ['samples/generated/full/C0/qwen2.5-coder-7b-instruct/run1_rerun_182-205.json']
+
+[q70714501] model=Qwen/Qwen2.5-Coder-7B-Instruct -> FAIL
+[q72968351] model=Qwen/Qwen2.5-Coder-7B-Instruct -> FAIL
+[q74592511] model=Qwen/Qwen2.5-Coder-7B-Instruct -> FAIL
+[q75294704] model=Qwen/Qwen2.5-Coder-7B-Instruct -> FAIL
+[q75757759] model=Qwen/Qwen2.5-Coder-7B-Instruct -> FAIL
+[q76608572] model=Qwen/Qwen2.5-Coder-7B-Instruct -> FAIL
+[q79297389] model=Qwen/Qwen2.5-Coder-7B-Instruct -> FAIL
+[q60208766] model=Qwen/Qwen2.5-Coder-7B-Instruct -> FAIL
+[q60714937] model=Qwen/Qwen2.5-Coder-7B-Instruct -> FAIL
+[q61054998] model=Qwen/Qwen2.5-Coder-7B-Instruct -> FAIL
+[q62408028] model=Qwen/Qwen2.5-Coder-7B-Instruct -> PASS
+[q65724285] model=Qwen/Qwen2.5-Coder-7B-Instruct -> FAIL
+[q69672550] model=Qwen/Qwen2.5-Coder-7B-Instruct -> FAIL
+[q70704948] model=Qwen/Qwen2.5-Coder-7B-Instruct -> FAIL
+[q70710123] model=Qwen/Qwen2.5-Coder-7B-Instruct -> FAIL
+[q71513719] model=Qwen/Qwen2.5-Coder-7B-Instruct -> FAIL
+[q71671179] model=Qwen/Qwen2.5-Coder-7B-Instruct -> FAIL
+[q72528378] model=Qwen/Qwen2.5-Coder-7B-Instruct -> FAIL
+[q73394153] model=Qwen/Qwen2.5-Coder-7B-Instruct -> FAIL
+[q73631968] model=Qwen/Qwen2.5-Coder-7B-Instruct -> FAIL
+[q74243015] model=Qwen/Qwen2.5-Coder-7B-Instruct -> FAIL
+[q78631941] model=Qwen/Qwen2.5-Coder-7B-Instruct -> FAIL
+[q78821163] model=Qwen/Qwen2.5-Coder-7B-Instruct -> FAIL
+[q79305194] model=Qwen/Qwen2.5-Coder-7B-Instruct -> FAIL
+
+24 sample(s) run: 1 passed the oracle, 23 did not
+
+wrote 24 rows to /home/ubuntu/c0-baseline/llm-container-runtime/results/2026-12-21_23-22-48/results.csv
+FINISHED exit=0 Mon Dec 21 23:22:49 CST 2026
