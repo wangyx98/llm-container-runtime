@@ -1,0 +1,80 @@
+diff --git a/container-config.json b/container-config.json
+index ca90920..87cb3e1 100644
+--- a/container-config.json
++++ b/container-config.json
+@@ -2,17 +2,31 @@
+   "metadata": {
+     "name": "bench69295491"
+   },
+-  "image": {
+-    "image": "busybox"
++  "config": {
++    "image": "busybox",
++    "cmd": ["/bin/sh"]
+   },
+-  "command": [
+-    "sh",
+-    "-c",
+-    "sleep infinity"
+-  ],
+-  "mounts": [{
+-    "host_path": "/tmp/bench69295491/hostdir",
+-    "container_path": "/data",
+-    "readonly": false
+-  }]
++  "linux": {
++    "namespaces": [
++      {
++        "type": "pid"
++      },
++      {
++        "type": "network"
++      },
++      {
++        "type": "ipc"
++      },
++      {
++        "type": "uts"
++      }
++    ]
++  },
++  "mounts": [
++    {
++      "containerPath": "/data",
++      "hostPath": "/tmp/bench69295491/hostdir",
++      "readonly": false
++    }
++  ]
+ }
+diff --git a/pod-config.json b/pod-config.json
+index a180fc8..05094ab 100644
+--- a/pod-config.json
++++ b/pod-config.json
+@@ -1,5 +1,27 @@
+ {
+   "metadata": {
+     "name": "bench69295491-pod"
++  },
++  "spec": {
++    "sandboxes": [
++      {
++        "metadata": {
++          "name": "bench69295491-pod"
++        }
++      }
++    ],
++    "containers": [
++      {
++        "metadata": {
++          "name": "bench69295491"
++        },
++        "image": "busybox",
++        "command": ["/bin/sh"],
++        "workingDir": "/data",
++        "stdin": true,
++        "tty": true,
++        "resources": {}
++      }
++    ]
+   }
+ }

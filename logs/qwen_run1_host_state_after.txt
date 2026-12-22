@@ -1,0 +1,37 @@
+== systemctl status
+● containerd.service - containerd container runtime
+     Loaded: loaded (/etc/systemd/system/containerd.service; enabled; vendor preset: enabled)
+     Active: activating (start) since Mon 2026-12-21 20:26:54 CST; 16s ago
+       Docs: https://containerd.io
+    Process: 581869 ExecStartPre=/sbin/modprobe overlay (code=exited, status=0/SUCCESS)
+   Main PID: 581870 (containerd)
+      Tasks: 8
+     Memory: 13.6M
+        CPU: 202ms
+     CGroup: /system.slice/containerd.service
+             └─581870 /usr/local/bin/containerd
+
+Dec 21 20:26:54 bench containerd[581870]: time="2026-12-21T20:26:54.545743241-06:00" level=info msg="skip loading plugin" error="EROFS unsupported, please `modprobe erofs`: skip plugin" id=io.containerd.snapshotter.v1.erofs type=io.containerd.snapshotter.v1
+Dec 21 20:26:54 bench containerd[581870]: time="2026-12-21T20:26:54.545754032-06:00" level=info msg="loading plugin" id=io.containerd.snapshotter.v1.native type=io.containerd.snapshotter.v1
+== processes
+ 330804       1    01:49:44 S    sudo containerd namespaces list
+ 330805       1    01:49:44 S    bash -c sudo containerd namespaces list | while read namespace; do   sudo ctr namespaces enter $namespace containers list --format '{{.ID}}' | while read container_id; do     echo "$namespace $container_id" >> /tmp/bench75009921/containers.txt   done done
+ 330806  330804    01:49:44 Ss+  sudo containerd namespaces list
+ 330807  330806    01:49:44 Sl   containerd namespaces list
+ 581870       1       00:17 Ssl  /usr/local/bin/containerd
+== post-run check
+Mon Dec 21 20:11:14 CST 2026
+drwx------ 14 root root 4096 Dec 10 23:40 /var/lib/containerd
+ls: cannot access '/var/lib/containerd.old': No such file or directory
+activating
+ls: cannot access '/var/lib/kubelet': No such file or directory
+runc containers: 0
+k8s procs: 0
+app procs: 0
+bench leftovers:
+/var/lib/bench74592511
+/tmp/bench62408028_ping.log
+/tmp/bench74592511
+orphans:
+ 330804       1    01:33:47 sudo containerd namespaces list
+ 330805       1    01:33:47 bash -c sudo containerd namespaces list | while read namespace; do   sudo ctr namespaces enter $namespace containers list --format '{{.ID}}' | while read container_id; do     echo "$namespace $container_id" >> /tmp/bench75009921/containers.txt   done done
