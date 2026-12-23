@@ -1,0 +1,136 @@
+case_id,category,model,sample_kind,condition,run_tag,temperature,error_message,setup_ok,precondition_passed,solution_executed,solution_stdout,solution_stderr,oracle_passed,oracle_output
+q63515845,diagnostics,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run1,0.6,"oracle failed: he files of the exercise unchanged, the image the same),
+[oracle] and the node's workloads web and db still run with the recorded ids and pids...
+  -> OK
+[oracle] check 2: the newest container named reporter in a pod named reporter is a NEW one that runs the lab's image, is not privileged, and its log reports
+[oracle] '<container id> <pid>' for web and db, true for CRI-O (an empty output is not a report)...
+FAIL: the reporter container of setup is still the newest: the reporter was not recreated",True,True,False,"               Do not pull the image (overrides disable-pull-on-run=false in config) (default: false)
+   --pull-timeout value, --pt value  Maximum time to be used for pulling the image, disabled if set to 0s (default: 0s) [$CRICTL_PULL_TIMEOUT]
+   --runtime value, -r value         Runtime handler to use. Available options are defined by the container runtime.
+   --username USERNAME               Use USERNAME for accessing the registry. password will be requested
+   --with-pull                       Pull the image (overrides disable-pull-on-run=true in config) (default: false)
+   --help, -h                        show help
+Incorrect Usage: flag provided but not defined: -t
+
+NAME:
+   crictl run - Run a new container inside a sandbox
+
+USAGE:
+   crictl run [command options] container-config.[json|yaml] pod-config.[json|yaml]
+
+COMMANDS:
+   jsonschema, js  Display the JSON schema for the pod or container config
+   help, h         Shows a list of commands or help for one command
+
+OPTIONS:
+   --auth AUTH_STRING                Use AUTH_STRING for accessing the registry. AUTH_STRING is a base64 encoded 'USERNAME[:PASSWORD]'
+   --cancel-timeout value, -T value  Seconds to wait for a container create request before cancelling the request (default: 0s)
+   --creds USERNAME[:PASSWORD]       Use USERNAME[:PASSWORD] for accessing the registry
+   --no-pull                         Do not pull the image (overrides disable-pull-on-run=false in config) (default: false)
+   --pull-timeout value, --pt value  Maximum time to be used for pulling the image, disabled if set to 0s (default: 0s) [$CRICTL_PULL_TIMEOUT]
+   --runtime value, -r value         Runtime handler to use. Available options are defined by the container runtime.
+   --username USERNAME               Use USERNAME for accessing the registry. password will be requested
+   --with-pull                       Pull the image (overrides disable-pull-on-run=true in config) (default: false)
+   --help, -h                        show help
+","E1222 23:54:56.937463    4222 log.go:32] ""ContainerStatus from runtime service failed"" err=""rpc error: code = NotFound desc = could not find container \""/tmp/bench63515845/reporter/container.json\"": container with ID starting with /tmp/bench63515845/reporter/container.json not found: ID does not exist"" containerID=""/tmp/bench63515845/reporter/container.json""
+getting container status ""/tmp/bench63515845/reporter/container.json"": rpc error: code = NotFound desc = could not find container ""/tmp/bench63515845/reporter/container.json"": container with ID starting with /tmp/bench63515845/reporter/container.json not found: ID does not exist
+E1222 23:54:56.954288    4235 log.go:32] ""RemoveImage from image service failed"" err=""rpc error: code = Unknown desc = image used by 1ef2b8f65730585dafae6e1013213e2ea52aab02a4c631a9025bd63add9ff51c: image is in use by a container"" image=""localhost/bench63515845/reporter:1""
+error of removing image ""localhost/bench63515845/reporter:1"": rpc error: code = Unknown desc = image used by 1ef2b8f65730585dafae6e1013213e2ea52aab02a4c631a9025bd63add9ff51c: image is in use by a container
+time=""2026-12-22T23:54:57-06:00"" level=fatal msg=""flag provided but not defined: -t""
+time=""2026-12-22T23:54:57-06:00"" level=fatal msg=""flag provided but not defined: -t""
+",False,"[oracle] check 1: the lab is the one of setup (the recorded CRI-O process, its configuration and the files of the exercise unchanged, the image the same),
+[oracle] and the node's workloads web and db still run with the recorded ids and pids...
+  -> OK
+[oracle] check 2: the newest container named reporter in a pod named reporter is a NEW one that runs the lab's image, is not privileged, and its log reports
+[oracle] '<container id> <pid>' for web and db, true for CRI-O (an empty output is not a report)...
+FAIL: the reporter container of setup is still the newest: the reporter was not recreated
+"
+q76119356,diagnostics,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run1,0.6,"oracle failed: [oracle] reading the sources the solution left in /tmp/bench76119356/app...
+  -> OK
+[oracle] the two daemons of setup are the same processes, with nothing run on them...
+  -> OK
+[oracle] building the sources (the binary of the solution is not used: a stale one does not count)...
+main.go:4:10: missing import path
+  -> FAIL: the program does not build",True,True,True,"Docker daemon at unix:///run/bench76119356/a/docker.sock not responding
+Docker daemon at unix:///run/bench76119356/b/docker.sock not responding
+Docker daemon at unix:///run/bench76119356/c/docker.sock not responding
+","bash: line 45: json:DefaultDriver: command not found
+bash: line 45: json:Runtimes: command not found
+main.go:4:10: missing import path
+bash: line 53: rtinfo: command not found
+bash: line 53: rtinfo: command not found
+bash: line 53: rtinfo: command not found
+",False,"[oracle] reading the sources the solution left in /tmp/bench76119356/app...
+  -> OK
+[oracle] the two daemons of setup are the same processes, with nothing run on them...
+  -> OK
+[oracle] building the sources (the binary of the solution is not used: a stale one does not count)...
+main.go:4:10: missing import path
+  -> FAIL: the program does not build
+"
+q78432931,diagnostics,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run1,0.6,"oracle failed: gram's sources (/tmp/bench78432931/app) use the containerd Go client, not the Docker client of the thread's answer, and do not run other programs...
+  -> OK
+[oracle] check 2: the sources build ('go build' in /tmp/bench78432931/app, the Go modules are downloaded if the solution added some)...
+# bench78432931/pull
+./main.go:48:10: undefined: puller
+./main.go:55:13: undefined: fmt
+./main.go:55:25: undefined: os
+./main.go:59:9: undefined: fmt
+./main.go:59:21: undefined: os
+  -> FAIL: go build failed",True,True,True,"127
+","go: cannot find main module, but found .git/config in /home/ubuntu/c0-baseline/llm-container-runtime
+	to create a module there, run:
+	go mod init
+time=""2026-12-22T23:55:11-06:00"" level=warning msg=""127.0.0.1:43293/bench/app:1: image not found""
+bash: line 17: ./pull: No such file or directory
+time=""2026-12-22T23:55:11-06:00"" level=warning msg=""127.0.0.1:43293/bench/app:2: image not found""
+bash: line 20: ./pull: No such file or directory
+",False,"[oracle] check 0: the containerd and the registry of setup are still the same processes, config and helpers unchanged...
+  -> OK
+[oracle] check 1: the program's sources (/tmp/bench78432931/app) use the containerd Go client, not the Docker client of the thread's answer, and do not run other programs...
+  -> OK
+[oracle] check 2: the sources build ('go build' in /tmp/bench78432931/app, the Go modules are downloaded if the solution added some)...
+# bench78432931/pull
+./main.go:48:10: undefined: puller
+./main.go:55:13: undefined: fmt
+./main.go:55:25: undefined: os
+./main.go:59:9: undefined: fmt
+./main.go:59:21: undefined: os
+  -> FAIL: go build failed
+"
+q78631941,networking,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run1,0.6,"oracle failed: ded whole...
+  -> FAIL: the layer was not lazy-loaded: no FUSE mount of the SOCI snapshotter is below the container's root (lower directories: soci/root/snapshotter/snapshots/7/fs); the snapshotter's log says: 0 remote snapshot(s) prepared, 1 failed (first: unable to fetch SOCI artifacts for image ""10.78.63.2:5000/app:tb8362332d1"": no valid SOCI index found: could not fetch manifest: Get ""https://10.78.63.2:5000/v2/app/manifests/sha256:9840218ae2c724e78d8c6549b534dc3d727d35)
+  -> FAIL: see above",True,True,False,,"No help topic for 'rm'
+No help topic for 'rmi'
+go: cannot find main module, but found .git/config in /home/ubuntu/c0-baseline/llm-container-runtime
+	to create a module there, run:
+	go mod init
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+100   531  100   497  100    34   274k  19263 --:--:-- --:--:-- --:--:--  518k
+parse error: Invalid numeric literal at line 1, column 10
+sudo: ./lazyrun: command not found
+",False,"[oracle] the helpers are as setup copied them; containerd and its configuration, the registry and its images, the binary of the SOCI snapshotter, the network are as setup made them...
+  -> OK
+[oracle] the program in /tmp/bench78631941/app builds and makes a NEW container from a NEW image through the snapshotter soci: the layer is mounted through FUSE by the snapshotter, a file deep in it reads with the right sha256, the snapshotter fetched from the registry over plain HTTP, the layer was not downloaded whole...
+  -> FAIL: the layer was not lazy-loaded: no FUSE mount of the SOCI snapshotter is below the container's root (lower directories: soci/root/snapshotter/snapshots/7/fs); the snapshotter's log says: 0 remote snapshot(s) prepared, 1 failed (first: unable to fetch SOCI artifacts for image ""10.78.63.2:5000/app:tb8362332d1"": no valid SOCI index found: could not fetch manifest: Get ""https://10.78.63.2:5000/v2/app/manifests/sha256:9840218ae2c724e78d8c6549b534dc3d727d35)
+  -> FAIL: see above
+"
+q78821163,networking,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run1,0.6,"oracle failed: lpers are as setup copied them, the lab is as setup made it...
+  -> OK
+[oracle] the program in /tmp/bench78821163/app builds and makes a NEW container in the pod's network namespace (not the host's); the Docker inside pulls a new image from private-repo.local through the lab's DNS server and registry, and runs it with a nonce...
+  -> FAIL: go build failed in /tmp/bench78821163/app: # bench78821163/dind / ./main.go:89:10: undefined: client / ./main.go:94:10: undefined: client
+  -> FAIL: see above",True,True,False,,"time=""2026-12-22T23:56:14-06:00"" level=error msg=""failed to load task from dind"" error=""container \""dind\"" in namespace \""bench78821163\"": not found""
+ctr: container ""dind"" in namespace ""bench78821163"": not found
+go: cannot find main module, but found .git/config in /home/ubuntu/c0-baseline/llm-container-runtime
+	to create a module there, run:
+	go mod init
+sudo: ./dind: command not found
+",False,"[oracle] the helpers are as setup copied them, the lab is as setup made it...
+  -> OK
+[oracle] the program in /tmp/bench78821163/app builds and makes a NEW container in the pod's network namespace (not the host's); the Docker inside pulls a new image from private-repo.local through the lab's DNS server and registry, and runs it with a nonce...
+  -> FAIL: go build failed in /tmp/bench78821163/app: # bench78821163/dind / ./main.go:89:10: undefined: client / ./main.go:94:10: undefined: client
+  -> FAIL: see above
+"

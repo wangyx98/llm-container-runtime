@@ -1,0 +1,12 @@
+running 5 sample(s) (of 5 loaded) from ['samples/generated/full/C0/llama-3.1-8b-instruct/run1_rerun_103_139_141_203_204.json']
+
+[q63515845] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q76119356] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q78432931] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q78631941] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q78821163] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+
+5 sample(s) run: 0 passed the oracle, 5 did not
+
+wrote 5 rows to /home/ubuntu/c0-baseline/llm-container-runtime/results/2026-12-22_23-56-17/results.csv
+FINISHED exit=0 Tue Dec 22 23:56:17 CST 2026
