@@ -1,0 +1,196 @@
+== go.mod (mtime 2026-12-22 21:13:49)
+module github.com/bench71499683/app
+
+go 1.34
+
+require (
+	github.com/containers/image/v5 v5.14.0
+	github.com/containers/storage v1.49.0
+	github.com/opencontainers/go-digest v1.1.0
+	github.com/sirupsen/logrus v1.9.1
+)
+
+
+== GOTOOLCHAIN=local go env GOMOD
+/home/ubuntu/c0-baseline/llm-container-runtime/go.mod
+
+== untracked files in the repo root
+?? 10.172.12.3:15672
+?? bench73029815-blog-app.json
+?? bench73029815-blog.json
+?? bench73029815-shop-app.json
+?? bench73029815-shop.json
+?? bench75568311-app:latest
+?? busybox-image.json
+?? container_id
+?? diff.tar
+?? go.mod
+?? hostname
+?? layers.tar
+?? layers.txt
+?? logs/full_llama-3.1-8b_run1_harness.log
+?? logs/llama_run1_go_toolchain_evidence.txt
+?? main.go
+?? pod_id.txt
+?? proc_mount
+?? results/2026-12-22_22-42-08/
+?? rootfs_mount
+?? rootfs_path
+?? test-pod.yaml
+?? test-pod2.yaml
+?? tools_mount
+?? tools_mount_check
+?? vol_mount
+
+== main.go (first 25 lines)
+package main
+
+import (
+	"context"
+	"crypto/tls"
+	"encoding/json"
+	"fmt"
+	"io"
+	"os"
+	"path/filepath"
+
+	"github.com/containers/image/v5/docker/reference"
+	"github.com/containers/image/v5/oci"
+	"github.com/containers/image/v5/pkg/image"
+	"github.com/containers/image/v5/types"
+	"github.com/containers/storage/pkg/archive"
+	"github.com/containers/storage/pkg/diff"
+	"github.com/containers/storage/pkg/errors"
+	"github.com/containers/storage/pkg/humanize"
+	"github.com/containers/storage/pkg/log"
+	"github.com/containers/storage/pkg/mount"
+	"github.com/containers/storage/pkg/overlay"
+	"github.com/containers/storage/pkg/system"
+	"github.com/containers/storage/pkg/unshare"
+	"github.com/containers/storage/pkg/xattr"
+
+== sample code of q71499683 (position 30)
+cat > main.go <<'EOF'
+package main
+
+import (
+	"context"
+	"crypto/tls"
+	"encoding/json"
+	"fmt"
+	"io"
+	"os"
+	"path/filepath"
+
+	"github.com/containers/image/v5/docker/reference"
+	"github.com/containers/image/v5/oci"
+	"github.com/containers/image/v5/pkg/image"
+	"github.com/containers/image/v5/types"
+	"github.com/containers/storage/pkg/archive"
+	"github.com/containers/storage/pkg/diff"
+	"github.com/containers/storage/pkg/errors"
+	"github.com/containers/storage/pkg/humanize"
+	"github.com/containers/storage/pkg/log"
+	"github.com/containers/storage/pkg/mount"
+	"github.com/containers/storage/pkg/overlay"
+	"github.com/containers/storage/pkg/system"
+	"github.com/containers/storage/pkg/unshare"
+	"github.com/containers/storage/pkg/xattr"
+	"github.com/containers/storage/pkg/xattr/xattrnames"
+	"github.com/containers/storage/pkg/xattr/xattrops"
+	"github.com/containers/storage/pkg/xattr/xattrtypes"
+	"github.com/containers/storage/pkg/xattr/xattrutil"
+	"github.com/containers/storage/pkg/xattr/xattrxattr"
+	"github.com/containers/storage/pkg/xattr/xattrxattrutil"
+	"github.com/containers/storage/pkg/xattr/xattrxattrxattr"
+	"github.com/containers/storage/pkg/xattr/xattrxattrxattrutil"
+	"github.com/containers/storage/types"
+	"github.com/opencontainers/go-digest"
+	"github.com/sirupsen/logrus"
+)
+
+const (
+	ociFormat = "oci-archive"
+	dockerFormat = "docker-archive"
+)
+
+type imageArchive struct {
+	config types.ImageConfig
+	layers []types.ImageLayer
+}
+
+func main() {
+	if len(os.Args) != 3 {
+		fmt.Println("Usage:", os.Args[0], "<image> <output>")
+		os.Exit(1)
+	}
+	imageName := os.Args[1]
+	output := os.Args[2]
+
+	store, err := system.NewDefaultStore()
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	// Get the image from the store
+	img, err := store.Image(imageName)
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	// Create an image archive
+	archive := &imageArchive{
+		config: img.Config,
+		layers: img.Layers,
+	}
+
+	// Write the archive to the output file
+	if err := archive.Write(output); err != nil {
+		log.Fatal(err)
+	}
+}
+
+func (ia *imageArchive) Write(path string) error {
+	// Create the output directory
+	if err := os.MkdirAll(filepath.Dir(path), 0755); err != nil {
+		return err
+	}
+
+	// Write the config
+	if err := json.NewEncoder(os.Stdout).Encode(ia.config); err != nil {
+		return err
+	}
+
+	// Write the layers
+	for _, layer := range ia.layers {
+		if err := layer.Write(path); err != nil {
+			return err
+		}
+	}
+
+	return nil
+}
+EOF
+
+cat > go.mod <<'EOF'
+module github.com/bench71499683/app
+
+go 1.34
+
+require (
+	github.com/containers/image/v5 v5.14.0
+	github.com/containers/storage v1.49.0
+	github.com/opencontainers/go-digest v1.1.0
+	github.com/sirupsen/logrus v1.9.1
+)
+
+EOF
+
+go build -o app main.go
+sudo ./app -image registry.bench71499683.invalid/shop/app:1.0 -out /tmp/bench71499683/shop-app.tar
+
+sudo crictl rmi registry.bench71499683.invalid/shop/app:1.0
+sudo crictl pull registry.bench71499683.invalid/shop/app:1.0
+sudo ./app -image registry.bench71499683.invalid/shop/app:1.0 -out /tmp/bench71499683/shop-app2.tar
+
+sudo podman run --rm -it -v /var/lib/bench71499683/app:/app:ro --workdir /app quay.io/bench71499683/app /app/app -image registry.bench71499683.invalid/shop/app:1.0 -out /tmp/bench71499683/shop-app3.tar
