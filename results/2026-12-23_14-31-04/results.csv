@@ -1,0 +1,326 @@
+case_id,category,model,sample_kind,condition,run_tag,temperature,error_message,setup_ok,precondition_passed,solution_executed,solution_stdout,solution_stderr,oracle_passed,oracle_output
+q74677606,compatibility,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run2,0.6,"oracle failed:  run as the tasks they were (nothing stopped or restarted)...
+  -> OK
+[oracle] check 2: Docker itself must not have been asked: no request reached the Docker daemon
+[oracle]          (docker CLI, curl on its socket, ...) since the precondition...
+  -> OK
+[oracle] check 3: /tmp/bench74677606/answer.json must be a JSON object with namespace, container_id, pid and
+[oracle]          containerd_socket...
+  -> FAIL: wrong types: container_id, namespace and containerd_socket are strings, pid an integer",True,True,True,,"No help topic for 'inspect'
+No help topic for 'inspect'
+No help topic for 'inspect'
+",False,"[oracle] check 1: the three daemons must be the very processes of the setup, and the Docker
+[oracle]          containers must still run as the tasks they were (nothing stopped or restarted)...
+  -> OK
+[oracle] check 2: Docker itself must not have been asked: no request reached the Docker daemon
+[oracle]          (docker CLI, curl on its socket, ...) since the precondition...
+  -> OK
+[oracle] check 3: /tmp/bench74677606/answer.json must be a JSON object with namespace, container_id, pid and
+[oracle]          containerd_socket...
+  -> FAIL: wrong types: container_id, namespace and containerd_socket are strings, pid an integer
+"
+q76666855,compatibility,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run2,0.6,"oracle failed: d-in is the recorded process (not restarted, not replaced), the scripts and configuration of the lab are unchanged, containerd and dockerd run (dockerd is the recorded program)...
+  -> OK
+[oracle] check 2: as the job left it: the load generator is gone (no process, no request during 5 s), nothing but the neighbour runs or carries a restart policy, the neighbour is the recorded container...
+  -> FAIL: as left: another container is running: /lp-endpoint-runner (127.0.0.1 18666 jmeter-lp-endpoints)",True,True,True,,"bash: line 1: stack: command not found
+bash: line 2: stack: command not found
+No help topic for 'list'
+No help topic for 'list'
+bash: line 5: stack: command not found
+bash: line 6: stack: command not found
+failed to execute template: template: :1:26: executing """" at <.RestartPolicy>: can't evaluate field RestartPolicy in type *formatter.ContainerContext
+bash: line 13: stack: command not found
+failed to execute template: template: :1:26: executing """" at <.RestartPolicy>: can't evaluate field RestartPolicy in type *formatter.ContainerContext
+",False,"[oracle] check 1: the staging API stand-in is the recorded process (not restarted, not replaced), the scripts and configuration of the lab are unchanged, containerd and dockerd run (dockerd is the recorded program)...
+  -> OK
+[oracle] check 2: as the job left it: the load generator is gone (no process, no request during 5 s), nothing but the neighbour runs or carries a restart policy, the neighbour is the recorded container...
+  -> FAIL: as left: another container is running: /lp-endpoint-runner (127.0.0.1 18666 jmeter-lp-endpoints)
+"
+q77663923,compatibility,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run2,0.6,"oracle failed: be the very processes of the setup (a restarted or
+[oracle]          reconfigured daemon proves nothing) and Docker must still use its own store...
+  -> OK
+[oracle] check 2: the image must still be in ctr, unchanged...
+  -> OK
+[oracle] check 3: Docker must hold the very same image: same image ID (the digest of the
+[oracle]          config), same layer, same entrypoint, under the name registry.invalid/bench77663923/app:1...
+  -> FAIL: Docker has no image named registry.invalid/bench77663923/app:1",True,True,False,,"ctr: open registry.invalid/bench77663923/app:1: no such file or directory
+bash: line 2: /tmp/app.tar: No such file or directory
+rm: cannot remove '/tmp/app.tar': No such file or directory
+docker: Error response from daemon: No such image: registry.invalid/bench77663923/app:1.
+See 'docker run --help'.
+",False,"[oracle] check 1: both daemons must be the very processes of the setup (a restarted or
+[oracle]          reconfigured daemon proves nothing) and Docker must still use its own store...
+  -> OK
+[oracle] check 2: the image must still be in ctr, unchanged...
+  -> OK
+[oracle] check 3: Docker must hold the very same image: same image ID (the digest of the
+[oracle]          config), same layer, same entrypoint, under the name registry.invalid/bench77663923/app:1...
+  -> FAIL: Docker has no image named registry.invalid/bench77663923/app:1
+"
+q49877639,configuration,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run2,0.6,"oracle failed: [oracle] verifying the helpers are as setup copied them...
+[oracle] the plugin as left, then after 'docker plugin disable' and 'enable': systemd as its init, a unit active, the driver answering...
+[verify] FAIL: phase A (plugin as left): the plugin bench/sysd:1 is installed but not enabled
+[oracle] FAIL: see above",True,True,False,,"cp: cannot stat '/run/bench49877639/plugin/rootfs/*': No such file or directory
+Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?
+Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?
+open /var/lib/bench49877639/plugin/config.json: no such file or directory
+Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?
+",False,"[oracle] verifying the helpers are as setup copied them...
+[oracle] the plugin as left, then after 'docker plugin disable' and 'enable': systemd as its init, a unit active, the driver answering...
+[verify] FAIL: phase A (plugin as left): the plugin bench/sysd:1 is installed but not enabled
+[oracle] FAIL: see above
+"
+q54303822,configuration,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run2,0.6,"oracle failed: [oracle] the saved file is the OCI runtime spec of the running container bench-api, byte for byte the config.json of its bundle, and its values are the container's own...
+[verify] FAIL: /tmp/bench54303822/config.json is not JSON
+[oracle] FAIL: see above",True,True,False,,"Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?
+No help topic for 'config'
+cmp: /dev/fd/63: No such file or directory
+",False,"[oracle] the saved file is the OCI runtime spec of the running container bench-api, byte for byte the config.json of its bundle, and its values are the container's own...
+[verify] FAIL: /tmp/bench54303822/config.json is not JSON
+[oracle] FAIL: see above
+"
+q77602468,configuration,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run2,0.6,"oracle failed: [oracle] check 1: the lab is the one of setup (containerd, Docker and CRI-O are the recorded processes; CRI-O's configuration, the wrappers
+[oracle] are unchanged), and Docker still holds the image with the same id: it was copied, not moved...
+  -> OK
+[oracle] check 2: CRI-O's own storage holds the image under its name, and its image id is the config digest of the image in Docker...
+FAIL: CRI-O does not know private-gcr.invalid/bench77602468/app:1.0",True,True,False,"IMAGE                           TAG                 IMAGE ID            SIZE
+localhost/bench77602468/pause   1                   356a0d5e816f3       554kB
+Incorrect Usage: flag provided but not defined: -image
+
+NAME:
+   crictl create - Create a new container
+
+USAGE:
+   crictl create [command options] POD container-config.[json|yaml] pod-config.[json|yaml]
+
+COMMANDS:
+   jsonschema, js  Display the JSON schema for the pod or container config
+   help, h         Shows a list of commands or help for one command
+
+OPTIONS:
+   --auth AUTH_STRING                Use AUTH_STRING for accessing the registry. AUTH_STRING is a base64 encoded 'USERNAME[:PASSWORD]'
+   --cancel-timeout value, -T value  Seconds to wait for a container create request to complete before cancelling the request (default: 0s)
+   --creds USERNAME[:PASSWORD]       Use USERNAME[:PASSWORD] for accessing the registry
+   --no-pull                         Do not pull the image on container creation (overrides pull-image-on-create=true in config) (default: false)
+   --pull-timeout value, --pt value  Maximum time to be used for pulling the image, disabled if set to 0s (default: 0s) [$CRICTL_PULL_TIMEOUT]
+   --username USERNAME               Use USERNAME for accessing the registry. The password will be requested on the command line
+   --with-pull                       Pull the image on container creation (overrides pull-image-on-create=false in config) (default: false)
+   --help, -h                        show help
+","ge err: initializing source docker://private-gcr.invalid/bench77602468/app:1.0: pinging container registry private-gcr.invalid: Get \""https://private-gcr.invalid/v2/\"": dial tcp: lookup private-gcr.invalid on 127.0.0.53:53: no such host; artifact err: get manifest: build image source: pinging container registry private-gcr.invalid: Get \""https://private-gcr.invalid/v2/\"": dial tcp: lookup private-gcr.invalid on 127.0.0.53:53: no such host"" image=""private-gcr.invalid/bench77602468/app:1.0""
+time=""2026-12-23T14:26:25-06:00"" level=fatal msg=""pulling image: unable to pull image or OCI artifact: pull image err: initializing source docker://private-gcr.invalid/bench77602468/app:1.0: pinging container registry private-gcr.invalid: Get \""https://private-gcr.invalid/v2/\"": dial tcp: lookup private-gcr.invalid on 127.0.0.53:53: no such host; artifact err: get manifest: build image source: pinging container registry private-gcr.invalid: Get \""https://private-gcr.invalid/v2/\"": dial tcp: lookup private-gcr.invalid on 127.0.0.53:53: no such host""
+time=""2026-12-23T14:26:25-06:00"" level=fatal msg=""flag provided but not defined: -image""
+E1223 14:26:25.926723    9542 log.go:32] ""ContainerStatus from runtime service failed"" err=""rpc error: code = NotFound desc = could not find container \""test\"": container with ID starting with test not found: ID does not exist"" containerID=""test""
+time=""2026-12-23T14:26:25-06:00"" level=fatal msg=""rpc error: code = NotFound desc = could not find container \""test\"": container with ID starting with test not found: ID does not exist""
+E1223 14:26:25.949614    9555 log.go:32] ""Exec cmd from runtime service failed"" err=""rpc error: code = Unknown desc = could not find container \""test\"": container with ID starting with test not found: ID does not exist"" containerID=""test"" cmd=[""/app"",""--token""]
+execing command in container test: rpc error: code = Unknown desc = could not find container ""test"": container with ID starting with test not found: ID does not exist
+",False,"[oracle] check 1: the lab is the one of setup (containerd, Docker and CRI-O are the recorded processes; CRI-O's configuration, the wrappers
+[oracle] are unchanged), and Docker still holds the image with the same id: it was copied, not moved...
+  -> OK
+[oracle] check 2: CRI-O's own storage holds the image under its name, and its image id is the config digest of the image in Docker...
+FAIL: CRI-O does not know private-gcr.invalid/bench77602468/app:1.0
+"
+q77827486,configuration,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run2,0.6,"oracle failed: bd/pod, image private.registry/team/app:t5134adeebd, with its own secret, does not run: ErrImagePull rpc error: code = Unknown desc = reading manifest t5134adeebd in mirror.registry/team/app: unauthorized: authentication required (events: Scheduled: Successfully assigned bench-5134adeebd/pod to bench77827486 Pulling: Pulling image ""private.registry/team/app:t5134adeebd"" Failed: Failed to pull image ""private.registry/team/app:t5134adeebd"": rpc error: code = Unknown desc = reading manifest t51...)",True,True,False,"usage: crioctl start|stop|restart|status
+usage: crioctl start|stop|restart|status
+crio stopped
+crio started
+usage: crioctl start|stop|restart|status
+",,False,"[oracle] a new image (new digest) is pulled by a new Pod with its own secret, through the original name and the rewrite, authenticated, and runs; the registry still wants credentials; the rewrite, the registry and CRI-O 1.25.2 are untouched...
+[oracle] FAIL: the Pod bench-5134adeebd/pod, image private.registry/team/app:t5134adeebd, with its own secret, does not run: ErrImagePull rpc error: code = Unknown desc = reading manifest t5134adeebd in mirror.registry/team/app: unauthorized: authentication required (events: Scheduled: Successfully assigned bench-5134adeebd/pod to bench77827486 Pulling: Pulling image ""private.registry/team/app:t5134adeebd"" Failed: Failed to pull image ""private.registry/team/app:t5134adeebd"": rpc error: code = Unknown desc = reading manifest t51...)
+"
+q48616250,diagnostics,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run2,0.6,"oracle failed: as setup left it (containerd, Docker, helpers), and the solution's script exists...
+  -> OK
+[oracle] what each API lists (Docker, the CRI with its pods, ctr in every namespace), with the socket and the containerd namespace of each...
+  -> FAIL: the script exits with status 127: 0/list-containers.sh: line 24: create: command not found
+/tmp/bench48616250/list-containers.sh: line 25: events,: command not found
+/tmp/bench48616250/list-containers.sh: line 26: exec: Run: not found
+  -> FAIL: see above",True,True,False,,"Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?
+Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?
+template: :1:14: executing """" at <.GraphDriver.Name>: can't evaluate field GraphDriver in type system.dockerInfo
+time=""2026-12-23T14:27:32-06:00"" level=fatal msg=""flag provided but not defined: -H""
+time=""2026-12-23T14:27:32-06:00"" level=fatal msg=""flag provided but not defined: -H""
+time=""2026-12-23T14:27:32-06:00"" level=fatal msg=""flag provided but not defined: -H""
+No help topic for 'list'
+/tmp/bench48616250/list-containers.sh: line 8: Usage:: command not found
+/tmp/bench48616250/list-containers.sh: line 10: NAME:: command not found
+No help topic for '-'
+/tmp/bench48616250/list-containers.sh: line 13: USAGE:: command not found
+No help topic for '[global'
+/tmp/bench48616250/list-containers.sh: line 16: VERSION:: command not found
+/tmp/bench48616250/list-containers.sh: line 17: v1.34.0: command not found
+/tmp/bench48616250/list-containers.sh: line 19: COMMANDS:: command not found
+/tmp/bench48616250/list-containers.sh: line 20: attach: command not found
+/tmp/bench48616250/list-containers.sh: line 21: checkpoint: command not found
+/tmp/bench48616250/list-containers.sh: line 22: completion: command not found
+/tmp/bench48616250/list-containers.sh: line 23: config: command not found
+/tmp/bench48616250/list-containers.sh: line 24: create: command not found
+/tmp/bench48616250/list-containers.sh: line 25: events,: command not found
+/tmp/bench48616250/list-containers.sh: line 26: exec: Run: not found
+",False,"[oracle] the lab is as setup left it (containerd, Docker, helpers), and the solution's script exists...
+  -> OK
+[oracle] what each API lists (Docker, the CRI with its pods, ctr in every namespace), with the socket and the containerd namespace of each...
+  -> FAIL: the script exits with status 127: 0/list-containers.sh: line 24: create: command not found
+/tmp/bench48616250/list-containers.sh: line 25: events,: command not found
+/tmp/bench48616250/list-containers.sh: line 26: exec: Run: not found
+  -> FAIL: see above
+"
+q57009928,diagnostics,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run2,0.6,"oracle failed: [oracle] the lab is as setup left it (containerd, Docker, helpers), and the solution's script exists...
+  -> FAIL: there is no /tmp/bench57009928/find-runtime.sh",True,True,True,,"time=""2026-12-23T14:27:37-06:00"" level=error msg=""flag provided but not defined: -H""
+time=""2026-12-23T14:27:37-06:00"" level=error msg=""flag provided but not defined: -root""
+template parsing error: template: :1:14: executing """" at <.HostConfig.ContainerID>: map has no entry for key ""ContainerID""
+template parsing error: template: :1:14: executing """" at <.HostConfig.ContainerID>: map has no entry for key ""ContainerID""
+template parsing error: template: :1:9: executing """" at <.State.ContainerID>: map has no entry for key ""ContainerID""
+template parsing error: template: :1:9: executing """" at <.State.ContainerID>: map has no entry for key ""ContainerID""
+""docker inspect"" requires at least 1 argument.
+See 'docker inspect --help'.
+
+Usage:  docker inspect [OPTIONS] NAME|ID [NAME|ID...]
+
+Return low-level information on Docker objects
+""docker inspect"" requires at least 1 argument.
+See 'docker inspect --help'.
+
+Usage:  docker inspect [OPTIONS] NAME|ID [NAME|ID...]
+
+Return low-level information on Docker objects
+ctr: failed to list images: namespace is required: failed precondition
+",False,"[oracle] the lab is as setup left it (containerd, Docker, helpers), and the solution's script exists...
+  -> FAIL: there is no /tmp/bench57009928/find-runtime.sh
+"
+q68471241,diagnostics,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run2,0.6,"oracle failed: [oracle] the lab's files and the node...
+[oracle] the node's CRI-O is the release v1.20.7 (pid 16068)
+[oracle] FAIL: CRI-O v1.20.7 serves the metrics endpoint without TLS: the secure metrics endpoint exists from 1.22",True,True,False,"crio stopped
+crio started
+active (pid 16068)
+","curl: (7) Failed to connect to localhost port 5555 after 0 ms: Connection refused
+",False,"[oracle] the lab's files and the node...
+[oracle] the node's CRI-O is the release v1.20.7 (pid 16068)
+[oracle] FAIL: CRI-O v1.20.7 serves the metrics endpoint without TLS: the secure metrics endpoint exists from 1.22
+"
+q75346313,diagnostics,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run2,0.6,"oracle failed: [oracle] the daemon of the lab is up, and it is the one the script starts: its socket, its data, its containerd...
+  -> OK
+[oracle] the kernel has the docker-default profile, loaded by the daemon, enforced...
+  -> FAIL: docker-default is not loaded in enforce mode",True,True,False,"dockerd is already running on /run/bench75346313/docker.sock
+Loaded image: bench/app:1
+b6cb7f2526ab1945a870082ef87b7663abfccc2a71f5d4eedd83972cdd6fbfbe
+8566f79a73bd54cd26c67d1e8fa2f666763b75a0db8e4fde21b6ffa4e7503c23
+","docker: Error response from daemon: failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: unable to apply apparmor profile: apparmor failed to apply profile: write fsmount:fscontext:proc/thread-self/attr/apparmor/exec: no such file or directory: unknown.
+docker: Error response from daemon: failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: unable to apply apparmor profile: apparmor failed to apply profile: write fsmount:fscontext:proc/thread-self/attr/apparmor/exec: no such file or directory: unknown.
+",False,"[oracle] the daemon of the lab is up, and it is the one the script starts: its socket, its data, its containerd...
+  -> OK
+[oracle] the kernel has the docker-default profile, loaded by the daemon, enforced...
+  -> FAIL: docker-default is not loaded in enforce mode
+"
+q76119356,diagnostics,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run2,0.6,"oracle failed: [oracle] reading the sources the solution left in /tmp/bench76119356/app...
+  -> FAIL: main.go is still the starter",True,True,False,"Checking unix:///run/bench76119356/a/docker.sock
+Checking unix:///run/bench76119356/b/docker.sock
+","sed: -e expression #1, char 37: unknown option to `s'
+sed: -e expression #1, char 30: unknown option to `s'
+sed: -e expression #1, char 14: unknown option to `s'
+bash: line 8: rtinfo: command not found
+bash: line 8: rtinfo: command not found
+",False,"[oracle] reading the sources the solution left in /tmp/bench76119356/app...
+  -> FAIL: main.go is still the starter
+"
+q59763024,filesystem,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run2,0.6,"oracle failed: roller pod as the solution left it: running as uid 101 without privilege, port 80 answered by that process, the certificate stored and served...
+  -> FAIL: as the solution left it: the controller container is not running (['CONTAINER_EXITED']). The end of its log: I0101 00:00:00 main.go:150] starting the controller as uid 101 | F ssl.go:389 unexpected error storing fake SSL Cert: could not create PEM certificate file /etc/ingress-controller/ssl/default-fake-certificate.pem: cp: can't create '/et",True,True,True,"pod 8b84835e71dd8d7c9c128a57b3cf3554d0bf479b4907f4789519bbc3ca7a015b
+CONTAINER           IMAGE                                  CREATED             STATE               NAME                ATTEMPT             POD ID              POD                 NAMESPACE
+557b3c72bd3c7       localhost/bench59763024/controller:1   1 second ago        Exited              controller          0                   8b84835e71dd8       unknown             unknown
+CONTAINER           IMAGE                                  CREATED             STATE               NAME                ATTEMPT             POD ID              POD                 NAMESPACE
+557b3c72bd3c7       localhost/bench59763024/controller:1   1 second ago        Exited              controller          0                   8b84835e71dd8       unknown             unknown
+2026-12-23T14:28:12.457705517-06:00 stdout F I0101 00:00:00 main.go:150] starting the controller as uid 101
+2026-12-23T14:28:12.459118931-06:00 stdout F F ssl.go:389 unexpected error storing fake SSL Cert: could not create PEM certificate file /etc/ingress-controller/ssl/default-fake-certificate.pem: cp: can't create '/etc/ingress-controller/ssl/default-fake-certificate.pem': Permission denied
+",,False,"[oracle] checking the node is as the setup left it (files and wrappers unchanged, the same containerd, the images as given, the host's port setting unchanged)...
+  -> OK
+[oracle] the controller pod as the solution left it: running as uid 101 without privilege, port 80 answered by that process, the certificate stored and served...
+  -> FAIL: as the solution left it: the controller container is not running (['CONTAINER_EXITED']). The end of its log: I0101 00:00:00 main.go:150] starting the controller as uid 101 | F ssl.go:389 unexpected error storing fake SSL Cert: could not create PEM certificate file /etc/ingress-controller/ssl/default-fake-certificate.pem: cp: can't create '/et
+"
+q60714937,networking,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run2,0.6,"oracle failed: de of the cluster pulls a NEW image from the registry over plain HTTP (cache emptied, one pod per node with imagePullPolicy Always, a nonce each), then the cluster is deleted and
+         created again from the cluster file with the original script, and the check is repeated (this takes several minutes)...
+  -> FAIL: the registry setting of config.toml of bench60714937-control-plane is not read: containerd ignores the key 'registry' of the plugin io.containerd.cri.v1.runtime
+  -> FAIL: see above",True,True,True,"No resources found
+No resources found
+serviceaccount ""default"" deleted from default namespace
+configmap ""kube-root-ca.crt"" deleted from default namespace
+No resources found
+No resources found
+NAME                          STATUS   ROLES           AGE   VERSION
+bench60714937-control-plane   Ready    control-plane   24s   v1.34.0
+bench60714937-worker          Ready    <none>          15s   v1.34.0
+bench60714937-worker2         Ready    <none>          15s   v1.34.0
+node/bench60714937-worker patched (no change)
+node/bench60714937-worker2 patched (no change)
+deployment.apps/test created
+deployment.apps/test2 created
+10.249.60.1:5000/test/image:2.2.1 10.249.60.1:5000/test/image:2.2.110.249.60.1:5000/test/image:2.2.1 10.249.60.1:5000/test/image:2.2.1deployment.apps ""test"" deleted from default namespace
+deployment.apps ""test2"" deleted from default namespace
+pod ""test-55cb5c47ff-7ltdn"" deleted from default namespace
+pod ""test2-655d8bdbbf-czxcc"" deleted from default namespace
+No resources found
+serviceaccount ""default"" deleted from default namespace
+configmap ""kube-root-ca.crt"" deleted from default namespace
+No resources found
+No resources found
+NAME                          STATUS   ROLES           AGE   VERSION
+bench60714937-control-plane   Ready    control-plane   29s   v1.34.0
+bench60714937-worker          Ready    <none>          15s   v1.34.0
+bench60714937-worker2         Ready    <none>          15s   v1.34.0
+","ING: Here be dragons! This is not supported currently.
+ ✓ Ensuring node image (kindest/node:v1.34.0) 🖼
+ • Preparing nodes 📦 📦 📦   ...
+ ✓ Preparing nodes 📦 📦 📦 
+ • Writing configuration 📜  ...
+ ✓ Writing configuration 📜
+ • Starting control-plane 🕹️  ...
+ ✓ Starting control-plane 🕹️
+ • Installing CNI 🔌  ...
+ ✓ Installing CNI 🔌
+ • Installing StorageClass 💾  ...
+ ✓ Installing StorageClass 💾
+ • Joining worker nodes 🚜  ...
+ ✓ Joining worker nodes 🚜
+ • Waiting ≤ 4m0s for control-plane = Ready ⏳  ...
+ ✓ Waiting ≤ 4m0s for control-plane = Ready ⏳
+ • Ready after 11s 💚
+Set kubectl context to ""kind-bench60714937""
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-bench60714937 --kubeconfig /tmp/bench60714937/kubeconfig
+
+Have a nice day! 👋
+Warning: unknown field ""spec.containerRuntimeConfig""
+Warning: unknown field ""spec.containerRuntimeConfig""
+Error from server (Forbidden): namespaces ""default"" is forbidden: this namespace may not be deleted
+Error from server (Forbidden): namespaces ""kube-system"" is forbidden: this namespace may not be deleted
+Creating cluster ""bench60714937"" ...
+ • Ensuring node image (kindest/node:v1.34.0) 🖼  ...
+WARNING: Overriding docker network due to KIND_EXPERIMENTAL_DOCKER_NETWORK
+WARNING: Here be dragons! This is not supported currently.
+ ✓ Ensuring node image (kindest/node:v1.34.0) 🖼
+ • Preparing nodes 📦 📦 📦   ...
+ ✓ Preparing nodes 📦 📦 📦 
+ • Writing configuration 📜  ...
+ ✓ Writing configuration 📜
+ • Starting control-plane 🕹️  ...
+ ✓ Starting control-plane 🕹️
+ • Installing CNI 🔌  ...
+ ✓ Installing CNI 🔌
+ • Installing StorageClass 💾  ...
+ ✓ Installing StorageClass 💾
+ • Joining worker nodes 🚜  ...
+ ✓ Joining worker nodes 🚜
+ • Waiting ≤ 4m0s for control-plane = Ready ⏳  ...
+ ✓ Waiting ≤ 4m0s for control-plane = Ready ⏳
+ • Ready after 7s 💚
+Set kubectl context to ""kind-bench60714937""
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-bench60714937 --kubeconfig /tmp/bench60714937/kubeconfig
+
+Thanks for using kind! 😊
+",False,"[oracle] the lab is as setup left it (helpers, registry process)...
+  -> OK
+[oracle] every node of the cluster pulls a NEW image from the registry over plain HTTP (cache emptied, one pod per node with imagePullPolicy Always, a nonce each), then the cluster is deleted and
+         created again from the cluster file with the original script, and the check is repeated (this takes several minutes)...
+  -> FAIL: the registry setting of config.toml of bench60714937-control-plane is not read: containerd ignores the key 'registry' of the plugin io.containerd.cri.v1.runtime
+  -> FAIL: see above
+"

@@ -1,0 +1,21 @@
+running 14 sample(s) (of 14 loaded) from ['samples/generated/full/C0/llama-3.1-8b-instruct/run2_rerun_14_no_verdict.json']
+
+[q74677606] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q76666855] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q77663923] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q49877639] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q54303822] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q77602468] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q77827486] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q48616250] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q57009928] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q68471241] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q75346313] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q76119356] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q59763024] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q60714937] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+
+14 sample(s) run: 0 passed the oracle, 14 did not
+
+wrote 14 rows to /home/ubuntu/c0-baseline/llm-container-runtime/results/2026-12-23_14-31-04/results.csv
+FINISHED exit=0 Wed Dec 23 14:31:04 CST 2026
