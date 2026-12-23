@@ -1,0 +1,40 @@
+### /etc/docker
+total 8
+-rw-r--r-- 1 root root  39 2026-12-23 00:44:23.246053814 -0600 daemon.json
+-rw------- 1 root root 244 2026-12-10 21:56:19.232677374 -0600 key.json
+--- daemon.json
+{"hosts": ["unix:///tmp/docker.sock"]}
+
+### /etc/containers
+total 32
+drwxr-xr-x 2 root root 4096 2026-12-23 02:05:11.047489119 -0600 certs.d
+-rw-r--r-- 1 root root  149 2026-12-23 00:47:21.061074493 -0600 containers.conf
+drwxr-xr-x 2 root root 4096 2026-12-13 00:28:00.952439145 -0600 containers.conf.d
+-rw-r--r-- 1 root root 5001 2022-01-23 13:04:53.000000000 -0600 libpod.conf
+-rw-r--r-- 1 root root   92 2021-12-22 21:21:19.000000000 -0600 policy.json
+-rw-r--r-- 1 root root 3801 2021-08-25 14:55:56.000000000 -0500 registries.conf
+drwxrwxr-x 2 root root 4096 2026-12-23 00:38:01.714359556 -0600 registries.conf.d
+--- containers.conf
+[engine.runtimes]
+crun-wasm.runtime.path = /usr/bin/crun
+crun-wasm.runtime.args = --wasm
+[engine]
+default.runtime = crun
+default.runtime = crun-wasm
+
+### port 80 listeners
+LISTEN 0      4096     127.78.27.1:80         0.0.0.0:*    users:(("registry",pid=267311,fd=3))        
+
+### full error of #136 q75346313 and #60 q49877639 (tail)
+#136 q75346313 (len 318): ...setup.sh failed: t is not loaded [setup] the state after the update: Docker is started with the script of the case, the workload image is loaded and a container is started: it fails, [setup] because dockerd has no apparmor_parser on its PATH (depending on the Docker version, the daemon itself may refuse to start)... 
+#60 q49877639 (len 318): ...setup.sh failed: hine's own systemd, a shell, mount, the driver) and the asker's config.json... plugin directory ready: /var/lib/bench49877639/plugin (systemd 249 (249.11-0ubuntu3.23)) [setup] starting a containerd and a dockerd of the lab (own sockets, roots and exec root; the installed services are not touched)... 
+
+### samples of run2 that write these files
+#35 q72518766: contains '/etc/docker/daemon.json'
+#35 q72518766: contains 'docker.sock"'
+#35 q72518766: contains 'unix:///tmp/docker.sock'
+#44 q74903831: contains '/etc/containers/containers.conf'
+#44 q74903831: contains '/etc/containers/'
+#97 q48616250: contains 'docker.sock"'
+#198 q71671179: contains '/etc/containers/'
+#201 q73631968: contains ':80 '

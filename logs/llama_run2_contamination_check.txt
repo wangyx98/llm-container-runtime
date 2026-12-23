@@ -1,0 +1,9 @@
+### registry pid 267311
+    PID    PPID USER                      STARTED     ELAPSED COMMAND
+ 267311       1 root     Wed Dec 23 01:57:45 2026    12:03:31 /var/lib/bench77827486/bin/registry serve /var/lib/bench77827486/registry/config.yml
+lrwxrwxrwx 1 root root 0 Dec 23 06:55 /proc/267311/cwd -> /home/ubuntu/c0-baseline/llm-container-runtime
+lrwxrwxrwx 1 root root 0 Dec 23 01:08 /proc/267311/exe -> /var/lib/bench77827486/bin/registry
+
+### rows with a verdict after #35 whose outputs mention the polluted files
+#44 q74903831 oracle_passed=False executed=False: [('solution_stderr', 'containers.conf'), ('solution_stderr', 'crun-wasm'), ('solution_stdout', 'crun-wasm')]
+rows with hits: 1
