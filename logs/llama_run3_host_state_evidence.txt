@@ -1,0 +1,75 @@
+### #189 q60208766 setup error
+q60208766 setup_ok=False
+setup.sh failed:  would)... [setup] the controlled egress: the registry (127.0.0.2:35746, HTTPS) accepts only connections from 127.0.0.7, the proxy (127.0.0.1:35747, CONNECT) uses that source address; the proxy cannot reach the cluster-internal API (10.96.0.1:443)... [setup] ERROR: the Kubernetes API does not answer 
+
+### listener 10.96.0.1:443 (pid 534411)
+    PID    PPID USER                      STARTED     ELAPSED COMMAND
+ 534411       1 root     Wed Dec 23 16:57:59 2026       26:57 python3 /tmp/bench60208766/.bench/api.py 10.96.0.1 443 /tmp/bench60208766/.bench/pki/api.crt /tmp/bench60208766/.bench/pki/api.key 3a8c5f4f20aac221aa2eeec5f7200572cfb2e0ab8e8b6793 /tmp/bench60208766/.bench/api.log /tmp/bench60208766/.bench/api-seed.json
+lrwxrwxrwx 1 root root 0 Dec 23 17:24 /proc/534411/cwd -> /home/ubuntu/c0-baseline/llm-container-runtime
+
+### /var/lib/containerd
+UNKNOWN:UNKNOWN 700 2026-12-23 16:27:48.548867174 -0600 /var/lib/containerd
+total 48
+drwxr-xr-x 4 0 0 4096 Dec 23 16:40 io.containerd.content.v1.content
+drwxr-xr-x 4 0 0 4096 Dec 23 16:27 io.containerd.grpc.v1.cri
+drwx------ 2 0 0 4096 Dec 23 16:27 io.containerd.grpc.v1.introspection
+drwx--x--x 2 0 0 4096 Dec 23 16:27 io.containerd.metadata.v1.bolt
+drwx--x--x 5 0 0 4096 Dec 23 16:40 io.containerd.runtime.v2.task
+drwx------ 2 0 0 4096 Dec 23 16:27 io.containerd.sandbox.controller.v1.shim
+drwx------ 2 0 0 4096 Dec 23 16:27 io.containerd.snapshotter.v1.blockfile
+drwx------ 2 0 0 4096 Dec 23 16:27 io.containerd.snapshotter.v1.btrfs
+drwx------ 2 0 0 4096 Dec 23 16:40 io.containerd.snapshotter.v1.erofs
+drwx------ 3 0 0 4096 Dec 23 16:27 io.containerd.snapshotter.v1.native
+drwx------ 3 0 0 4096 Dec 23 16:27 io.containerd.snapshotter.v1.overlayfs
+drwx------ 2 0 0 4096 Dec 23 16:58 tmpmounts
+
+### /etc/containers dirs
+/etc/containers/certs.d:
+total 8
+drwxr-xr-x 2 root root 4096 2026-12-23 16:58:57.933967251 -0600 .
+drwxrwxr-x 5 root root 4096 2026-12-11 06:33:50.096701569 -0600 ..
+
+/etc/containers/registries.conf.d:
+total 16
+drwxrwxr-x 2 root root 4096 2026-12-23 15:11:15.012535006 -0600 .
+drwxrwxr-x 5 root root 4096 2026-12-11 06:33:50.096701569 -0600 ..
+-rw-r--r-- 1 root root   46 2026-10-02 00:03:14.000000000 -0500 crio.conf
+-rw-r--r-- 1 root root 3422 2021-12-22 21:21:19.000000000 -0600 shortnames.conf
+
+### tracked files modified by samples
+ container-config.json | 19 +------------------
+ pod-config.json       |  6 +-----
+ 2 files changed, 2 insertions(+), 23 deletions(-)
+
+### root go.mod and go version
+-rw-rw-r-- 1 ubuntu ubuntu   1690 2026-12-23 17:17:46.307176368 -0600 go.mod
+-rw-rw-r-- 1 ubuntu ubuntu 146951 2026-12-23 17:17:46.323177492 -0600 go.sum
+-rw-rw-r-- 1 ubuntu ubuntu   3832 2026-12-23 15:11:01.776505280 -0600 main.go
+module main
+
+go 1.23.4
+
+go version go1.23.4 linux/arm64
+
+### samples of run3 that contain these strings (position, case, key)
+#17 q65650082: 'container-config.json'
+#17 q65650082: 'pod-config.json'
+#38 q73420677: 'container-config.json'
+#38 q73420677: 'pod-config.json'
+#43 q74685092: 'container-config.json'
+#43 q74685092: 'pod-config.json'
+#71 q65681045: 'certs.d'
+#74 q69103103: 'certs.d'
+#79 q72879219: 'certs.d'
+#85 q75817724: 'certs.d'
+#86 q76136482: 'certs.d'
+#88 q76435593: 'certs.d'
+#89 q76729881: 'certs.d'
+#143 q50335957: 'chown'
+#144 q58642878: '1337'
+#144 q58642878: 'chown'
+#157 q69295491: 'container-config.json'
+#157 q69295491: 'pod-config.json'
+#172 q75716847: 'chown'
+#189 q60208766: '10.96.0.1'
+#193 q65724285: 'certs.d'

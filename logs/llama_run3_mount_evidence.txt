@@ -1,0 +1,23 @@
+### mount state of /var/lib/containerd
+TARGET              SOURCE                  FSTYPE OPTIONS
+/var/lib/containerd /dev/loop5[/containerd] ext4   rw,relatime
+/var/lib/containerd /dev/loop5[/containerd] ext4
+
+### the directory used by sample #144
+ls: cannot access '/mnt/bench58642878-disk': No such file or directory
+ls: cannot access '/mnt/bench58642878-disk/containerd': No such file or directory
+
+### when did containerd (re)start
+MainPID=530992
+ActiveEnterTimestamp=Wed 2026-12-23 16:40:36 CST
+
+### other mounts left by samples
+(none)
+
+### loop devices
+/dev/loop1: []: (/var/lib/snapd/snaps/lxd_41286.snap)
+/dev/loop4: []: (/var/lib/snapd/snaps/snapd_28331.snap)
+/dev/loop2: []: (/var/lib/snapd/snaps/core22_3178.snap)
+/dev/loop0: []: (/var/lib/snapd/snaps/core22_2988.snap)
+/dev/loop5: []: (/var/lib/bench58642878/disk.img (deleted))
+/dev/loop3: []: (/var/lib/snapd/snaps/lxd_41648.snap)

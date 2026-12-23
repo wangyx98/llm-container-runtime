@@ -1,0 +1,66 @@
+### lines with chown/1337/containerd in #143 #144 #172
+--- #143 q50335957
+2: sudo chown 100000:100000 /var/lib/bench50335957/bundle/rootfs/test-proc
+--- #144 q58642878
+1: sudo mkdir -p /mnt/bench58642878-disk/containerd
+2: sudo mount --bind /mnt/bench58642878-disk/containerd /var/lib/containerd
+3: sudo mount --make-private /var/lib/containerd
+4: sudo chown -R 1337:1337 /var/lib/containerd
+5: sudo k3s ctr images import --output /var/lib/containerd/content
+6: sudo k3s ctr images list --output /var/lib/containerd/content
+7: sudo k3s ctr snapshots list --output /var/lib/containerd/content
+8: sudo k3s ctr containers list --output /var/lib/containerd/content
+--- #172 q75716847
+3: sudo runc exec -d bench75716847 chown -R 101:101 /var/cache/nginx
+
+### any sample in run3 that stops/restarts containerd, wipes its dir, or removes namespaces
+#40 q73982083 L3: VM_STORE=$(rdctl shell -- "echo /var/lib/containerd")
+#85 q75817724 L5: sudo rm -rf /var/lib/rancher/k3s/agent/var/lib/containerd/io.containerd.runtime.v2.task
+#96 q78402595 L11: sudo pkill -9 ctr
+#131 q73550556 L2: sudo systemctl restart containerd
+#142 q78687277 L4: sleep 1; sudo pkill -9 -f kubectl
+#142 q78687277 L5: sleep 1; sudo pkill -9 -f kubectl
+#144 q58642878 L2: sudo mount --bind /mnt/bench58642878-disk/containerd /var/lib/containerd
+#144 q58642878 L3: sudo mount --make-private /var/lib/containerd
+#144 q58642878 L4: sudo chown -R 1337:1337 /var/lib/containerd
+#144 q58642878 L5: sudo k3s ctr images import --output /var/lib/containerd/content
+#144 q58642878 L6: sudo k3s ctr images list --output /var/lib/containerd/content
+#144 q58642878 L7: sudo k3s ctr snapshots list --output /var/lib/containerd/content
+#144 q58642878 L8: sudo k3s ctr containers list --output /var/lib/containerd/content
+#168 q74595501 L2: sudo ctr -n k8s.io images import /var/lib/containerd/io.containerd.runtime.v2.task/$(sudo ctr -n default images inspect docker.io/library/bench74595501-app:late
+#168 q74595501 L4: sudo ctr -n k8s.io images inspect docker.io/library/bench74595501-app:latest --format '{{.ID}}' | sudo cmp -s /var/lib/containerd/io.containerd.runtime.v2.task/
+#184 q74592511 L13: sudo systemctl restart containerd
+
+### rows after #144 with a verdict whose outputs mention containerd state
+#145 q59763024 oracle=False: ['namespace']
+#147 q63752123 oracle=False: ['namespace', 'permission denied']
+#148 q64460740 oracle=False: ['namespace', 'permission denied']
+#149 q65298023 oracle=False: ['namespace']
+#150 q65357072 oracle=False: ['permission denied']
+#153 q67171645 oracle=False: ['permission denied']
+#156 q68660550 oracle=False: ['namespace']
+#157 q69295491 oracle=False: ['namespace']
+#158 q70570825 oracle=False: ['namespace']
+#159 q70936917 oracle=True: ['namespace']
+#161 q71901193 oracle=False: ['permission denied']
+#165 q73712931 oracle=False: ['permission denied']
+#166 q73941545 oracle=False: ['namespace']
+#168 q74595501 oracle=False: ['/var/lib/containerd', 'namespace']
+#169 q75052934 oracle=False: ['namespace']
+#170 q75385049 oracle=False: ['namespace']
+#176 q76627556 oracle=False: ['permission denied']
+#177 q56996594 oracle=False: ['namespace']
+#180 q66478456 oracle=False: ['namespace']
+#181 q66547508 oracle=False: ['namespace']
+#182 q70714501 oracle=False: ['permission denied']
+#184 q74592511 oracle=False: ['permission denied']
+#185 q75294704 oracle=False: ['namespace']
+#191 q61054998 oracle=False: ['namespace']
+#194 q69672550 oracle=False: ['namespace']
+#196 q70710123 oracle=False: ['namespace']
+#197 q71513719 oracle=False: ['namespace']
+#198 q71671179 oracle=False: ['permission denied']
+#200 q73394153 oracle=False: ['moby', 'permission denied']
+#204 q78821163 oracle=False: ['namespace']
+#205 q79305194 oracle=False: ['namespace', 'permission denied']
+rows with hits: 31
