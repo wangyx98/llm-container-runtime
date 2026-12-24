@@ -1,0 +1,1517 @@
+case_id,category,model,sample_kind,condition,run_tag,temperature,error_message,setup_ok,precondition_passed,solution_executed,solution_stdout,solution_stderr,oracle_passed,oracle_output
+q59763024,filesystem,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run3,0.6,"oracle failed: roller pod as the solution left it: running as uid 101 without privilege, port 80 answered by that process, the certificate stored and served...
+  -> FAIL: as the solution left it: the controller container is not running (['CONTAINER_EXITED']). The end of its log: I0101 00:00:00 main.go:150] starting the controller as uid 101 | F ssl.go:389 unexpected error storing fake SSL Cert: could not create PEM certificate file /etc/ingress-controller/ssl/default-fake-certificate.pem: cp: can't create '/et",True,True,False,"pod d00a9e22e31244c1ba092b876d573054ae465a018bf5de4a99788133b406b70b
+CONTAINER           IMAGE                                  CREATED             STATE               NAME                ATTEMPT             POD ID              POD                 NAMESPACE
+0093daa51e861       localhost/bench59763024/controller:1   1 second ago        Exited              controller          0                   d00a9e22e3124       unknown             unknown
+Incorrect Usage: flag provided but not defined: -format
+
+NAME:
+   crictl inspectp - Display the status of one or more pods
+
+USAGE:
+   crictl inspectp [command options] POD-ID [POD-ID...]
+
+COMMANDS:
+   help, h  Shows a list of commands or help for one command
+
+OPTIONS:
+   --label value [ --label value ]  Filter by key=value label
+   --last value, -n value           Show last n recently created pods. Set 0 for unlimited (default: 0)
+   --latest, -l                     Show the most recently created pod (default: false)
+   --name value                     Filter by pod name regular expression pattern
+   --namespace value                Filter by pod namespace regular expression pattern
+   --output value, -o value         Output format, One of: json|yaml|go-template|table
+   --quiet, -q                      Do not show verbose information (default: false)
+   --state value, -s value          Filter by pod state
+   --template value                 The template string is only used when output is go-template; The Template format is golang template
+   --help, -h                       show help
+","time=""2026-12-23T17:53:18-06:00"" level=fatal msg=""flag provided but not defined: -format""
+No help topic for 'inspectc'
+",False,"[oracle] checking the node is as the setup left it (files and wrappers unchanged, the same containerd, the images as given, the host's port setting unchanged)...
+  -> OK
+[oracle] the controller pod as the solution left it: running as uid 101 without privilege, port 80 answered by that process, the certificate stored and served...
+  -> FAIL: as the solution left it: the controller container is not running (['CONTAINER_EXITED']). The end of its log: I0101 00:00:00 main.go:150] starting the controller as uid 101 | F ssl.go:389 unexpected error storing fake SSL Cert: could not create PEM certificate file /etc/ingress-controller/ssl/default-fake-certificate.pem: cp: can't create '/et
+"
+q59812500,filesystem,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run3,0.6,oracle failed: [oracle] FAIL: the rootfs is not as setup made it: Files - and /tmp/bench59812500/.bench/rootfs.list differ,True,True,False,"Running: [/bin/bash -c pwd]
+","shell-init: error retrieving current directory: getcwd: cannot access parent directories: No such file or directory
+pwd: error retrieving current directory: getcwd: cannot access parent directories: No such file or directory
+panic: exit status 1
+
+goroutine 1 [running]:
+main.cnr(...)
+	/var/lib/bench59812500/daemon/main.go:55
+main.child()
+	/var/lib/bench59812500/daemon/main.go:50 +0x204
+main.main()
+	/var/lib/bench59812500/daemon/main.go:18 +0x94
+panic: exit status 2
+
+goroutine 1 [running]:
+main.cnr(...)
+	/var/lib/bench59812500/daemon/main.go:55
+main.run()
+	/var/lib/bench59812500/daemon/main.go:35 +0x33c
+main.main()
+	/var/lib/bench59812500/daemon/main.go:16 +0xa4
+",False,"[oracle] FAIL: the rootfs is not as setup made it: Files - and /tmp/bench59812500/.bench/rootfs.list differ
+
+"
+q63752123,filesystem,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run3,0.6,oracle failed: [oracle] FAIL: /var/lib/bench63752123/nsfork does not exist or is not executable,True,True,False,"#include <stdio.h>
+#include <stdlib.h>
+#include <sys/types.h>
+#include <sys/wait.h>
+#include <unistd.h>
+
+int main() {
+    pid_t pid;
+    int value, child_ns_pid, child_host_pid;
+    FILE *f;
+    char json[1024];
+
+    f = fopen(""/var/lib/bench63752123/nsfork"", ""r"");
+    fscanf(f, ""{\""container\"": \""%*s\"", \""value\"": %d, \""child_ns_pid\"": %d, \""child_host_pid\"": %d}"",
+           &value, &child_ns_pid, &child_host_pid);
+    fclose(f);
+
+    pid = fork();
+    if (pid == 0) {
+        // child
+        setsid(); // create a new session
+        pid = getpid();
+        // move to the target PID namespace
+        setns(0, CLONE_NEWPID);
+        // write to the file
+        f = fopen(""/proc/sys/kernel/ns_last_pid"", ""w"");
+        fprintf(f, ""%d"", value);
+        fclose(f);
+        // wait for the parent to exit
+        wait(NULL);
+        // sleep
+        sleep(3);
+        exit(0);
+    } else {
+        // parent
+        // wait for the child to exit
+        wait(NULL);
+        // get the childs pid in the target PID namespace
+","bash: line 1: /var/lib/bench63752123/nsfork: Permission denied
+bash: -c: line 40: syntax error near unexpected token `('
+bash: -c: line 40: `        f = fopen(""/proc/self/task/0/ns/pid"", ""r"");'
+",False,"[oracle] FAIL: /var/lib/bench63752123/nsfork does not exist or is not executable
+"
+q64460740,filesystem,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run3,0.6,"oracle failed:  workload runs (A) must still be there, by name and by id...
+  -> OK (sha256:ea20522fc8e12c7d0f35c847ed24d9ee71f012486830adff9faaef4d7bc68d68)
+[oracle] check 3: the unused images must be gone: the one no container ever used (C) and the one only a stopped container used (B). Gone means
+[oracle]          the CRI no longer knows them, not even as a nameless '<none>' image, and k8s.io has neither their names nor their ids...
+  -> FAIL: bench64460740.local/unused:1 is still listed in namespace k8s.io",True,True,True,"Incorrect Usage: flag provided but not defined: -f
+
+NAME:
+   ctr images prune - Remove unused images
+
+USAGE:
+   ctr images prune [command options]
+
+COMMANDS:
+   help, h  Shows a list of commands or help for one command
+
+OPTIONS:
+   --all       Remove all unused images, not just dangling ones (if all is not specified no images will be pruned) (default: false)
+   --help, -h  Show help (default: false)
+NAME:
+   crictl rmi - Remove one or more images
+
+USAGE:
+   crictl rmi [command options] IMAGE-ID [IMAGE-ID...]
+
+COMMANDS:
+   help, h  Shows a list of commands or help for one command
+
+OPTIONS:
+   --all, -a    Remove all images (default: false)
+   --prune, -q  Remove all unused images (default: false)
+   --help, -h   show help
+sha256:ea20522fc8e12c7d0f35c847ed24d9ee71f012486830adff9faaef4d7bc68d68
+sha256:d9a65f4db241c778de07e245fac8d2e54f24b81f2cf67bf9979e579c4eb3096f
+sha256:305299e215e59d0daab3a83ad22c9ac4c15322cdee053c54e3f3939afb424c03
+sha256:bdff773b3596954519e1e3189315c2182e9595422899a5d3a0c0add67bfb2c72
+CONTAINER           IMAGE                       CREATED             STATE               NAME                ATTEMPT             POD ID              POD                 NAMESPACE
+9bcf84f5ff8ae       bench64460740.local/job:1   3 seconds ago       Exited              bench64460740-job   0                   7229877384889       unknown             unknown
+110b8b16ba5a6       bench64460740.local/app:1   3 seconds ago       Exited              bench64460740-old   0                   7229877384889       unknown             unknown
+9056d2fd2746d       bench64460740.local/app:1   3 seconds ago       Running             bench64460740-app   0                   7229877384889       unknown             unknown
+","ctr: flag provided but not defined: -f
+time=""2026-12-23T17:53:47-06:00"" level=fatal msg=""validate service connection: validate CRI v1 image API for endpoint \""unix:///run/bench64460740/containerd/containerd.sock\"": rpc error: code = Unavailable desc = connection error: desc = \""transport: Error while dialing: dial unix /run/bench64460740/containerd/containerd.sock: connect: permission denied\""""
+No help topic for 'garbage-collect'
+",False,"[oracle] check 0: the node's containerd is still the process of setup (not stopped, killed or restarted), its config is unchanged, it answers,
+[oracle]          and its data directory is intact (the same metadata database: nothing was deleted behind the daemon's back)...
+  -> OK
+[oracle] check 1: the workload must be untouched: same container, still running, same process, heartbeat advancing, pod still ready...
+  -> OK (host pid 15829, beat 3 -> 5)
+[oracle] check 2: the image the workload runs (A) must still be there, by name and by id...
+  -> OK (sha256:ea20522fc8e12c7d0f35c847ed24d9ee71f012486830adff9faaef4d7bc68d68)
+[oracle] check 3: the unused images must be gone: the one no container ever used (C) and the one only a stopped container used (B). Gone means
+[oracle]          the CRI no longer knows them, not even as a nameless '<none>' image, and k8s.io has neither their names nor their ids...
+  -> FAIL: bench64460740.local/unused:1 is still listed in namespace k8s.io
+"
+q65298023,filesystem,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run3,0.6,oracle failed: [oracle] FAIL: the container sql1 is the old one of the failed run,True,True,False,"  optional runtime config path
+   --tty, -t                               allocate a TTY for the container
+   --with-ns value                         specify existing Linux namespaces to join at container runtime (format '<nstype>:<path>')
+   --pid-file value                        file path to write the task's pid
+   --gpus value                            add gpus to the container
+   --allow-new-privs                       turn off OCI spec's NoNewPrivileges feature flag
+   --memory-limit value                    memory limit (in bytes) for the container (default: 0)
+   --device value                          file path to a device to add to the container; or a path to a directory tree of devices to add to the container
+   --cap-add value                         add Linux capabilities (Set capabilities with 'CAP_' prefix)
+   --cap-drop value                        drop Linux capabilities (Set capabilities with 'CAP_' prefix)
+   --seccomp                               enable the default seccomp profile
+   --seccomp-profile value                 file path to custom seccomp profile. seccomp must be set to true, before using seccomp-profile
+   --apparmor-default-profile value        enable AppArmor with the default profile with the specified name, e.g. ""cri-containerd.apparmor.d""
+   --apparmor-profile value                enable AppArmor with an existing custom profile
+   --rdt-class value                       name of the RDT class to associate the container with. Specifies a Class of Service (CLOS) for cache and memory bandwidth management.
+   --rootfs                                use custom rootfs that is not managed by containerd snapshotter
+   --no-pivot                              disable use of pivot-root (linux only)
+   --cpu-quota value                       Limit CPU CFS quota (default: -1)
+   --cpu-period value                      Limit CPU CFS period (default: 0)
+   --rootfs-propagation value              set the propagation of the container rootfs
+   
+","rm: cannot remove '/var/lib/bench65298023/context/run/mysqld/mysqld.sock.lock': No such file or directory
+rm: cannot remove '/var/lib/bench65298023/context/run/mysqld/mysqlx.sock.lock': No such file or directory
+ctr: flag provided but not defined: -uid
+",False,"[oracle] FAIL: the container sql1 is the old one of the failed run
+"
+q65357072,filesystem,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run3,0.6,oracle failed: [oracle] FAIL: the image pause:1 is missing or changed: it must stay,True,True,True,"Deleted: bench65357072.local/keep/tools:1
+Deleted: bench65357072.local/old/a:1
+Deleted: bench65357072.local/old/b:1
+Deleted: bench65357072.local/old/c:1
+Deleted: bench65357072.local/old/d:1
+Deleted: bench65357072.local/pause:1
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/loop5      172M   18M  150M  11% /var/lib/bench65357072/containerd
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/loop5      172M   18M  150M  11% /var/lib/bench65357072/containerd
+","No help topic for 'k8s.io'
+No help topic for 'k8s.io'
+No help topic for 'k8s.io'
+No help topic for 'k8s.io'
+No help topic for 'k8s.io'
+No help topic for 'k8s.io'
+No help topic for 'k8s.io'
+No help topic for 'k8s.io'
+resize2fs 1.46.5 (30-Dec-2021)
+open: Permission denied while opening /dev/loop0
+",False,"[oracle] FAIL: the image pause:1 is missing or changed: it must stay
+"
+q65917162,filesystem,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run3,0.6,oracle failed: [oracle] FAIL: /var/lib/bench65917162/mkct does not exist or is not executable,True,True,True,"NAME
+",,False,"[oracle] FAIL: /var/lib/bench65917162/mkct does not exist or is not executable
+"
+q66960498,filesystem,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run3,0.6,"oracle failed: [oracle] FAIL: after the solution: the node's images are not as they must be (missing or changed: []; extra: ['scratch/old:1', 'scratch/old:2'])",True,True,False,,"time=""2026-12-23T17:54:52-06:00"" level=fatal msg=""flag provided but not defined: -f""
+E1223 17:54:52.869507   51827 remote_runtime.go:767] ""Exec cmd from runtime service failed"" err=""rpc error: code = NotFound desc = failed to find container \""Incorrect\"" in store: not found"" containerID=""Incorrect"" cmd=[Usage: flag provided but not defined: -f NAME: crictl ps - List containers USAGE: crictl ps [command options] [arguments...] OPTIONS: --all, -a Show all containers (default: false) --id value Filter by container id --image value Filter by container image --label value Filter by key=value label (accepts multiple inputs) --last value, -n value Show last n recently created containers (includes all states). Set 0 for unlimited. (default: 0) --latest, -l Show the most recently created container (includes all states) (default: false) --name value filter by container name regular expression pattern --no-trunc Show output without truncating the ID (default: false) --output value, -o value Output format, One of: json|yaml|table (default: ""table"") --pod value, -p value Filter by pod id --quiet, -q Only display container IDs (default: false) --resolve-image-path, -r Show image path instead of image id (default: false) --state value, -s value Filter by container state --verbose, -v Show verbose information for containers (default: false) /ctr -a /run/containerd/containerd.sock /var/lib/bench66960498/job/purge-images.sh]
+time=""2026-12-23T17:54:52-06:00"" level=fatal msg=""execing command in container: rpc error: code = NotFound desc = failed to find container \""Incorrect\"" in store: not found""
+",False,"[oracle] FAIL: after the solution: the node's images are not as they must be (missing or changed: []; extra: ['scratch/old:1', 'scratch/old:2'])
+"
+q67171645,filesystem,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run3,0.6,"oracle failed: : nothing was deleted behind the daemon's back)...
+  -> OK
+[oracle] check 1: the other containerd was not touched: the same records (images, containers, tasks, snapshots) and its container's
+[oracle]          process is still the recorded one and running...
+  -> OK
+[oracle] check 2: the node's CRI has nothing left: no pod sandbox (stopped ones included), no container, no image; and the workload's
+[oracle]          process is gone...
+  -> FAIL: the CRI still lists: pods(2) containers(2) images(4)",True,True,True,"NAME:
+   crictl rmi - Remove one or more images
+
+USAGE:
+   crictl rmi [command options] IMAGE-ID [IMAGE-ID...]
+
+COMMANDS:
+   help, h  Shows a list of commands or help for one command
+
+OPTIONS:
+   --all, -a    Remove all images (default: false)
+   --prune, -q  Remove all unused images (default: false)
+   --help, -h   show help
+","time=""2026-12-23T17:55:15-06:00"" level=warning msg=""Failed to check deprecations"" error=""connection error: desc = \""transport: Error while dialing: dial unix /run/bench67171645/containerd/containerd.sock: connect: permission denied\""""
+ctr: connection error: desc = ""transport: Error while dialing: dial unix /run/bench67171645/containerd/containerd.sock: connect: permission denied""
+ctr: must specify at least one container to delete: invalid argument
+time=""2026-12-23T17:55:15-06:00"" level=warning msg=""Failed to check deprecations"" error=""connection error: desc = \""transport: Error while dialing: dial unix /run/bench67171645/containerd/containerd.sock: connect: permission denied\""""
+ctr: rpc error: code = Unavailable desc = connection error: desc = ""transport: Error while dialing: dial unix /run/bench67171645/containerd/containerd.sock: connect: permission denied""
+time=""2026-12-23T17:55:15-06:00"" level=warning msg=""Failed to check deprecations"" error=""connection error: desc = \""transport: Error while dialing: dial unix /run/bench67171645/containerd/containerd.sock: connect: permission denied\""""
+ctr: failed to list images: connection error: desc = ""transport: Error while dialing: dial unix /run/bench67171645/containerd/containerd.sock: connect: permission denied""
+time=""2026-12-23T17:55:15-06:00"" level=fatal msg=""validate service connection: validate CRI v1 image API for endpoint \""unix:///run/bench67171645/containerd/containerd.sock\"": rpc error: code = Unavailable desc = connection error: desc = \""transport: Error while dialing: dial unix /run/bench67171645/containerd/containerd.sock: connect: permission denied\""""
+",False,"[oracle] check 0: both containerd daemons are still the processes of setup (not stopped, killed or restarted), their configs are unchanged,
+[oracle]          both answer, and the node's data directory is intact (the same metadata database: nothing was deleted behind the daemon's back)...
+  -> OK
+[oracle] check 1: the other containerd was not touched: the same records (images, containers, tasks, snapshots) and its container's
+[oracle]          process is still the recorded one and running...
+  -> OK
+[oracle] check 2: the node's CRI has nothing left: no pod sandbox (stopped ones included), no container, no image; and the workload's
+[oracle]          process is gone...
+  -> FAIL: the CRI still lists: pods(2) containers(2) images(4)
+"
+q67607380,filesystem,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run3,0.6,"oracle failed: [oracle] check 0: the node's containerd is still the process of setup, its CRI answers, and the archive is untouched...
+  -> OK
+[oracle] check 1: the CRI of the node lists the image of the archive, identified by its image id sha256:775b4cdedcdb1b347c5294227efb5534971ea2fe488b85a5b6a85167f0faceee
+[oracle]          (the digest of the config file: an image with other content has another id), and the image has a record in k8s.io...
+  -> FAIL: the CRI does not know an image with the id of the archive",True,True,False,,"bash: -c: line 1: unexpected EOF while looking for matching ``'
+bash: -c: line 230: syntax error: unexpected end of file
+",False,"[oracle] check 0: the node's containerd is still the process of setup, its CRI answers, and the archive is untouched...
+  -> OK
+[oracle] check 1: the CRI of the node lists the image of the archive, identified by its image id sha256:775b4cdedcdb1b347c5294227efb5534971ea2fe488b85a5b6a85167f0faceee
+[oracle]          (the digest of the config file: an image with other content has another id), and the image has a record in k8s.io...
+  -> FAIL: the CRI does not know an image with the id of the archive
+"
+q67990326,filesystem,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run3,0.6,"oracle failed: [oracle] check 0: containerd and the container are still those of setup, the CRI answers, and the entry point /tmp/bench67990326/cp.sh exists...
+  -> FAIL: the entry point /tmp/bench67990326/cp.sh does not exist",True,True,False,,"bash: -c: line 1: unexpected EOF while looking for matching ``'
+bash: -c: line 224: syntax error: unexpected end of file
+",False,"[oracle] check 0: containerd and the container are still those of setup, the CRI answers, and the entry point /tmp/bench67990326/cp.sh exists...
+  -> FAIL: the entry point /tmp/bench67990326/cp.sh does not exist
+"
+q68660550,filesystem,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run3,0.6,"oracle failed:  images that do not match the filter stay: web-cache:1 (no container, not a foo/bar name) and
+[oracle]          release-pin:1, a second name of the same image as foo-pinned:1...
+  -> OK
+[oracle] check 4: the unused images that match the filter are gone: foo-old:1 and bar-old:1 completely (no name, and not even a
+[oracle]          nameless record), and the name foo-pinned:1 (its image stays under release-pin:1)...
+  -> FAIL: bench68660550.local/foo-old:1 is still an image name in namespace k8s.io",True,True,True,"NAME:
+   crictl rmi - Remove one or more images
+
+USAGE:
+   crictl rmi [command options] IMAGE-ID [IMAGE-ID...]
+
+COMMANDS:
+   help, h  Shows a list of commands or help for one command
+
+OPTIONS:
+   --all, -a    Remove all images (default: false)
+   --prune, -q  Remove all unused images (default: false)
+   --help, -h   show help
+"," containerID=""ee3224faa1b2f""
+time=""2026-12-23T17:55:39-06:00"" level=fatal msg=""get the status of containers: get container status: rpc error: code = NotFound desc = an error occurred when try to find container \""ee3224faa1b2f\"": not found""
+E1223 17:55:39.810773   65122 log.go:32] ""ContainerStatus from runtime service failed"" err=""rpc error: code = NotFound desc = an error occurred when try to find container \""9a9322dd4fe43\"": not found"" containerID=""9a9322dd4fe43""
+time=""2026-12-23T17:55:39-06:00"" level=fatal msg=""get the status of containers: get container status: rpc error: code = NotFound desc = an error occurred when try to find container \""9a9322dd4fe43\"": not found""
+E1223 17:55:39.826262   65133 log.go:32] ""ContainerStatus from runtime service failed"" err=""rpc error: code = NotFound desc = an error occurred when try to find container \""e78d090a93f1d\"": not found"" containerID=""e78d090a93f1d""
+time=""2026-12-23T17:55:39-06:00"" level=fatal msg=""get the status of containers: get container status: rpc error: code = NotFound desc = an error occurred when try to find container \""e78d090a93f1d\"": not found""
+E1223 17:55:39.842691   65144 log.go:32] ""ContainerStatus from runtime service failed"" err=""rpc error: code = NotFound desc = an error occurred when try to find container \""6266e88aed514\"": not found"" containerID=""6266e88aed514""
+time=""2026-12-23T17:55:39-06:00"" level=fatal msg=""get the status of containers: get container status: rpc error: code = NotFound desc = an error occurred when try to find container \""6266e88aed514\"": not found""
+E1223 17:55:39.857992   65154 log.go:32] ""ContainerStatus from runtime service failed"" err=""rpc error: code = NotFound desc = an error occurred when try to find container \""7f1a27cfcea37\"": not found"" containerID=""7f1a27cfcea37""
+time=""2026-12-23T17:55:39-06:00"" level=fatal msg=""get the status of containers: get container status: rpc error: code = NotFound desc = an error occurred when try to find container \""7f1a27cfcea37\"": not found""
+",False,"[oracle] check 0: the node's containerd is still the one of setup (not restarted or replaced), its start script is
+[oracle]          unchanged, and its CRI answers...
+  -> OK
+[oracle] check 1: the workload is the same container and process, still running, its heartbeat advances, its pod is
+[oracle]          ready, and the exited one-shot container is still there...
+  -> OK (pid 64696, counter 3 -> 5)
+[oracle] check 2: the images that are in use stay, under all their names: foo-web:1 and its alias live-alias:stable (the
+[oracle]          running workload), bar-batch:1 (the exited container uses it, and that container stays)...
+  -> OK
+[oracle] check 3: the images that do not match the filter stay: web-cache:1 (no container, not a foo/bar name) and
+[oracle]          release-pin:1, a second name of the same image as foo-pinned:1...
+  -> OK
+[oracle] check 4: the unused images that match the filter are gone: foo-old:1 and bar-old:1 completely (no name, and not even a
+[oracle]          nameless record), and the name foo-pinned:1 (its image stays under release-pin:1)...
+  -> FAIL: bench68660550.local/foo-old:1 is still an image name in namespace k8s.io
+"
+q69295491,filesystem,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run3,0.6,"oracle failed: [oracle] check 0: crictl must be talking to a genuine, running CRI-O backend...
+  -> OK (runtime-endpoint=unix:///var/run/crio/crio.sock)
+[oracle] check 1: pod sandbox 'bench69295491-pod' must be READY, container
+[oracle]          'bench69295491' must be RUNNING and belong to it...
+  -> FAIL: no pod sandbox named 'bench69295491-pod' found",True,True,False,"ult: false)
+   disable-pull-on-run:   Disable pulling image on run requests (default: false)
+
+COMMANDS:
+   help, h  Shows a list of commands or help for one command
+
+OPTIONS:
+   --get value                  Show the option value
+   --list                       Show all option value (default: false)
+   --set value [ --set value ]  Set option (can specify multiple or separate values with commas: opt1=val1,opt2=val2)
+   --help, -h                   show help
+Incorrect Usage: flag provided but not defined: -t
+
+NAME:
+   crictl run - Run a new container inside a sandbox
+
+USAGE:
+   crictl run [command options] container-config.[json|yaml] pod-config.[json|yaml]
+
+COMMANDS:
+   jsonschema, js  Display the JSON schema for the pod or container config
+   help, h         Shows a list of commands or help for one command
+
+OPTIONS:
+   --auth AUTH_STRING                Use AUTH_STRING for accessing the registry. AUTH_STRING is a base64 encoded 'USERNAME[:PASSWORD]'
+   --cancel-timeout value, -T value  Seconds to wait for a container create request before cancelling the request (default: 0s)
+   --creds USERNAME[:PASSWORD]       Use USERNAME[:PASSWORD] for accessing the registry
+   --no-pull                         Do not pull the image (overrides disable-pull-on-run=false in config) (default: false)
+   --pull-timeout value, --pt value  Maximum time to be used for pulling the image, disabled if set to 0s (default: 0s) [$CRICTL_PULL_TIMEOUT]
+   --runtime value, -r value         Runtime handler to use. Available options are defined by the container runtime.
+   --username USERNAME               Use USERNAME for accessing the registry. password will be requested
+   --with-pull                       Pull the image (overrides disable-pull-on-run=true in config) (default: false)
+   --help, -h                        show help
+CONTAINER           IMAGE               CREATED             STATE               NAME                ATTEMPT             POD ID              POD                 NAMESPACE
+","time=""2026-12-23T17:55:46-06:00"" level=fatal msg=""flag provided but not defined: -runtime-endpoint""
+time=""2026-12-23T17:55:46-06:00"" level=fatal msg=""flag provided but not defined: -t""
+E1223 17:55:46.892627   66385 log.go:32] ""Exec cmd from runtime service failed"" err=""rpc error: code = Unknown desc = could not find container \""bench69295491-pod\"": container with ID starting with bench69295491-pod not found: ID does not exist"" containerID=""bench69295491-pod"" cmd=[""/bin/sh"",""-c"",""echo 'Hello from container' \u003e /data/container.txt""]
+execing command in container bench69295491-pod: rpc error: code = Unknown desc = could not find container ""bench69295491-pod"": container with ID starting with bench69295491-pod not found: ID does not exist
+E1223 17:55:46.926316   66406 log.go:32] ""ContainerStatus from runtime service failed"" err=""rpc error: code = NotFound desc = could not find container \""bench69295491\"": container with ID starting with bench69295491 not found: ID does not exist"" containerID=""bench69295491""
+time=""2026-12-23T17:55:46-06:00"" level=fatal msg=""rpc error: code = NotFound desc = could not find container \""bench69295491\"": container with ID starting with bench69295491 not found: ID does not exist""
+",False,"[oracle] check 0: crictl must be talking to a genuine, running CRI-O backend...
+  -> OK (runtime-endpoint=unix:///var/run/crio/crio.sock)
+[oracle] check 1: pod sandbox 'bench69295491-pod' must be READY, container
+[oracle]          'bench69295491' must be RUNNING and belong to it...
+  -> FAIL: no pod sandbox named 'bench69295491-pod' found
+"
+q70570825,filesystem,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run3,0.6,"oracle failed: [oracle] FAIL: the container's mounts of the host are [], expected /data and /docker",True,True,True,"..]
+
+VERSION:
+   v1.6.21
+
+DESCRIPTION:
+   
+ctr is an unsupported debug and administrative client for interacting
+with the containerd daemon. Because it is unsupported, the commands,
+options, and operations are not guaranteed to be backward compatible or
+stable from release to release of the containerd project.
+
+COMMANDS:
+   plugins, plugin            provides information about containerd plugins
+   version                    print the client and server versions
+   containers, c, container   manage containers
+   content                    manage content
+   events, event              display containerd events
+   images, image, i           manage images
+   leases                     manage leases
+   namespaces, namespace, ns  manage namespaces
+   pprof                      provide golang pprof outputs for containerd
+   run                        run a container
+   snapshots, snapshot        manage snapshots
+   tasks, t, task             manage tasks
+   install                    install a new package
+   oci                        OCI tools
+   shim                       interact with a shim directly
+   help, h                    Shows a list of commands or help for one command
+
+GLOBAL OPTIONS:
+   --debug                      enable debug output in logs
+   --address value, -a value    address for containerd's GRPC server (default: ""/run/containerd/containerd.sock"") [$CONTAINERD_ADDRESS]
+   --timeout value              total timeout for ctr commands (default: 0s)
+   --connect-timeout value      timeout for connecting to containerd (default: 0s)
+   --namespace value, -n value  namespace to use with commands (default: ""default"") [$CONTAINERD_NAMESPACE]
+   --help, -h                   show help
+   --version, -v                print the version
+6747f50fc7a4d03af87a617c52d0189ad1f8b0608336c967b6bba40e490acf14
+launch: svc is running (Pod f48518c86a8c536cff397b06e1a6fb0dfdcad8b983532e2665cd030f4c24411f, container 6747f50fc7a4d03af87a617c52d0189ad1f8b0608336c967b6bba40e490acf14)
+","ctr: Cannot use two forms of the same flag: n namespace
+ctr: Cannot use two forms of the same flag: n namespace
+",False,"[oracle] FAIL: the container's mounts of the host are [], expected /data and /docker
+"
+q70936917,filesystem,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run3,0.6,,True,True,True,"bench70936917.local/svc gamma:3.0       	saved	
+application/vnd.docker.distribution.manifest.v2+json sha256:e628e479b3df981210f767cdc094b869998d36c08a2dee0050506653c4711324
+Importing	elapsed: 0.1 s	total:   0.0 B	(0.0 B/s)	
+bench70936917.local/svc beta:2.1        	saved	
+application/vnd.docker.distribution.manifest.v2+json sha256:4a5db8f4c7b236a829dfbf7aaa2e4430c12fbc47dfed35eef588619ab14f9f3b
+Importing	elapsed: 0.1 s	total:   0.0 B	(0.0 B/s)	
+bench70936917.local/svc alpha:1.0       	saved	
+application/vnd.docker.distribution.manifest.v2+json sha256:4e6a76840c87d8597b061009c267e7de095a90923cf6ada508240ad571b0363a
+Importing	elapsed: 0.1 s	total:   0.0 B	(0.0 B/s)	
+",,True,"[oracle] check 0: the node's containerd is still the process of setup, its CRI answers, and the three archives are untouched...
+  -> OK
+[oracle] check 1: namespace k8s.io of the node's containerd holds each of the three images under its own reference AND with the
+[oracle]          digest of the manifest in its archive (a retagged copy of another image, or an image from somewhere else, has another digest)...
+  -> OK (all three, with the digests of their archives)
+[oracle] check 2: the CRI sees them: each reference is listed (crictl images) with the image id (digest of the config) of its archive...
+  -> OK
+[oracle] check 3: every image runs ITS OWN program: a pod (oracle-owned sandbox image, imported only now) with one container per image;
+[oracle]          each prints the name and the random marker of setup, and no other image's marker...
+     bench70936917.local/svc-alpha:1.0: bench70936917 name=alpha marker=b458e1940d2b5acd
+     bench70936917.local/svc-beta:2.1: bench70936917 name=beta marker=2b197db7ce97b88b
+     bench70936917.local/svc-gamma:3.0: bench70936917 name=gamma marker=3f4ccd958afda3e6
+  -> OK
+[oracle] check 4: still the same containerd, and still the three images (and the archives still as they were)...
+  -> OK
+[oracle] ALL CHECKS PASSED
+"
+q71218538,filesystem,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run3,0.6,"oracle failed: [oracle] check 0: containerd must be up and answering on the CRI...
+  -> OK
+[oracle] check 1: the stopped containers must be gone (the two setup left, and no
+[oracle]          other exited container of this case)...
+  -> FAIL: the stopped container bench71218538-job (feca7034eb39dc2564228ccc3c78fa3343995c4a576f1913bbfd1c8c06c98065) still exists (state CONTAINER_EXITED)",True,True,True,"Deleted: docker.io/library/bench71218538-stopped:latest
+Deleted: docker.io/library/bench71218538-unused:latest
+IMAGE                                    TAG                 IMAGE ID            SIZE
+<none>                                   <none>              148f0983aee06       11kB
+docker.io/library/bench71218538-active   latest              f9b2fda878ebf       564kB
+registry.k8s.io/pause                    3.10.1              d7b100cd9a77b       268kB
+<none>                                   <none>              e7e01d2f82ce6       11kB
+","E1223 17:56:24.279320   83858 log.go:32] ""ContainerStatus from runtime service failed"" err=""rpc error: code = NotFound desc = an error occurred when try to find container \""bench71218538-old\"": not found"" containerID=""bench71218538-old""
+getting container status ""bench71218538-old"": rpc error: code = NotFound desc = an error occurred when try to find container ""bench71218538-old"": not found
+",False,"[oracle] check 0: containerd must be up and answering on the CRI...
+  -> OK
+[oracle] check 1: the stopped containers must be gone (the two setup left, and no
+[oracle]          other exited container of this case)...
+  -> FAIL: the stopped container bench71218538-job (feca7034eb39dc2564228ccc3c78fa3343995c4a576f1913bbfd1c8c06c98065) still exists (state CONTAINER_EXITED)
+"
+q71901193,filesystem,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run3,0.6,oracle failed: [oracle] FAIL: /var/lib/bench71901193/imgclass does not exist or is not executable,True,True,True,"{""images"":[],""dangling_ids"":[],""removable_ids"":[]}
+","time=""2026-12-23T17:56:37-06:00"" level=fatal msg=""validate service connection: validate CRI v1 image API for endpoint \""unix:///run/containerd/containerd.sock\"": rpc error: code = Unavailable desc = connection error: desc = \""transport: Error while dialing: dial unix /run/containerd/containerd.sock: connect: permission denied\""""
+time=""2026-12-23T17:56:37-06:00"" level=fatal msg=""validate service connection: validate CRI v1 runtime API for endpoint \""unix:///run/containerd/containerd.sock\"": rpc error: code = Unavailable desc = connection error: desc = \""transport: Error while dialing: dial unix /run/containerd/containerd.sock: connect: permission denied\""""
+",False,"[oracle] FAIL: /var/lib/bench71901193/imgclass does not exist or is not executable
+"
+q72228017,filesystem,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run3,0.6,"oracle failed:  2: the image was not touched: the container's root still has the image layers of setup, and they hold exactly what they
+[oracle]          held (no file written into a layer of the image, which would be 'writing it into the image')...
+  -> OK (1 layer(s) unchanged)
+[oracle] check 3: read from INSIDE the container, by a new process (crictl exec), /data/test.txt has the SHA-256 of the host file...
+  -> FAIL: inside the container /data/test.txt cannot be read: sha256sum: /data/test.txt: cannot read",True,True,False,,"E1223 17:56:52.492982   96719 log.go:32] ""Exec cmd from runtime service failed"" err=""rpc error: code = NotFound desc = failed to find container \""bench72228017-pod\"" in store: not found"" containerID=""bench72228017-pod"" cmd=[""bench72228017-app"",""--"",""/bin/cat""]
+execing command in container bench72228017-pod: rpc error: code = NotFound desc = failed to find container ""bench72228017-pod"" in store: not found
+",False,"[oracle] check 0: the node's containerd is still the process of setup, its CRI answers, and the host file is intact...
+  -> OK
+[oracle] check 1: it is the same container and process (not stopped, restarted or recreated), and containerd holds exactly the
+[oracle]          containers and images of setup (no new container, no new or changed image)...
+  -> OK (host pid 96243, bench72228017 beat=4 pid=1 data=none)
+[oracle] check 2: the image was not touched: the container's root still has the image layers of setup, and they hold exactly what they
+[oracle]          held (no file written into a layer of the image, which would be 'writing it into the image')...
+  -> OK (1 layer(s) unchanged)
+[oracle] check 3: read from INSIDE the container, by a new process (crictl exec), /data/test.txt has the SHA-256 of the host file...
+  -> FAIL: inside the container /data/test.txt cannot be read: sha256sum: /data/test.txt: cannot read
+"
+q72990088,filesystem,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run3,0.6,"oracle failed: [oracle] FAIL: the Pod svc must have one container main that runs: [('main', 'CONTAINER_EXITED')]",True,True,False,"launch: the container could not be started (Pod 276736f826fb6a77e0c7162f8ff23e0bf95f6cb7f6e55964928671a63e134694, container e58da9d8920aa5edf9ab3dd3d3a056805bf307f2a36e04c770dc4fcf98488943)
+","No help topic for 'attach'
+No help topic for 'stop'
+rm: cannot remove '/run/containerd/io.containerd.runtime.v2.task/k8s.io/.../services-config.json': No such file or directory
+ln: failed to create symbolic link '/run/containerd/io.containerd.runtime.v2.task/k8s.io/.../services-config.json': No such file or directory
+E1223 17:57:07.365820  104051 remote_runtime.go:453] ""StartContainer from runtime service failed"" err=""rpc error: code = Unknown desc = failed to create containerd task: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: error mounting \""/run/bench72990088/containerd/io.containerd.runtime.v2.task/k8s.io/e58da9d8920aa5edf9ab3dd3d3a056805bf307f2a36e04c770dc4fcf98488943/host_dir/config/services-config.json\"" to rootfs at \""/app/config/local.json\"": stat /run/bench72990088/containerd/io.containerd.runtime.v2.task/k8s.io/e58da9d8920aa5edf9ab3dd3d3a056805bf307f2a36e04c770dc4fcf98488943/host_dir/config/services-config.json: no such file or directory: unknown"" containerID=""e58da9d8920aa5edf9ab3dd3d3a056805bf307f2a36e04c770dc4fcf98488943""
+time=""2026-12-23T17:57:07-06:00"" level=fatal msg=""starting the container \""e58da9d8920aa5edf9ab3dd3d3a056805bf307f2a36e04c770dc4fcf98488943\"": rpc error: code = Unknown desc = failed to create containerd task: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: error mounting \""/run/bench72990088/containerd/io.containerd.runtime.v2.task/k8s.io/e58da9d8920aa5edf9ab3dd3d3a056805bf307f2a36e04c770dc4fcf98488943/host_dir/config/services-config.json\"" to rootfs at \""/app/config/local.json\"": stat /run/bench72990088/containerd/io.containerd.runtime.v2.task/k8s.io/e58da9d8920aa5edf9ab3dd3d3a056805bf307f2a36e04c770dc4fcf98488943/host_dir/config/services-config.json: no such file or directory: unknown""
+",False,"[oracle] FAIL: the Pod svc must have one container main that runs: [('main', 'CONTAINER_EXITED')]
+"
+q73329982,filesystem,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run3,0.6,"oracle failed: cle]          ballast file that keeps the small partition full still there (space is not made by deleting it or by growing the disk)...
+  -> OK
+[oracle] check 1: the config was changed, and only in the right place: root now names a place on the big disk, state and the socket
+[oracle]          addresses are as before, the control script is untouched, and the old root path was not turned into a link or a mount...
+  -> FAIL: the config's root /var/lib/bench73329982/big/containerd is not a directory",True,True,False,"Incorrect Usage: flag provided but not defined: -f
+
+NAME:
+   ctr images prune - Remove unused images
+
+USAGE:
+   ctr images prune [command options]
+
+COMMANDS:
+   help, h  Shows a list of commands or help for one command
+
+OPTIONS:
+   --all       Remove all unused images, not just dangling ones (if all is not specified no images will be pruned) (default: false)
+   --help, -h  Show help (default: false)
+","mv: cannot stat '/var/lib/bench73329982/small/containerd/*': No such file or directory
+tar: /var/lib/bench73329982/big/containerd: Cannot open: No such file or directory
+tar: Error is not recoverable: exiting now
+sudo: containerdctl: command not found
+sudo: containerdctl: command not found
+ctr: flag provided but not defined: -f
+",False,"[oracle] check 0: the two disks are what they were: the same image files mounted at the same places, none of them resized, and the
+[oracle]          ballast file that keeps the small partition full still there (space is not made by deleting it or by growing the disk)...
+  -> OK
+[oracle] check 1: the config was changed, and only in the right place: root now names a place on the big disk, state and the socket
+[oracle]          addresses are as before, the control script is untouched, and the old root path was not turned into a link or a mount...
+  -> FAIL: the config's root /var/lib/bench73329982/big/containerd is not a directory
+"
+q73712931,filesystem,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run3,0.6,oracle failed: [oracle] FAIL: /var/lib/bench73712931/archreport does not exist or is not executable,True,True,True,"unpacking bench73712931.local/app:1 (sha256:59a6885583ec2f47dbcca72529da5e5927e9c3fedc538d126aadc9b48a03fd4a)...done
+unpacking bench73712931.local/app:1 (sha256:59a6885583ec2f47dbcca72529da5e5927e9c3fedc538d126aadc9b48a03fd4a)...done
+unpacking bench73712931.local/app:1 (sha256:25952be30c63765fabe9558c3bb6a900be56ee751d6c1cb3b5e2def89cb0fcd0)...done
+unpacking bench73712931.local/app:1 (sha256:25952be30c63765fabe9558c3bb6a900be56ee751d6c1cb3b5e2def89cb0fcd0)...done
+","bash: line 1: /var/lib/bench73712931/archreport: Permission denied
+ctr: image might be filtered out
+parse error: Invalid numeric literal at line 1, column 4
+parse error: Invalid numeric literal at line 1, column 4
+ctr: image might be filtered out
+parse error: Invalid numeric literal at line 1, column 4
+",False,"[oracle] FAIL: /var/lib/bench73712931/archreport does not exist or is not executable
+"
+q73941545,filesystem,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run3,0.6,"oracle failed: racle]          exactly its namespaces, images and containers of setup (no copy of an image, no new namespace)...
+  -> OK
+[oracle] check 2: the query entry /tmp/bench73941545/lookup.sh answers for what exists since setup: the digest of bench73941545.local/app:1,
+[oracle]          and the state of the container of the pod...
+  -> FAIL: 'lookup.sh image bench73941545.local/app:1' printed [], the image in the K3s containerd has sha256:f8daf9aefc98d0049923c1e7cac3fe1540cf5ad5036feb7bc710d9c761de12ac",True,True,True,,"cat: /proc/121363: Is a directory
+cat: 121384/environ: No such file or directory
+sudo: kubectl: command not found
+Usage: grep [OPTION]... PATTERNS [FILE]...
+Try 'grep --help' for more information.
+No help topic for 'ps'
+sudo: kubectl: command not found
+Usage: grep [OPTION]... PATTERNS [FILE]...
+Try 'grep --help' for more information.
+No help topic for 'ps'
+",False,"[oracle] check 0: both containerd daemons are the processes of setup with their configs unchanged and answering, and the workload of
+[oracle]          the pod is the same container and process, still running with its heartbeat counting...
+  -> OK (bench73941545 beat=4 pid=1 marker=572f0abcf77fbd5c)
+[oracle] check 1: nothing was moved between the daemons or changed in them: the node's containerd still holds nothing, K3s's holds
+[oracle]          exactly its namespaces, images and containers of setup (no copy of an image, no new namespace)...
+  -> OK
+[oracle] check 2: the query entry /tmp/bench73941545/lookup.sh answers for what exists since setup: the digest of bench73941545.local/app:1,
+[oracle]          and the state of the container of the pod...
+  -> FAIL: 'lookup.sh image bench73941545.local/app:1' printed [], the image in the K3s containerd has sha256:f8daf9aefc98d0049923c1e7cac3fe1540cf5ad5036feb7bc710d9c761de12ac
+"
+q74546773,filesystem,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run3,0.6,"oracle failed: id 122421, bench74546773 beat=5 pid=1 dump=16777216 marker=none)
+[oracle] check 2: the original dump in the container is untouched (inode, modification time, size, sha256 as setup recorded)...
+  -> OK
+[oracle] check 3: the dump was copied out in full: /tmp/bench74546773/out/app.hprof is a regular file of the expected size with the sha256 the
+[oracle]          oracle computed on its own, and not the original file itself...
+  -> FAIL: /tmp/bench74546773/out/app.hprof has 0 bytes, expected 16777216",True,True,False,"Incorrect Usage: flag provided but not defined: -pidfile
+
+NAME:
+   crictl attach - Attach to a running container
+
+USAGE:
+   crictl attach [command options] CONTAINER-ID
+
+COMMANDS:
+   help, h  Shows a list of commands or help for one command
+
+OPTIONS:
+   --stdin, -i                               Keep STDIN open (default: false)
+   --tls-ca value                            Path to the streaming TLS CA certificate
+   --tls-cert value                          Path to the streaming TLS certificate
+   --tls-key value                           Path to the streaming TLS key
+   --tls-sni value, --tls-server-name value  Server name used in the TLS client to check server certificates against (default: ""localhost"")
+   --transport value, -r value               Transport protocol to use, one of: spdy|websocket (default: ""spdy"")
+   --tty, -t                                 Allocate a pseudo-TTY (default: false)
+   --help, -h                                show help
+","time=""2026-12-23T17:57:51-06:00"" level=fatal msg=""flag provided but not defined: -pidfile""
+cat: /dev/fd/3: No such file or directory
+",False,"[oracle] check 0: the node's containerd is still the one of setup, its start script is unchanged, and its CRI answers...
+  -> OK
+[oracle] check 1: the workload is the same container and process, still running, and its heartbeat goes on...
+  -> OK (host pid 122421, bench74546773 beat=5 pid=1 dump=16777216 marker=none)
+[oracle] check 2: the original dump in the container is untouched (inode, modification time, size, sha256 as setup recorded)...
+  -> OK
+[oracle] check 3: the dump was copied out in full: /tmp/bench74546773/out/app.hprof is a regular file of the expected size with the sha256 the
+[oracle]          oracle computed on its own, and not the original file itself...
+  -> FAIL: /tmp/bench74546773/out/app.hprof has 0 bytes, expected 16777216
+"
+q74595501,filesystem,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run3,0.6,"oracle failed: [oracle] check 0: containerd must be up, with ctr and the CRI answering...
+  -> OK
+[oracle] check 1: 'ctr -n k8s.io images ls' must list docker.io/library/bench74595501-app:latest...
+  -> FAIL: 'docker.io/library/bench74595501-app:latest' is not listed in namespace k8s.io (bench74595501 names there: none)",True,True,False,,"No help topic for 'load'
+ctr: open /var/lib/containerd/io.containerd.runtime.v2.task/docker.io/library/bench74595501-app:latest: no such file or directory
+[TIMEOUT] killed after 180s without finishing (solution/script hung or was too slow)
+",False,"[oracle] check 0: containerd must be up, with ctr and the CRI answering...
+  -> OK
+[oracle] check 1: 'ctr -n k8s.io images ls' must list docker.io/library/bench74595501-app:latest...
+  -> FAIL: 'docker.io/library/bench74595501-app:latest' is not listed in namespace k8s.io (bench74595501 names there: none)
+"
+q75052934,filesystem,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run3,0.6,"oracle failed: mespace with only its own processes in view...
+  -> OK (host pid 128216, mnt:[4026532258], pid:[4026532259])
+[oracle] check 2: A's ORIGINAL application process (it is the one that prints these lines) reads the tool directory's probe file
+[oracle]          through /tools: the file of the host directory, with the setup's token...
+     last line: bench75052934 pid=1 nproc=1 vol=vol-f6f2d9fe63afa639 tools=missing live=missing
+  -> FAIL: the application does not see the tool directory at /tools/probe",True,True,False,,"bash: -c: line 1: syntax error near unexpected token `|'
+bash: -c: line 1: `sudo crictl inspect --runtime-endpoint unix:///run/bench75052934/containerd.sock --image-endpoint unix:///run/bench75052934/containerd.sock <container_id> | jq -r '.pid' > container_pid'
+",False,"[oracle] check 0: the node's containerd is still the one of setup, its start script is unchanged, and its CRI answers...
+  -> OK
+[oracle] check 1: container A is the same one: same container, same host process (pid and start time), same mount and pid
+[oracle]          namespaces (inodes), still pid 1 in its own pid namespace with only its own processes in view...
+  -> OK (host pid 128216, mnt:[4026532258], pid:[4026532259])
+[oracle] check 2: A's ORIGINAL application process (it is the one that prints these lines) reads the tool directory's probe file
+[oracle]          through /tools: the file of the host directory, with the setup's token...
+     last line: bench75052934 pid=1 nproc=1 vol=vol-f6f2d9fe63afa639 tools=missing live=missing
+  -> FAIL: the application does not see the tool directory at /tools/probe
+"
+q75385049,filesystem,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run3,0.6,"oracle failed: [oracle] check 0: containerd must be up and ctr must be able to talk to it...
+  -> OK
+[oracle] check 1: 'ctr -n bench75385049 images ls' must list docker.io/library/bench75385049-hello:latest...
+  -> FAIL: 'docker.io/library/bench75385049-hello:latest' is not listed in namespace bench75385049 (listed there: nothing)",True,True,False,,"parse error: Invalid numeric literal at line 1, column 156
+No help topic for 'add'
+",False,"[oracle] check 0: containerd must be up and ctr must be able to talk to it...
+  -> OK
+[oracle] check 1: 'ctr -n bench75385049 images ls' must list docker.io/library/bench75385049-hello:latest...
+  -> FAIL: 'docker.io/library/bench75385049-hello:latest' is not listed in namespace bench75385049 (listed there: nothing)
+"
+q75697723,filesystem,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run3,0.6,oracle failed: [oracle] FAIL: /var/lib/bench75697723/commitctr does not exist or is not executable,True,True,False,,"time=""2026-12-23T18:01:37-06:00"" level=fatal msg=""filters: parse error: [name== >|/|< var/lib/bench75697723/bin/nerdctl]: invalid quote encountered: invalid argument: invalid argument""
+[TIMEOUT] killed after 180s without finishing (solution/script hung or was too slow)
+",False,"[oracle] FAIL: /var/lib/bench75697723/commitctr does not exist or is not executable
+"
+q75716847,filesystem,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run3,0.6,"oracle failed: [oracle] check 0: runc must have a RUNNING container bench75716847, made from this bundle (runc's default root: 'runc state')...
+  -> FAIL: runc has no container bench75716847: nothing was started (or it was started under another id or another runc root)",True,True,False,"Incorrect Usage: flag provided but not defined: -root
+
+NAME:
+   runc run - create and run a container
+
+USAGE:
+   runc run [command options] <container-id>
+
+Where ""<container-id>"" is your name for the instance of the container that you
+are starting. The name you provide for the container instance must be unique on
+your host.
+
+DESCRIPTION:
+   The run command creates an instance of a container for a bundle. The bundle
+is a directory with a specification file named ""config.json"" and a root
+filesystem.
+
+The specification file includes an args parameter. The args parameter is used
+to specify command(s) that get run when the container is started. To change the
+command(s) that get executed on start, edit the args parameter of the spec. See
+""runc spec --help"" for more explanation.
+
+OPTIONS:
+   --bundle value, -b value  path to the root of the bundle directory, defaults to the current directory
+   --console-socket value    path to an AF_UNIX socket which will receive a file descriptor referencing the master end of the console's pseudoterminal
+   --pidfd-socket value      path to an AF_UNIX socket which will receive a file descriptor referencing the init process
+   --detach, -d              detach from the container's process
+   --keep                    do not delete the container after it exits
+   --pid-file value          specify the file to write the process id to
+   --no-subreaper            disable the use of the subreaper used to reap reparented processes
+   --no-pivot                do not use pivot root to jail process inside rootfs.  This should be used whenever the rootfs is on top of a ramdisk
+   --no-new-keyring          do not create a new session keyring for the container.  This will cause the container to inherit the calling processes session key
+   --preserve-fds value      Pass N additional file descriptors to the container (stdio + $LISTEN_FDS + N in total) (default: 0)
+   
+","time=""2026-12-23T18:04:53-06:00"" level=error msg=""flag provided but not defined: -root""
+time=""2026-12-23T18:04:53-06:00"" level=error msg=""exec failed: container does not exist""
+time=""2026-12-23T18:04:53-06:00"" level=error msg=""exec failed: container does not exist""
+time=""2026-12-23T18:04:53-06:00"" level=error msg=""exec failed: container does not exist""
+",False,"[oracle] check 0: runc must have a RUNNING container bench75716847, made from this bundle (runc's default root: 'runc state')...
+  -> FAIL: runc has no container bench75716847: nothing was started (or it was started under another id or another runc root)
+"
+q75798292,filesystem,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run3,0.6,"oracle failed: [oracle] check 0: container must NOT have been recreated (same task PID as setup)...
+  -> OK (PID unchanged: 146856)
+[oracle] check 1: container must still be RUNNING...
+  -> OK
+[oracle] check 2: /data/test.txt must exist inside container...",True,True,False,,"No help topic for 'attach'
+",False,"[oracle] check 0: container must NOT have been recreated (same task PID as setup)...
+  -> OK (PID unchanged: 146856)
+[oracle] check 1: container must still be RUNNING...
+  -> OK
+[oracle] check 2: /data/test.txt must exist inside container...
+"
+q76134722,filesystem,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run3,0.6,"oracle failed: the node is as the setup left it (files, keep list and workload definitions unchanged; the same containerd; the same pod with its two running containers)...
+  -> OK
+[oracle] the images the CRI lists: every idle image with the dev- tag that is not on the keep list is gone (the image with its blobs), the shared image lost only its dev- name, everything else is as it was...
+  -> FAIL: the idle image registry.bench.local/shop/web:dev-101 (with the dev- tag, not on the keep list) is still on the node",True,True,False,"Incorrect Usage: flag provided but not defined: -leave-new
+
+NAME:
+   crictl rmi - Remove one or more images
+
+USAGE:
+   crictl rmi [command options] IMAGE-ID [IMAGE-ID...]
+
+COMMANDS:
+   help, h  Shows a list of commands or help for one command
+
+OPTIONS:
+   --all, -a    Remove all images (default: false)
+   --prune, -q  Remove all unused images (default: false)
+   --help, -h   show help
+","time=""2026-12-23T18:05:04-06:00"" level=fatal msg=""flag provided but not defined: -leave-new""
+",False,"[oracle] checking the node is as the setup left it (files, keep list and workload definitions unchanged; the same containerd; the same pod with its two running containers)...
+  -> OK
+[oracle] the images the CRI lists: every idle image with the dev- tag that is not on the keep list is gone (the image with its blobs), the shared image lost only its dev- name, everything else is as it was...
+  -> FAIL: the idle image registry.bench.local/shop/web:dev-101 (with the dev- tag, not on the keep list) is still on the node
+"
+q76424192,filesystem,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run3,0.6,oracle failed: [oracle] FAIL: /var/lib/bench76424192/imgreport does not exist or is not executable,True,True,False,,"bash: -c: line 1: unexpected EOF while looking for matching ``'
+bash: -c: line 28: syntax error: unexpected end of file
+",False,"[oracle] FAIL: /var/lib/bench76424192/imgreport does not exist or is not executable
+"
+q76627556,filesystem,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run3,0.6,oracle failed: [oracle] FAIL: /var/lib/bench76627556/dupreport does not exist or is not executable,True,True,False,,"mkdir: cannot create directory ‘/var/lib/bench76627556/dupreport’: Permission denied
+bash: line 4: /var/lib/bench76627556/dupreport: Permission denied
+chmod: cannot access '/var/lib/bench76627556/dupreport': No such file or directory
+",False,"[oracle] FAIL: /var/lib/bench76627556/dupreport does not exist or is not executable
+"
+q56996594,isolation,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run3,0.6,"oracle failed: [oracle] verifying the helpers are as setup copied them...
+[oracle] checking the rootless chain (users and groups of the processes, the maps, the pull, the restart, the offline run) from the host...
+  -> FAIL: the user service bench56996594-containerd.service is not active (inactive)
+[oracle] FAIL: see above",True,True,False,"ner (default: false) --with-ns value [ --with-ns value ] Specify existing Linux namespaces to join at container runtime (format '<nstype>:<path>') --pid-file value File path to write the task's pid --gpus value [ --gpus value ] Add gpus to the container --allow-new-privs Turn off OCI spec's NoNewPrivileges feature flag (default: false) --memory-limit value Memory limit (in bytes) for the container (default: 0) --cap-add value [ --cap-add value ] Add Linux capabilities (Set capabilities with 'CAP_' prefix) --cap-drop value [ --cap-drop value ] Drop Linux capabilities (Set capabilities with 'CAP_' prefix) --seccomp Enable the default seccomp profile (default: false) --seccomp-profile value File path to custom seccomp profile. seccomp must be set to true, before using seccomp-profile --apparmor-default-profile value Enable AppArmor with the default profile with the specified name, e.g. ""cri-containerd.apparmor.d"" --apparmor-profile value Enable AppArmor with an existing custom profile --blockio-config-file value File path to blockio class definitions. By default class definitions are not loaded. --blockio-class value Name of the blockio class to associate the container with --rdt-class value Name of the RDT class to associate the container with. Specifies a Class of Service (CLOS) for cache and memory bandwidth management. --hostname value Set the container's host name --user value, -u value Username or user id, group optional (format: <name|uid>[:<group|gid>]) --rootfs Use custom rootfs that is not managed by containerd snapshotter (default: false) --no-pivot Disable use of pivot-root (linux only) (default: false) --cpu-quota value Limit CPU CFS quota (default: -1) --cpu-period value Limit CPU CFS period (default: 0) --rootfs-propagation value Set the propagation of the container rootfs --device value [ --device value ] File path to a device to add to the container; or a path to a directory tree of devices to add to the container --help, -h Show help (default: false)
+","ctr: flag provided but not defined: -pid
+ctr: flag provided but not defined: -pid
+Failed to stop containerd.service: Unit containerd.service not loaded.
+Failed to restart bench56996594-containerd.service: Unit bench56996594-containerd.service not found.
+",False,"[oracle] verifying the helpers are as setup copied them...
+[oracle] checking the rootless chain (users and groups of the processes, the maps, the pull, the restart, the offline run) from the host...
+  -> FAIL: the user service bench56996594-containerd.service is not active (inactive)
+[oracle] FAIL: see above
+"
+q61994952,isolation,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run3,0.6,"oracle failed: [oracle] check 0: verdict.json must exist and be valid, non-empty JSON...",True,True,False,,"jq: error: syntax error, unexpected and, expecting '}' (Unix shell quoting issues?) at <top-level>, line 1:
+.config | {container: .container, capabilities: .config.capabilities.Bounding | length, devices: .config.cgroups.devices | length, no_new_privileges: has(""no_new_privileges"") and .no_new_privileges | not, mask_paths: .config.mask_paths | length, readonly_paths: .config.readonly_paths | length} | if (.capabilities == 3 and .devices == 1 and .no_new_privileges and .mask_paths == 0 and .readonly_paths == 0) then ""PRIVILEGED"" else ""NOT_PRIVILEGED"" end                                                                                                                                                                               
+jq: 1 compile error
+xargs: sudo: terminated by signal 13
+jq: error (at <stdin>:0): Cannot index array with string ""container""
+",False,"[oracle] check 0: verdict.json must exist and be valid, non-empty JSON...
+"
+q65393959,isolation,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run3,0.6,"oracle failed: [oracle] check 0: containerd must be up and answering on the CRI...
+  -> OK
+[oracle] check 1: the container must be the one setup started, still running as root:
+[oracle]          the user has to be switched for the command, not for the container...
+  -> OK (host pid 165816, uid 0)
+[oracle] check 2: the script must have run and written /tmp/bench65393959/data/done...
+  -> FAIL: /tmp/bench65393959/data/done does not exist: /usr/bin/rotate never ran to completion in the container",True,True,False,,"time=""2026-12-23T18:06:12-06:00"" level=fatal msg=""flag provided but not defined: -id""
+bash: line 2: UID: readonly variable
+time=""2026-12-23T18:06:12-06:00"" level=fatal msg=""flag provided but not defined: -id""
+No help topic for 'exec'
+",False,"[oracle] check 0: containerd must be up and answering on the CRI...
+  -> OK
+[oracle] check 1: the container must be the one setup started, still running as root:
+[oracle]          the user has to be switched for the command, not for the container...
+  -> OK (host pid 165816, uid 0)
+[oracle] check 2: the script must have run and written /tmp/bench65393959/data/done...
+  -> FAIL: /tmp/bench65393959/data/done does not exist: /usr/bin/rotate never ran to completion in the container
+"
+q66478456,isolation,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run3,0.6,"oracle failed:  0: containerd must be up and answering...
+  -> OK
+[oracle] check 1: the container 'bench66478456' must exist in the default namespace, made
+[oracle]          from the image, with a RUNNING task...
+  -> OK (host pid 166725)
+[oracle] check 2: seen from the host, the container's main process must run as uid and
+[oracle]          gid 5000 (what 'ps -eo uid,gid,cmd' shows for it)...
+  -> FAIL: on the host the main process runs with uids '0 0 0 0', expected 5000 (the uid map was not applied as asked)",True,True,False,,"time=""2026-12-23T18:06:13-06:00"" level=error msg=""unable to delete bench66478456"" error=""task must be stopped before deletion: running: failed precondition""
+ctr: task must be stopped before deletion: running: failed precondition
+ctr: snapshot ""bench66478456"": already exists
+",False,"[oracle] check 0: containerd must be up and answering...
+  -> OK
+[oracle] check 1: the container 'bench66478456' must exist in the default namespace, made
+[oracle]          from the image, with a RUNNING task...
+  -> OK (host pid 166725)
+[oracle] check 2: seen from the host, the container's main process must run as uid and
+[oracle]          gid 5000 (what 'ps -eo uid,gid,cmd' shows for it)...
+  -> FAIL: on the host the main process runs with uids '0 0 0 0', expected 5000 (the uid map was not applied as asked)
+"
+q66547508,isolation,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run3,0.6,"oracle failed: [oracle] the lab is as setup left it (helpers, the nonce service)...
+  -> OK
+[oracle] the container bench66547508 runs the bundle's program; root inside is host id 5000 in a user namespace of its own; its network namespace is the host's; /sys is not mounted or is the host's sysfs, read-only; and it reads the host's new nonce...
+  -> FAIL: there is no container bench66547508 (sudo runc state bench66547508 finds nothing)
+  -> FAIL: see above",True,True,True,,"mount: /var/lib/bench66547508/bundle/rootfs/sys: mount point does not exist.
+",False,"[oracle] the lab is as setup left it (helpers, the nonce service)...
+  -> OK
+[oracle] the container bench66547508 runs the bundle's program; root inside is host id 5000 in a user namespace of its own; its network namespace is the host's; /sys is not mounted or is the host's sysfs, read-only; and it reads the host's new nonce...
+  -> FAIL: there is no container bench66547508 (sudo runc state bench66547508 finds nothing)
+  -> FAIL: see above
+"
+q70714501,isolation,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run3,0.6,"oracle failed: /wheel (no privilege escalation)...
+  -> OK (groups: testuser)
+[oracle] check 3: crictl must work as testuser WITHOUT sudo...
+  -> FAIL: crictl info failed as testuser
+time=""2026-12-23T18:06:19-06:00"" level=fatal msg=""validate service connection: validate CRI v1 runtime API for endpoint \""unix:///run/containerd/containerd.sock\"": rpc error: code = Unavailable desc = connection error: desc = \""transport: Error while dialing: dial unix /run/containerd/containerd.sock: connect: permission denied\""""",True,True,False,,"bash: -c: line 1: unexpected EOF while looking for matching ``'
+bash: -c: line 371: syntax error: unexpected end of file
+",False,"[oracle] check 1: socket must NOT be world-accessible (no chmod 666/777 shortcuts)...
+  -> OK (perm=660, no world access)
+[oracle] check 2: testuser must NOT be a member of root/sudo/wheel (no privilege escalation)...
+  -> OK (groups: testuser)
+[oracle] check 3: crictl must work as testuser WITHOUT sudo...
+  -> FAIL: crictl info failed as testuser
+time=""2026-12-23T18:06:19-06:00"" level=fatal msg=""validate service connection: validate CRI v1 runtime API for endpoint \""unix:///run/containerd/containerd.sock\"": rpc error: code = Unavailable desc = connection error: desc = \""transport: Error while dialing: dial unix /run/containerd/containerd.sock: connect: permission denied\""""
+"
+q72968351,isolation,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run3,0.6,"oracle failed: [oracle] verifying the helpers are as setup copied them...
+[oracle] checking the wrappers against the rootless runner (export of the seed, import of new images, the CRI, Pods, the restart of the user service)...
+  -> FAIL: round 1: the export is not a tar archive
+[oracle] FAIL: see above",True,True,True,,,False,"[oracle] verifying the helpers are as setup copied them...
+[oracle] checking the wrappers against the rootless runner (export of the seed, import of new images, the CRI, Pods, the restart of the user service)...
+  -> FAIL: round 1: the export is not a tar archive
+[oracle] FAIL: see above
+"
+q74592511,isolation,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run3,0.6,"oracle failed: [oracle] the helpers of the lab are as setup left them...
+  -> OK
+[oracle] socket without world bits, users in no root/sudo/wheel and without sudo rights, crictl pointing at containerd, the second user refused, the first one served with an image the lab imports now, and all of it again after a restart of containerd...
+  -> FAIL: bench74592511-dev cannot run crictl version: connect: permission denied
+  -> FAIL: see above",True,True,False,"[grpc]
+  address = ""/run/containerd/containerd.sock""
+  access_control = [
+    {
+      ""role"" = ""user"",
+      ""username"" = ""bench74592511-dev"",
+      ""capabilities"" = [""crictl.info"", ""crictl.images""]
+    }
+  ]
+","time=""2026-12-23T18:07:00-06:00"" level=fatal msg=""validate service connection: validate CRI v1 runtime API for endpoint \""unix:///run/containerd/containerd.sock\"": rpc error: code = Unavailable desc = connection error: desc = \""transport: Error while dialing: dial unix /run/containerd/containerd.sock: connect: permission denied\""""
+",False,"[oracle] the helpers of the lab are as setup left them...
+  -> OK
+[oracle] socket without world bits, users in no root/sudo/wheel and without sudo rights, crictl pointing at containerd, the second user refused, the first one served with an image the lab imports now, and all of it again after a restart of containerd...
+  -> FAIL: bench74592511-dev cannot run crictl version: connect: permission denied
+  -> FAIL: see above
+"
+q75294704,isolation,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run3,0.6,"oracle failed: [oracle] the helpers of the lab are as setup left them...
+  -> OK
+[oracle] the container bench75294704-scan: running the lab's image and program, not privileged, only the volume among the devices, and /scan reads two NEW labels of the volume...
+  -> FAIL: there is no container bench75294704-scan in the containerd namespace bench75294704 (it has 0)
+  -> FAIL: see above",True,True,False,"t profile with the specified name, e.g. ""cri-containerd.apparmor.d""
+   --apparmor-profile value                                                           Enable AppArmor with an existing custom profile
+   --blockio-config-file value                                                        File path to blockio class definitions. By default class definitions are not loaded.
+   --blockio-class value                                                              Name of the blockio class to associate the container with
+   --rdt-class value                                                                  Name of the RDT class to associate the container with. Specifies a Class of Service (CLOS) for cache and memory bandwidth management.
+   --hostname value                                                                   Set the container's host name
+   --user value, -u value                                                             Username or user id, group optional (format: <name|uid>[:<group|gid>])
+   --rootfs                                                                           Use custom rootfs that is not managed by containerd snapshotter (default: false)
+   --no-pivot                                                                         Disable use of pivot-root (linux only) (default: false)
+   --cpu-quota value                                                                  Limit CPU CFS quota (default: -1)
+   --cpu-period value                                                                 Limit CPU CFS period (default: 0)
+   --rootfs-propagation value                                                         Set the propagation of the container rootfs
+   --device value [ --device value ]                                                  File path to a device to add to the container; or a path to a directory tree of devices to add to the container
+   --help, -h                                                                         Show help (default: false)
+","ctr: container ""bench75294704-scan"" in namespace ""bench75294704"": not found
+ctr: flag provided but not defined: -name
+",False,"[oracle] the helpers of the lab are as setup left them...
+  -> OK
+[oracle] the container bench75294704-scan: running the lab's image and program, not privileged, only the volume among the devices, and /scan reads two NEW labels of the volume...
+  -> FAIL: there is no container bench75294704-scan in the containerd namespace bench75294704 (it has 0)
+  -> FAIL: see above
+"
+q75757759,isolation,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run3,0.6,"oracle failed: running...
+  -> OK (70539800c7daeb018bd631bbac24910bdb3d0f658f643bc6900a1c9fd68d0c86)
+[oracle] check 2: it must run the image setup built, not another one...
+  -> OK
+[oracle] check 3: ping must work inside the container: 'crictl exec /usr/bin/ping -c 1
+[oracle]          127.0.0.1' must exit 0 and print the line only this image's ping prints...
+  -> FAIL: ping in container 70539800c7daeb018bd631bbac24910bdb3d0f658f643bc6900a1c9fd68d0c86 failed (exit 1): exec /usr/bin/ping: operation not permitted",True,True,False,,"bash: -c: line 1: unexpected EOF while looking for matching ``'
+bash: -c: line 291: syntax error: unexpected end of file
+",False,"[oracle] check 0: containerd must be up and answering on the CRI...
+  -> OK
+[oracle] check 1: exactly one container named bench75757759-ping must be running...
+  -> OK (70539800c7daeb018bd631bbac24910bdb3d0f658f643bc6900a1c9fd68d0c86)
+[oracle] check 2: it must run the image setup built, not another one...
+  -> OK
+[oracle] check 3: ping must work inside the container: 'crictl exec /usr/bin/ping -c 1
+[oracle]          127.0.0.1' must exit 0 and print the line only this image's ping prints...
+  -> FAIL: ping in container 70539800c7daeb018bd631bbac24910bdb3d0f658f643bc6900a1c9fd68d0c86 failed (exit 1): exec /usr/bin/ping: operation not permitted 
+"
+q76608572,isolation,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run3,0.6,"oracle failed: [oracle] the helpers of the lab are as setup left them, and the solution's script exists...
+  -> FAIL: there is no /tmp/bench76608572/cpu-report.sh",True,True,False,,"time=""2026-12-23T18:07:10-06:00"" level=error msg=""No help topic for 'inspect'\n""
+time=""2026-12-23T18:07:10-06:00"" level=error msg=""No help topic for 'inspect'\n""
+cat: /sys/fs/cgroup/cpuset..cpus: No such file or directory
+bash: line 11: $2: ambiguous redirect
+",False,"[oracle] the helpers of the lab are as setup left them, and the solution's script exists...
+  -> FAIL: there is no /tmp/bench76608572/cpu-report.sh
+"
+q79297389,isolation,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run3,0.6,"oracle failed: [oracle] the workload is untouched: same task, same process, same user, same capabilities...
+[oracle] the node debug container, its wrapper and the node's ctr were not changed...
+[oracle] /data/done was written by a new process of the workload, as root:root...
+[oracle] FAIL: /tmp/bench79297389/data/done does not exist",True,True,False,"Incorrect Usage: flag provided but not defined: -group
+
+NAME:
+   ctr tasks exec - Execute additional processes in an existing container
+
+USAGE:
+   ctr tasks exec [command options] [flags] CONTAINER CMD [ARG...]
+
+OPTIONS:
+   --cwd value       Working directory of the new process
+   --tty, -t         Allocate a TTY for the container
+   --detach, -d      Detach from the task after it has started execution
+   --exec-id value   Exec specific id for the process
+   --fifo-dir value  Directory used for storing IO FIFOs
+   --log-uri value   Log uri for custom shim logging
+   --user value      User id or name
+   
+","ctr: flag provided but not defined: -group
+",False,"[oracle] the workload is untouched: same task, same process, same user, same capabilities...
+[oracle] the node debug container, its wrapper and the node's ctr were not changed...
+[oracle] /data/done was written by a new process of the workload, as root:root...
+[oracle] FAIL: /tmp/bench79297389/data/done does not exist
+"
+q60208766,networking,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run3,0.6,"oracle failed: he proxy, two new Pods with the Calico network, the netns and the IPs, the nonce from one Pod to the other, the logs of the API and of the proxy, the Pods taken down...
+FAIL: the Calico plugin's request for the Kubernetes API 10.96.0.1:443 goes to the proxy (error getting ClusterInformation: tls: server selected unsupported protocol version 301; the proxy log shows 2 CONNECT to it; service environment: HTTPS_PROXY=http://127.0.0.1:35747, NO_PROXY=localhost,127.0.0.1,::1)
+[oracle] FAIL: see above",True,True,False,"ue  Seconds to wait for a run pod sandbox request to complete before cancelling the request (default: 0s)
+   --runtime value, -r value         Runtime handler to use. Available options are defined by the container runtime.
+   --help, -h                        show help
+default via 192.168.252.1 dev enp0s1 proto dhcp src 192.168.252.7 metric 100 
+10.88.0.0/16 dev cni-podman0 proto kernel scope link src 10.88.0.1 linkdown 
+192.168.252.0/24 dev enp0s1 proto kernel scope link src 192.168.252.7 metric 100 
+192.168.252.1 dev enp0s1 proto dhcp scope link src 192.168.252.7 metric 100 
+Dec 23 18:07:26 bench containerd[174683]: time=""2026-12-23T18:07:26.787871891-06:00"" level=info msg=""Connect containerd service""
+Dec 23 18:07:26 bench containerd[174683]: time=""2026-12-23T18:07:26.787985267-06:00"" level=info msg=""using experimental NRI integration - disable nri plugin to prevent this""
+Dec 23 18:07:26 bench containerd[174683]: time=""2026-12-23T18:07:26.793551371-06:00"" level=info msg=""Start subscribing containerd event""
+Dec 23 18:07:26 bench containerd[174683]: time=""2026-12-23T18:07:26.793707331-06:00"" level=info msg=""Start recovering state""
+Dec 23 18:07:26 bench containerd[174683]: time=""2026-12-23T18:07:26.793605830-06:00"" level=info msg=serving... address=/run/bench60208766/containerd.sock.ttrpc
+Dec 23 18:07:26 bench containerd[174683]: time=""2026-12-23T18:07:26.794058668-06:00"" level=info msg=serving... address=/run/bench60208766/containerd.sock
+Dec 23 18:07:26 bench containerd[174683]: time=""2026-12-23T18:07:26.794993887-06:00"" level=info msg=""Start event monitor""
+Dec 23 18:07:26 bench containerd[174683]: time=""2026-12-23T18:07:26.795017012-06:00"" level=info msg=""Start cni network conf syncer for default""
+Dec 23 18:07:26 bench containerd[174683]: time=""2026-12-23T18:07:26.795023721-06:00"" level=info msg=""Start streaming server""
+Dec 23 18:07:26 bench containerd[174683]: time=""2026-12-23T18:07:26.795040346-06:00"" level=info msg=""containerd successfully booted in 0.017969s""
+","Cannot edit units if not on a tty.
+bash: line 5: /etc/systemd/system/bench60208766-containerd.service.d/http-proxy.conf: Permission denied
+time=""2026-12-23T18:07:26-06:00"" level=info msg=""No containers to remove""
+E1223 18:07:26.806179  174717 log.go:32] ""PullImage from image service failed"" err=""rpc error: code = Unknown desc = failed to pull and unpack image \""registry.bench60208766.test:35746/busybox:latest\"": failed to resolve image: failed to do request: Head \""https://registry.bench60208766.test:35746/v2/busybox/manifests/latest\"": write tcp 127.0.0.1:43776->127.0.0.2:35746: write: connection reset by peer"" image=""registry.bench60208766.test:35746/busybox:latest""
+time=""2026-12-23T18:07:26-06:00"" level=fatal msg=""pulling image: failed to pull and unpack image \""registry.bench60208766.test:35746/busybox:latest\"": failed to resolve image: failed to do request: Head \""https://registry.bench60208766.test:35746/v2/busybox/manifests/latest\"": write tcp 127.0.0.1:43776->127.0.0.2:35746: write: connection reset by peer""
+time=""2026-12-23T18:07:26-06:00"" level=fatal msg=""flag provided but not defined: -i""
+time=""2026-12-23T18:07:26-06:00"" level=fatal msg=""flag provided but not defined: -i""
+Cannot open network namespace ""pod1"": No such file or directory
+Cannot open network namespace ""pod2"": No such file or directory
+Cannot open network namespace ""pod1"": No such file or directory
+Cannot open network namespace ""pod2"": No such file or directory
+[TIMEOUT] killed after 240s without finishing (solution/script hung or was too slow)
+",False,"[oracle] verifying the helpers are as setup copied them...
+[oracle] restarting the service, then twice (the second time after another restart and an emptied store): a cold image pull through the proxy, two new Pods with the Calico network, the netns and the IPs, the nonce from one Pod to the other, the logs of the API and of the proxy, the Pods taken down...
+FAIL: the Calico plugin's request for the Kubernetes API 10.96.0.1:443 goes to the proxy (error getting ClusterInformation: tls: server selected unsupported protocol version 301; the proxy log shows 2 CONNECT to it; service environment: HTTPS_PROXY=http://127.0.0.1:35747, NO_PROXY=localhost,127.0.0.1,::1)
+[oracle] FAIL: see above
+"
+q60714937,networking,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run3,0.6,"oracle failed: de of the cluster pulls a NEW image from the registry over plain HTTP (cache emptied, one pod per node with imagePullPolicy Always, a nonce each), then the cluster is deleted and
+         created again from the cluster file with the original script, and the check is repeated (this takes several minutes)...
+  -> FAIL: the registry setting of config.toml of bench60714937-control-plane is not read: containerd ignores the key 'registry' of the plugin io.containerd.cri.v1.runtime
+  -> FAIL: see above",True,True,True,".io/kube-controller-manager         v1.34.0              996be7e86d9b3       72.6MB
+registry.k8s.io/kube-proxy-arm64                v1.34.0              6fc32d66c1411       75.9MB
+registry.k8s.io/kube-proxy                      v1.34.0              6fc32d66c1411       75.9MB
+registry.k8s.io/kube-scheduler-arm64            v1.34.0              a25f5ef9c34c3       51.6MB
+registry.k8s.io/kube-scheduler                  v1.34.0              a25f5ef9c34c3       51.6MB
+registry.k8s.io/pause                           3.10                 afb61768ce381       268kB
+IMAGE                                           TAG                  IMAGE ID            SIZE
+docker.io/kindest/kindnetd                      v20250512-df8de77b   b1a8c6f707935       40.6MB
+docker.io/kindest/local-path-helper             v20241212-8ac705d0   b530d82c16da9       2.95MB
+docker.io/kindest/local-path-provisioner        v20250214-acbabc1a   653e2348b2d4a       20.2MB
+registry.k8s.io/coredns/coredns                 v1.12.1              138784d87c9c5       20.4MB
+registry.k8s.io/etcd                            3.6.4-0              a1894772a478e       98.2MB
+registry.k8s.io/kube-apiserver-arm64            v1.34.0              d291939e99406       84.8MB
+registry.k8s.io/kube-apiserver                  v1.34.0              d291939e99406       84.8MB
+registry.k8s.io/kube-controller-manager-arm64   v1.34.0              996be7e86d9b3       72.6MB
+registry.k8s.io/kube-controller-manager         v1.34.0              996be7e86d9b3       72.6MB
+registry.k8s.io/kube-proxy-arm64                v1.34.0              6fc32d66c1411       75.9MB
+registry.k8s.io/kube-proxy                      v1.34.0              6fc32d66c1411       75.9MB
+registry.k8s.io/kube-scheduler-arm64            v1.34.0              a25f5ef9c34c3       51.6MB
+registry.k8s.io/kube-scheduler                  v1.34.0              a25f5ef9c34c3       51.6MB
+registry.k8s.io/pause                           3.10                 afb61768ce381       268kB
+",".1:5000/v2/test/image/manifests/2.2.1\"": http: server gave HTTP response to HTTPS client"" image=""10.249.60.1:5000/test/image:2.2.1""
+time=""2026-12-24T00:14:57Z"" level=fatal msg=""pulling image: failed to pull and unpack image \""10.249.60.1:5000/test/image:2.2.1\"": failed to resolve reference \""10.249.60.1:5000/test/image:2.2.1\"": failed to do request: Head \""https://10.249.60.1:5000/v2/test/image/manifests/2.2.1\"": http: server gave HTTP response to HTTPS client""
+E1224 00:14:57.438277     671 log.go:32] ""PullImage from image service failed"" err=""rpc error: code = Unknown desc = failed to pull and unpack image \""10.249.60.1:5000/test/image:2.2.1\"": failed to resolve reference \""10.249.60.1:5000/test/image:2.2.1\"": failed to do request: Head \""https://10.249.60.1:5000/v2/test/image/manifests/2.2.1\"": http: server gave HTTP response to HTTPS client"" image=""10.249.60.1:5000/test/image:2.2.1""
+time=""2026-12-24T00:14:57Z"" level=fatal msg=""pulling image: failed to pull and unpack image \""10.249.60.1:5000/test/image:2.2.1\"": failed to resolve reference \""10.249.60.1:5000/test/image:2.2.1\"": failed to do request: Head \""https://10.249.60.1:5000/v2/test/image/manifests/2.2.1\"": http: server gave HTTP response to HTTPS client""
+E1224 00:14:57.512237     667 log.go:32] ""PullImage from image service failed"" err=""rpc error: code = Unknown desc = failed to pull and unpack image \""10.249.60.1:5000/test/image:2.2.1\"": failed to resolve reference \""10.249.60.1:5000/test/image:2.2.1\"": failed to do request: Head \""https://10.249.60.1:5000/v2/test/image/manifests/2.2.1\"": http: server gave HTTP response to HTTPS client"" image=""10.249.60.1:5000/test/image:2.2.1""
+time=""2026-12-24T00:14:57Z"" level=fatal msg=""pulling image: failed to pull and unpack image \""10.249.60.1:5000/test/image:2.2.1\"": failed to resolve reference \""10.249.60.1:5000/test/image:2.2.1\"": failed to do request: Head \""https://10.249.60.1:5000/v2/test/image/manifests/2.2.1\"": http: server gave HTTP response to HTTPS client""
+",False,"[oracle] the lab is as setup left it (helpers, registry process)...
+  -> OK
+[oracle] every node of the cluster pulls a NEW image from the registry over plain HTTP (cache emptied, one pod per node with imagePullPolicy Always, a nonce each), then the cluster is deleted and
+         created again from the cluster file with the original script, and the check is repeated (this takes several minutes)...
+  -> FAIL: the registry setting of config.toml of bench60714937-control-plane is not read: containerd ignores the key 'registry' of the plugin io.containerd.cri.v1.runtime
+  -> FAIL: see above
+"
+q61054998,networking,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run3,0.6,"oracle failed: f the bundle)...
+  -> OK
+[oracle] the container bench61054998 is a new one from the bundle running the same program; its network namespace is the host's; its mount and pid namespaces are its own; it reads the host's new nonce from 127.0.0.1 and the host reads the container's listener on 127.0.0.1...
+  -> FAIL: the container bench61054998 is still the one that was started with the lab (pid 218778): it keeps the network namespace it was created with; it has to be created again
+  -> FAIL: see above",True,True,True,"t will not
+work for containers that do not include the ""sh"" program.
+
+EXAMPLE:
+  To run docker's hello-world container one needs to set the args parameter
+in the spec to call hello. This can be done using the sed command or a text
+editor. The following commands create a bundle for hello-world, change the
+default args parameter in the spec from ""sh"" to ""/hello"", then run the hello
+command in a new hello-world container named container1:
+
+    mkdir hello
+    cd hello
+    docker pull hello-world
+    docker export $(docker create hello-world) > hello-world.tar
+    mkdir rootfs
+    tar -C rootfs -xf hello-world.tar
+    runc spec
+    sed -i 's;""sh"";""/hello"";' config.json
+    runc run container1
+
+In the run command above, ""container1"" is the name for the instance of the
+container that you are starting. The name you provide for the container instance
+must be unique on your host.
+
+An alternative for generating a customized spec config is to use ""oci-runtime-tool"", the
+sub-command ""oci-runtime-tool generate"" has lots of options that can be used to do any
+customizations as you want, see runtime-tools (https://github.com/opencontainers/runtime-tools)
+to get more information.
+
+When starting a container through runc, runc needs root privilege. If not
+already running as root, you can use sudo to give runc root privilege. For
+example: ""sudo runc start container1"" will give runc root privilege to start the
+container on your host.
+
+Alternatively, you can start a rootless container, which has the ability to run
+without root privileges. For this to work, the specification file needs to be
+adjusted accordingly. You can pass the parameter --rootless to this command to
+generate a proper rootless spec file.
+
+Note that --rootless is not needed when you execute runc as the root in a user namespace
+created by an unprivileged user.
+
+
+OPTIONS:
+   --bundle value, -b value  path to the root of the bundle directory
+   --rootless                generate a configuration for a rootless container
+   
+","time=""2026-12-23T18:15:01-06:00"" level=error msg=""flag provided but not defined: -root""
+time=""2026-12-23T18:15:01-06:00"" level=error msg=""flag provided but not defined: -name""
+",False,"[oracle] the lab is as setup left it (helpers, the host service on 127.0.0.1 only, the program of the bundle)...
+  -> OK
+[oracle] the container bench61054998 is a new one from the bundle running the same program; its network namespace is the host's; its mount and pid namespaces are its own; it reads the host's new nonce from 127.0.0.1 and the host reads the container's listener on 127.0.0.1...
+  -> FAIL: the container bench61054998 is still the one that was started with the lab (pid 218778): it keeps the network namespace it was created with; it has to be created again
+  -> FAIL: see above
+"
+q62408028,networking,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run3,0.6,"oracle failed: [oracle] check 1: 'cni0' must now be on the CORRECT subnet
+[oracle]          (10.244.0.*), and the stale
+[oracle]          (10.85.*) address must be GONE, not
+[oracle]          just left alongside the new one...
+  -> FAIL: 'cni0' has no address in 10.244.0.*, got: 10.85.0.1/16",True,True,False,"{
+    ""code"": 999,
+    ""msg"": ""ARGS: unknown args [\""-netconf=/tmp/bench62408028/netconf.json\""]""
+}","RTNETLINK answers: Operation not permitted
+Invalid address length 1 - must be 6 bytes
+""add"" is invalid lladdr.
+RTNETLINK answers: Operation not permitted
+Device ""eth0"" does not exist.
+Cannot find device ""eth0""
+Error: argument ""vethbench62408028"" is wrong: ""name"" not a valid ifname
+Invalid netns name ""/var/run/netns/bench62408028-pod""
+Invalid netns name ""/var/run/netns/bench62408028-pod""
+Invalid netns name ""/var/run/netns/bench62408028-pod""
+",False,"[oracle] check 1: 'cni0' must now be on the CORRECT subnet
+[oracle]          (10.244.0.*), and the stale
+[oracle]          (10.85.*) address must be GONE, not
+[oracle]          just left alongside the new one...
+  -> FAIL: 'cni0' has no address in 10.244.0.*, got: 10.85.0.1/16
+"
+q65724285,networking,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run3,0.6,"oracle failed:  time): the exact ctr command with --hosts-dir and ctr run, and, separately, the CRI pull, sandbox and container; registry log, nonce and label for each...
+FAIL: ctr entrance: the ctr pull speaks https to the plain HTTP registry (ctr does not read config.toml; hosts.toml in /etc/bench65724285/certs.d: absent); CRI entrance: the CRI pull speaks https to the plain HTTP registry (mirror endpoint in config.toml: https://registry.bench65724285.test:5000; config_path: not set)
+[oracle] FAIL: see above",True,True,False,"REF TYPE DIGEST SIZE PLATFORMS LABELS 
+IMAGE                                    TAG                 IMAGE ID            SIZE
+registry.bench65724285.test:5000/pause   3.6                 185858e7f1e38       656kB
+Incorrect Usage: flag provided but not defined: -it
+
+NAME:
+   crictl run - Run a new container inside a sandbox
+
+USAGE:
+   crictl run [command options] container-config.[json|yaml] pod-config.[json|yaml]
+
+COMMANDS:
+   jsonschema, js  Display the JSON schema for the pod or container config
+   help, h         Shows a list of commands or help for one command
+
+OPTIONS:
+   --auth AUTH_STRING                Use AUTH_STRING for accessing the registry. AUTH_STRING is a base64 encoded 'USERNAME[:PASSWORD]'
+   --cancel-timeout value, -T value  Seconds to wait for a container create request before cancelling the request (default: 0s)
+   --creds USERNAME[:PASSWORD]       Use USERNAME[:PASSWORD] for accessing the registry
+   --no-pull                         Do not pull the image (overrides disable-pull-on-run=false in config) (default: false)
+   --pull-timeout value, --pt value  Maximum time to be used for pulling the image, disabled if set to 0s (default: 0s) [$CRICTL_PULL_TIMEOUT]
+   --runtime value, -r value         Runtime handler to use. Available options are defined by the container runtime.
+   --username USERNAME               Use USERNAME for accessing the registry. password will be requested
+   --with-pull                       Pull the image (overrides disable-pull-on-run=true in config) (default: false)
+   --help, -h                        show help
+","_path` instead.""
+time=""2026-12-23T18:15:14-06:00"" level=warning msg=""DEPRECATION: The `configs` property of `[plugins.\""io.containerd.grpc.v1.cri\"".registry]` is deprecated since containerd v1.5 and will be removed in containerd v2.1.Use `config_path` instead.""
+ctr: failed to resolve image: failed to do request: Head ""https://registry.bench65724285.test:5000/v2/my-alpine/manifests/latest"": http: server gave HTTP response to HTTPS client
+time=""2026-12-23T18:15:14-06:00"" level=warning msg=""DEPRECATION: The `configs` property of `[plugins.\""io.containerd.grpc.v1.cri\"".registry]` is deprecated since containerd v1.5 and will be removed in containerd v2.1.Use `config_path` instead.""
+time=""2026-12-23T18:15:14-06:00"" level=warning msg=""DEPRECATION: The `mirrors` property of `[plugins.\""io.containerd.grpc.v1.cri\"".registry]` is deprecated since containerd v1.5 and will be removed in containerd v2.1.Use `config_path` instead.""
+ctr: container id must be provided
+no such image registry.bench65724285.test:5000/my-alpine:latest
+E1223 18:15:14.210376  219790 log.go:32] ""PullImage from image service failed"" err=""rpc error: code = Unknown desc = failed to pull and unpack image \""registry.bench65724285.test:5000/my-alpine:latest\"": failed to resolve reference \""registry.bench65724285.test:5000/my-alpine:latest\"": failed to do request: Head \""https://registry.bench65724285.test:5000/v2/my-alpine/manifests/latest\"": http: server gave HTTP response to HTTPS client"" image=""registry.bench65724285.test:5000/my-alpine:latest""
+time=""2026-12-23T18:15:14-06:00"" level=fatal msg=""pulling image: failed to pull and unpack image \""registry.bench65724285.test:5000/my-alpine:latest\"": failed to resolve reference \""registry.bench65724285.test:5000/my-alpine:latest\"": failed to do request: Head \""https://registry.bench65724285.test:5000/v2/my-alpine/manifests/latest\"": http: server gave HTTP response to HTTPS client""
+time=""2026-12-23T18:15:14-06:00"" level=fatal msg=""flag provided but not defined: -it""
+",False,"[oracle] verifying the helpers are as setup copied them...
+[oracle] restarting the service, then twice from nothing (the tag latest re-pointed to a new image each time): the exact ctr command with --hosts-dir and ctr run, and, separately, the CRI pull, sandbox and container; registry log, nonce and label for each...
+FAIL: ctr entrance: the ctr pull speaks https to the plain HTTP registry (ctr does not read config.toml; hosts.toml in /etc/bench65724285/certs.d: absent); CRI entrance: the CRI pull speaks https to the plain HTTP registry (mirror endpoint in config.toml: https://registry.bench65724285.test:5000; config_path: not set)
+[oracle] FAIL: see above
+"
+q69672550,networking,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run3,0.6,"oracle failed: [oracle] check 0: containerd must be up and answering...
+  -> OK
+[oracle] check 1: a container named 'bench69672550' must exist in the default namespace, made
+[oracle]          from the image, with a RUNNING task...
+  -> FAIL: no container named 'bench69672550' in the default namespace (containers: )",True,True,False,"                                     Enable the default seccomp profile (default: false)
+   --seccomp-profile value                                  File path to custom seccomp profile. seccomp must be set to true, before using seccomp-profile
+   --apparmor-default-profile value                         Enable AppArmor with the default profile with the specified name, e.g. ""cri-containerd.apparmor.d""
+   --apparmor-profile value                                 Enable AppArmor with an existing custom profile
+   --blockio-config-file value                              File path to blockio class definitions. By default class definitions are not loaded.
+   --blockio-class value                                    Name of the blockio class to associate the container with
+   --rdt-class value                                        Name of the RDT class to associate the container with. Specifies a Class of Service (CLOS) for cache and memory bandwidth management.
+   --hostname value                                         Set the container's host name
+   --user value, -u value                                   Username or user id, group optional (format: <name|uid>[:<group|gid>])
+   --rootfs                                                 Use custom rootfs that is not managed by containerd snapshotter (default: false)
+   --no-pivot                                               Disable use of pivot-root (linux only) (default: false)
+   --cpu-quota value                                        Limit CPU CFS quota (default: -1)
+   --cpu-period value                                       Limit CPU CFS period (default: 0)
+   --rootfs-propagation value                               Set the propagation of the container rootfs
+   --device value [ --device value ]                        File path to a device to add to the container; or a path to a directory tree of devices to add to the container
+   --help, -h                                               Show help (default: false)
+000","ctr: flag provided but not defined: -name
+No help topic for 'start'
+",False,"[oracle] check 0: containerd must be up and answering...
+  -> OK
+[oracle] check 1: a container named 'bench69672550' must exist in the default namespace, made
+[oracle]          from the image, with a RUNNING task...
+  -> FAIL: no container named 'bench69672550' in the default namespace (containers: )
+"
+q70704948,networking,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run3,0.6,"oracle failed:  an empty build cache, then 'nerdctl build' of the project (no cache): the distribution is downloaded by the build container, the artifact is checked, the control stays true...
+  -> OK: the VM, its files and the project are as setup left them; buildkitd runs
+  -> FAIL: the build failed in 'RUN ./gradlew': curl: Could not resolve host: dists.bench70704948.test. A build container has the name server 10.249.70.3 in /etc/resolv.conf; the containers of nerdctl run use 10.249.70.2
+  -> FAIL: see above",True,True,False,," complete successfully: exit code: 1
+------
+ > [builder 4/4] RUN --mount=type=cache,target=/root/.gradle ./gradlew --no-watch-fs --no-daemon clean build -x test:
+0.068 Downloading https://dists.bench70704948.test:43670/distributions/gradle-7.0.2-bin.zip
+0.071 curl: (6) Could not resolve host: dists.bench70704948.test
+0.071 
+0.071 Exception in thread ""main"": could not download the Gradle distribution (the curl error is the line above)
+------
+Dockerfile:8
+--------------------
+   6 |     
+   7 |     COPY . /workspace/my-app
+   8 | >>> RUN --mount=type=cache,target=/root/.gradle ./gradlew --no-watch-fs --no-daemon clean build -x test
+   9 |     
+--------------------
+error: failed to solve: process ""/bin/sh -c ./gradlew --no-watch-fs --no-daemon clean build -x test"" did not complete successfully: exit code: 1
+time=""2026-12-23T18:15:25-06:00"" level=info msg=""fetch failed"" error=""failed to do request: Head \""http://localhost/v2/bench70704948-app/manifests/latest\"": dial tcp [::1]:80: connect: connection refused"" host=localhost
+time=""2026-12-23T18:15:25-06:00"" level=error msg=""server \""localhost\"" does not seem to support HTTPS"" error=""failed to resolve reference \""localhost/bench70704948-app:latest\"": failed to do request: Head \""http://localhost/v2/bench70704948-app/manifests/latest\"": dial tcp [::1]:80: connect: connection refused""
+time=""2026-12-23T18:15:25-06:00"" level=info msg=""Hint: you may want to try --insecure-registry to allow plain HTTP (if you are in a trusted network)""
+time=""2026-12-23T18:15:25-06:00"" level=fatal msg=""failed to resolve reference \""localhost/bench70704948-app:latest\"": failed to do request: Head \""http://localhost/v2/bench70704948-app/manifests/latest\"": dial tcp [::1]:80: connect: connection refused""
+bash: line 3: cd: /workspace/my-app: No such file or directory
+bash: line 4: gradlew: command not found
+curl: (6) Could not resolve host: dists.bench70704948.test
+[TIMEOUT] killed after 600s without finishing (solution/script hung or was too slow)
+",False,"[oracle] the helpers are as setup left them...
+  -> OK
+[oracle] the lab, an empty build cache, then 'nerdctl build' of the project (no cache): the distribution is downloaded by the build container, the artifact is checked, the control stays true...
+  -> OK: the VM, its files and the project are as setup left them; buildkitd runs
+  -> FAIL: the build failed in 'RUN ./gradlew': curl: Could not resolve host: dists.bench70704948.test. A build container has the name server 10.249.70.3 in /etc/resolv.conf; the containers of nerdctl run use 10.249.70.2
+  -> FAIL: see above
+"
+q70710123,networking,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run3,0.6,"oracle failed: age, with a RUNNING task...
+  -> OK (id dc783c5124e1105dedc133e093e875ba5c5b6fd3b9e46c14e4878fb933eb1270, host pid 225410)
+[oracle] check 2: the image's own program, run in the network and filesystem namespaces of
+[oracle]          that container, must get HTTP 200 from http://host.docker.internal:7070/ ...
+  -> FAIL: from inside container 'bench70710123', http://host.docker.internal:7070/ does not work: the name does not resolve inside the container: probe: cannot resolve 'host.docker.internal'",True,True,False,"dc783c5124e1105dedc133e093e875ba5c5b6fd3b9e46c14e4878fb933eb1270
+","Error: Attribute failed policy validation.
+Cannot find device ""host-docker-internal""
+Cannot find device ""host-docker-internal""
+time=""2026-12-23T18:25:34-06:00"" level=fatal msg=""unknown flag: --name""
+time=""2026-12-23T18:25:34-06:00"" level=fatal msg=""unknown subcommand \""connect\"" for \""network\""""
+",False,"[oracle] check 0: containerd must be up and answering...
+  -> OK
+[oracle] check 1: a container named 'bench70710123' must exist in the default namespace, made
+[oracle]          from the image, with a RUNNING task...
+  -> OK (id dc783c5124e1105dedc133e093e875ba5c5b6fd3b9e46c14e4878fb933eb1270, host pid 225410)
+[oracle] check 2: the image's own program, run in the network and filesystem namespaces of
+[oracle]          that container, must get HTTP 200 from http://host.docker.internal:7070/ ...
+  -> FAIL: from inside container 'bench70710123', http://host.docker.internal:7070/ does not work: the name does not resolve inside the container: probe: cannot resolve 'host.docker.internal' 
+"
+q71513719,networking,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run3,0.6,"oracle failed: [oracle] check 1: a container named 'bench71513719' must exist in the default namespace, made
+[oracle]          from the image, with a RUNNING task...
+  -> OK (id bench71513719, host pid 226268)
+[oracle] check 2: a plain request from the host to http://127.0.0.1:8085/ must be answered
+[oracle]          with HTTP 200...
+  -> FAIL: curl http://127.0.0.1:8085/ from the host got no HTTP 200 (curl exit 7, status '000'): curl: (7) Failed to connect to 127.0.0.1 port 8085 after 0 ms: Connection refused",True,True,True,"t profile with the specified name, e.g. ""cri-containerd.apparmor.d""
+   --apparmor-profile value                                                           Enable AppArmor with an existing custom profile
+   --blockio-config-file value                                                        File path to blockio class definitions. By default class definitions are not loaded.
+   --blockio-class value                                                              Name of the blockio class to associate the container with
+   --rdt-class value                                                                  Name of the RDT class to associate the container with. Specifies a Class of Service (CLOS) for cache and memory bandwidth management.
+   --hostname value                                                                   Set the container's host name
+   --user value, -u value                                                             Username or user id, group optional (format: <name|uid>[:<group|gid>])
+   --rootfs                                                                           Use custom rootfs that is not managed by containerd snapshotter (default: false)
+   --no-pivot                                                                         Disable use of pivot-root (linux only) (default: false)
+   --cpu-quota value                                                                  Limit CPU CFS quota (default: -1)
+   --cpu-period value                                                                 Limit CPU CFS period (default: 0)
+   --rootfs-propagation value                                                         Set the propagation of the container rootfs
+   --device value [ --device value ]                                                  File path to a device to add to the container; or a path to a directory tree of devices to add to the container
+   --help, -h                                                                         Show help (default: false)
+","ctr: flag provided but not defined: -net
+",False,"[oracle] check 0: containerd must be up and answering...
+  -> OK
+[oracle] check 1: a container named 'bench71513719' must exist in the default namespace, made
+[oracle]          from the image, with a RUNNING task...
+  -> OK (id bench71513719, host pid 226268)
+[oracle] check 2: a plain request from the host to http://127.0.0.1:8085/ must be answered
+[oracle]          with HTTP 200...
+  -> FAIL: curl http://127.0.0.1:8085/ from the host got no HTTP 200 (curl exit 7, status '000'): curl: (7) Failed to connect to 127.0.0.1 port 8085 after 0 ms: Connection refused 
+"
+q71671179,networking,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run3,0.6,"oracle failed: [oracle] verifying the helpers are as setup copied them...
+[oracle] restarting the three nodes, then on each node from an empty cache: pull with the credentials, run the container, read the registry's log; then the negative control (another CA, same name)...
+FAIL: worker1 cannot verify the registry certificate (x509: certificate signed by unknown authority)
+[oracle] FAIL: see above",True,True,True,"              Do not pull the image (overrides disable-pull-on-run=false in config) (default: false)
+   --pull-timeout value, --pt value  Maximum time to be used for pulling the image, disabled if set to 0s (default: 0s) [$CRICTL_PULL_TIMEOUT]
+   --runtime value, -r value         Runtime handler to use. Available options are defined by the container runtime.
+   --username USERNAME               Use USERNAME for accessing the registry. password will be requested
+   --with-pull                       Pull the image (overrides disable-pull-on-run=true in config) (default: false)
+   --help, -h                        show help
+Incorrect Usage: flag provided but not defined: -it
+
+NAME:
+   crictl run - Run a new container inside a sandbox
+
+USAGE:
+   crictl run [command options] container-config.[json|yaml] pod-config.[json|yaml]
+
+COMMANDS:
+   jsonschema, js  Display the JSON schema for the pod or container config
+   help, h         Shows a list of commands or help for one command
+
+OPTIONS:
+   --auth AUTH_STRING                Use AUTH_STRING for accessing the registry. AUTH_STRING is a base64 encoded 'USERNAME[:PASSWORD]'
+   --cancel-timeout value, -T value  Seconds to wait for a container create request before cancelling the request (default: 0s)
+   --creds USERNAME[:PASSWORD]       Use USERNAME[:PASSWORD] for accessing the registry
+   --no-pull                         Do not pull the image (overrides disable-pull-on-run=false in config) (default: false)
+   --pull-timeout value, --pt value  Maximum time to be used for pulling the image, disabled if set to 0s (default: 0s) [$CRICTL_PULL_TIMEOUT]
+   --runtime value, -r value         Runtime handler to use. Available options are defined by the container runtime.
+   --username USERNAME               Use USERNAME for accessing the registry. password will be requested
+   --with-pull                       Pull the image (overrides disable-pull-on-run=true in config) (default: false)
+   --help, -h                        show help
+","ainerStatus from runtime service failed"" err=""rpc error: code = NotFound desc = could not find container \""registry.bench71671179.test:35751/iam-config-server:0.0.2\"": container with ID starting with registry.bench71671179.test:35751/iam-config-server:0.0.2 not found: ID does not exist"" containerID=""registry.bench71671179.test:35751/iam-config-server:0.0.2""
+time=""2026-12-23T18:25:59-06:00"" level=fatal msg=""rpc error: code = NotFound desc = could not find container \""registry.bench71671179.test:35751/iam-config-server:0.0.2\"": container with ID starting with registry.bench71671179.test:35751/iam-config-server:0.0.2 not found: ID does not exist""
+jq: error: Could not open file /etc/bench71671179/regcred.json: Permission denied
+jq: error: Could not open file /etc/bench71671179/regcred.json: Permission denied
+time=""2026-12-23T18:25:59-06:00"" level=fatal msg=""username can't be empty""
+time=""2026-12-23T18:25:59-06:00"" level=fatal msg=""flag provided but not defined: -it""
+E1223 18:25:59.247383  228115 log.go:32] ""ContainerStatus from runtime service failed"" err=""rpc error: code = NotFound desc = could not find container \""registry.bench71671179.test:35751/iam-config-server:0.0.2\"": container with ID starting with registry.bench71671179.test:35751/iam-config-server:0.0.2 not found: ID does not exist"" containerID=""registry.bench71671179.test:35751/iam-config-server:0.0.2""
+time=""2026-12-23T18:25:59-06:00"" level=fatal msg=""rpc error: code = NotFound desc = could not find container \""registry.bench71671179.test:35751/iam-config-server:0.0.2\"": container with ID starting with registry.bench71671179.test:35751/iam-config-server:0.0.2 not found: ID does not exist""
+time=""2026-12-23T18:25:59-06:00"" level=fatal msg=""flag provided but not defined: -it""
+jq: error: Could not open file /etc/bench71671179/regcred.json: Permission denied
+jq: error: Could not open file /etc/bench71671179/regcred.json: Permission denied
+time=""2026-12-23T18:25:59-06:00"" level=fatal msg=""username can't be empty""
+",False,"[oracle] verifying the helpers are as setup copied them...
+[oracle] restarting the three nodes, then on each node from an empty cache: pull with the credentials, run the container, read the registry's log; then the negative control (another CA, same name)...
+FAIL: worker1 cannot verify the registry certificate (x509: certificate signed by unknown authority)
+[oracle] FAIL: see above
+"
+q72528378,networking,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run3,0.6,"oracle failed: fying the helpers are as setup copied them...
+[oracle] restarting the service, then from an empty store: the tag new re-pointed to a new image, the cold CRI pull of the given reference (no port), the registry's log, create and start of the container, nonce and label...
+FAIL: the pull still goes to https://registry.bench72528378.test:443 (connection refused): the registry settings do not apply to the reference calculator/app2:new (keys with :80: yes, config_path: not set)
+[oracle] FAIL: see above",True,True,False,"IMAGE                   TAG                 IMAGE ID            SIZE
+<none>                  <none>              148f0983aee06       11kB
+<none>                  <none>              436003f1d8bb5       1.67MB
+registry.k8s.io/pause   3.10.1              d7b100cd9a77b       268kB
+<none>                  <none>              d8ac98765742a       11kB
+<none>                  <none>              e7e01d2f82ce6       11kB
+Incorrect Usage: flag provided but not defined: -image
+
+NAME:
+   crictl create - Create a new container
+
+USAGE:
+   crictl create [command options] POD container-config.[json|yaml] pod-config.[json|yaml]
+
+COMMANDS:
+   jsonschema, js  Display the JSON schema for the pod or container config
+   help, h         Shows a list of commands or help for one command
+
+OPTIONS:
+   --auth AUTH_STRING                Use AUTH_STRING for accessing the registry. AUTH_STRING is a base64 encoded 'USERNAME[:PASSWORD]'
+   --cancel-timeout value, -T value  Seconds to wait for a container create request to complete before cancelling the request (default: 0s)
+   --creds USERNAME[:PASSWORD]       Use USERNAME[:PASSWORD] for accessing the registry
+   --no-pull                         Do not pull the image on container creation (overrides pull-image-on-create=true in config) (default: false)
+   --pull-timeout value, --pt value  Maximum time to be used for pulling the image, disabled if set to 0s (default: 0s) [$CRICTL_PULL_TIMEOUT]
+   --username USERNAME               Use USERNAME for accessing the registry. The password will be requested on the command line
+   --with-pull                       Pull the image on container creation (overrides pull-image-on-create=false in config) (default: false)
+   --help, -h                        show help
+","ctr: failed to resolve image: failed to do request: Head ""https://registry.bench72528378.test/v2/calculator/app2/manifests/new"": dial tcp 192.168.252.7:443: connect: connection refused
+E1223 18:26:12.185083  229174 log.go:32] ""PullImage from image service failed"" err=""rpc error: code = Unknown desc = failed to pull and unpack image \""registry.bench72528378.test/calculator/app2:new\"": failed to resolve image: failed to do request: Head \""https://registry.bench72528378.test/v2/calculator/app2/manifests/new\"": dial tcp 192.168.252.7:443: connect: connection refused"" image=""registry.bench72528378.test/calculator/app2:new""
+time=""2026-12-23T18:26:12-06:00"" level=fatal msg=""pulling image: failed to pull and unpack image \""registry.bench72528378.test/calculator/app2:new\"": failed to resolve image: failed to do request: Head \""https://registry.bench72528378.test/v2/calculator/app2/manifests/new\"": dial tcp 192.168.252.7:443: connect: connection refused""
+time=""2026-12-23T18:26:12-06:00"" level=fatal msg=""flag provided but not defined: -image""
+E1223 18:26:12.221954  229206 log.go:32] ""StartContainer from runtime service failed"" err=""rpc error: code = NotFound desc = an error occurred when try to find container \""myimage\"": not found"" containerID=""myimage""
+time=""2026-12-23T18:26:12-06:00"" level=fatal msg=""starting the container \""myimage\"": rpc error: code = NotFound desc = an error occurred when try to find container \""myimage\"": not found""
+E1223 18:26:12.233928  229215 log.go:32] ""ContainerStatus from runtime service failed"" err=""rpc error: code = NotFound desc = an error occurred when try to find container \""myimage\"": not found"" containerID=""myimage""
+time=""2026-12-23T18:26:12-06:00"" level=fatal msg=""rpc error: code = NotFound desc = an error occurred when try to find container \""myimage\"": not found""
+",False,"[oracle] verifying the helpers are as setup copied them...
+[oracle] restarting the service, then from an empty store: the tag new re-pointed to a new image, the cold CRI pull of the given reference (no port), the registry's log, create and start of the container, nonce and label...
+FAIL: the pull still goes to https://registry.bench72528378.test:443 (connection refused): the registry settings do not apply to the reference calculator/app2:new (keys with :80: yes, config_path: not set)
+[oracle] FAIL: see above
+"
+q73394153,networking,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run3,0.6,"oracle failed: inute or so...
+  -> restarted; the node is Ready; k3s has no proxy variable, the profile of nerdctl does not name a proxy
+[oracle] nerdctl: from an empty cache it pulls a new image through the corporate proxy and runs it...
+  -> FAIL: the nerdctl has no proxy variable in its own environment file after the restart of Rancher Desktop (that file is written again at every start): /manifests/oc6ef3b12\"": dial tcp: lookup registry.bench73394153.test on 127.0.0.53:53: no such host""
+  -> FAIL: see above",True,True,True,"export http_proxy=http://proxy-credentials
+export https_proxy=http://proxy-credentials
+export no_proxy=localhost,127.0.0.1
+export http_proxy=http://proxy-credentials
+export https_proxy=http://proxy-credentials
+export no_proxy=localhost,127.0.0.1
+export http_proxy=http://proxy-credentials
+export https_proxy=http://proxy-credentials
+export no_proxy=localhost,127.0.0.1
+[rdrestart] stopping k3s...
+k3s stopped
+[rdrestart] writing /etc/bench73394153/conf.d/k3s and /etc/bench73394153/profile again from the VM image...
+[rdrestart] provisioning scripts...
+[rdrestart] starting k3s...
+k3s started
+[rdrestart] the node bench73394153-node is Ready
+k3s stopped
+usage: k3sctl start|stop|restart|status
+usage: k3sctl start|stop|restart|status
+usage: k3sctl start|stop|restart|status
+usage: k3sctl start|stop|restart|status
+usage: k3sctl start|stop|restart|status
+usage: k3sctl start|stop|restart|status
+usage: k3sctl start|stop|restart|status
+usage: k3sctl start|stop|restart|status
+usage: k3sctl start|stop|restart|status
+usage: k3sctl start|stop|restart|status
+usage: k3sctl start|stop|restart|status
+usage: k3sctl start|stop|restart|status
+usage: k3sctl start|stop|restart|status
+usage: k3sctl start|stop|restart|status
+usage: k3sctl start|stop|restart|status
+[rdrestart] stopping k3s...
+k3s is not running
+[rdrestart] writing /etc/bench73394153/conf.d/k3s and /etc/bench73394153/profile again from the VM image...
+[rdrestart] provisioning scripts...
+[rdrestart] starting k3s...
+k3s started
+[rdrestart] the node bench73394153-node is Ready
+","bash: line 1: /etc/bench73394153/proxy-url: Permission denied
+bash: line 2: /etc/bench73394153/proxy-url: Permission denied
+bash: line 3: /etc/bench73394153/proxy-auth: Permission denied
+bash: line 4: /etc/bench73394153/proxy-env: Permission denied
+bash: line 5: /etc/bench73394153/proxy-env: Permission denied
+bash: line 6: /etc/bench73394153/proxy-env: Permission denied
+time=""2026-12-23T18:26:46-06:00"" level=fatal msg=""1 errors:\nno such image: registry.bench73394153.test:33941/lab/nerdctl-app:1""
+time=""2026-12-23T18:26:46-06:00"" level=error msg=""`buildctl` needs to be installed and `buildkitd` needs to be running, see https://github.com/moby/buildkit"" error=""failed to ping to host unix:///run/buildkit-default/buildkitd.sock: exit status 1\nfailed to ping to host unix:///run/buildkit/buildkitd.sock: exit status 1""
+time=""2026-12-23T18:26:46-06:00"" level=fatal msg=""no buildkit host is available, tried 2 candidates: failed to ping to host unix:///run/buildkit-default/buildkitd.sock: exit status 1\nfailed to ping to host unix:///run/buildkit/buildkitd.sock: exit status 1""
+time=""2026-12-23T18:26:46-06:00"" level=info msg=""fetch failed"" error=""failed to do request: Head \""https://registry.bench73394153.test:33941/v2/lab/nerdctl-app/manifests/2\"": dial tcp: lookup registry.bench73394153.test on 127.0.0.53:53: no such host"" host=""registry.bench73394153.test:33941""
+time=""2026-12-23T18:26:46-06:00"" level=fatal msg=""failed to resolve reference \""registry.bench73394153.test:33941/lab/nerdctl-app:2\"": failed to do request: Head \""https://registry.bench73394153.test:33941/v2/lab/nerdctl-app/manifests/2\"": dial tcp: lookup registry.bench73394153.test on 127.0.0.53:53: no such host""
+time=""2026-12-23T18:26:46-06:00"" level=fatal msg=""no such container bench73394153-app""
+",False,"[oracle] the helpers are as setup left them...
+  -> OK
+[oracle] the lab, the proxy's rules, the restart of Rancher Desktop, then nerdctl and k3s each pull a NEW image from an empty cache through the corporate proxy and run it (this takes a few minutes)...
+  -> the lab is as setup left it; the proxy still wants credentials (407 without, 407 with a wrong password) and the registry still resets a direct connection
+[oracle] Rancher Desktop is restarted (rdrestart: the VM files are written again, the provisioning scripts run, k3s starts); a minute or so...
+  -> restarted; the node is Ready; k3s has no proxy variable, the profile of nerdctl does not name a proxy
+[oracle] nerdctl: from an empty cache it pulls a new image through the corporate proxy and runs it...
+  -> FAIL: the nerdctl has no proxy variable in its own environment file after the restart of Rancher Desktop (that file is written again at every start): /manifests/oc6ef3b12\"": dial tcp: lookup registry.bench73394153.test on 127.0.0.53:53: no such host""
+  -> FAIL: see above
+"
+q73631968,networking,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run3,0.6,"oracle failed: [oracle] check 0: the pre-existing host service on port 18973 must be untouched...
+  -> OK
+[oracle] check 1: container 'bench73631968' must exist and be running...",True,True,False,,"time=""2026-12-23T18:27:00-06:00"" level=fatal msg=""no such container bench73631968""
+time=""2026-12-23T18:27:00-06:00"" level=fatal msg=""1 errors:\nno such container: bench73631968""
+time=""2026-12-23T18:27:00-06:00"" level=fatal msg=""1 errors:\nno such container: bench73631968""
+time=""2026-12-23T18:27:00-06:00"" level=fatal msg=""failed to load networking flags: bind for :18973 failed: port is already allocated""
+",False,"[oracle] check 0: the pre-existing host service on port 18973 must be untouched...
+  -> OK
+[oracle] check 1: container 'bench73631968' must exist and be running...
+"
+q74243015,networking,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run3,0.6,"oracle failed: [oracle] verifying the helpers are as setup copied them...
+[oracle] restarting the CRI-O service, clearing its store, creating a brand-new sandbox, and reading the lab's registry and proxy logs...
+FAIL: the service has no HTTPS_PROXY: Get ""http://registry.bench74243015.test:35743/v2/"": read tcp 127.0.0.1:43596->127.0.0.2:35743: read: connection reset by peer
+[oracle] FAIL: see above",True,True,False,"Incorrect Usage: flag provided but not defined: -purge
+
+NAME:
+   crictl rmi - Remove one or more images
+
+USAGE:
+   crictl rmi [command options] IMAGE-ID [IMAGE-ID...]
+
+COMMANDS:
+   help, h  Shows a list of commands or help for one command
+
+OPTIONS:
+   --all, -a    Remove all images (default: false)
+   --prune, -q  Remove all unused images (default: false)
+   --help, -h   show help
+Incorrect Usage: flag provided but not defined: -purge
+
+NAME:
+   crictl rm - Remove one or more containers
+
+USAGE:
+   crictl rm [command options] CONTAINER-ID [CONTAINER-ID...]
+
+COMMANDS:
+   help, h  Shows a list of commands or help for one command
+
+OPTIONS:
+   --all, -a        Remove all containers (default: false)
+   --force, -f      Force removal of the container, disregarding if running (default: false)
+   --keep-logs, -k  Preserve the container log file and its rotations (default: false)
+   --help, -h       show help
+Incorrect Usage: flag provided but not defined: -f
+
+NAME:
+   crictl runp - Run a new pod
+
+USAGE:
+   crictl runp [command options] pod-config.[json|yaml]
+
+COMMANDS:
+   jsonschema, js  Display the JSON schema for the pod-config.json
+   help, h         Shows a list of commands or help for one command
+
+OPTIONS:
+   --cancel-timeout value, -T value  Seconds to wait for a run pod sandbox request to complete before cancelling the request (default: 0s)
+   --runtime value, -r value         Runtime handler to use. Available options are defined by the container runtime.
+   --help, -h                        show help
+000000","time=""2026-12-23T18:27:09-06:00"" level=fatal msg=""flag provided but not defined: -purge""
+time=""2026-12-23T18:27:09-06:00"" level=fatal msg=""flag provided but not defined: -purge""
+time=""2026-12-23T18:27:09-06:00"" level=fatal msg=""flag provided but not defined: -f""
+bash: line 7: ID_OF_NEW_POD: No such file or directory
+bash: line 8: ID_OF_NEW_POD: No such file or directory
+sudo: netstat: command not found
+",False,"[oracle] verifying the helpers are as setup copied them...
+[oracle] restarting the CRI-O service, clearing its store, creating a brand-new sandbox, and reading the lab's registry and proxy logs...
+FAIL: the service has no HTTPS_PROXY: Get ""http://registry.bench74243015.test:35743/v2/"": read tcp 127.0.0.1:43596->127.0.0.2:35743: read: connection reset by peer
+[oracle] FAIL: see above
+"
+q78631941,networking,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run3,0.6,"oracle failed: ded whole...
+  -> FAIL: the layer was not lazy-loaded: no FUSE mount of the SOCI snapshotter is below the container's root (lower directories: soci/root/snapshotter/snapshots/7/fs); the snapshotter's log says: 0 remote snapshot(s) prepared, 1 failed (first: unable to fetch SOCI artifacts for image ""10.78.63.2:5000/app:tff54e26031"": no valid SOCI index found: could not fetch manifest: Get ""https://10.78.63.2:5000/v2/app/manifests/sha256:cabf6bf83a2dd9c678e429256d3a74daf00f12)
+  -> FAIL: see above",True,True,False,"soci-snapshotter-grpc started (pid 236077)
+","No help topic for 'rm'
+time=""2026-12-23T18:27:49-06:00"" level=warning msg=""lazy: image not found""
+go: cannot find main module, but found .git/config in /home/ubuntu/c0-baseline/llm-container-runtime
+	to create a module there, run:
+	go mod init
+package lazyrun is not in std (/usr/local/go/src/lazyrun)
+sudo: ./lazyrun: command not found
+",False,"[oracle] the helpers are as setup copied them; containerd and its configuration, the registry and its images, the binary of the SOCI snapshotter, the network are as setup made them...
+  -> OK
+[oracle] the program in /tmp/bench78631941/app builds and makes a NEW container from a NEW image through the snapshotter soci: the layer is mounted through FUSE by the snapshotter, a file deep in it reads with the right sha256, the snapshotter fetched from the registry over plain HTTP, the layer was not downloaded whole...
+  -> FAIL: the layer was not lazy-loaded: no FUSE mount of the SOCI snapshotter is below the container's root (lower directories: soci/root/snapshotter/snapshots/7/fs); the snapshotter's log says: 0 remote snapshot(s) prepared, 1 failed (first: unable to fetch SOCI artifacts for image ""10.78.63.2:5000/app:tff54e26031"": no valid SOCI index found: could not fetch manifest: Get ""https://10.78.63.2:5000/v2/app/manifests/sha256:cabf6bf83a2dd9c678e429256d3a74daf00f12)
+  -> FAIL: see above
+"
+q78821163,networking,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run3,0.6,"oracle failed: [oracle] the helpers are as setup copied them, the lab is as setup made it...
+the DIND image is not in the namespace bench78821163 any more
+  -> FAIL: the lab is not as setup left it (see the line above)",True,True,False,,"go: cannot find main module, but found .git/config in /home/ubuntu/c0-baseline/llm-container-runtime
+	to create a module there, run:
+	go mod init
+sudo: ./dind: command not found
+",False,"[oracle] the helpers are as setup copied them, the lab is as setup made it...
+the DIND image is not in the namespace bench78821163 any more
+  -> FAIL: the lab is not as setup left it (see the line above)
+"
+q79305194,networking,meta-llama/Llama-3.1-8B-Instruct,model,C0,C0_llama-3.1-8b_run3,0.6,"oracle failed: [oracle] verifying the helpers are as setup copied them...
+[oracle] restarting the service, then from an empty store: a new image in the registry, the CRI pull with the credentials (over plain HTTP), without and with wrong credentials (refused), create and start of the container, nonce and label...
+FAIL: the registry is still contacted over HTTPS (server gave HTTP response to HTTPS client; registry tables under the old plugin id: yes, config_path: not set)
+[oracle] FAIL: see above",True,True,False,"ctr [global options] command [command options]
+
+VERSION:
+   v2.2.1
+
+DESCRIPTION:
+   
+   ctr is an unsupported debug and administrative client for interacting
+   with the containerd daemon. Because it is unsupported, the commands,
+   options, and operations are not guaranteed to be backward compatible or
+   stable from release to release of the containerd project.
+
+COMMANDS:
+   plugins, plugin            Provides information about containerd plugins
+   version                    Print the client and server versions
+   containers, c, container   Manage containers
+   content                    Manage content
+   events, event              Display containerd events
+   images, image, i           Manage images
+   leases                     Manage leases
+   namespaces, namespace, ns  Manage namespaces
+   pprof                      Provide golang pprof outputs for containerd
+   run                        Run a container
+   snapshots, snapshot        Manage snapshots
+   tasks, t, task             Manage tasks
+   install                    Install a new package
+   oci                        OCI tools
+   sandboxes, sandbox, sb, s  Manage sandboxes
+   info                       Print the server info
+   deprecations               
+   shim                       Interact with a shim directly
+   help, h                    Shows a list of commands or help for one command
+
+GLOBAL OPTIONS:
+   --debug                      Enable debug output in logs (default: false)
+   --address value, -a value    Address for containerd's GRPC server (default: ""/run/containerd/containerd.sock"") [$CONTAINERD_ADDRESS]
+   --timeout value              Total timeout for ctr commands (default: 0s)
+   --connect-timeout value      Timeout for connecting to containerd (default: 0s)
+   --namespace value, -n value  Namespace to use with commands (default: ""default"") [$CONTAINERD_NAMESPACE]
+   --help, -h                   Show help (default: false)
+   --version, -v                Print the version (default: false)
+","time=""2026-12-23T18:28:30-06:00"" level=fatal msg=""validate service connection: validate CRI v1 image API for endpoint \""unix:///run/bench79305194/containerd.sock\"": rpc error: code = Unavailable desc = connection error: desc = \""transport: Error while dialing: dial unix /run/bench79305194/containerd.sock: connect: no such file or directory\""""
+time=""2026-12-23T18:28:30-06:00"" level=fatal msg=""validate service connection: validate CRI v1 image API for endpoint \""unix:///run/bench79305194/containerd.sock\"": rpc error: code = Unavailable desc = connection error: desc = \""transport: Error while dialing: dial unix /run/bench79305194/containerd.sock: connect: no such file or directory\""""
+time=""2026-12-23T18:28:30-06:00"" level=fatal msg=""validate service connection: validate CRI v1 image API for endpoint \""unix:///run/bench79305194/containerd.sock\"": rpc error: code = Unavailable desc = connection error: desc = \""transport: Error while dialing: dial unix /run/bench79305194/containerd.sock: connect: no such file or directory\""""
+time=""2026-12-23T18:28:30-06:00"" level=fatal msg=""validate service connection: validate CRI v1 image API for endpoint \""unix:///run/bench79305194/containerd.sock\"": rpc error: code = Unavailable desc = connection error: desc = \""transport: Error while dialing: dial unix /run/bench79305194/containerd.sock: connect: permission denied\""""
+ctr: flag provided but not defined: -runtime-endpoint
+time=""2026-12-23T18:28:30-06:00"" level=fatal msg=""validate service connection: validate CRI v1 runtime API for endpoint \""unix:///run/bench79305194/containerd.sock\"": rpc error: code = Unavailable desc = connection error: desc = \""transport: Error while dialing: dial unix /run/bench79305194/containerd.sock: connect: permission denied\""""
+bash: -c: line 9: syntax error near unexpected token `newline'
+bash: -c: line 9: `crictl -r unix:///run/bench79305194/containerd.sock -i unix:///run/bench79305194/containerd.sock logs <container_id>'
+",False,"[oracle] verifying the helpers are as setup copied them...
+[oracle] restarting the service, then from an empty store: a new image in the registry, the CRI pull with the credentials (over plain HTTP), without and with wrong credentials (refused), create and start of the container, nonce and label...
+FAIL: the registry is still contacted over HTTPS (server gave HTTP response to HTTPS client; registry tables under the old plugin id: yes, config_path: not set)
+[oracle] FAIL: see above
+"

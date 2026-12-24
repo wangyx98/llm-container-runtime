@@ -1,0 +1,68 @@
+running 61 sample(s) (of 61 loaded) from ['samples/generated/full/C0/llama-3.1-8b-instruct/run3_rerun_145_205.json']
+
+[q59763024] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q59812500] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q63752123] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q64460740] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q65298023] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q65357072] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q65917162] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q66960498] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q67171645] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q67607380] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q67990326] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q68660550] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q69295491] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q70570825] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q70936917] model=meta-llama/Llama-3.1-8B-Instruct -> PASS
+[q71218538] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q71901193] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q72228017] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q72990088] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q73329982] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q73712931] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q73941545] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q74546773] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q74595501] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q75052934] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q75385049] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q75697723] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q75716847] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q75798292] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q76134722] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q76424192] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q76627556] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q56996594] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q61994952] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q65393959] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q66478456] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q66547508] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q70714501] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q72968351] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q74592511] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q75294704] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q75757759] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q76608572] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q79297389] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q60208766] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q60714937] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q61054998] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q62408028] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q65724285] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q69672550] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q70704948] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q70710123] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q71513719] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q71671179] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q72528378] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q73394153] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q73631968] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q74243015] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q78631941] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q78821163] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+[q79305194] model=meta-llama/Llama-3.1-8B-Instruct -> FAIL
+
+61 sample(s) run: 1 passed the oracle, 60 did not
+
+wrote 61 rows to /home/ubuntu/c0-baseline/llm-container-runtime/results/2026-12-23_18-28-33/results.csv
+FINISHED exit=0 Wed Dec 23 18:28:33 CST 2026
