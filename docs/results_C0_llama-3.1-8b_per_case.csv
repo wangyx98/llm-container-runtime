@@ -1,0 +1,206 @@
+case_id,category,run1_pass,run1_kind,run1_reexecuted,run2_pass,run2_kind,run2_reexecuted,run3_pass,run3_kind,run3_reexecuted
+q37420728,compatibility,False,oracle failed,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q40403025,compatibility,True,,False,True,,False,True,,False
+q45937714,configuration,False,"truncated, partial text",False,False,"truncated, partial text",False,False,oracle failed,False
+q48616250,diagnostics,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,True,False,oracle failed,False
+q49877639,configuration,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,True,False,solution exited non-zero or timed out,False
+q50335957,filesystem,False,oracle failed,False,False,oracle failed,False,False,oracle failed,False
+q53435138,compatibility,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,"truncated, partial text",False
+q54303822,configuration,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,True,False,solution exited non-zero or timed out,False
+q54365253,compatibility,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q55103653,compatibility,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,"truncated, partial text",False
+q56632253,compatibility,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q56751319,diagnostics,False,oracle failed,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q56996594,isolation,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,True
+q57009928,diagnostics,False,solution exited non-zero or timed out,False,False,oracle failed,True,False,solution exited non-zero or timed out,False
+q57214133,compatibility,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,oracle failed,False
+q58370120,compatibility,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q58429514,configuration,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q58642878,filesystem,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q59161183,compatibility,False,oracle failed,False,False,oracle failed,False,False,solution exited non-zero or timed out,False
+q59393496,compatibility,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q59724108,compatibility,False,oracle failed,False,False,solution exited non-zero or timed out,False,False,oracle failed,False
+q59744000,configuration,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,oracle failed,False
+q59759658,compatibility,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q59763024,filesystem,False,oracle failed,False,False,oracle failed,True,False,solution exited non-zero or timed out,True
+q59811664,compatibility,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q59812500,filesystem,False,oracle failed,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,True
+q60208766,networking,False,solution exited non-zero or timed out,False,False,oracle failed,False,False,solution exited non-zero or timed out,True
+q60714937,networking,False,solution exited non-zero or timed out,False,False,oracle failed,True,False,oracle failed,True
+q61054998,networking,False,oracle failed,False,False,solution exited non-zero or timed out,False,False,oracle failed,True
+q61055917,diagnostics,False,solution exited non-zero or timed out,False,False,oracle failed,False,False,oracle failed,False
+q61058619,configuration,False,oracle failed,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q61738905,diagnostics,False,oracle failed,False,False,oracle failed,False,False,oracle failed,False
+q61994952,isolation,False,oracle failed,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,True
+q62408028,networking,False,solution exited non-zero or timed out,False,False,oracle failed,False,False,solution exited non-zero or timed out,True
+q62439583,configuration,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,"truncated, partial text",False
+q62675268,configuration,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q62874903,compatibility,False,oracle failed,False,False,oracle failed,False,False,solution exited non-zero or timed out,False
+q62887953,configuration,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q63115522,diagnostics,False,solution exited non-zero or timed out,False,False,oracle failed,False,False,"truncated, partial text",False
+q63478550,compatibility,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q63515845,diagnostics,False,solution exited non-zero or timed out,True,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q63752123,filesystem,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,True
+q64071782,diagnostics,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,oracle failed,False
+q64401699,diagnostics,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q64460740,filesystem,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,oracle failed,True
+q64513122,compatibility,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q64540738,configuration,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q64935442,configuration,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q65298023,filesystem,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,True
+q65357072,filesystem,False,oracle failed,False,False,solution exited non-zero or timed out,False,False,oracle failed,True
+q65393959,isolation,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,True
+q65576292,configuration,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q65650082,compatibility,False,"truncated, partial text",False,False,solution exited non-zero or timed out,False,False,oracle failed,False
+q65681045,configuration,False,"truncated, partial text",False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q65724285,networking,False,solution exited non-zero or timed out,False,False,oracle failed,False,False,solution exited non-zero or timed out,True
+q65917162,filesystem,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,oracle failed,True
+q65981878,diagnostics,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q66478456,isolation,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,True
+q66512464,compatibility,False,oracle failed,False,False,"truncated, partial text",False,False,oracle failed,False
+q66547508,isolation,False,oracle failed,False,False,solution exited non-zero or timed out,False,False,oracle failed,True
+q66642654,configuration,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q66733729,compatibility,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q66754136,diagnostics,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q66762671,compatibility,False,oracle failed,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q66960498,filesystem,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,True
+q67171645,filesystem,False,oracle failed,False,False,solution exited non-zero or timed out,False,False,oracle failed,True
+q67171982,compatibility,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q67371561,compatibility,False,"truncated, partial text",False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q67480710,diagnostics,False,oracle failed,False,False,oracle failed,False,False,solution exited non-zero or timed out,False
+q67607380,filesystem,False,solution exited non-zero or timed out,False,False,oracle failed,False,False,"truncated, partial text",True
+q67635227,configuration,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q67820623,diagnostics,False,oracle failed,False,False,"truncated, partial text",False,False,solution exited non-zero or timed out,False
+q67820679,compatibility,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q67889258,diagnostics,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q67990326,filesystem,False,oracle failed,False,False,oracle failed,False,False,"truncated, partial text",True
+q67990667,diagnostics,False,oracle failed,False,False,oracle failed,False,False,solution exited non-zero or timed out,False
+q68471241,diagnostics,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,True,False,solution exited non-zero or timed out,False
+q68630845,diagnostics,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,oracle failed,False
+q68630961,compatibility,True,,False,True,,False,False,solution exited non-zero or timed out,False
+q68660550,filesystem,False,oracle failed,False,False,oracle failed,False,False,oracle failed,True
+q68684356,diagnostics,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q68770534,compatibility,False,oracle failed,False,False,solution exited non-zero or timed out,False,False,oracle failed,False
+q69088569,compatibility,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q69103103,configuration,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q69295491,filesystem,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,True
+q69636534,diagnostics,False,oracle failed,False,False,solution exited non-zero or timed out,False,False,oracle failed,False
+q69672550,networking,False,oracle failed,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,True
+q70089899,diagnostics,False,solution exited non-zero or timed out,False,False,oracle failed,False,False,solution exited non-zero or timed out,False
+q70105718,diagnostics,False,oracle failed,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q70231694,compatibility,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q70570825,filesystem,False,solution exited non-zero or timed out,False,False,oracle failed,False,False,oracle failed,True
+q70704948,networking,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,True
+q70710123,networking,False,solution exited non-zero or timed out,False,False,oracle failed,False,False,solution exited non-zero or timed out,True
+q70714501,isolation,False,solution exited non-zero or timed out,False,True,,False,False,"truncated, partial text",True
+q70936917,filesystem,False,solution exited non-zero or timed out,False,True,,False,True,,True
+q70948748,diagnostics,False,oracle failed,False,False,oracle failed,False,False,oracle failed,False
+q70986540,diagnostics,False,solution exited non-zero or timed out,False,False,oracle failed,False,False,oracle failed,False
+q71034357,diagnostics,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q71218538,filesystem,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,oracle failed,True
+q71379578,compatibility,False,oracle failed,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q71419398,compatibility,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q71482106,diagnostics,False,solution exited non-zero or timed out,False,False,oracle failed,False,False,solution exited non-zero or timed out,False
+q71499683,compatibility,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q71513719,networking,False,oracle failed,False,False,solution exited non-zero or timed out,False,False,oracle failed,True
+q71557667,compatibility,False,solution exited non-zero or timed out,False,False,oracle failed,False,False,solution exited non-zero or timed out,False
+q71572715,compatibility,False,oracle failed,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q71582111,diagnostics,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q71584810,diagnostics,False,solution exited non-zero or timed out,False,False,"truncated, partial text",False,False,solution exited non-zero or timed out,False
+q71671179,networking,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,oracle failed,True
+q71705752,diagnostics,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q71709053,compatibility,False,oracle failed,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q71901193,filesystem,False,solution exited non-zero or timed out,False,False,oracle failed,False,False,oracle failed,True
+q72094271,configuration,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q72120811,compatibility,False,solution exited non-zero or timed out,False,False,oracle failed,False,False,solution exited non-zero or timed out,False
+q72183367,configuration,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q72228017,filesystem,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,True
+q72298729,configuration,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,"truncated, partial text",False
+q72361508,diagnostics,True,,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q72419513,configuration,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q72518766,compatibility,False,solution exited non-zero or timed out,False,False,oracle failed,False,False,oracle failed,False
+q72528378,networking,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,True
+q72541317,diagnostics,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,oracle failed,False
+q72753140,compatibility,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q72879219,configuration,False,oracle failed,False,False,oracle failed,False,False,solution exited non-zero or timed out,False
+q72968351,isolation,False,oracle failed,False,False,solution exited non-zero or timed out,False,False,oracle failed,True
+q72990088,filesystem,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,True
+q73029815,compatibility,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q73123230,diagnostics,False,oracle failed,False,False,"truncated, partial text",False,False,oracle failed,False
+q73176776,diagnostics,False,solution exited non-zero or timed out,False,False,oracle failed,False,False,solution exited non-zero or timed out,False
+q73329982,filesystem,False,solution exited non-zero or timed out,False,False,oracle failed,False,False,solution exited non-zero or timed out,True
+q73341204,diagnostics,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q73394153,networking,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,oracle failed,True
+q73415766,configuration,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q73415919,diagnostics,False,oracle failed,False,False,oracle failed,False,False,oracle failed,False
+q73420677,compatibility,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q73434226,compatibility,False,"truncated, partial text",False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q73550556,diagnostics,False,oracle failed,False,False,oracle failed,False,False,solution exited non-zero or timed out,False
+q73631968,networking,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,True
+q73712931,filesystem,False,oracle failed,False,False,solution exited non-zero or timed out,False,False,oracle failed,True
+q73910486,configuration,False,solution exited non-zero or timed out,False,False,oracle failed,False,False,solution exited non-zero or timed out,False
+q73941545,filesystem,False,solution exited non-zero or timed out,False,False,oracle failed,False,False,oracle failed,True
+q73971174,diagnostics,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q73982083,compatibility,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q74243015,networking,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,True
+q74310243,diagnostics,False,oracle failed,False,False,solution exited non-zero or timed out,False,False,"truncated, partial text",False
+q74317699,compatibility,False,oracle failed,False,False,oracle failed,False,False,oracle failed,False
+q74546773,filesystem,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,True
+q74562978,configuration,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q74592511,isolation,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,True
+q74595501,filesystem,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,True
+q74595635,configuration,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q74677606,compatibility,False,oracle failed,False,False,oracle failed,True,False,oracle failed,False
+q74685092,compatibility,False,oracle failed,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q74804543,diagnostics,False,oracle failed,False,False,oracle failed,False,False,solution exited non-zero or timed out,False
+q74849789,configuration,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,"truncated, partial text",False
+q74903831,compatibility,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q75009921,diagnostics,False,solution exited non-zero or timed out,False,False,oracle failed,False,False,oracle failed,False
+q75052934,filesystem,False,solution exited non-zero or timed out,False,False,oracle failed,False,False,solution exited non-zero or timed out,True
+q75294704,isolation,False,oracle failed,False,False,oracle failed,False,False,solution exited non-zero or timed out,True
+q75346313,diagnostics,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,True,False,solution exited non-zero or timed out,False
+q75385049,filesystem,False,solution exited non-zero or timed out,False,False,oracle failed,False,False,solution exited non-zero or timed out,True
+q75533491,diagnostics,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q75568311,compatibility,False,solution exited non-zero or timed out,False,False,oracle failed,False,False,solution exited non-zero or timed out,False
+q75622952,diagnostics,False,oracle failed,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q75697723,filesystem,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,True
+q75716847,filesystem,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,True
+q75757759,isolation,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,"truncated, partial text",True
+q75798292,filesystem,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,True
+q75817724,configuration,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q75845783,compatibility,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q76119356,diagnostics,False,oracle failed,True,False,solution exited non-zero or timed out,True,False,solution exited non-zero or timed out,False
+q76134722,filesystem,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,True
+q76136482,configuration,False,oracle failed,False,False,oracle failed,False,False,solution exited non-zero or timed out,False
+q76379942,configuration,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q76424192,filesystem,False,solution exited non-zero or timed out,False,False,"truncated, partial text",False,False,"truncated, partial text",True
+q76435593,configuration,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q76466526,compatibility,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q76534717,compatibility,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q76608572,isolation,False,oracle failed,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,True
+q76627556,filesystem,False,solution exited non-zero or timed out,False,False,oracle failed,False,False,solution exited non-zero or timed out,True
+q76666855,compatibility,False,solution exited non-zero or timed out,False,False,oracle failed,True,False,solution exited non-zero or timed out,False
+q76729881,configuration,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q76836830,compatibility,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q76980610,compatibility,False,oracle failed,False,False,oracle failed,False,False,oracle failed,False
+q77040211,compatibility,False,solution exited non-zero or timed out,False,False,oracle failed,False,False,oracle failed,False
+q77044676,compatibility,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q77057367,configuration,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q77179505,diagnostics,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,oracle failed,False
+q77221042,compatibility,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q77342162,configuration,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q77579349,compatibility,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,oracle failed,False
+q77602468,configuration,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,True,False,oracle failed,False
+q77663923,compatibility,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,True,False,solution exited non-zero or timed out,False
+q77827486,configuration,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,True,False,solution exited non-zero or timed out,False
+q78018481,configuration,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,oracle failed,False
+q78132064,configuration,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q78400979,compatibility,False,oracle failed,False,False,solution exited non-zero or timed out,False,False,oracle failed,False
+q78402595,configuration,False,solution exited non-zero or timed out,False,False,oracle failed,False,False,solution exited non-zero or timed out,False
+q78432931,diagnostics,False,oracle failed,True,False,oracle failed,False,False,solution exited non-zero or timed out,False
+q78631941,networking,False,solution exited non-zero or timed out,True,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,True
+q78687277,diagnostics,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False
+q78814823,compatibility,False,oracle failed,False,False,oracle failed,False,False,oracle failed,False
+q78821163,networking,False,solution exited non-zero or timed out,True,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,True
+q79297389,isolation,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,True
+q79305194,networking,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,False,False,solution exited non-zero or timed out,True
