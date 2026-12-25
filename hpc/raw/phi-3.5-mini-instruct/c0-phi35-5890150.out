@@ -1,0 +1,99 @@
+c1e9fad8cf72139db1bb7d9780069685757173dcf02e18b1889f2124eef6e9fa  gen.py
+c725c3e5859bde7dcac4e0c723efcdb1b41a275e1715b22b60a65981c9de92dd  job_body.sh
+eba14628d599e2d82d1e69b6afa6335abeaf5ccdc07d2b37cce2061b738241c0  prompts_C0.jsonl
+5b86cde14321b829e0e964ae10ec859b81e3ed6123f7db3e41df9393439a1e52  check_model.py
+
+The following have been reloaded with a version change:
+  1) gcc/4.8.5 => gcc/10.5.0
+
+=== environment ===
+Thu Dec 24 19:10:44 CST 2026
+node604
+
+Currently Loaded Modules:
+  1) DefaultModules   4) gmp/6.2.0    7) gcc/10.5.0
+  2) slurm/current    5) mpfr/4.1.0   8) sqlite/3.34.1
+  3) openssl/1.1.1b   6) mpc/1.2.0    9) python/3.12.12vllm
+Thu Dec 24 19:10:48 2026       
++---------------------------------------------------------------------------------------+
+| NVIDIA-SMI 535.54.03              Driver Version: 535.54.03    CUDA Version: 12.2     |
+|-----------------------------------------+----------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id        Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |         Memory-Usage | GPU-Util  Compute M. |
+|                                         |                      |               MIG M. |
+|=========================================+======================+======================|
+|   0  Tesla T4                       Off | 00000000:3B:00.0 Off |                    0 |
+| N/A   48C    P0              28W /  70W |      2MiB / 15360MiB |      0%      Default |
+|                                         |                      |                  N/A |
++-----------------------------------------+----------------------+----------------------+
+|   1  Tesla T4                       Off | 00000000:D8:00.0 Off |                    0 |
+| N/A   44C    P0              27W /  70W |      2MiB / 15360MiB |      7%      Default |
+|                                         |                      |                  N/A |
++-----------------------------------------+----------------------+----------------------+
+                                                                                         
++---------------------------------------------------------------------------------------+
+| Processes:                                                                            |
+|  GPU   GI   CI        PID   Type   Process name                            GPU Memory |
+|        ID   ID                                                             Usage      |
+|=======================================================================================|
+|  No running processes found                                                           |
++---------------------------------------------------------------------------------------+
+driver: NVRM version: NVIDIA UNIX x86_64 Kernel Module  535.54.03  Tue Jun  6 22:20:39 UTC 2023 (major=535)
+CUDA_VISIBLE_DEVICES=0,1 SLURM_JOB_PARTITION=gpu2
+visible GPUs: 2
+INFO 12-24 19:16:15 [__init__.py:239] Automatically detected platform cuda.
+torch 2.6.0+cu124 cuda 12.4 vllm 0.8.5.post1
+cuda available True gpus 2
+model guard ok {'eos': [32000, 32001, 32007], 'tokens': ['<|endoftext|>', '<|assistant|>', '<|end|>'], 'torch_dtype': 'bfloat16', 'sampling_checked': False}
+INFO 12-24 19:26:04 [__init__.py:239] Automatically detected platform cuda.
+INFO 12-24 19:27:05 [config.py:209] Replacing legacy 'type' key with 'rope_type'
+`torch_dtype` is deprecated! Use `dtype` instead!
+WARNING 12-24 19:27:05 [config.py:2972] Casting torch.bfloat16 to torch.float16.
+INFO 12-24 19:33:20 [config.py:717] This model supports multiple tasks: {'embed', 'generate', 'classify', 'reward', 'score'}. Defaulting to 'generate'.
+WARNING 12-24 19:33:20 [cuda.py:93] To see benefits of async output processing, enable CUDA graph. Since, enforce-eager is enabled, async output processor cannot be used
+INFO 12-24 19:33:20 [llm_engine.py:240] Initializing a V0 LLM engine (v0.8.5.post1) with config: model='/home/yuw0009/hf/hub/models--microsoft--Phi-3.5-mini-instruct/snapshots/2fe192450127e6a83f7441aef6e3ca586c338b77', speculative_config=None, tokenizer='/home/yuw0009/hf/hub/models--microsoft--Phi-3.5-mini-instruct/snapshots/2fe192450127e6a83f7441aef6e3ca586c338b77', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, override_neuron_config=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.float16, max_seq_len=12288, download_dir=None, load_format=LoadFormat.AUTO, tensor_parallel_size=2, pipeline_parallel_size=1, disable_custom_all_reduce=True, quantization=None, enforce_eager=True, kv_cache_dtype=auto,  device_config=cuda, decoding_config=DecodingConfig(guided_decoding_backend='xgrammar', reasoning_backend=None), observability_config=ObservabilityConfig(show_hidden_metrics=False, otlp_traces_endpoint=None, collect_model_forward_time=False, collect_model_execute_time=False), seed=20261216, served_model_name=/home/yuw0009/hf/hub/models--microsoft--Phi-3.5-mini-instruct/snapshots/2fe192450127e6a83f7441aef6e3ca586c338b77, num_scheduler_steps=1, multi_step_stream_outputs=True, enable_prefix_caching=None, chunked_prefill_enabled=False, use_async_output_proc=False, disable_mm_preprocessor_cache=False, mm_processor_kwargs=None, pooler_config=None, compilation_config={"splitting_ops":[],"compile_sizes":[],"cudagraph_capture_sizes":[],"max_capture_size":0}, use_cached_outputs=False, 
+WARNING 12-24 19:33:27 [multiproc_worker_utils.py:306] Reducing Torch parallelism from 3 threads to 1 to avoid unnecessary CPU contention. Set OMP_NUM_THREADS in the external environment to tune this value as needed.
+INFO 12-24 19:33:30 [cuda.py:228] Using XFormers backend.
+INFO 12-24 19:38:22 [__init__.py:239] Automatically detected platform cuda.
+[1;36m(VllmWorkerProcess pid=13981)[0;0m INFO 12-24 19:39:02 [multiproc_worker_utils.py:225] Worker ready; awaiting tasks
+[1;36m(VllmWorkerProcess pid=13981)[0;0m INFO 12-24 19:39:19 [cuda.py:228] Using XFormers backend.
+[1;36m(VllmWorkerProcess pid=13981)[0;0m INFO 12-24 19:39:22 [utils.py:1055] Found nccl from library libnccl.so.2
+INFO 12-24 19:39:22 [utils.py:1055] Found nccl from library libnccl.so.2
+[1;36m(VllmWorkerProcess pid=13981)[0;0m INFO 12-24 19:39:22 [pynccl.py:69] vLLM is using nccl==2.21.5
+INFO 12-24 19:39:22 [pynccl.py:69] vLLM is using nccl==2.21.5
+INFO 12-24 19:39:22 [shm_broadcast.py:266] vLLM message queue communication handle: Handle(local_reader_ranks=[1], buffer_handle=(1, 4194304, 6, 'psm_1cb8f9a5'), local_subscribe_addr='ipc:///tmp/d8bf5cf0-773a-4123-9d6f-a0ce06ecf7db', remote_subscribe_addr=None, remote_addr_ipv6=False)
+[1;36m(VllmWorkerProcess pid=13981)[0;0m INFO 12-24 19:39:22 [parallel_state.py:1004] rank 1 in world size 2 is assigned as DP rank 0, PP rank 0, TP rank 1
+INFO 12-24 19:39:22 [parallel_state.py:1004] rank 0 in world size 2 is assigned as DP rank 0, PP rank 0, TP rank 0
+INFO 12-24 19:39:24 [model_runner.py:1108] Starting to load model /home/yuw0009/hf/hub/models--microsoft--Phi-3.5-mini-instruct/snapshots/2fe192450127e6a83f7441aef6e3ca586c338b77...
+[1;36m(VllmWorkerProcess pid=13981)[0;0m INFO 12-24 19:39:24 [model_runner.py:1108] Starting to load model /home/yuw0009/hf/hub/models--microsoft--Phi-3.5-mini-instruct/snapshots/2fe192450127e6a83f7441aef6e3ca586c338b77...
+Loading safetensors checkpoint shards:   0% Completed | 0/2 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards:  50% Completed | 1/2 [00:35<00:35, 35.35s/it]
+Loading safetensors checkpoint shards: 100% Completed | 2/2 [01:46<00:00, 56.54s/it]
+Loading safetensors checkpoint shards: 100% Completed | 2/2 [01:46<00:00, 53.38s/it]
+
+[1;36m(VllmWorkerProcess pid=13981)[0;0m INFO 12-24 19:41:12 [loader.py:458] Loading weights took 106.83 seconds
+INFO 12-24 19:41:12 [loader.py:458] Loading weights took 106.89 seconds
+INFO 12-24 19:41:12 [model_runner.py:1140] Model loading took 3.6145 GiB and 108.464118 seconds
+[1;36m(VllmWorkerProcess pid=13981)[0;0m INFO 12-24 19:41:12 [model_runner.py:1140] Model loading took 3.6145 GiB and 108.405241 seconds
+[1;36m(VllmWorkerProcess pid=13981)[0;0m INFO 12-24 19:46:17 [worker.py:287] Memory profiling takes 304.35 seconds
+[1;36m(VllmWorkerProcess pid=13981)[0;0m INFO 12-24 19:46:17 [worker.py:287] the current vLLM instance can use total_gpu_memory (14.58GiB) x gpu_memory_utilization (0.90) = 13.12GiB
+[1;36m(VllmWorkerProcess pid=13981)[0;0m INFO 12-24 19:46:17 [worker.py:287] model weights take 3.61GiB; non_torch_memory takes 0.10GiB; PyTorch activation peak memory takes 0.50GiB; the rest of the memory reserved for KV Cache is 8.90GiB.
+INFO 12-24 19:46:17 [worker.py:287] Memory profiling takes 304.68 seconds
+INFO 12-24 19:46:17 [worker.py:287] the current vLLM instance can use total_gpu_memory (14.58GiB) x gpu_memory_utilization (0.90) = 13.12GiB
+INFO 12-24 19:46:17 [worker.py:287] model weights take 3.61GiB; non_torch_memory takes 0.10GiB; PyTorch activation peak memory takes 0.50GiB; the rest of the memory reserved for KV Cache is 8.90GiB.
+INFO 12-24 19:46:18 [executor_base.py:112] # cuda blocks: 3039, # CPU blocks: 1365
+INFO 12-24 19:46:18 [executor_base.py:117] Maximum concurrency for 12288 tokens per request: 3.96x
+INFO 12-24 19:46:20 [llm_engine.py:437] init engine (profile, create kv cache, warmup model) took 307.48 seconds
+prompt tokens: max=2039 mean=1067
+run 1: 0 done, 205 to do
+INFO 12-24 19:46:21 [chat_utils.py:397] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+run 1 finished: 205 records, finish_reason = {'stop': 205}
+run 2: 0 done, 205 to do
+run 2 finished: 205 records, finish_reason = {'stop': 201, 'length': 4}
+run 3: 0 done, 205 to do
+run 3 finished: 205 records, finish_reason = {'stop': 204, 'length': 1}
+INFO 12-24 20:18:22 [multiproc_worker_utils.py:124] Killing local vLLM worker processes
+/tools/python-3.12.12vllm/lib/python3.12/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+[rank0]:[W1224 20:18:23.048258136 ProcessGroupNCCL.cpp:1496] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+Thu Dec 24 20:18:28 CST 2026
