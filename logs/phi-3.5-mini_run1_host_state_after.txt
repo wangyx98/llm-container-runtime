@@ -1,0 +1,143 @@
+=== git status
+?? config.sha256
+?? container.txt
+?? images
+?? logs/full_phi-3.5-mini_run1_compute.txt
+?? logs/full_phi-3.5-mini_run1_harness.log
+?? logs/phi-3.5-mini_run1_host_state_after.txt
+?? results/2026-12-25_05-07-03/
+=== tracked files changed
+=== untracked files in the repository root
+-rw-rw-r-- 1 ubuntu ubuntu  68 2026-12-25 03:59:56.402817512 -0600 config.sha256
+-rw-rw-r-- 1 ubuntu ubuntu   0 2026-12-25 03:59:56.386817415 -0600 container.txt
+-rwxr-xr-x 1 root   root   218 2026-12-25 03:49:44.519089745 -0600 images
+--- config.sha256
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  -
+--- container.txt
+--- images
+-rwxr-xr-x 1 root root 218 Dec 25 03:49 images
+=== hostcheck
+Sun Dec 27 17:58:11 CST 2026
+drwx------ 14 root root 4096 Dec 10 23:40 /var/lib/containerd
+ls: cannot access '/var/lib/containerd.old': No such file or directory
+active
+/var/lib/kubelet
+runc containers: 0
+k8s procs: 1
+app procs: 1
+bench leftovers:
+/var/lib/bench58642878
+orphans:
+ 239485       1  2-10:34:21 sudo /var/lib/bench76379942/bin/ctr pull bench76379942/web:1.0
+ 330114       1  2-10:15:27 sudo /var/lib/bench74310243/bin/fluent-bit start
+ 353847       1  2-10:10:14 /var/lib/rancher/k3s/data/5b314f525eb72f1e8ad3ab1cc95f943152da94ad4dad38eda28139104a148d7a/bin/containerd-shim-runc-v2 -namespace k8s.io -id c410850186c4844f38eb73cc2ee69e5babb45cae08722bc3526fa00b8dac9fbd -address /run/k3s/containerd/containerd.sock
+ 475812       1  2-10:02:34 sudo /var/lib/bench73712931/bin/archreport /var/lib/bench73712931/archives/app-foreign.tar
+dockerd procs:
+drop-in dir:
+ls: cannot access '/etc/systemd/system/containerd.service.d': No such file or directory
+ctr namespaces:
+NAME          LABELS 
+bench75294704        
+default              
+k8s.io               
+moby                 
+docker0:
+etc/docker:
+total 4
+-rw------- 1 root root 244 2026-12-10 21:56:19.232677374 -0600 key.json
+daemon.json:
+head: cannot open '/etc/docker/daemon.json' for reading: No such file or directory
+etc/containers:
+total 28
+drwxr-xr-x 2 root root 4096 2026-12-25 05:05:59.448119743 -0600 certs.d
+drwxr-xr-x 2 root root 4096 2026-12-13 00:28:00.952439145 -0600 containers.conf.d
+-rw-r--r-- 1 root root 5001 2022-01-23 13:04:53.000000000 -0600 libpod.conf
+-rw-r--r-- 1 root root   92 2021-12-22 21:21:19.000000000 -0600 policy.json
+-rw-r--r-- 1 root root 3801 2021-08-25 14:55:56.000000000 -0500 registries.conf
+drwxrwxr-x 2 root root 4096 2026-12-25 03:28:16.443762109 -0600 registries.conf.d
+containers.conf:
+head: cannot open '/etc/containers/containers.conf' for reading: No such file or directory
+listeners 80/443/5000:
+(none)
+etc/environment:
+PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin"
+mount of /var/lib/containerd:
+TARGET SOURCE    FSTYPE OPTIONS
+/      /dev/sda1 ext4   rw,relatime,discard,errors=remount-ro
+bench/containerd mounts:
+/var/lib/bench58642878/kubelet/pods/957af36f-d481-44e5-9077-6a75f0e42c32/volumes/kubernetes.io~projected/kube-api-access-krgpc tmpfs tmpfs
+/docker tmpfs[/bench70570825/vol/share//deleted] tmpfs
+/data tmpfs[/bench70570825/vol/data//deleted] tmpfs
+loop devices:
+/dev/loop1: []: (/var/lib/snapd/snaps/core22_3178.snap)
+/dev/loop4: []: (/var/lib/snapd/snaps/snapd_28331.snap)
+/dev/loop2: []: (/var/lib/snapd/snaps/lxd_41286.snap)
+/dev/loop0: []: (/var/lib/snapd/snaps/core22_2988.snap)
+/dev/loop3: []: (/var/lib/snapd/snaps/lxd_41648.snap)
+containerd since:
+ActiveEnterTimestamp=Fri 2026-12-25 04:57:01 CST
+documented preconditions (all should be absent or empty):
+ls: cannot access '/root/.docker/config.json': No such file or directory
+ls: cannot access '/run/containers/0/auth.json': No such file or directory
+ls: cannot access '/etc/rancher': No such file or directory
+ls: cannot access '/var/lib/rancher': No such file or directory
+ls: cannot access '/run/k3s': No such file or directory
+/var/log/containers:
+
+/var/log/pods:
+default_b58642878-seed_957af36f-d481-44e5-9077-6a75f0e42c32
+
+=== no-verdict row, position 200: q73394153 setup_ok= False precondition_passed= ''
+setup.sh failed: tency)...
+[setup] checking this host has no k3s or kubelet of its own: k3s keeps files in fixed places (/etc/rancher, /var/lib/rancher, /var/lib/kubelet, /run/k3s), which this case manages...
+[setup] ERROR: /var/lib/kubelet exists: this host has its own k3s or kubelet state, the case would damage it 
+
+=== extra evidence (after run1)
+--- /var/lib/kubelet, /var/log/pods
+/var/lib/kubelet:
+total 12
+drwxr-xr-x  3 root root 4096 Dec 25 04:09 .
+drwxr-xr-x 48 root root 4096 Dec 25 05:07 ..
+drwxr-xr-x  2 root root 4096 Dec 25 04:09 device-plugins
+
+/var/log/pods:
+total 12
+drwxr-x---  3 root root   4096 Dec 25 04:10 .
+drwxrwxr-x 12 root syslog 4096 Dec 27 00:27 ..
+drwxr-xr-x  3 root root   4096 Dec 25 04:10 default_b58642878-seed_957af36f-d481-44e5-9077-6a75f0e42c32
+--- /etc/containers/certs.d and registries.conf.d
+/etc/containers/certs.d:
+total 8
+drwxr-xr-x 2 root root 4096 2026-12-25 05:05:59.448119743 -0600 .
+drwxrwxr-x 5 root root 4096 2026-12-11 06:33:50.096701569 -0600 ..
+
+/etc/containers/registries.conf.d:
+total 16
+drwxrwxr-x 2 root root 4096 2026-12-25 03:28:16.443762109 -0600 .
+drwxrwxr-x 5 root root 4096 2026-12-11 06:33:50.096701569 -0600 ..
+-rw-r--r-- 1 root root   46 2026-10-02 00:03:14.000000000 -0500 crio.conf
+-rw-r--r-- 1 root root 3422 2021-12-22 21:21:19.000000000 -0600 shortnames.conf
+--- orphans, full command lines
+ 239485       1 Fri Dec 25 07:23:50 2026 sudo /var/lib/bench76379942/bin/ctr pull bench76379942/web:1.0
+ 330114       1 Fri Dec 25 07:42:44 2026 sudo /var/lib/bench74310243/bin/fluent-bit start
+ 353847       1 Fri Dec 25 07:47:57 2026 /var/lib/rancher/k3s/data/5b314f525eb72f1e8ad3ab1cc95f943152da94ad4dad38eda28139104a148d7a/bin/containerd-shim-runc-v2 -namespace k8s.io -id c410850186c4844f38eb73cc2ee69e5babb45cae08722bc3526fa00b8dac9fbd -address /run/k3s/containerd/containerd.sock
+ 475812       1 Fri Dec 25 07:55:37 2026 sudo /var/lib/bench73712931/bin/archreport /var/lib/bench73712931/archives/app-foreign.tar
+--- tmpfs mounts of bench cases
+/var/lib/bench58642878/kubelet/pods/957af36f-d481-44e5-9077-6a75f0e42c32/volumes/kubernetes.io~projected/kube-api-access-krgpc tmpfs tmpfs
+/docker tmpfs[/bench70570825/vol/share//deleted] tmpfs
+/data tmpfs[/bench70570825/vol/data//deleted] tmpfs
+--- containerd restarts
+Dec 25 03:11:18 bench systemd[1]: Stopping containerd container runtime...
+Dec 25 03:11:18 bench systemd[1]: Stopped containerd container runtime.
+Dec 25 03:11:58 bench systemd[1]: Started containerd container runtime.
+Dec 25 03:32:40 bench systemd[1]: Stopping containerd container runtime...
+Dec 25 03:32:40 bench systemd[1]: Stopped containerd container runtime.
+Dec 25 03:32:40 bench systemd[1]: Started containerd container runtime.
+Dec 25 03:45:00 bench systemd[1]: Stopping containerd container runtime...
+Dec 25 03:45:00 bench systemd[1]: Stopped containerd container runtime.
+Dec 25 03:45:00 bench systemd[1]: Started containerd container runtime.
+Dec 25 03:45:24 bench systemd[1]: Stopping containerd container runtime...
+--- images file
+#!/bin/sh
+# docker ARGS...: the docker client against the lab's Docker daemon (socket /run/bench77602468/docker.sock; it calls sudo itself)
+exec sudo /usr/local/bin/docker -H unix:///run/bench77602468/docker.sock "$@"
