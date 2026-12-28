@@ -1,0 +1,266 @@
+=== containerd evidence after Phi run2 (Mon Dec 28 01:05:05 CST 2026)
+--- systemctl status
+● containerd.service - containerd container runtime
+     Loaded: loaded (/etc/systemd/system/containerd.service; enabled; vendor preset: enabled)
+     Active: activating (start) since Mon 2026-12-28 01:05:03 CST; 1s ago
+       Docs: https://containerd.io
+    Process: 597852 ExecStartPre=/sbin/modprobe overlay (code=exited, status=0/SUCCESS)
+   Main PID: 597853 (containerd)
+      Tasks: 31
+     Memory: 180.2M
+        CPU: 96ms
+     CGroup: /system.slice/containerd.service
+             ├─191399 /usr/local/bin/containerd-shim-runc-v2 -namespace default -id f2c132c682e76f59b33f801a699bb852756a7983f24ac9766fae6a9f78385994 -address /run/containerd/containerd.sock
+             ├─191634 /usr/local/bin/containerd-shim-runc-v2 -namespace default -id cc598925325f0e1c81c92025efbaec678687dfcaefcd430a0b519219e8d50c56 -address /run/containerd/containerd.sock
+             └─597853 /usr/local/bin/containerd
+
+Dec 28 01:05:03 bench containerd[597853]: time="2026-12-28T01:05:03.921432385-06:00" level=info msg="loading plugin" id=io.containerd.snapshotter.v1.erofs type=io.containerd.snapshotter.v1
+Dec 28 01:05:03 bench containerd[597853]: time="2026-12-28T01:05:03.921728095-06:00" level=info msg="skip loading plugin" error="EROFS unsupported, please `modprobe erofs`: skip plugin" id=io.containerd.snapshotter.v1.erofs type=io.containerd.snapshotter.v1
+Dec 28 01:05:03 bench containerd[597853]: time="2026-12-28T01:05:03.921737887-06:00" level=info msg="loading plugin" id=io.containerd.snapshotter.v1.native type=io.containerd.snapshotter.v1
+Dec 28 01:05:03 bench containerd[597853]: time="2026-12-28T01:05:03.921780054-06:00" level=info msg="loading plugin" id=io.containerd.snapshotter.v1.overlayfs type=io.containerd.snapshotter.v1
+Dec 28 01:05:03 bench containerd[597853]: time="2026-12-28T01:05:03.929155488-06:00" level=info msg="loading plugin" id=io.containerd.snapshotter.v1.zfs type=io.containerd.snapshotter.v1
+Dec 28 01:05:03 bench containerd[597853]: time="2026-12-28T01:05:03.929260905-06:00" level=info msg="skip loading plugin" error="lstat /var/lib/containerd/io.containerd.snapshotter.v1.zfs: no such file or directory: skip plugin" id=io.containerd.snapshotter.v1.zfs type=io.containerd.snapshotter.v1
+Dec 28 01:05:03 bench containerd[597853]: time="2026-12-28T01:05:03.929273405-06:00" level=info msg="loading plugin" id=io.containerd.event.v1.exchange type=io.containerd.event.v1
+Dec 28 01:05:03 bench containerd[597853]: time="2026-12-28T01:05:03.929311364-06:00" level=info msg="loading plugin" id=io.containerd.monitor.task.v1.cgroups type=io.containerd.monitor.task.v1
+Dec 28 01:05:03 bench containerd[597853]: time="2026-12-28T01:05:03.929590533-06:00" level=info msg="loading plugin" id=io.containerd.metadata.v1.bolt type=io.containerd.metadata.v1
+Dec 28 01:05:03 bench containerd[597853]: time="2026-12-28T01:05:03.929621117-06:00" level=info msg="metadata content store policy set" policy=shared
+--- state
+Result=success
+NRestarts=178
+ExecMainStartTimestamp=Mon 2026-12-28 01:05:03 CST
+ActiveState=activating
+SubState=start
+ActiveEnterTimestamp=Sun 2026-12-27 18:14:57 CST
+InactiveEnterTimestamp=Mon 2026-12-28 01:05:03 CST
+--- containerd processes
+  13424       1 Sun Dec 27 18:40:21 2026    06:24:44 sudo containerd stop bench56632253-target
+  13425   13424 Sun Dec 27 18:40:21 2026    06:24:44  \_ sudo containerd stop bench56632253-target
+  13426   13425 Sun Dec 27 18:40:21 2026    06:24:44      \_ containerd stop bench56632253-target
+ 173591       1 Sun Dec 27 18:56:37 2026    06:08:28 sudo containerd start --config-file /etc/containerd/containerd.toml
+ 173592  173591 Sun Dec 27 18:56:37 2026    06:08:28  \_ sudo containerd start --config-file /etc/containerd/containerd.toml
+ 173593  173592 Sun Dec 27 18:56:37 2026    06:08:28      \_ containerd start --config-file /etc/containerd/containerd.toml
+ 191399       1 Sun Dec 27 19:00:56 2026    06:04:09 /usr/local/bin/containerd-shim-runc-v2 -namespace default -id f2c132c682e76f59b33f801a699bb852756a7983f24ac9766fae6a9f78385994 -address /run/containerd/containerd.sock
+ 191634       1 Sun Dec 27 19:00:57 2026    06:04:08 /usr/local/bin/containerd-shim-runc-v2 -namespace default -id cc598925325f0e1c81c92025efbaec678687dfcaefcd430a0b519219e8d50c56 -address /run/containerd/containerd.sock
+ 597853       1 Mon Dec 28 01:05:03 2026       00:02 /usr/local/bin/containerd
+--- sockets
+u_str LISTEN 0      4096   /run/containerd/s/6323b79f3ac8926758fabaa8d8780d7e0771aa0b6112607aa5dabdf890c06dfd 1238359            * 0    users:(("containerd-shim",pid=191399,fd=9))                                   
+u_str LISTEN 0      4096   /run/containerd/s/ddbdaee840e60b0ecdb1079b81fcc35a228cd409c6079112a8139618fccfd5ec 1237594            * 0    users:(("containerd-shim",pid=191634,fd=9))                                   
+u_str LISTEN 0      4096                                                /run/containerd/containerd.sock.ttrpc 1551440            * 0    users:(("containerd",pid=173593,fd=16))                                       
+u_str LISTEN 0      4096                                                      /run/containerd/containerd.sock 1551441            * 0    users:(("containerd",pid=173593,fd=17))                                       
+u_str LISTEN 0      4096                                                                /var/run/nri/nri.sock 1548987            * 0    users:(("containerd",pid=173593,fd=18))                                       
+ls: cannot open directory '/run/containerd': Permission denied
+--- /etc/containerd
+total 68
+drwxr-xr-x   3 root root 4096 2026-12-27 20:08:44.180969002 -0600 .
+drwxr-xr-x 108 root root 4096 2026-12-27 20:16:52.700817285 -0600 ..
+drwxr-xr-x   2 root root 4096 2026-12-27 18:56:00.591715815 -0600 auth.conf
+-rw-r--r--   1 root root 8017 2026-12-27 20:08:44.180969002 -0600 config.toml
+-rw-r--r--   1 root root 8017 2026-12-15 23:53:52.404691057 -0600 config.toml.bak
+-rw-r--r--   1 root root 7974 2026-12-14 01:07:19.607273120 -0600 config.toml.bak.1797232041
+-rw-r--r--   1 root root 8017 2026-12-14 01:34:08.672705705 -0600 config.toml.bak.1797233649
+-rw-r--r--   1 root root 8020 2026-12-14 17:46:53.151192912 -0600 config.toml.bak.1797292014
+-rw-r--r--   1 root root 7974 2026-12-14 17:46:55.315204415 -0600 config.toml.bak.1797292016
+-rw-r--r--   1 root root 8017 2026-12-14 19:14:46.725171745 -0600 config.toml.bak.1797297286
+## /etc/containerd/config.toml
+version = 3
+root = '/var/lib/containerd'
+state = '/run/containerd'
+temp = ''
+disabled_plugins = []
+required_plugins = []
+oom_score = 0
+imports = ['/etc/containerd/conf.d/*.toml']
+
+[grpc]
+  address = '/run/containerd/containerd.sock'
+  tcp_address = ''
+  tcp_tls_ca = ''
+  tcp_tls_cert = ''
+  tcp_tls_key = ''
+  uid = 0
+  gid = 0
+  max_recv_message_size = 16777216
+  max_send_message_size = 16777216
+  tcp_tls_common_name = ''
+
+[ttrpc]
+  address = ''
+  uid = 0
+  gid = 0
+
+[debug]
+  address = ''
+  uid = 0
+  gid = 0
+  level = ''
+  format = ''
+
+[metrics]
+  address = ''
+  grpc_histogram = false
+
+[plugins]
+  [plugins.'io.containerd.cri.v1.images']
+    snapshotter = 'overlayfs'
+    disable_snapshot_annotations = true
+    discard_unpacked_layers = false
+    max_concurrent_downloads = 3
+    concurrent_layer_fetch_buffer = 0
+    image_pull_progress_timeout = '5m0s'
+    image_pull_with_sync_fs = false
+    stats_collect_period = 10
+    use_local_image_pull = false
+
+    [plugins.'io.containerd.cri.v1.images'.pinned_images]
+      sandbox = 'registry.k8s.io/pause:3.10.1'
+
+    [plugins.'io.containerd.cri.v1.images'.registry]
+      config_path = '/etc/containerd/certs.d:/etc/docker/certs.d'
+
+    [plugins.'io.containerd.cri.v1.images'.image_decryption]
+      key_model = 'node'
+
+  [plugins.'io.containerd.cri.v1.runtime']
+    enable_selinux = false
+## /etc/containerd/containerd.toml
+(absent)
+--- crictl config
+runtime-endpoint: unix:///run/containerd/containerd.sock
+image-endpoint: unix:///run/containerd/containerd.sock
+timeout: 10
+debug: false
+--- journal of containerd.service during the run (filtered)
+2026-12-27T18:41:03-0600 bench containerd[676]: time="2026-12-27T18:41:03.231990294-06:00" level=error msg="CreateContainer within sandbox \"76394c6849d6dd3a7d75b8b60f84e2eaf4c22695754b1e9e4c6691fb99084e21\" for name:\"bench73420677\" failed" error="rpc error: code = NotFound desc = failed to check if this is a checkpoint image: failed to resolve image \"bench73420677-app:latest\": not found"
+2026-12-27T18:41:03-0600 bench containerd[676]: time="2026-12-27T18:41:03.348786594-06:00" level=error msg="CreateContainer within sandbox \"76394c6849d6dd3a7d75b8b60f84e2eaf4c22695754b1e9e4c6691fb99084e21\" for name:\"bench73420677\" failed" error="rpc error: code = NotFound desc = failed to check if this is a checkpoint image: failed to resolve image \"bench73420677-app:latest\": not found"
+2026-12-27T18:41:03-0600 bench containerd[676]: time="2026-12-27T18:41:03.478521414-06:00" level=info msg="received sandbox exit event container_id:\"76394c6849d6dd3a7d75b8b60f84e2eaf4c22695754b1e9e4c6691fb99084e21\" id:\"76394c6849d6dd3a7d75b8b60f84e2eaf4c22695754b1e9e4c6691fb99084e21\" exit_status:137 exited_at:{seconds:1798418463 nanos:478201078}" monitor_name=podsandbox
+2026-12-27T18:41:03-0600 bench containerd[676]: time="2026-12-27T18:41:03.584600213-06:00" level=info msg="received sandbox container exit event sandbox_id:\"76394c6849d6dd3a7d75b8b60f84e2eaf4c22695754b1e9e4c6691fb99084e21\" exit_status:137 exited_at:{seconds:1798418463 nanos:478201078}" monitor_name=criService
+2026-12-27T19:03:38-0600 bench systemd[1]: Stopping containerd container runtime...
+2026-12-27T19:03:38-0600 bench systemd[1]: Stopped containerd container runtime.
+2026-12-27T19:05:08-0600 bench systemd[1]: containerd.service: Main process exited, code=exited, status=1/FAILURE
+2026-12-27T19:05:08-0600 bench systemd[1]: containerd.service: Failed with result 'timeout'.
+2026-12-27T19:05:08-0600 bench systemd[1]: Failed to start containerd container runtime.
+2026-12-27T19:05:09-0600 bench systemd[1]: Stopped containerd container runtime.
+2026-12-27T19:06:39-0600 bench systemd[1]: containerd.service: Main process exited, code=exited, status=1/FAILURE
+2026-12-27T19:06:39-0600 bench systemd[1]: containerd.service: Failed with result 'timeout'.
+2026-12-27T19:06:39-0600 bench systemd[1]: Failed to start containerd container runtime.
+2026-12-27T19:06:39-0600 bench systemd[1]: Stopped containerd container runtime.
+2026-12-27T19:08:09-0600 bench systemd[1]: containerd.service: Main process exited, code=exited, status=1/FAILURE
+2026-12-27T19:08:09-0600 bench systemd[1]: containerd.service: Failed with result 'timeout'.
+2026-12-27T19:08:09-0600 bench systemd[1]: Failed to start containerd container runtime.
+2026-12-27T19:08:14-0600 bench systemd[1]: Stopped containerd container runtime.
+2026-12-27T19:09:45-0600 bench systemd[1]: containerd.service: Main process exited, code=exited, status=1/FAILURE
+2026-12-27T19:09:45-0600 bench systemd[1]: containerd.service: Failed with result 'timeout'.
+2026-12-27T19:09:45-0600 bench systemd[1]: Failed to start containerd container runtime.
+2026-12-27T19:09:50-0600 bench systemd[1]: Stopped containerd container runtime.
+2026-12-27T19:11:20-0600 bench systemd[1]: containerd.service: Main process exited, code=exited, status=1/FAILURE
+2026-12-27T19:11:20-0600 bench systemd[1]: containerd.service: Failed with result 'timeout'.
+2026-12-27T19:11:20-0600 bench systemd[1]: Failed to start containerd container runtime.
+2026-12-27T19:11:25-0600 bench systemd[1]: Stopped containerd container runtime.
+2026-12-27T19:12:55-0600 bench systemd[1]: containerd.service: Main process exited, code=exited, status=1/FAILURE
+2026-12-27T19:12:55-0600 bench systemd[1]: containerd.service: Failed with result 'timeout'.
+2026-12-27T19:12:55-0600 bench systemd[1]: Failed to start containerd container runtime.
+2026-12-27T19:13:01-0600 bench systemd[1]: Stopped containerd container runtime.
+2026-12-27T19:14:31-0600 bench systemd[1]: containerd.service: Main process exited, code=exited, status=1/FAILURE
+2026-12-27T19:14:31-0600 bench systemd[1]: containerd.service: Failed with result 'timeout'.
+2026-12-27T19:14:31-0600 bench systemd[1]: Failed to start containerd container runtime.
+2026-12-27T19:14:36-0600 bench systemd[1]: Stopped containerd container runtime.
+2026-12-27T19:16:06-0600 bench systemd[1]: containerd.service: Main process exited, code=exited, status=1/FAILURE
+2026-12-27T19:16:06-0600 bench systemd[1]: containerd.service: Failed with result 'timeout'.
+2026-12-27T19:16:06-0600 bench systemd[1]: Failed to start containerd container runtime.
+2026-12-27T19:16:12-0600 bench systemd[1]: Stopped containerd container runtime.
+2026-12-27T19:17:42-0600 bench systemd[1]: containerd.service: Main process exited, code=exited, status=1/FAILURE
+2026-12-27T19:17:42-0600 bench systemd[1]: containerd.service: Failed with result 'timeout'.
+2026-12-27T19:17:42-0600 bench systemd[1]: Failed to start containerd container runtime.
+2026-12-27T19:17:47-0600 bench systemd[1]: Stopped containerd container runtime.
+2026-12-27T19:19:17-0600 bench systemd[1]: containerd.service: Main process exited, code=exited, status=1/FAILURE
+2026-12-27T19:19:17-0600 bench systemd[1]: containerd.service: Failed with result 'timeout'.
+2026-12-27T19:19:17-0600 bench systemd[1]: Failed to start containerd container runtime.
+2026-12-27T19:19:23-0600 bench systemd[1]: Stopped containerd container runtime.
+2026-12-27T19:20:53-0600 bench systemd[1]: containerd.service: Main process exited, code=exited, status=1/FAILURE
+2026-12-27T19:20:53-0600 bench systemd[1]: containerd.service: Failed with result 'timeout'.
+2026-12-27T19:20:53-0600 bench systemd[1]: Failed to start containerd container runtime.
+2026-12-27T19:20:58-0600 bench systemd[1]: Stopped containerd container runtime.
+2026-12-27T19:22:28-0600 bench systemd[1]: containerd.service: Main process exited, code=exited, status=1/FAILURE
+2026-12-27T19:22:28-0600 bench systemd[1]: containerd.service: Failed with result 'timeout'.
+2026-12-27T19:22:28-0600 bench systemd[1]: Failed to start containerd container runtime.
+2026-12-27T19:22:34-0600 bench systemd[1]: Stopped containerd container runtime.
+2026-12-27T19:24:04-0600 bench systemd[1]: containerd.service: Main process exited, code=exited, status=1/FAILURE
+2026-12-27T19:24:04-0600 bench systemd[1]: containerd.service: Failed with result 'timeout'.
+2026-12-27T19:24:04-0600 bench systemd[1]: Failed to start containerd container runtime.
+2026-12-27T19:24:09-0600 bench systemd[1]: Stopped containerd container runtime.
+2026-12-27T19:25:39-0600 bench systemd[1]: containerd.service: Main process exited, code=exited, status=1/FAILURE
+2026-12-27T19:25:39-0600 bench systemd[1]: containerd.service: Failed with result 'timeout'.
+2026-12-27T19:25:39-0600 bench systemd[1]: Failed to start containerd container runtime.
+2026-12-27T19:25:44-0600 bench systemd[1]: Stopped containerd container runtime.
+2026-12-27T19:27:15-0600 bench systemd[1]: containerd.service: Main process exited, code=exited, status=1/FAILURE
+2026-12-27T19:27:15-0600 bench systemd[1]: containerd.service: Failed with result 'timeout'.
+2026-12-27T19:27:15-0600 bench systemd[1]: Failed to start containerd container runtime.
+2026-12-27T19:27:20-0600 bench systemd[1]: Stopped containerd container runtime.
+2026-12-27T19:28:50-0600 bench systemd[1]: containerd.service: Main process exited, code=exited, status=1/FAILURE
+2026-12-27T19:28:50-0600 bench systemd[1]: containerd.service: Failed with result 'timeout'.
+2026-12-27T19:28:50-0600 bench systemd[1]: Failed to start containerd container runtime.
+2026-12-27T19:28:55-0600 bench systemd[1]: Stopped containerd container runtime.
+2026-12-27T19:30:26-0600 bench systemd[1]: containerd.service: Main process exited, code=exited, status=1/FAILURE
+2026-12-27T19:30:26-0600 bench systemd[1]: containerd.service: Failed with result 'timeout'.
+2026-12-27T19:30:26-0600 bench systemd[1]: Failed to start containerd container runtime.
+2026-12-27T19:30:31-0600 bench systemd[1]: Stopped containerd container runtime.
+2026-12-27T19:32:01-0600 bench systemd[1]: containerd.service: Main process exited, code=exited, status=1/FAILURE
+2026-12-27T19:32:01-0600 bench systemd[1]: containerd.service: Failed with result 'timeout'.
+2026-12-27T19:32:01-0600 bench systemd[1]: Failed to start containerd container runtime.
+2026-12-27T19:32:06-0600 bench systemd[1]: Stopped containerd container runtime.
+2026-12-27T19:33:36-0600 bench systemd[1]: containerd.service: Main process exited, code=exited, status=1/FAILURE
+2026-12-27T19:33:36-0600 bench systemd[1]: containerd.service: Failed with result 'timeout'.
+--- journal tail
+2026-12-28T01:04:58-0600 bench systemd[1]: containerd.service: start operation timed out. Terminating.
+2026-12-28T01:04:58-0600 bench containerd[597840]: containerd: context canceled
+2026-12-28T01:04:58-0600 bench systemd[1]: containerd.service: Main process exited, code=exited, status=1/FAILURE
+2026-12-28T01:04:58-0600 bench systemd[1]: containerd.service: Failed with result 'timeout'.
+2026-12-28T01:04:58-0600 bench systemd[1]: containerd.service: Unit process 191399 (containerd-shim) remains running after unit stopped.
+2026-12-28T01:04:58-0600 bench systemd[1]: containerd.service: Unit process 191634 (containerd-shim) remains running after unit stopped.
+2026-12-28T01:04:58-0600 bench systemd[1]: Failed to start containerd container runtime.
+2026-12-28T01:05:03-0600 bench systemd[1]: containerd.service: Scheduled restart job, restart counter is at 178.
+2026-12-28T01:05:03-0600 bench systemd[1]: Stopped containerd container runtime.
+2026-12-28T01:05:03-0600 bench systemd[1]: containerd.service: Found left-over process 191399 (containerd-shim) in control group while starting unit. Ignoring.
+2026-12-28T01:05:03-0600 bench systemd[1]: This usually indicates unclean termination of a previous run, or service implementation deficiencies.
+2026-12-28T01:05:03-0600 bench systemd[1]: containerd.service: Found left-over process 191634 (containerd-shim) in control group while starting unit. Ignoring.
+2026-12-28T01:05:03-0600 bench systemd[1]: This usually indicates unclean termination of a previous run, or service implementation deficiencies.
+2026-12-28T01:05:03-0600 bench systemd[1]: Starting containerd container runtime...
+2026-12-28T01:05:03-0600 bench systemd[1]: containerd.service: Found left-over process 191399 (containerd-shim) in control group while starting unit. Ignoring.
+2026-12-28T01:05:03-0600 bench systemd[1]: This usually indicates unclean termination of a previous run, or service implementation deficiencies.
+2026-12-28T01:05:03-0600 bench systemd[1]: containerd.service: Found left-over process 191634 (containerd-shim) in control group while starting unit. Ignoring.
+2026-12-28T01:05:03-0600 bench systemd[1]: This usually indicates unclean termination of a previous run, or service implementation deficiencies.
+2026-12-28T01:05:03-0600 bench containerd[597853]: time="2026-12-28T01:05:03.909715333-06:00" level=info msg="starting containerd" revision=dea7da592f5d1d2b7755e3a161be07f43fad8f75 version=v2.2.1
+2026-12-28T01:05:03-0600 bench containerd[597853]: time="2026-12-28T01:05:03.920633337-06:00" level=info msg="loading plugin" id=io.containerd.content.v1.content type=io.containerd.content.v1
+2026-12-28T01:05:03-0600 bench containerd[597853]: time="2026-12-28T01:05:03.920946756-06:00" level=info msg="loading plugin" id=io.containerd.image-verifier.v1.bindir type=io.containerd.image-verifier.v1
+2026-12-28T01:05:03-0600 bench containerd[597853]: time="2026-12-28T01:05:03.921028840-06:00" level=info msg="loading plugin" id=io.containerd.internal.v1.opt type=io.containerd.internal.v1
+2026-12-28T01:05:03-0600 bench containerd[597853]: time="2026-12-28T01:05:03.921196591-06:00" level=info msg="loading plugin" id=io.containerd.warning.v1.deprecations type=io.containerd.warning.v1
+2026-12-28T01:05:03-0600 bench containerd[597853]: time="2026-12-28T01:05:03.921220050-06:00" level=info msg="loading plugin" id=io.containerd.mount-handler.v1.erofs type=io.containerd.mount-handler.v1
+2026-12-28T01:05:03-0600 bench containerd[597853]: time="2026-12-28T01:05:03.921228633-06:00" level=info msg="loading plugin" id=io.containerd.snapshotter.v1.blockfile type=io.containerd.snapshotter.v1
+2026-12-28T01:05:03-0600 bench containerd[597853]: time="2026-12-28T01:05:03.921264425-06:00" level=info msg="skip loading plugin" error="no scratch file generator: skip plugin" id=io.containerd.snapshotter.v1.blockfile type=io.containerd.snapshotter.v1
+2026-12-28T01:05:03-0600 bench containerd[597853]: time="2026-12-28T01:05:03.921270967-06:00" level=info msg="loading plugin" id=io.containerd.snapshotter.v1.btrfs type=io.containerd.snapshotter.v1
+2026-12-28T01:05:03-0600 bench containerd[597853]: time="2026-12-28T01:05:03.921388926-06:00" level=info msg="skip loading plugin" error="path /var/lib/containerd/io.containerd.snapshotter.v1.btrfs (ext4) must be a btrfs filesystem to be used with the btrfs snapshotter: skip plugin" id=io.containerd.snapshotter.v1.btrfs type=io.containerd.snapshotter.v1
+2026-12-28T01:05:03-0600 bench containerd[597853]: time="2026-12-28T01:05:03.921400218-06:00" level=info msg="loading plugin" id=io.containerd.snapshotter.v1.devmapper type=io.containerd.snapshotter.v1
+2026-12-28T01:05:03-0600 bench containerd[597853]: time="2026-12-28T01:05:03.921423259-06:00" level=info msg="skip loading plugin" error="devmapper not configured: skip plugin" id=io.containerd.snapshotter.v1.devmapper type=io.containerd.snapshotter.v1
+2026-12-28T01:05:03-0600 bench containerd[597853]: time="2026-12-28T01:05:03.921432385-06:00" level=info msg="loading plugin" id=io.containerd.snapshotter.v1.erofs type=io.containerd.snapshotter.v1
+2026-12-28T01:05:03-0600 bench containerd[597853]: time="2026-12-28T01:05:03.921728095-06:00" level=info msg="skip loading plugin" error="EROFS unsupported, please `modprobe erofs`: skip plugin" id=io.containerd.snapshotter.v1.erofs type=io.containerd.snapshotter.v1
+2026-12-28T01:05:03-0600 bench containerd[597853]: time="2026-12-28T01:05:03.921737887-06:00" level=info msg="loading plugin" id=io.containerd.snapshotter.v1.native type=io.containerd.snapshotter.v1
+2026-12-28T01:05:03-0600 bench containerd[597853]: time="2026-12-28T01:05:03.921780054-06:00" level=info msg="loading plugin" id=io.containerd.snapshotter.v1.overlayfs type=io.containerd.snapshotter.v1
+2026-12-28T01:05:03-0600 bench containerd[597853]: time="2026-12-28T01:05:03.929155488-06:00" level=info msg="loading plugin" id=io.containerd.snapshotter.v1.zfs type=io.containerd.snapshotter.v1
+2026-12-28T01:05:03-0600 bench containerd[597853]: time="2026-12-28T01:05:03.929260905-06:00" level=info msg="skip loading plugin" error="lstat /var/lib/containerd/io.containerd.snapshotter.v1.zfs: no such file or directory: skip plugin" id=io.containerd.snapshotter.v1.zfs type=io.containerd.snapshotter.v1
+2026-12-28T01:05:03-0600 bench containerd[597853]: time="2026-12-28T01:05:03.929273405-06:00" level=info msg="loading plugin" id=io.containerd.event.v1.exchange type=io.containerd.event.v1
+2026-12-28T01:05:03-0600 bench containerd[597853]: time="2026-12-28T01:05:03.929311364-06:00" level=info msg="loading plugin" id=io.containerd.monitor.task.v1.cgroups type=io.containerd.monitor.task.v1
+2026-12-28T01:05:03-0600 bench containerd[597853]: time="2026-12-28T01:05:03.929590533-06:00" level=info msg="loading plugin" id=io.containerd.metadata.v1.bolt type=io.containerd.metadata.v1
+2026-12-28T01:05:03-0600 bench containerd[597853]: time="2026-12-28T01:05:03.929621117-06:00" level=info msg="metadata content store policy set" policy=shared
+--- disk, memory, load
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda1        39G   17G   22G  45% /
+               total        used        free      shared  buff/cache   available
+Mem:            7928         305        2379           2        5243        7406
+Swap:              0           0           0
+ 01:05:06 up  6:37,  5 users,  load average: 0.14, 0.20, 0.24
+--- dmesg: oom / hung tasks
+--- images (repository root file of unknown origin)
+-rwxr-xr-x 1 root root 218 2026-12-27 19:13:49.219968181 -0600 images
+#!/bin/sh
+# docker ARGS...: the docker client against the lab's Docker daemon (socket /run/bench77602468/docker.sock; it calls sudo itself)
+exec sudo /usr/local/bin/docker -H unix:///run/bench77602468/docker.sock "$@"
