@@ -1,0 +1,14 @@
+originally without verdict: 10 | had verdict: 114
+A) the originally no-verdict rows, now:
+   q74562978 verdict oracle_passed = False
+   q74595635 verdict oracle_passed = False
+   q74849789 verdict oracle_passed = False
+   q71218538 verdict oracle_passed = False
+   q74595501 verdict oracle_passed = False
+   q75385049 verdict oracle_passed = False
+   q65393959 verdict oracle_passed = False
+   q70714501 verdict oracle_passed = False
+   q74592511 verdict oracle_passed = False
+   q75757759 verdict oracle_passed = False
+B) rows with a verdict in both runs whose oracle result differs: 0
+C) rows that had a verdict before but have none now: 0 []
