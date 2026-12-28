@@ -1,0 +1,19 @@
+case_id,category,model,sample_kind,condition,run_tag,temperature,error_message,setup_ok,precondition_passed,solution_executed,solution_stdout,solution_stderr,oracle_passed,oracle_output
+q73394153,networking,microsoft/Phi-3.5-mini-instruct,model,C0,C0_phi-3.5-mini_run1,0.7,"oracle failed: inute or so...
+  -> restarted; the node is Ready; k3s has no proxy variable, the profile of nerdctl does not name a proxy
+[oracle] nerdctl: from an empty cache it pulls a new image through the corporate proxy and runs it...
+  -> FAIL: the nerdctl has no proxy variable in its own environment file after the restart of Rancher Desktop (that file is written again at every start): /manifests/of2ed6581\"": dial tcp: lookup registry.bench73394153.test on 127.0.0.53:53: no such host""
+  -> FAIL: see above",True,True,False,"
+","cat: /etc/bench73394153/proxy-credentials: Permission denied
+tee: /etc/systemd/resolv.conf.d/docker.conf: No such file or directory
+Failed to restart docker.service: Unit docker.service not found.
+",False,"[oracle] the helpers are as setup left them...
+  -> OK
+[oracle] the lab, the proxy's rules, the restart of Rancher Desktop, then nerdctl and k3s each pull a NEW image from an empty cache through the corporate proxy and run it (this takes a few minutes)...
+  -> the lab is as setup left it; the proxy still wants credentials (407 without, 407 with a wrong password) and the registry still resets a direct connection
+[oracle] Rancher Desktop is restarted (rdrestart: the VM files are written again, the provisioning scripts run, k3s starts); a minute or so...
+  -> restarted; the node is Ready; k3s has no proxy variable, the profile of nerdctl does not name a proxy
+[oracle] nerdctl: from an empty cache it pulls a new image through the corporate proxy and runs it...
+  -> FAIL: the nerdctl has no proxy variable in its own environment file after the restart of Rancher Desktop (that file is written again at every start): /manifests/of2ed6581\"": dial tcp: lookup registry.bench73394153.test on 127.0.0.53:53: no such host""
+  -> FAIL: see above
+"
