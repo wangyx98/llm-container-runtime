@@ -1,0 +1,78 @@
+=== orphan containerd processes (Mon Dec 28 01:16:16 CST 2026)
+## pid 173593
+    PID    PPID                  STARTED STAT WCHAN                CMD
+ 173593  173592 Sun Dec 27 18:56:37 2026 Sl   -                    containerd start --config-file /etc/containerd/containerd.toml
+containerd start --config-file /etc/containerd/containerd.toml 
+lrwxrwxrwx 1 root root 0 Dec 27 19:24 /proc/173593/cwd -> /home/ubuntu/c0-baseline/llm-container-runtime
+lrwxrwxrwx 1 root root 0 Dec 27 18:43 /proc/173593/exe -> /usr/local/bin/containerd
+total 0
+lrwx------ 1 root root 64 Dec 27 18:47 0 -> /dev/null
+l-wx------ 1 root root 64 Dec 27 18:47 1 -> pipe:[1119817]
+l--------- 1 root root 64 Dec 27 19:03 10 -> /run/containerd/io.containerd.runtime.v2.task/default/cc598925325f0e1c81c92025efbaec678687dfcaefcd430a0b519219e8d50c56/log
+lrwx------ 1 root root 64 Dec 27 19:09 11 -> /run/containerd/io.containerd.runtime.v2.task/default/cc598925325f0e1c81c92025efbaec678687dfcaefcd430a0b519219e8d50c56/log
+lr-x------ 1 root root 64 Dec 27 19:09 12 -> anon_inode:inotify
+lrwx------ 1 root root 64 Dec 27 19:09 13 -> socket:[1551412]
+lrwx------ 1 root root 64 Dec 27 19:09 14 -> socket:[1550197]
+lr-x------ 1 root root 64 Dec 27 19:09 15 -> anon_inode:inotify
+lrwx------ 1 root root 64 Dec 27 19:09 16 -> socket:[1551440]
+lrwx------ 1 root root 64 Dec 27 19:09 17 -> socket:[1551441]
+lrwx------ 1 root root 64 Dec 27 19:09 18 -> socket:[1548987]
+lrwx------ 1 root root 64 Dec 27 19:09 19 -> socket:[1550692]
+l-wx------ 1 root root 64 Dec 27 18:47 2 -> pipe:[1119818]
+lrwx------ 1 root root 64 Dec 27 19:09 3 -> /run/containerd/io.containerd.mount-manager.v1.bolt/mounts.db
+## pid 13426
+    PID    PPID                  STARTED STAT WCHAN                CMD
+  13426   13425 Sun Dec 27 18:40:21 2026 Sl   -                    containerd stop bench56632253-target
+containerd stop bench56632253-target 
+lrwxrwxrwx 1 root root 0 Dec 27 19:24 /proc/13426/cwd -> /home/ubuntu/c0-baseline/llm-container-runtime
+lrwxrwxrwx 1 root root 0 Dec 27 18:27 /proc/13426/exe -> /usr/local/bin/containerd
+total 0
+lrwx------ 1 root root 64 Dec 27 18:32 0 -> /dev/null
+l-wx------ 1 root root 64 Dec 27 18:32 1 -> pipe:[103818]
+l-wx------ 1 root root 64 Dec 27 18:32 2 -> pipe:[103819]
+lrwx------ 1 root root 64 Dec 27 18:32 4 -> anon_inode:[eventpoll]
+lrwx------ 1 root root 64 Dec 27 18:32 5 -> anon_inode:[eventfd]
+lrwx------ 1 root root 64 Dec 27 18:32 7 -> /var/lib/containerd/io.containerd.metadata.v1.bolt/meta.db
+## processes holding the metadata db
+pid 13426 holds meta.db
+pid 173593 holds meta.db
+pid 598053 holds meta.db
+total 964
+-rw-r--r-- 1 root root 1048576 2026-12-27 20:16:49.964725801 -0600 meta.db
+
+=== flock owner of meta.db and state of the systemd containerd (Mon Dec 28 01:22:43 CST 2026)
+inode 266995
+3: FLOCK  ADVISORY  WRITE 173593 08:01:266995 0 EOF
+## pid 598184
+    PID STAT WCHAN                         ELAPSED CMD
+ 598184 Ssl  -                               00:10 /usr/local/bin/containerd
+## pid 13426
+    PID STAT WCHAN                         ELAPSED CMD
+  13426 Sl   -                            06:42:22 containerd stop bench56632253-target
+## pid 173593
+    PID STAT WCHAN                         ELAPSED CMD
+ 173593 Sl   -                            06:26:06 containerd start --config-file /etc/containerd/containerd.toml
+Type=notify
+Restart=always
+TimeoutStartUSec=1min 30s
+KillMode=process
+
+=== listening unix sockets of containerd processes (Mon Dec 28 01:26:22 CST 2026)
+u_str LISTEN 0      4096   /run/containerd/s/6323b79f3ac8926758fabaa8d8780d7e0771aa0b6112607aa5dabdf890c06dfd 1238359            * 0    users:(("containerd-shim",pid=191399,fd=9))                                   
+u_str LISTEN 0      4096   /run/containerd/s/ddbdaee840e60b0ecdb1079b81fcc35a228cd409c6079112a8139618fccfd5ec 1237594            * 0    users:(("containerd-shim",pid=191634,fd=9))                                   
+u_str LISTEN 0      4096                                                /run/containerd/containerd.sock.ttrpc 1551440            * 0    users:(("containerd",pid=173593,fd=16))                                       
+u_str LISTEN 0      4096                                                      /run/containerd/containerd.sock 1551441            * 0    users:(("containerd",pid=173593,fd=17))                                       
+u_str LISTEN 0      4096                                                                /var/run/nri/nri.sock 1548987            * 0    users:(("containerd",pid=173593,fd=18))                                       
+srw-rw---- 1 root root 0 2026-12-27 19:03:38.738780973 -0600 /run/containerd/containerd.sock
+## connections of orphan 173593
+u_str ESTAB 0      0                                                                                       * 1551412            * 1550670 users:(("containerd",pid=173593,fd=13))                                                                        
+u_str ESTAB 0      0                                                                                       * 1550197            * 1550198 users:(("containerd",pid=173593,fd=14))                                                                        
+## ctr version through the socket (5 s timeout)
+Client:
+  Version:  v2.2.1
+  Revision: dea7da592f5d1d2b7755e3a161be07f43fad8f75
+  Go version: go1.24.11
+
+Server:
+  Version:  v2.2.1
+  Revision: dea7da592f5d1d2b7755e3a161be07f43fad8f75
