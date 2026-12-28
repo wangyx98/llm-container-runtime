@@ -1,0 +1,12 @@
+=== wall-clock jumps and journal gaps during Phi run3 (Mon Dec 28 16:59:30 CST 2026)
+--- 'Clock change detected' events (this boot)
+2026-12-28T05:06:39-0600 bench systemd-resolved[605]: Clock change detected. Flushing caches.
+2026-12-28T13:23:01-0600 bench systemd-resolved[600143]: Clock change detected. Flushing caches.
+2026-12-28T16:29:00-0600 bench systemd-resolved[600143]: Clock change detected. Flushing caches.
+--- gaps over 240 s between journal entries, 03:07-06:00
+gap 1014 s: 2026-12-28 04:49:45 -> 2026-12-28 05:06:40
+--- cases active just before and just after the 04:49-05:06 gap
+## 04:49:15-04:49:46
+     44 bench60714937
+## 05:06:38-05:07:10
+      2 bench60714937
