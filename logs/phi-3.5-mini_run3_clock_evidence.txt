@@ -1,0 +1,41 @@
+=== clock evidence (Mon Dec 28 16:55:03 CST 2026)
+uptime -s: 2026-12-28 03:56:32
+46711.26 183882.56
+-9 0b82f924fe7c4c7ea38ba60965c20a55 Sat 2026-12-12 06:40:21 CST—Sat 2026-12-12 23:51:40 CST
+-8 4f968065bdd448ab900cdeab46b58c7d Sat 2026-12-12 23:56:00 CST—Mon 2026-12-14 00:26:51 CST
+-7 337022f573f149759215e2b9a85ac2e4 Mon 2026-12-14 00:28:00 CST—Mon 2026-12-14 16:56:54 CST
+-6 5574a982108c42b4a12376bf6f877a1f Mon 2026-12-14 16:57:08 CST—Mon 2026-12-14 16:57:36 CST
+-5 ca746805dd97403dae9f77dc21211c4d Mon 2026-12-14 16:57:46 CST—Tue 2026-12-15 02:12:01 CST
+-4 e55e5be417f347609b927bc34aa4c175 Tue 2026-12-15 02:12:58 CST—Tue 2026-12-15 20:50:35 CST
+-3 d1244673320048f38e26d15556c62de7 Tue 2026-12-15 23:35:55 CST—Mon 2026-12-21 17:53:33 CST
+-2 06899e50d09d4214b82d3f1f03157d9e Tue 2026-12-22 02:56:23 CST—Tue 2026-12-22 20:47:41 CST
+-1 cbfae09f60014e1398497186ffd790da Fri 2026-12-25 03:03:29 CST—Fri 2026-12-25 03:11:21 CST
+ 0 44d644de107c48e08d75a4874cd2da52 Mon 2026-12-28 03:07:18 CST—Mon 2026-12-28 16:55:03 CST
+2026-12-28T03:07:18-0600 bench kernel: Linux version 5.15.0-208-generic (buildd@bos03-arm64-066) (gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0, GNU ld (GNU Binutils for Ubuntu) 2.38) #218-Ubuntu SMP Wed Dec 2 18:28:41 UTC 2026 (Ubuntu 5.15.0-208.218-generic 5.15.225)
+2026-12-28T03:07:18-0600 bench kernel: rtc-efi rtc-efi.0: setting system clock to 2026-12-28T09:07:14 UTC (1798448834)
+--- time changes / sync messages
+2026-12-28T03:14:57-0600 bench crio[15437]: time="2026-12-28T03:14:57.40029276-06:00" level=info msg="Synchronizing NRI (plugin) with current runtime state"
+2026-12-28T03:15:40-0600 bench crio[35798]: time="2026-12-28T03:15:40.092140143-06:00" level=info msg="Synchronizing NRI (plugin) with current runtime state"
+2026-12-28T03:15:49-0600 bench crio[38807]: time="2026-12-28T03:15:49.141603721-06:00" level=info msg="Synchronizing NRI (plugin) with current runtime state"
+2026-12-28T03:15:51-0600 bench crio[39363]: time="2026-12-28T03:15:51.873533538-06:00" level=info msg="Synchronizing NRI (plugin) with current runtime state"
+2026-12-28T03:16:00-0600 bench crio[41357]: time="2026-12-28T03:16:00.245313571-06:00" level=info msg="Synchronizing NRI (plugin) with current runtime state"
+2026-12-28T03:21:29-0600 bench crio[86574]: time="2026-12-28T03:21:29.441977593-06:00" level=info msg="Synchronizing NRI (plugin) with current runtime state"
+2026-12-28T03:28:14-0600 bench crio[118236]: time="2026-12-28T03:28:14.641049562-06:00" level=info msg="Synchronizing NRI (plugin) with current runtime state"
+2026-12-28T03:38:22-0600 bench crio[214519]: time="2026-12-28T03:38:22.922906266-06:00" level=info msg="Synchronizing NRI (plugin) with current runtime state"
+2026-12-28T03:38:25-0600 bench crio[214693]: time="2026-12-28T03:38:25.169167519-06:00" level=info msg="Synchronizing NRI (plugin) with current runtime state"
+2026-12-28T03:38:25-0600 bench crio[214982]: time="2026-12-28T03:38:25.746997782-06:00" level=info msg="Synchronizing NRI (plugin) with current runtime state"
+2026-12-28T03:38:33-0600 bench crio[216752]: time="2026-12-28T03:38:33.561126364-06:00" level=info msg="Synchronizing NRI (plugin) with current runtime state"
+2026-12-28T03:38:35-0600 bench crio[216855]: time="2026-12-28T03:38:35.041953558-06:00" level=info msg="Synchronizing NRI (plugin) with current runtime state"
+--- gaps over 240 s in the system journal during the run (03:07-05:15)
+gap 1798450946 s before 1798450946.576917 bench kernel: Unsafe core_pattern used with fs.suid_dumpable=2.
+gap 1798450946 s before 1798450946.576945 bench kernel: Unsafe core_pattern used with fs.suid_dumpable=2.
+gap 1798450946 s before 1798450946.853427 bench sudo[234414]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/install -m 644 /tmp/bench72094271
+gap 1798450947 s before 1798450947.740823 bench kernel: Unsafe core_pattern used with fs.suid_dumpable=2.
+gap 1798450947 s before 1798450947.746567 bench sudo[234471]: pam_unix(sudo:session): session closed for user root
+gap 1798450947 s before 1798450947.772835 bench kernel: Unsafe core_pattern used with fs.suid_dumpable=2.
+gap 1798450947 s before 1798450947.825483 bench sudo[234536]: pam_unix(sudo:session): session closed for user root
+gap 1798450947 s before 1798450947.856825 bench kernel: Unsafe core_pattern used with fs.suid_dumpable=2.
+gap 1798450947 s before 1798450947.915634 bench containerd[234457]: time="2026-12-28T03:42:27.915570459-06:00" level=info msg="RunPodSandbox for name:\"bench72094271-preb1a353da\" uid:\"u-a48887573db7
+gap 1798450954 s before 1798450954.764837 bench kernel: Unsafe core_pattern used with fs.suid_dumpable=2.
+gap 1798450954 s before 1798450954.841655 bench containerd[235311]: time="2026-12-28T03:42:34.841590511-06:00" level=info msg="RunPodSandbox for name:\"bench72094271-a11ab0062d\" uid:\"u-76c6fac538feb
+gap 1014 s before 1798455999.894520 bench systemd-resolved[605]: Clock change detected. Flushing caches.

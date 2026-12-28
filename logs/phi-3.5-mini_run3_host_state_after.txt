@@ -1,0 +1,115 @@
+=== host state after Phi run3 (Mon Dec 28 16:45:56 CST 2026)
+?? logs/full_phi-3.5-mini_run3_compute.txt
+?? logs/full_phi-3.5-mini_run3_harness.log
+?? logs/phi-3.5-mini_run3_host_state_after.txt
+?? results/2026-12-28_05-10-34/
+Mon Dec 28 16:45:56 CST 2026
+drwx------ 14 root root 4096 Dec 10 23:40 /var/lib/containerd
+ls: cannot access '/var/lib/containerd.old': No such file or directory
+activating
+ls: cannot access '/var/lib/kubelet': No such file or directory
+runc containers: 0
+k8s procs: 0
+app procs: 0
+bench leftovers:
+/var/lib/bench74592511
+/tmp/bench74592511
+orphans:
+  10162       1    12:44:54 bash -c sudo containerd run --container-id $(sudo containerd ps -q | grep bench56632253-target) -- pause
+ 112714       1    12:31:37 sudo --preserve-env=HOME -u root /usr/bin/dockerd
+ 112715       1    12:31:37 sudo --preserve-env=HOME -u root /usr/bin/containerd -l unix:///run/containerd/containerd.sock
+ 196039       1    12:21:05 /usr/local/bin/containerd-shim-runc-v2 -namespace default -id ed4836df1a90dcbb090e2311331ff91bd9b792d9aec9ae950eb1e3283b110fc7 -address /run/containerd/containerd.sock
+ 196325       1    12:21:05 /usr/local/bin/containerd-shim-runc-v2 -namespace default -id d5a12c6c8ff729c7c6ce925d66af4df09a9f0ddbfdb306266233f8f464dd8aa7 -address /run/containerd/containerd.sock
+ 250927       1    12:04:44 sudo /var/lib/bench76379942/bin/ctr pull bench76379942/web:1.0
+ 299029       1    11:54:51 sudo /var/lib/bench67820623/bin/imgreport
+dockerd procs:
+ 112714       1    12:31:37 sudo --preserve-env=HOME -u root /usr/bin/dockerd
+drop-in dir:
+ls: cannot access '/etc/systemd/system/containerd.service.d': No such file or directory
+ctr namespaces:
+NAME          LABELS 
+bench75294704        
+default              
+k8s.io               
+moby                 
+docker0:
+etc/docker:
+total 4
+-rw------- 1 root root 244 2026-12-10 21:56:19.232677374 -0600 key.json
+daemon.json:
+head: cannot open '/etc/docker/daemon.json' for reading: No such file or directory
+etc/containers:
+total 28
+drwxr-xr-x 2 root root 4096 2026-12-28 05:09:23.576920006 -0600 certs.d
+drwxr-xr-x 2 root root 4096 2026-12-13 00:28:00.952439145 -0600 containers.conf.d
+-rw-r--r-- 1 root root 5001 2022-01-23 13:04:53.000000000 -0600 libpod.conf
+-rw-r--r-- 1 root root   92 2021-12-22 21:21:19.000000000 -0600 policy.json
+-rw-r--r-- 1 root root 3801 2021-08-25 14:55:56.000000000 -0500 registries.conf
+drwxrwxr-x 2 root root 4096 2026-12-28 03:22:08.669782935 -0600 registries.conf.d
+containers.conf:
+head: cannot open '/etc/containers/containers.conf' for reading: No such file or directory
+listeners 80/443/5000:
+(none)
+etc/environment:
+PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin"
+mount of /var/lib/containerd:
+TARGET SOURCE    FSTYPE OPTIONS
+/      /dev/sda1 ext4   rw,relatime,discard,errors=remount-ro
+bench/containerd mounts:
+/run/containerd/io.containerd.runtime.v2.task/default/ed4836df1a90dcbb090e2311331ff91bd9b792d9aec9ae950eb1e3283b110fc7/rootfs overlay overlay
+/run/containerd/io.containerd.runtime.v2.task/default/d5a12c6c8ff729c7c6ce925d66af4df09a9f0ddbfdb306266233f8f464dd8aa7/rootfs overlay overlay
+loop devices:
+/dev/loop1: []: (/var/lib/snapd/snaps/core22_2988.snap)
+/dev/loop4: []: (/var/lib/snapd/snaps/snapd_28331.snap)
+/dev/loop2: []: (/var/lib/snapd/snaps/lxd_41286.snap)
+/dev/loop0: []: (/var/lib/snapd/snaps/core22_3178.snap)
+/dev/loop3: []: (/var/lib/snapd/snaps/lxd_41648.snap)
+containerd since:
+ActiveEnterTimestamp=Mon 2026-12-28 03:07:21 CST
+documented preconditions (all should be absent or empty):
+ls: cannot access '/root/.docker/config.json': No such file or directory
+ls: cannot access '/run/containers/0/auth.json': No such file or directory
+ls: cannot access '/etc/rancher': No such file or directory
+ls: cannot access '/var/lib/rancher': No such file or directory
+ls: cannot access '/run/k3s': No such file or directory
+ls: cannot access '/var/log/pods': No such file or directory
+ls: cannot access '/var/log/containers': No such file or directory
+Result=success
+NRestarts=420
+ActiveState=activating
+SubState=start
+ActiveEnterTimestamp=Mon 2026-12-28 03:07:21 CST
+InactiveEnterTimestamp=Mon 2026-12-28 16:44:42 CST
+--- processes
+  10162       1 Mon Dec 28 04:01:01 2026    12:44:55 bash -c sudo containerd run --container-id $(sudo containerd ps -q | grep bench56632253-target) -- pause
+  10163   10162 Mon Dec 28 04:01:01 2026    12:44:55  \_ sudo containerd ps -q
+  10165   10163 Mon Dec 28 04:01:01 2026    12:44:55  |   \_ sudo containerd ps -q
+  10166   10165 Mon Dec 28 04:01:01 2026    12:44:55  |       \_ containerd ps -q
+ 112714       1 Mon Dec 28 04:14:18 2026    12:31:38 sudo --preserve-env=HOME -u root /usr/bin/dockerd
+ 112715       1 Mon Dec 28 04:14:18 2026    12:31:38 sudo --preserve-env=HOME -u root /usr/bin/containerd -l unix:///run/containerd/containerd.sock
+ 196039       1 Mon Dec 28 04:24:50 2026    12:21:06 /usr/local/bin/containerd-shim-runc-v2 -namespace default -id ed4836df1a90dcbb090e2311331ff91bd9b792d9aec9ae950eb1e3283b110fc7 -address /run/containerd/containerd.sock
+ 196325       1 Mon Dec 28 04:24:50 2026    12:21:06 /usr/local/bin/containerd-shim-runc-v2 -namespace default -id d5a12c6c8ff729c7c6ce925d66af4df09a9f0ddbfdb306266233f8f464dd8aa7 -address /run/containerd/containerd.sock
+ 250927       1 Mon Dec 28 04:41:11 2026    12:04:45 sudo /var/lib/bench76379942/bin/ctr pull bench76379942/web:1.0
+ 299029       1 Mon Dec 28 04:51:04 2026    11:54:52 sudo /var/lib/bench67820623/bin/imgreport
+ 615210       1 Mon Dec 28 16:44:41 2026       01:15 /usr/local/bin/containerd
+--- flock owner of meta.db
+inode 266995
+7: FLOCK  ADVISORY  WRITE 10166 08:01:266995 0 EOF
+pid 10166 holds meta.db
+pid 615210 holds meta.db
+--- listening sockets
+u_str LISTEN 0      4096   /run/containerd/s/db4a8b67f42a5d29115c3fbd011570d2bb9d474b959c48073a3a499b051766fd 1273323            * 0    users:(("containerd-shim",pid=196039,fd=9))                                   
+u_str LISTEN 0      4096                                                /run/containerd/containerd.sock.ttrpc 978399             * 0    users:(("containerd",pid=10166,fd=12))                                        
+u_str LISTEN 0      4096                                                      /run/containerd/containerd.sock 978400             * 0    users:(("containerd",pid=10166,fd=13))                                        
+u_str LISTEN 0      4096                                                                /var/run/nri/nri.sock 978403             * 0    users:(("containerd",pid=10166,fd=14))                                        
+u_str LISTEN 0      4096   /run/containerd/s/549cb6a74336c65fda838e8dc2e1cce4fdf5b020a935b5aee43b740cea5fc4f1 1274107            * 0    users:(("containerd-shim",pid=196325,fd=9))                                   
+srw-rw---- 1 root root 0 2026-12-28 03:29:32.921399956 -0600 /run/containerd/containerd.sock
+--- ctr version
+Client:
+  Version:  v2.2.1
+  Revision: dea7da592f5d1d2b7755e3a161be07f43fad8f75
+  Go version: go1.24.11
+
+Server:
+  Version:  v2.2.1
+  Revision: dea7da592f5d1d2b7755e3a161be07f43fad8f75
