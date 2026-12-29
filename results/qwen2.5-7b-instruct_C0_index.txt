@@ -1,0 +1,5 @@
+Qwen2.5-7B-Instruct, C0. For each run: raw results, clean-host re-execution, official merged results.
+run1: raw results/2026-12-28_20-00-41 | rerun results/2026-12-28_23-01-42 (positions 13-205 except 44, 108, 136), results/2026-12-28_23-35-03 (positions 108, 136), results/2026-12-28_23-47-07 (position 44) | merged results/2026-12-28_qwen2.5-7b-instruct_run1_merged
+Model outputs: samples/generated/full/C0/qwen2.5-7b-instruct/run{1,2,3}.json and hpc/raw/qwen2.5-7b-instruct/
+Host-fault evidence: logs/qwen2.5-7b-instruct_run1_* and logs/full_qwen2.5-7b-instruct_run1_* (harness logs, leftovers, driver-exception and no-verdict errors, crun-wasm.conf and persistent-changes evidence, rerun comparison, merge provenance)
+Harness fix used by all reruns: commit 99ef960 (non-UTF-8 output of a solution no longer raises a driver exception).
