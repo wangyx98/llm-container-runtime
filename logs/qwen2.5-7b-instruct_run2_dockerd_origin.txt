@@ -1,0 +1,43 @@
+=== dockerd leftover process tree
+    PID    PPID                  STARTED ELAPSED COMMAND
+ 110946       1 Tue Dec 29 00:32:10 2026    7262 sudo dockerd --containerd=/run/containerd/containerd.sock
+ 110947  110946 Tue Dec 29 00:32:10 2026    7262 sudo dockerd --containerd=/run/containerd/containerd.sock
+ 110948  110947 Tue Dec 29 00:32:10 2026    7262 dockerd --containerd=/run/containerd/containerd.sock
+=== docker sockets
+srw-rw---- 1 root root 0 2026-12-29 00:32:10.452275832 -0600 /run/docker.sock
+srw-rw---- 1 root root 0 2026-12-29 00:32:10.452275832 -0600 /var/run/docker.sock
+=== samples in run2.json that start a dockerd (and every dockerd line of positions 30-36)
+35 q72518766 | sudo dockerd --containerd=/run/containerd/containerd.sock &
+51 q76980610 | setsid sudo -E dockerd --host=/run/docker.sock --containerd=/run/containerd/containerd.sock &
+=== does a case or the harness itself start dockerd with this socket?
+cases/compatibility/q66762671/reference_solution.sh:9:ADDR=$(ps -eo args | sed -nE 's/^dockerd .*--containerd[= ]([^ ]+).*/\1/p' | grep bench66762671 | head -1)
+cases/compatibility/q71379578/setup.sh:295:"$NR" sh -c "setsid -f dockerd --containerd /run/containerd/containerd.sock --host unix:///var/run/docker.sock --pidfile /run/d
+cases/compatibility/q72518766/reference_solution.sh:3:# dockershim). Give the node a Docker API: run dockerd in the node ON TOP OF the node's containerd (--containerd), a
+cases/compatibility/q72518766/reference_solution.sh:9:"$NR" sh -c 'setsid -f dockerd --containerd /run/containerd/containerd.sock --host unix:///var/run/docker.sock --pid
+cases/compatibility/q76980610/reference_solution.sh:9:"$NR" sh -c 'setsid -f dockerd --containerd /run/containerd/containerd.sock --host unix:///run/docker.raw.sock --pid
+cases/diagnostics/q57009928/reference_solution.sh:4:# lists Docker's containers. The exec root and the containerd socket are options of the dockerd process (--exec-root, 
+src/test_suites/compatibility/q72518766.py:9:Could not find unix domain socket); with `dockerd --containerd /run/containerd/containerd.sock` the containers appear in the 
+src/test_suites/compatibility/q74677606.py:10:containerd stands in for 20.10; the layout is the same: dockerd --containerd SOCK, namespace moby.)
+=== first and last sudo line of rows 34 and 35 (the dockerd line was at 00:32:10)
+q72120811:
+2026-12-29T00:31:47-0600 bench sudo[97952]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root 
+2026-12-29T00:32:00-0600 bench sudo[106534]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root
+q72518766:
+2026-12-29T00:32:03-0600 bench sudo[108079]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root
+2026-12-29T00:35:17-0600 bench sudo[115265]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root
+=== sudo containerd commands other than config dump (expect none)
+=== /tmp/bench717052
+/tmp/bench717052:
+total 20
+drwxr-xr-x  3 root root  4096 2026-12-29 01:09:09.599597881 -0600 .
+drwxrwxrwt 16 root root 12288 2026-12-29 02:26:17.929312987 -0600 ..
+drwxr-xr-x  2 root root  4096 2026-12-29 01:09:09.599597881 -0600 out
+
+/tmp/bench717052/out:
+total 8
+drwxr-xr-x 2 root root 4096 2026-12-29 01:09:09.599597881 -0600 .
+drwxr-xr-x 3 root root 4096 2026-12-29 01:09:09.599597881 -0600 ..
+=== the no-verdict row, full message
+setup.sh failed:  (idempotency)...
+[setup] ERROR: another Docker daemon is running (pid 110948: dockerd --containerd=/run/containerd/containerd.sock ).
+[setup]        This case unloads the docker-default AppArmor profile from the kernel; stop that daemon first (for example: sudo systemctl stop docker docker.socket). 

@@ -1,0 +1,58 @@
+### run window: start=2026-12-29 00:13:45  checked=2026-12-29 02:26:08
+S| window: start=2026-12-29 00:13:45  checked=2026-12-29 02:26:08
+### 1 harness log
+S| harness log: lines=211 result_lines=205 expected=205
+running 205 sample(s) (of 205 loaded) from ['samples/generated/full/C0/qwen2.5-7b-instruct/run2.json']
+
+
+205 sample(s) run: 3 passed the oracle, 202 did not
+
+wrote 205 rows to /home/ubuntu/c0-baseline/llm-container-runtime/results/2026-12-29_02-09-34/results.csv
+### 2 containerd monitor
+S| monitor: status_lines=59 not_healthy=0 last: 02:12:10 done=205/205 containerd=active NRestarts=0
+### 3 results
+S| results: 205 rows, same order as the samples file: True {'FAIL': 201, 'PASS': 3, 'NOVERDICT': 1}
+S| passes: [(2, 'q40403025'), (24, 'q68630961'), (41, 'q74317699')]
+S| no-verdict rows: 1
+S|    136 q75346313 setup.sh failed:  (idempotency)... [setup] ERROR: another Docker daemon is running (pid 110948: dockerd --containerd=/run/containerd/containerd.sock ). [setup]        Thi
+S| driver exceptions: 0 []
+### 4 containerd service
+MainPID=817930
+NRestarts=0
+ActiveState=active
+ActiveEnterTimestamp=Tue 2026-12-29 01:37:33 CST
+S| containerd: NRestarts=0 restarts(Stopping)=21 failures=0
+restart times:
+Dec 29 00:54:53 benc Dec 29 00:55:00 benc Dec 29 00:55:09 benc Dec 29 00:55:25 benc Dec 29 00:55:26 benc Dec 29 00:55:26 benc Dec 29 00:55:26 benc Dec 29 00:55:28 benc Dec 29 00:55:56 benc Dec 29 01:00:52 benc Dec 29 01:04:22 benc Dec 29 01:27:35 benc Dec 29 01:28:44 benc Dec 29 01:34:47 benc Dec 29 01:34:48 benc Dec 29 01:34:51 benc Dec 29 01:34:51 benc Dec 29 01:35:35 benc Dec 29 01:35:36 benc Dec 29 01:35:37 benc Dec 29 01:37:32 benc 
+S| extra containerd daemons (not the service, main pid 817930): 0
+### 5 leftovers
+S| leftovers: processes=3 listeners=0 bench_dirs=1 bench_mounts=0
+S|   proc  110946       1    6838 sudo dockerd --containerd=/run/containerd/containerd.sock
+S|   proc  110947  110946    6838 sudo dockerd --containerd=/run/containerd/containerd.sock
+S|   proc  110948  110947    6838 dockerd --containerd=/run/containerd/containerd.sock
+S| ctr namespaces: bench75294704 default k8s.io moby 
+all bench dirs:
+/tmp/bench717052
+all bench mounts:
+
+### 6 clock, sudo CLI use, config state
+S| clock steps since start: 0
+S| sudo containerd CLI uses: 7
+S|   2026-12-29T00:35:38-0600 bench sudo[120544]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/containerd config dump
+S|   2026-12-29T00:55:26-0600 bench sudo[238951]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/containerd config dump
+S|   2026-12-29T00:55:28-0600 bench sudo[239591]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/containerd config dump
+S|   2026-12-29T00:55:29-0600 bench sudo[240090]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/containerd config dump
+S|   2026-12-29T01:27:35-0600 bench sudo[448205]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/containerd config dump
+S| baseline hash check: 2 OK, 1 FAILED
+S|   /etc/systemd/resolved.conf: FAILED
+S| containers.conf.d entries: 0
+total 8
+drwxr-xr-x 2 root root 4096 Dec 13 00:28 .
+drwxrwxr-x 5 root root 4096 Dec 11 06:33 ..
+S| podman info: 0 config errors
+time="2026-12-29T02:26:16-06:00" level=warning msg="Error validating CNI config file /etc/cni/net.d/nerdctl-bridge.conflist: [plugin firewall does not support config version \"1.0.0\"]"
+host:
+S| broken symlinks: 3
+S|   /etc/systemd/system/multi-user.target.wants/bench71671179-master-crio.service
+S|   /etc/systemd/system/multi-user.target.wants/bench71671179-worker1-crio.service
+S|   /etc/systemd/system/multi-user.target.wants/bench71671179-worker2-crio.service
