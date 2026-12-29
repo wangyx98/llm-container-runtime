@@ -2,6 +2,7 @@
 # Read-only record of persistent host changes after a benchmark run.
 # usage: bash scripts/persist_check.sh "2026-12-28 21:30"   (run start time)
 S="${1:?usage: persist_check.sh 'YYYY-MM-DD HH:MM'}"
+date -d "$S" >/dev/null 2>&1 || { echo "bad start time: $S"; exit 2; }
 echo "=== files and links changed since $S"
 sudo find /etc /usr/local /opt /usr/lib/systemd -xdev \( -type f -o -type l \) -newermt "$S" 2>/dev/null | sort | head -n 300
 echo "=== broken symlinks under /etc and /usr/local"
