@@ -8,7 +8,7 @@ date -d "$START" >/dev/null 2>&1 || { echo "bad or missing /tmp/run_start.txt: '
 [ -f "$H" ] || { echo "no $H"; exit 2; }
 sudo -n true 2>/dev/null || { echo "sudo needs a password here; stop (nothing was changed)"; exit 2; }
 OUT="logs/${L}_post_run_checks.txt"; MON="logs/${L}_containerd_monitor.txt"
-tmux capture-pane -p -S - -t "$M:0" > "$MON" 2>/dev/null || { echo "cannot read tmux session $M"; exit 2; }
+if [ "$M" = none ]; then echo "no monitor for this run" > "$MON"; else tmux capture-pane -p -S - -t "$M:0" > "$MON" 2>/dev/null || { echo "cannot read tmux session $M"; exit 2; }; fi
 TMP="$(mktemp)"
 sudo journalctl -u containerd --since "$START" --no-pager 2>/dev/null | grep -E "Stopping|Started|Failed|Main process exited|timed out" | cut -c1-150 > "$TMP"
 MP="$(systemctl show containerd -p MainPID --value)"
