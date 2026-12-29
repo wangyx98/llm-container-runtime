@@ -1,0 +1,8 @@
+running 2 sample(s) (of 205 loaded) from ['samples/generated/full/C0/qwen2.5-7b-instruct/run1.json']
+
+[q67480710] model=Qwen/Qwen2.5-7B-Instruct -> FAIL
+[q75346313] model=Qwen/Qwen2.5-7B-Instruct -> FAIL
+
+2 sample(s) run: 0 passed the oracle, 2 did not
+
+wrote 2 rows to /home/ubuntu/c0-baseline/llm-container-runtime/results/2026-12-28_23-35-03/results.csv
