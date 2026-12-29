@@ -1,0 +1,11 @@
+rerun columns: ['case_id', 'category', 'model', 'sample_kind', 'condition', 'run_tag', 'temperature', 'error_message', 'setup_ok', 'precondition_passed', 'solution_executed', 'solution_stdout', 'solution_stderr', 'oracle_passed', 'oracle_output']
+rerun rows: 192 Counter({'FAIL': 187, 'PASS': 3, 'NOVERDICT': 2})
+rerun passes: [(24, 'q68630961'), (51, 'q76980610'), (159, 'q70936917')]
+original passes (all 205): [(2, 'q40403025'), (24, 'q68630961'), (51, 'q76980610'), (159, 'q70936917')]
+rerun NO-VERDICT rows:
+   108 q67480710 {'error_message': 'setup.sh failed: lector on 127.0.0.1:19874...\n[setup] one pod with two real CRI containers that log lines on stdout and on stderr; the CRI log files are in the ', 'solution_stderr': ''}
+   136 q75346313 {'error_message': 'precondition failed: environment not in expected initial state', 'solution_stderr': ''}
+original vs rerun (rows 13-205 without 44): Counter({('FAIL', 'FAIL'): 179, ('NOVERDICT', 'FAIL'): 8, ('PASS', 'PASS'): 3, ('FAIL', 'NOVERDICT'): 1, ('NOVERDICT', 'NOVERDICT'): 1})
+rows whose verdict changed from PASS/FAIL to something else, or between PASS and FAIL:
+   108 q67480710 FAIL -> NOVERDICT
+positions of the leftover owners: {'q67480710': 108, 'q75294704': 185}

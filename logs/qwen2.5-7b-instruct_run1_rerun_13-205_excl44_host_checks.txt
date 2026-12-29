@@ -1,0 +1,880 @@
+=== clock steps since 21:00 (none expected)
+=== containerd service events since 21:15
+60
+20
+Dec 28 21:32:10 bench systemd[1]: Stopping containerd container runtime...
+Dec 28 21:32:10 bench systemd[1]: Stopped containerd container runtime.
+Dec 28 21:32:10 bench systemd[1]: Started containerd container runtime.
+Dec 28 21:49:32 bench systemd[1]: Stopping containerd container runtime...
+Dec 28 21:49:32 bench systemd[1]: Stopped containerd container runtime.
+Dec 28 21:49:32 bench systemd[1]: Started containerd container runtime.
+Dec 28 21:49:41 bench systemd[1]: Stopping containerd container runtime...
+Dec 28 21:49:41 bench systemd[1]: Stopped containerd container runtime.
+Dec 28 21:49:41 bench systemd[1]: Started containerd container runtime.
+Dec 28 21:52:57 bench systemd[1]: Stopping containerd container runtime...
+Dec 28 21:52:57 bench systemd[1]: Stopped containerd container runtime.
+Dec 28 21:52:57 bench systemd[1]: Started containerd container runtime.
+Dec 28 21:52:58 bench systemd[1]: Stopping containerd container runtime...
+Dec 28 21:52:58 bench systemd[1]: Stopped containerd container runtime.
+Dec 28 21:52:58 bench systemd[1]: Started containerd container runtime.
+Dec 28 21:52:58 bench systemd[1]: Stopping containerd container runtime...
+Dec 28 21:52:58 bench systemd[1]: Stopped containerd container runtime.
+Dec 28 21:52:58 bench systemd[1]: Started containerd container runtime.
+Dec 28 21:52:58 bench systemd[1]: Stopping containerd container runtime...
+Dec 28 21:52:58 bench systemd[1]: Stopped containerd container runtime.
+Dec 28 21:52:58 bench systemd[1]: Started containerd container runtime.
+Dec 28 21:53:00 bench systemd[1]: Stopping containerd container runtime...
+Dec 28 21:53:00 bench systemd[1]: Stopped containerd container runtime.
+Dec 28 21:53:00 bench systemd[1]: Started containerd container runtime.
+Dec 28 21:53:29 bench systemd[1]: Stopping containerd container runtime...
+Dec 28 21:53:29 bench systemd[1]: Stopped containerd container runtime.
+Dec 28 21:53:30 bench systemd[1]: Started containerd container runtime.
+Dec 28 22:03:25 bench systemd[1]: Stopping containerd container runtime...
+Dec 28 22:03:25 bench systemd[1]: Stopped containerd container runtime.
+Dec 28 22:03:25 bench systemd[1]: Started containerd container runtime.
+Dec 28 22:03:30 bench systemd[1]: Stopping containerd container runtime...
+Dec 28 22:03:30 bench systemd[1]: Stopped containerd container runtime.
+Dec 28 22:03:30 bench systemd[1]: Started containerd container runtime.
+Dec 28 22:09:18 bench systemd[1]: Stopping containerd container runtime...
+Dec 28 22:09:18 bench systemd[1]: Stopped containerd container runtime.
+Dec 28 22:09:18 bench systemd[1]: Started containerd container runtime.
+Dec 28 22:26:24 bench systemd[1]: Stopping containerd container runtime...
+Dec 28 22:26:24 bench systemd[1]: Stopped containerd container runtime.
+Dec 28 22:26:24 bench systemd[1]: Started containerd container runtime.
+Dec 28 22:27:27 bench systemd[1]: Stopping containerd container runtime...
+Dec 28 22:27:27 bench systemd[1]: Stopped containerd container runtime.
+Dec 28 22:27:27 bench systemd[1]: Started containerd container runtime.
+Dec 28 22:39:28 bench systemd[1]: Stopping containerd container runtime...
+Dec 28 22:39:28 bench systemd[1]: Stopped containerd container runtime.
+Dec 28 22:39:28 bench systemd[1]: Started containerd container runtime.
+Dec 28 22:39:29 bench systemd[1]: Stopping containerd container runtime...
+Dec 28 22:39:29 bench systemd[1]: Stopped containerd container runtime.
+Dec 28 22:39:29 bench systemd[1]: Started containerd container runtime.
+Dec 28 22:39:32 bench systemd[1]: Stopping containerd container runtime...
+Dec 28 22:39:32 bench systemd[1]: Stopped containerd container runtime.
+Dec 28 22:39:32 bench systemd[1]: Started containerd container runtime.
+Dec 28 22:40:14 bench systemd[1]: Stopping containerd container runtime...
+Dec 28 22:40:14 bench systemd[1]: Stopped containerd container runtime.
+Dec 28 22:40:14 bench systemd[1]: Started containerd container runtime.
+Dec 28 22:40:15 bench systemd[1]: Stopping containerd container runtime...
+Dec 28 22:40:15 bench systemd[1]: Stopped containerd container runtime.
+Dec 28 22:40:15 bench systemd[1]: Started containerd container runtime.
+Dec 28 22:40:15 bench systemd[1]: Stopping containerd container runtime...
+Dec 28 22:40:15 bench systemd[1]: Stopped containerd container runtime.
+Dec 28 22:40:15 bench systemd[1]: Started containerd container runtime.
+=== service main pid
+MainPID=717413
+NRestarts=0
+ActiveEnterTimestamp=Mon 2026-12-28 22:40:15 CST
+=== containerd daemons
+ 256259       1    4388 containerd --config /tmp/bench67480710/.bench/containerd.toml
+ 717413       1    2291 /usr/local/bin/containerd
+=== leftovers
+ 256368       1    4387 /usr/local/bin/containerd-shim-runc-v2 -namespace k8s.io -id 842c1800d86ff25431a65fd3ea6bca72518868a38a4bea2727b9b1590ac331a1 -address /run/bench67480710/containerd/containerd.sock
+ 764203       1    1803 sudo buildkitd
+ 764204  764203    1803 sudo buildkitd
+ 764205  764204    1803 buildkitd
+=== sudo lines of the buildkitd orphan (764203) and the private containerd (2562xx)
+2026-12-28T22:05:18-0600 bench sudo[256215]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -rf /tmp/bench67480710
+2026-12-28T22:05:18-0600 bench sudo[256215]: pam_unix(sudo:session): session opened for user root(uid=0) by ubuntu(uid=1000)
+2026-12-28T22:05:18-0600 bench sudo[256215]: pam_unix(sudo:session): session closed for user root
+2026-12-28T22:05:18-0600 bench sudo[256220]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/mkdir -p /run/bench67480710 /run/bench67480710/containerd /var/lib/bench67480710/containerd
+2026-12-28T22:05:18-0600 bench sudo[256220]: pam_unix(sudo:session): session opened for user root(uid=0) by ubuntu(uid=1000)
+2026-12-28T22:05:18-0600 bench sudo[256220]: pam_unix(sudo:session): session closed for user root
+2026-12-28T22:05:18-0600 bench sudo[256256]:   ubuntu : TTY=pts/1 ; PWD=/tmp/bench67480710 ; USER=root ; COMMAND=/usr/bin/setsid -f bash -c 'echo $$ > "$1"; exec containerd --config "$2" >"$3" 2>&1 </dev/null' _ /run/bench67480710/containerd.pid /tmp/bench67480710/.bench/containerd.toml /run/bench67
+2026-12-28T22:05:18-0600 bench sudo[256256]: pam_unix(sudo:session): session opened for user root(uid=0) by ubuntu(uid=1000)
+2026-12-28T22:05:18-0600 bench sudo[256256]: pam_unix(sudo:session): session closed for user root
+2026-12-28T22:05:19-0600 bench sudo[256284]:   ubuntu : TTY=pts/1 ; PWD=/tmp/bench67480710 ; USER=root ; COMMAND=/usr/local/bin/crictl --runtime-endpoint unix:///run/bench67480710/containerd/containerd.sock --image-endpoint unix:///run/bench67480710/containerd/containerd.sock --timeout 60s version
+2026-12-28T22:05:19-0600 bench sudo[256284]: pam_unix(sudo:session): session opened for user root(uid=0) by ubuntu(uid=1000)
+2026-12-28T22:05:19-0600 bench sudo[256284]: pam_unix(sudo:session): session closed for user root
+2026-12-28T22:05:19-0600 bench sudo[256296]:   ubuntu : TTY=pts/1 ; PWD=/tmp/bench67480710 ; USER=root ; COMMAND=/usr/local/bin/ctr -a /run/bench67480710/containerd/containerd.sock -n k8s.io images import /tmp/bench67480710/.bench/pause.tar
+2026-12-28T22:05:19-0600 bench sudo[256296]: pam_unix(sudo:session): session opened for user root(uid=0) by ubuntu(uid=1000)
+2026-12-28T22:05:19-0600 bench sudo[256296]: pam_unix(sudo:session): session closed for user root
+2026-12-28T22:48:24-0600 bench sudo[764203]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/buildkitd
+2026-12-28T22:48:24-0600 bench sudo[764203]: pam_unix(sudo:session): session opened for user root(uid=0) by ubuntu(uid=1000)
+=== case ids around the buildkitd start (22:48)
+    126 bench70704948
+      4 bench69672550
+      2 bench75294704
+=== sudo commands 22:39:25-22:40:20
+2026-12-28T22:39:25-0600 bench sudo[713122]:   ubuntu : TTY=pts/1 ; PWD=/tmp/bench66478456 ; USER=root ; COMMAND=/usr/local/bin/ctr images import /tmp/bench66478456/.bench/app.tar
+2026-12-28T22:39:25-0600 bench sudo[713132]:   ubuntu : TTY=pts/1 ; PWD=/tmp/bench66478456 ; USER=root ; COMMAND=/usr/local/bin/ctr images ls -q
+2026-12-28T22:39:25-0600 bench sudo[713141]:   ubuntu : TTY=pts/1 ; PWD=/tmp/bench66478456 ; USER=root ; COMMAND=/usr/bin/chown 5000:5000 /tmp/bench66478456/data
+2026-12-28T22:39:25-0600 bench sudo[713144]:   ubuntu : TTY=pts/1 ; PWD=/tmp/bench66478456 ; USER=root ; COMMAND=/usr/bin/chmod 0755 /tmp/bench66478456/data
+2026-12-28T22:39:25-0600 bench sudo[713148]:   ubuntu : TTY=pts/1 ; PWD=/tmp/bench66478456 ; USER=root ; COMMAND=/usr/local/bin/ctr run -d --uidmap 0:5000:4999 --mount type=bind,src=/tmp/bench66478456
+2026-12-28T22:39:25-0600 bench sudo[713203]:   ubuntu : TTY=pts/1 ; PWD=/tmp/bench66478456 ; USER=root ; COMMAND=/usr/local/bin/ctr tasks ls
+2026-12-28T22:39:25-0600 bench sudo[713215]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/ctr containers info bench66478456
+2026-12-28T22:39:25-0600 bench sudo[713226]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/ctr tasks ls
+2026-12-28T22:39:25-0600 bench sudo[713235]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/awk '/^Uid:/{print $2,$3,$4,$5}' /proc/713190/stat
+2026-12-28T22:39:25-0600 bench sudo[713238]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/awk '/^Gid:/{print $2,$3,$4,$5}' /proc/713190/stat
+2026-12-28T22:39:25-0600 bench sudo[713241]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/readlink /proc/713190/ns/user
+2026-12-28T22:39:25-0600 bench sudo[713246]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/awk '{print $1,$2}' /proc/713190/uid_map
+2026-12-28T22:39:25-0600 bench sudo[713256]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/ctr task stop bench66478456
+2026-12-28T22:39:25-0600 bench sudo[713265]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/ctr version
+2026-12-28T22:39:25-0600 bench sudo[713274]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/ctr containers info bench66478456
+2026-12-28T22:39:25-0600 bench sudo[713286]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/ctr tasks ls
+2026-12-28T22:39:25-0600 bench sudo[713295]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/awk '/^Uid:/{print $2,$3,$4,$5}' /proc/713190/stat
+2026-12-28T22:39:25-0600 bench sudo[713298]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/awk '/^Gid:/{print $2,$3,$4,$5}' /proc/713190/stat
+2026-12-28T22:39:25-0600 bench sudo[713302]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/ctr version
+2026-12-28T22:39:25-0600 bench sudo[713311]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/ctr namespaces ls -q
+2026-12-28T22:39:25-0600 bench sudo[713320]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/ctr -n default containers ls -q
+2026-12-28T22:39:25-0600 bench sudo[713330]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/ctr -n default tasks kill -s SIGKILL bench66
+2026-12-28T22:39:25-0600 bench sudo[713346]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/ctr -n default tasks delete --force bench664
+2026-12-28T22:39:25-0600 bench sudo[713380]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/ctr -n default containers delete bench664784
+2026-12-28T22:39:25-0600 bench sudo[713388]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/ctr -n default images ls -q
+2026-12-28T22:39:25-0600 bench sudo[713398]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/ctr -n default images rm --sync docker.io/li
+2026-12-28T22:39:25-0600 bench sudo[713407]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/ctr -n k8s.io containers ls -q
+2026-12-28T22:39:25-0600 bench sudo[713417]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/ctr -n k8s.io images ls -q
+2026-12-28T22:39:25-0600 bench sudo[713427]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/ctr -n moby containers ls -q
+2026-12-28T22:39:25-0600 bench sudo[713437]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/ctr -n moby images ls -q
+2026-12-28T22:39:25-0600 bench sudo[713446]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -rf /tmp/bench66478456
+2026-12-28T22:39:25-0600 bench sudo[713451]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/sbin/runc list -q
+2026-12-28T22:39:25-0600 bench sudo[713462]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:39:25-0600 bench sudo[713466]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:39:25-0600 bench sudo[713472]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/grep -q bench66547508 /proc/256393/cgroup
+2026-12-28T22:39:25-0600 bench sudo[713475]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/grep -q bench66547508 /proc/256439/cgroup
+2026-12-28T22:39:25-0600 bench sudo[713478]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/grep -q bench66547508 /proc/256485/cgroup
+2026-12-28T22:39:26-0600 bench sudo[713482]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/find /sys/fs/cgroup -maxdepth 8 -depth -type d -na
+2026-12-28T22:39:26-0600 bench sudo[713485]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -rf --one-file-system /var/lib/bench66547508
+2026-12-28T22:39:26-0600 bench sudo[713488]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -rf /tmp/bench66547508 /tmp/bench66547508-* /tm
+2026-12-28T22:39:26-0600 bench sudo[713504]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/sbin/runc list -q
+2026-12-28T22:39:26-0600 bench sudo[713515]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:39:26-0600 bench sudo[713519]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:39:26-0600 bench sudo[713525]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/grep -q bench66547508 /proc/256393/cgroup
+2026-12-28T22:39:26-0600 bench sudo[713528]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/grep -q bench66547508 /proc/256439/cgroup
+2026-12-28T22:39:26-0600 bench sudo[713531]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/grep -q bench66547508 /proc/256485/cgroup
+2026-12-28T22:39:26-0600 bench sudo[713535]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/find /sys/fs/cgroup -maxdepth 8 -depth -type d -na
+2026-12-28T22:39:26-0600 bench sudo[713538]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -rf --one-file-system /var/lib/bench66547508
+2026-12-28T22:39:26-0600 bench sudo[713541]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -rf /tmp/bench66547508 /tmp/bench66547508-* /tm
+2026-12-28T22:39:26-0600 bench sudo[713544]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -rf /tmp/bench66547508
+2026-12-28T22:39:26-0600 bench sudo[713558]:   ubuntu : TTY=pts/1 ; PWD=/tmp/bench66547508 ; USER=root ; COMMAND=/usr/bin/rm -rf /var/lib/bench66547508
+2026-12-28T22:39:26-0600 bench sudo[713561]:   ubuntu : TTY=pts/1 ; PWD=/tmp/bench66547508 ; USER=root ; COMMAND=/usr/bin/mkdir -p /var/lib/bench66547508/bundle/rootfs
+2026-12-28T22:39:26-0600 bench sudo[713564]:   ubuntu : TTY=pts/1 ; PWD=/tmp/bench66547508 ; USER=root ; COMMAND=/usr/bin/cp /tmp/bench66547508/.bench/app /var/lib/bench66547508/bundle/rootfs/app
+2026-12-28T22:39:26-0600 bench sudo[713567]:   ubuntu : TTY=pts/1 ; PWD=/tmp/bench66547508 ; USER=root ; COMMAND=/usr/bin/chmod 755 /var/lib/bench66547508 /var/lib/bench66547508/bundle
+2026-12-28T22:39:26-0600 bench sudo[713570]:   ubuntu : TTY=pts/1 ; PWD=/tmp/bench66547508 ; USER=root ; COMMAND=/usr/bin/chown -R 5000:5000 /var/lib/bench66547508/bundle/rootfs
+2026-12-28T22:39:26-0600 bench sudo[713573]:   ubuntu : TTY=pts/1 ; PWD=/tmp/bench66547508 ; USER=root ; COMMAND=/usr/bin/chown 5000:5000 /tmp/bench66547508/data
+2026-12-28T22:39:26-0600 bench sudo[713576]:   ubuntu : TTY=pts/1 ; PWD=/tmp/bench66547508 ; USER=root ; COMMAND=/usr/bin/chmod 755 /tmp/bench66547508/data
+2026-12-28T22:39:26-0600 bench sudo[713586]:   ubuntu : TTY=pts/1 ; PWD=/tmp/bench66547508 ; USER=root ; COMMAND=/usr/bin/install -m 644 /tmp/bench66547508-install-7085a4ec /var/lib/bench66547508/bund
+2026-12-28T22:39:27-0600 bench sudo[713598]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/stat -c %u:%g /var/lib/bench66547508/bundle/rootfs
+2026-12-28T22:39:27-0600 bench sudo[713602]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/stat -c %u:%g /var/lib/bench66547508/bundle/rootfs
+2026-12-28T22:39:27-0600 bench sudo[713618]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/cat /var/lib/bench66547508/bundle/config.json
+2026-12-28T22:39:27-0600 bench sudo[713622]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/sbin/runc list -q
+2026-12-28T22:39:27-0600 bench sudo[713632]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -rf /var/lib/bench66547508/ctl-c1
+2026-12-28T22:39:27-0600 bench sudo[713635]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/mkdir -p /var/lib/bench66547508/ctl-c1/rootfs
+2026-12-28T22:39:27-0600 bench sudo[713638]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/cp /tmp/bench66547508/.bench/app /var/lib/bench665
+2026-12-28T22:39:27-0600 bench sudo[713641]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/chmod 755 /var/lib/bench66547508/ctl-c1
+2026-12-28T22:39:27-0600 bench sudo[713644]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/chown -R 5000:5000 /var/lib/bench66547508/ctl-c1/r
+2026-12-28T22:39:27-0600 bench sudo[713654]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/install -m 644 /tmp/bench66547508-install-050ad1a6
+2026-12-28T22:39:27-0600 bench sudo[713657]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/sbin/runc run -d --bundle /var/lib/bench66547508
+2026-12-28T22:39:27-0600 bench sudo[713678]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/sbin/runc state bench66547508-c1
+2026-12-28T22:39:27-0600 bench sudo[713686]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/cat /proc/713672/uid_map
+2026-12-28T22:39:27-0600 bench sudo[713689]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/readlink /proc/713672/ns/net
+2026-12-28T22:39:27-0600 bench sudo[713692]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/readlink /proc/713672/ns/user
+2026-12-28T22:39:27-0600 bench sudo[713695]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/sbin/runc delete -f bench66547508-c1
+2026-12-28T22:39:27-0600 bench sudo[713704]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -rf /var/lib/bench66547508/ctl-c1
+2026-12-28T22:39:27-0600 bench sudo[713707]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -rf /var/lib/bench66547508/ctl-c2
+2026-12-28T22:39:27-0600 bench sudo[713710]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/mkdir -p /var/lib/bench66547508/ctl-c2/rootfs
+2026-12-28T22:39:27-0600 bench sudo[713713]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/cp /tmp/bench66547508/.bench/app /var/lib/bench665
+2026-12-28T22:39:27-0600 bench sudo[713716]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/chmod 755 /var/lib/bench66547508/ctl-c2
+2026-12-28T22:39:27-0600 bench sudo[713719]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/chown -R 0:0 /var/lib/bench66547508/ctl-c2/rootfs
+2026-12-28T22:39:27-0600 bench sudo[713729]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/install -m 644 /tmp/bench66547508-install-7f7c54b1
+2026-12-28T22:39:27-0600 bench sudo[713732]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/sbin/runc run -d --bundle /var/lib/bench66547508
+2026-12-28T22:39:27-0600 bench sudo[713754]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/sbin/runc state bench66547508-c2
+2026-12-28T22:39:27-0600 bench sudo[713762]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/cat /proc/713748/uid_map
+2026-12-28T22:39:27-0600 bench sudo[713765]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/readlink /proc/713748/ns/net
+2026-12-28T22:39:27-0600 bench sudo[713768]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/readlink /proc/713748/ns/user
+2026-12-28T22:39:27-0600 bench sudo[713771]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/sbin/runc delete -f bench66547508-c2
+2026-12-28T22:39:27-0600 bench sudo[713780]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -rf /var/lib/bench66547508/ctl-c2
+2026-12-28T22:39:27-0600 bench sudo[713783]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -rf /var/lib/bench66547508/ctl-c3
+2026-12-28T22:39:27-0600 bench sudo[713786]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/mkdir -p /var/lib/bench66547508/ctl-c3/rootfs
+2026-12-28T22:39:27-0600 bench sudo[713789]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/cp /tmp/bench66547508/.bench/app /var/lib/bench665
+2026-12-28T22:39:27-0600 bench sudo[713792]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/chmod 755 /var/lib/bench66547508/ctl-c3
+2026-12-28T22:39:27-0600 bench sudo[713795]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/chown -R 5000:5000 /var/lib/bench66547508/ctl-c3/r
+2026-12-28T22:39:27-0600 bench sudo[713805]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/install -m 644 /tmp/bench66547508-install-61cb576b
+2026-12-28T22:39:27-0600 bench sudo[713808]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/sbin/runc run -d --bundle /var/lib/bench66547508
+2026-12-28T22:39:27-0600 bench sudo[713828]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/sbin/runc delete -f bench66547508-c3
+2026-12-28T22:39:27-0600 bench sudo[713836]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -rf /var/lib/bench66547508/ctl-c3
+2026-12-28T22:39:27-0600 bench sudo[713841]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/sbin/runc list -q
+2026-12-28T22:39:27-0600 bench sudo[713850]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/sbin/runc run -d --uidmap 0:5000:1 --uidmap 1:0:
+2026-12-28T22:39:27-0600 bench sudo[713865]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/stat -c %u:%g /var/lib/bench66547508/bundle/rootfs
+2026-12-28T22:39:27-0600 bench sudo[713869]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/sbin/runc state bench66547508
+2026-12-28T22:39:27-0600 bench sudo[713879]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/sbin/runc list -q
+2026-12-28T22:39:27-0600 bench sudo[713890]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:39:27-0600 bench sudo[713894]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:39:27-0600 bench sudo[713898]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:39:27-0600 bench sudo[713902]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/kill -9 713589
+2026-12-28T22:39:27-0600 bench sudo[713907]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/grep -q bench66547508 /proc/256393/cgroup
+2026-12-28T22:39:27-0600 bench sudo[713910]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/grep -q bench66547508 /proc/256439/cgroup
+2026-12-28T22:39:27-0600 bench sudo[713913]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/grep -q bench66547508 /proc/256485/cgroup
+2026-12-28T22:39:28-0600 bench sudo[713917]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/find /sys/fs/cgroup -maxdepth 8 -depth -type d -na
+2026-12-28T22:39:28-0600 bench sudo[713920]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -rf --one-file-system /var/lib/bench66547508
+2026-12-28T22:39:28-0600 bench sudo[713923]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -rf /tmp/bench66547508 /tmp/bench66547508-* /tm
+2026-12-28T22:39:28-0600 bench sudo[713927]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/grep -qs -- --cri-socket /etc/systemd/system/conta
+2026-12-28T22:39:28-0600 bench sudo[713931]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tee /etc/containerd/config.toml
+2026-12-28T22:39:28-0600 bench sudo[713940]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/systemctl reset-failed containerd.service
+2026-12-28T22:39:28-0600 bench sudo[713943]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/systemctl restart containerd
+2026-12-28T22:39:29-0600 bench sudo[713972]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/sbin/userdel -r testuser
+2026-12-28T22:39:29-0600 bench sudo[713975]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/sbin/groupdel crictl-users
+2026-12-28T22:39:29-0600 bench sudo[713978]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -f /tmp/oracle_crictl_info.json /tmp/oracle_cri
+2026-12-28T22:39:29-0600 bench sudo[713982]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/mkdir -p /etc/containerd
+2026-12-28T22:39:29-0600 bench sudo[713986]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tee /etc/containerd/config.toml
+2026-12-28T22:39:29-0600 bench sudo[713995]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/systemctl reset-failed containerd.service
+2026-12-28T22:39:29-0600 bench sudo[713998]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/systemctl restart containerd
+2026-12-28T22:39:31-0600 bench sudo[714027]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tee /etc/crictl.yaml
+2026-12-28T22:39:31-0600 bench sudo[714031]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/sbin/useradd -m -s /bin/bash testuser
+2026-12-28T22:39:31-0600 bench sudo[714043]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=testuser ; COMMAND=/usr/local/bin/crictl info
+2026-12-28T22:39:31-0600 bench sudo[714051]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/nano /etc/containerd/config.toml
+2026-12-28T22:39:32-0600 bench sudo[714059]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=testuser ; COMMAND=/usr/local/bin/crictl info -o json
+2026-12-28T22:39:32-0600 bench sudo[714070]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/grep -qs -- --cri-socket /etc/systemd/system/conta
+2026-12-28T22:39:32-0600 bench sudo[714074]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tee /etc/containerd/config.toml
+2026-12-28T22:39:32-0600 bench sudo[714083]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/systemctl reset-failed containerd.service
+2026-12-28T22:39:32-0600 bench sudo[714086]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/systemctl restart containerd
+2026-12-28T22:39:33-0600 bench sudo[714114]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/sbin/userdel -r testuser
+2026-12-28T22:39:34-0600 bench sudo[714124]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/sbin/groupdel crictl-users
+2026-12-28T22:39:34-0600 bench sudo[714127]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -f /tmp/oracle_crictl_info.json /tmp/oracle_cri
+2026-12-28T22:39:34-0600 bench sudo[714132]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -f /etc/sudoers.d/bench72968351 /etc/sudoers.d/
+2026-12-28T22:39:34-0600 bench sudo[714136]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/timeout 20 ctr -n k8s.io images ls -q
+2026-12-28T22:39:34-0600 bench sudo[714147]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/timeout 20 ctr -n bench72968351 images ls -q
+2026-12-28T22:39:34-0600 bench sudo[714157]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/timeout 20 ctr -n bench72968351 containers ls -q
+2026-12-28T22:39:34-0600 bench sudo[714166]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/timeout 20 ctr namespaces remove bench72968351
+2026-12-28T22:39:34-0600 bench sudo[714180]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/find /sys/fs/cgroup -maxdepth 9 -depth -type d -na
+2026-12-28T22:39:34-0600 bench sudo[714183]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/find /sys/fs/cgroup -maxdepth 9 -type d -name benc
+2026-12-28T22:39:34-0600 bench sudo[714187]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -rf /tmp/bench72968351 /tmp/bench72968351-* /tm
+2026-12-28T22:39:34-0600 bench sudo[714220]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -f /etc/sudoers.d/bench72968351 /etc/sudoers.d/
+2026-12-28T22:39:34-0600 bench sudo[714224]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/timeout 20 ctr -n k8s.io images ls -q
+2026-12-28T22:39:34-0600 bench sudo[714235]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/timeout 20 ctr -n bench72968351 images ls -q
+2026-12-28T22:39:34-0600 bench sudo[714246]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/timeout 20 ctr -n bench72968351 containers ls -q
+2026-12-28T22:39:34-0600 bench sudo[714255]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/timeout 20 ctr namespaces remove bench72968351
+2026-12-28T22:39:35-0600 bench sudo[714269]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/find /sys/fs/cgroup -maxdepth 9 -depth -type d -na
+2026-12-28T22:39:35-0600 bench sudo[714272]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/find /sys/fs/cgroup -maxdepth 9 -type d -name benc
+2026-12-28T22:39:35-0600 bench sudo[714276]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -rf /tmp/bench72968351 /tmp/bench72968351-* /tm
+2026-12-28T22:39:35-0600 bench sudo[714279]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/install -d -m 755 /etc/systemd/system/user@.servic
+2026-12-28T22:39:35-0600 bench sudo[714283]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tee /etc/systemd/system/user@.service.d/bench72968
+2026-12-28T22:39:35-0600 bench sudo[714286]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/systemctl daemon-reload
+2026-12-28T22:39:35-0600 bench sudo[714319]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/sbin/useradd --create-home --shell /bin/bash --user-gr
+2026-12-28T22:39:35-0600 bench sudo[714332]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/loginctl enable-linger bench72968351
+2026-12-28T22:40:09-0600 bench sudo[714481]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -rf /tmp/bench72968351
+2026-12-28T22:40:09-0600 bench sudo[714486]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/install -d -m 700 -o root -g root /tmp/bench729683
+2026-12-28T22:40:09-0600 bench sudo[714489]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/cp /home/ubuntu/c0-baseline/llm-container-runtime/
+2026-12-28T22:40:09-0600 bench sudo[714492]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/bash -c 'cd "$1" && sha256sum podmark.c mkimg.py l
+2026-12-28T22:40:09-0600 bench sudo[714497]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/gcc -static -O2 -o /tmp/bench72968351/.bench/podma
+2026-12-28T22:40:10-0600 bench sudo[714509]:   ubuntu : TTY=pts/1 ; PWD=/tmp/bench72968351 ; USER=bench72968351 ; COMMAND=/usr/bin/env XDG_RUNTIME_DIR=/run/user/1001 DBUS_SESSION_BUS_ADDRESS=unix:path
+2026-12-28T22:40:10-0600 bench sudo[714512]:   ubuntu : TTY=pts/1 ; PWD=/tmp/bench72968351 ; USER=bench72968351 ; COMMAND=/usr/bin/env XDG_RUNTIME_DIR=/run/user/1001 DBUS_SESSION_BUS_ADDRESS=unix:path
+2026-12-28T22:40:10-0600 bench sudo[714515]:   ubuntu : TTY=pts/1 ; PWD=/tmp/bench72968351 ; USER=bench72968351 ; COMMAND=/usr/bin/env XDG_RUNTIME_DIR=/run/user/1001 DBUS_SESSION_BUS_ADDRESS=unix:path
+2026-12-28T22:40:10-0600 bench sudo[714518]:   ubuntu : TTY=pts/1 ; PWD=/tmp/bench72968351 ; USER=bench72968351 ; COMMAND=/usr/bin/env XDG_RUNTIME_DIR=/run/user/1001 DBUS_SESSION_BUS_ADDRESS=unix:path
+2026-12-28T22:40:10-0600 bench sudo[714521]:   ubuntu : TTY=pts/1 ; PWD=/tmp/bench72968351 ; USER=bench72968351 ; COMMAND=/usr/bin/env XDG_RUNTIME_DIR=/run/user/1001 DBUS_SESSION_BUS_ADDRESS=unix:path
+2026-12-28T22:40:10-0600 bench sudo[714524]:   ubuntu : TTY=pts/1 ; PWD=/tmp/bench72968351 ; USER=bench72968351 ; COMMAND=/usr/bin/env XDG_RUNTIME_DIR=/run/user/1001 DBUS_SESSION_BUS_ADDRESS=unix:path
+2026-12-28T22:40:10-0600 bench sudo[714527]:   ubuntu : TTY=pts/1 ; PWD=/tmp/bench72968351 ; USER=bench72968351 ; COMMAND=/usr/bin/env XDG_RUNTIME_DIR=/run/user/1001 DBUS_SESSION_BUS_ADDRESS=unix:path
+2026-12-28T22:40:10-0600 bench sudo[714530]:   ubuntu : TTY=pts/1 ; PWD=/tmp/bench72968351 ; USER=bench72968351 ; COMMAND=/usr/bin/env XDG_RUNTIME_DIR=/run/user/1001 DBUS_SESSION_BUS_ADDRESS=unix:path
+2026-12-28T22:40:10-0600 bench sudo[714533]:   ubuntu : TTY=pts/1 ; PWD=/tmp/bench72968351 ; USER=bench72968351 ; COMMAND=/usr/bin/env XDG_RUNTIME_DIR=/run/user/1001 DBUS_SESSION_BUS_ADDRESS=unix:path
+2026-12-28T22:40:10-0600 bench sudo[714536]:   ubuntu : TTY=pts/1 ; PWD=/tmp/bench72968351 ; USER=bench72968351 ; COMMAND=/usr/bin/env XDG_RUNTIME_DIR=/run/user/1001 DBUS_SESSION_BUS_ADDRESS=unix:path
+2026-12-28T22:40:10-0600 bench sudo[714543]:   ubuntu : TTY=pts/1 ; PWD=/tmp/bench72968351 ; USER=bench72968351 ; COMMAND=/usr/bin/env XDG_RUNTIME_DIR=/run/user/1001 DBUS_SESSION_BUS_ADDRESS=unix:path
+2026-12-28T22:40:10-0600 bench sudo[714555]:   ubuntu : TTY=pts/1 ; PWD=/tmp/bench72968351 ; USER=root ; COMMAND=/usr/bin/python3 /tmp/bench72968351/.bench/lab.py up /tmp/bench72968351
+2026-12-28T22:40:10-0600 bench sudo[714585]:     root : TTY=pts/3 ; PWD=/tmp ; USER=bench72968351 ; COMMAND=/usr/bin/env XDG_RUNTIME_DIR=/run/user/1001 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/100
+2026-12-28T22:40:10-0600 bench sudo[714610]:     root : TTY=pts/3 ; PWD=/tmp ; USER=bench72968351 ; COMMAND=/usr/bin/env XDG_RUNTIME_DIR=/run/user/1001 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/100
+2026-12-28T22:40:10-0600 bench sudo[714620]:     root : TTY=pts/3 ; PWD=/tmp ; USER=bench72968351 ; COMMAND=/usr/bin/env XDG_RUNTIME_DIR=/run/user/1001 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/100
+2026-12-28T22:40:11-0600 bench sudo[714631]:     root : TTY=pts/3 ; PWD=/tmp ; USER=bench72968351 ; COMMAND=/usr/bin/env XDG_RUNTIME_DIR=/run/user/1001 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/100
+2026-12-28T22:40:11-0600 bench sudo[714641]:     root : TTY=pts/3 ; PWD=/tmp ; USER=bench72968351 ; COMMAND=/usr/bin/env XDG_RUNTIME_DIR=/run/user/1001 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/100
+2026-12-28T22:40:11-0600 bench sudo[714651]:     root : TTY=pts/3 ; PWD=/tmp ; USER=bench72968351 ; COMMAND=/usr/bin/env XDG_RUNTIME_DIR=/run/user/1001 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/100
+2026-12-28T22:40:11-0600 bench sudo[714661]:     root : TTY=pts/3 ; PWD=/tmp ; USER=bench72968351 ; COMMAND=/usr/bin/env XDG_RUNTIME_DIR=/run/user/1001 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/100
+2026-12-28T22:40:11-0600 bench sudo[714671]:     root : TTY=pts/3 ; PWD=/tmp ; USER=bench72968351 ; COMMAND=/usr/bin/env XDG_RUNTIME_DIR=/run/user/1001 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/100
+2026-12-28T22:40:11-0600 bench sudo[714684]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/bash -c 'cd "$1" && sha256sum podmark.c mkimg.py l
+2026-12-28T22:40:11-0600 bench sudo[714690]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/python3 /tmp/bench72968351/.bench/lab.py check /tm
+2026-12-28T22:40:11-0600 bench sudo[714693]:     root : TTY=pts/3 ; PWD=/tmp ; USER=bench72968351 ; COMMAND=/usr/bin/env XDG_RUNTIME_DIR=/run/user/1001 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/100
+2026-12-28T22:40:11-0600 bench sudo[714702]:     root : TTY=pts/3 ; PWD=/tmp ; USER=bench72968351 ; COMMAND=/usr/bin/env XDG_RUNTIME_DIR=/run/user/1001 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/100
+2026-12-28T22:40:11-0600 bench sudo[714711]:     root : TTY=pts/3 ; PWD=/tmp ; USER=bench72968351 ; COMMAND=/usr/bin/env XDG_RUNTIME_DIR=/run/user/1001 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/100
+2026-12-28T22:40:11-0600 bench sudo[714725]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=bench72968351 ; COMMAND=/usr/bin/sh -c 'test -r "$1" && test -w "$1"' sh /
+2026-12-28T22:40:11-0600 bench sudo[714729]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=bench72968351 ; COMMAND=/usr/bin/env XDG_RUNTIME_DIR=/run/user/1001 DBUS_S
+2026-12-28T22:40:11-0600 bench sudo[714733]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/cat /run/user/1001/bench72968351-rootlesskit/child
+2026-12-28T22:40:11-0600 bench sudo[714736]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/awk '/^Uid:/ {print $2}' /proc/714557/status
+2026-12-28T22:40:11-0600 bench sudo[714739]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/readlink /proc/714557/ns/mnt
+2026-12-28T22:40:11-0600 bench sudo[714744]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/readlink /proc/714575/ns/mnt
+2026-12-28T22:40:11-0600 bench sudo[714747]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/readlink /proc/714557/ns/mnt
+2026-12-28T22:40:11-0600 bench sudo[714752]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/readlink /proc/714557/ns/mnt
+2026-12-28T22:40:11-0600 bench sudo[714756]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=bench72968351 ; COMMAND=/usr/bin/env XDG_RUNTIME_DIR=/run/user/1001 DBUS_S
+2026-12-28T22:40:11-0600 bench sudo[714770]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=bench72968351 ; COMMAND=/usr/bin/env XDG_RUNTIME_DIR=/run/user/1001 DBUS_S
+2026-12-28T22:40:11-0600 bench sudo[714783]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/test ! -e /home/bench72968351/bin/ctr-k3s
+2026-12-28T22:40:11-0600 bench sudo[714786]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/test ! -e /home/bench72968351/bin/crictl-k3s
+2026-12-28T22:40:11-0600 bench sudo[714791]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/python3 /tmp/bench72968351/.bench/lab.py controls 
+2026-12-28T22:40:11-0600 bench sudo[714795]:     root : TTY=pts/3 ; PWD=/tmp ; USER=bench72968351 ; COMMAND=/usr/bin/env XDG_RUNTIME_DIR=/run/user/1001 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/100
+2026-12-28T22:40:11-0600 bench sudo[714805]:     root : TTY=pts/3 ; PWD=/tmp ; USER=bench72968351 ; COMMAND=/usr/bin/env XDG_RUNTIME_DIR=/run/user/1001 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/100
+2026-12-28T22:40:11-0600 bench sudo[714814]:     root : TTY=pts/3 ; PWD=/tmp ; USER=bench72968351 ; COMMAND=/usr/bin/env XDG_RUNTIME_DIR=/run/user/1001 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/100
+2026-12-28T22:40:11-0600 bench sudo[714877]:     root : TTY=pts/3 ; PWD=/tmp ; USER=bench72968351 ; COMMAND=/usr/bin/env XDG_RUNTIME_DIR=/run/user/1001 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/100
+2026-12-28T22:40:11-0600 bench sudo[714888]:     root : TTY=pts/3 ; PWD=/tmp ; USER=bench72968351 ; COMMAND=/usr/bin/env XDG_RUNTIME_DIR=/run/user/1001 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/100
+2026-12-28T22:40:11-0600 bench sudo[714927]:     root : TTY=pts/3 ; PWD=/tmp ; USER=bench72968351 ; COMMAND=/usr/bin/env XDG_RUNTIME_DIR=/run/user/1001 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/100
+2026-12-28T22:40:11-0600 bench sudo[714940]:     root : TTY=pts/3 ; PWD=/tmp ; USER=bench72968351 ; COMMAND=/usr/bin/env XDG_RUNTIME_DIR=/run/user/1001 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/100
+2026-12-28T22:40:11-0600 bench sudo[715014]:     root : TTY=pts/3 ; PWD=/tmp ; USER=bench72968351 ; COMMAND=/usr/bin/env XDG_RUNTIME_DIR=/run/user/1001 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/100
+2026-12-28T22:40:11-0600 bench sudo[715027]:     root : TTY=pts/3 ; PWD=/tmp ; USER=bench72968351 ; COMMAND=/usr/bin/env XDG_RUNTIME_DIR=/run/user/1001 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/100
+2026-12-28T22:40:11-0600 bench sudo[715044]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/bash -c 'cd "$1" && sha256sum podmark.c mkimg.py l
+2026-12-28T22:40:11-0600 bench sudo[715051]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/python3 /tmp/bench72968351/.bench/verify.py /tmp/b
+2026-12-28T22:40:11-0600 bench sudo[715056]:     root : TTY=pts/3 ; PWD=/tmp ; USER=bench72968351 ; COMMAND=/usr/bin/env XDG_RUNTIME_DIR=/run/user/1001 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/100
+2026-12-28T22:40:11-0600 bench sudo[715059]:     root : TTY=pts/3 ; PWD=/tmp ; USER=bench72968351 ; COMMAND=/usr/bin/env XDG_RUNTIME_DIR=/run/user/1001 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/100
+2026-12-28T22:40:11-0600 bench sudo[715065]:     root : TTY=pts/3 ; PWD=/tmp ; USER=bench72968351 ; COMMAND=/usr/bin/env XDG_RUNTIME_DIR=/run/user/1001 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/100
+2026-12-28T22:40:11-0600 bench sudo[715068]:     root : TTY=pts/3 ; PWD=/tmp ; USER=bench72968351 ; COMMAND=/usr/bin/env XDG_RUNTIME_DIR=/run/user/1001 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/100
+2026-12-28T22:40:11-0600 bench sudo[715076]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=bench72968351 ; COMMAND=/usr/bin/env XDG_RUNTIME_DIR=/run/user/1001 DBUS_S
+2026-12-28T22:40:12-0600 bench sudo[715085]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/loginctl disable-linger bench72968351
+2026-12-28T22:40:12-0600 bench sudo[715088]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/loginctl terminate-user bench72968351
+2026-12-28T22:40:12-0600 bench sudo[715091]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/pkill -KILL -u bench72968351
+2026-12-28T22:40:12-0600 bench sudo[715101]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -f /etc/sudoers.d/bench72968351 /etc/sudoers.d/
+2026-12-28T22:40:12-0600 bench sudo[715105]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/timeout 20 ctr -n k8s.io images ls -q
+2026-12-28T22:40:12-0600 bench sudo[715116]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/timeout 20 ctr -n bench72968351 images ls -q
+2026-12-28T22:40:12-0600 bench sudo[715127]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/timeout 20 ctr -n bench72968351 containers ls -q
+2026-12-28T22:40:12-0600 bench sudo[715136]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/timeout 20 ctr namespaces remove bench72968351
+2026-12-28T22:40:12-0600 bench sudo[715147]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/sbin/userdel -r bench72968351
+2026-12-28T22:40:12-0600 bench sudo[715160]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/find /sys/fs/cgroup -maxdepth 9 -depth -type d -na
+2026-12-28T22:40:12-0600 bench sudo[715163]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/find /sys/fs/cgroup -maxdepth 9 -type d -name benc
+2026-12-28T22:40:12-0600 bench sudo[715167]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -f /etc/systemd/system/user@.service.d/bench729
+2026-12-28T22:40:12-0600 bench sudo[715170]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rmdir /etc/systemd/system/user@.service.d
+2026-12-28T22:40:12-0600 bench sudo[715173]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/systemctl daemon-reload
+2026-12-28T22:40:13-0600 bench sudo[715206]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -rf /tmp/bench72968351 /tmp/bench72968351-* /tm
+2026-12-28T22:40:13-0600 bench sudo[715210]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715214]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715218]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715222]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715226]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715230]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715234]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715238]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715242]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715246]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715250]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715254]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715258]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715262]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715266]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715270]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715274]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715278]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715282]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715286]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715290]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715294]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715298]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715302]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715306]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715310]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715314]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715318]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715322]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715326]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715330]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715334]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715338]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715342]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715346]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715350]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715354]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715358]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715362]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715366]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715370]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715374]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715378]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715382]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715386]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715390]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715394]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715398]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715402]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715406]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715410]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715414]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715418]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715422]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715426]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715430]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715434]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715438]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715442]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715446]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715450]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715454]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715458]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715462]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715466]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715470]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715474]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715478]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715482]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715486]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715490]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715494]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715498]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715502]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715506]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715510]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715514]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715518]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715522]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715526]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715530]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715534]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715538]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715542]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715546]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715550]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715554]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715558]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715562]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715566]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715570]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715574]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715578]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715582]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715586]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715590]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715594]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715598]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715602]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715606]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715610]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715614]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715618]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715622]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715626]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715630]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715634]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715638]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715642]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715646]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715650]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715654]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715658]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715662]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715666]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715670]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715674]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715678]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715682]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:13-0600 bench sudo[715686]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[715690]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[715694]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[715698]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[715702]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[715706]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[715710]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[715714]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[715718]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[715722]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[715726]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[715730]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[715734]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[715738]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[715742]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[715746]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[715750]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[715754]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[715758]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[715762]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[715766]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[715770]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[715774]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[715778]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[715782]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[715786]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[715790]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[715794]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -f /tmp/bench74592511-* /run/bench74592511-prox
+2026-12-28T22:40:14-0600 bench sudo[715800]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/ctr -n k8s.io images ls -q
+2026-12-28T22:40:14-0600 bench sudo[715808]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/sbin/userdel -r bench74592511-dev
+2026-12-28T22:40:14-0600 bench sudo[715811]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/sbin/userdel -r bench74592511-other
+2026-12-28T22:40:14-0600 bench sudo[715814]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/test -f /var/lib/bench74592511/groups.before
+2026-12-28T22:40:14-0600 bench sudo[715818]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/ls /etc/sudoers.d
+2026-12-28T22:40:14-0600 bench sudo[715821]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/grep -q bench74592511 /etc/sudoers.d/90-cloud-init
+2026-12-28T22:40:14-0600 bench sudo[715824]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/grep -q bench74592511 /etc/sudoers.d/README
+2026-12-28T22:40:14-0600 bench sudo[715827]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/grep -qa bench74592511 /usr/local/bin/crictl
+2026-12-28T22:40:14-0600 bench sudo[715830]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/test -f /var/lib/bench74592511/config.toml.orig
+2026-12-28T22:40:14-0600 bench sudo[715833]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/test -f /var/lib/bench74592511/config.toml.absent
+2026-12-28T22:40:14-0600 bench sudo[715836]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/test -f /var/lib/bench74592511/crictl.yaml.orig
+2026-12-28T22:40:14-0600 bench sudo[715839]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/test -f /var/lib/bench74592511/crictl.yaml.absent
+2026-12-28T22:40:14-0600 bench sudo[715842]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -rf /tmp/bench74592511 /var/lib/bench74592511
+2026-12-28T22:40:14-0600 bench sudo[715849]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[715853]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[715857]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[715861]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[715865]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[715869]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[715873]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[715877]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[715881]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[715885]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[715889]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[715893]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[715897]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[715901]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[715905]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[715909]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[715913]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[715917]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[715921]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[715925]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[715929]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[715933]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[715937]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[715941]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[715945]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[715949]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[715953]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[715957]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[715961]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[715965]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[715969]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[715973]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[715977]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[715981]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[715985]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[715989]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[715993]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[715997]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716001]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716005]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716009]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716013]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716017]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716021]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716025]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716029]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716033]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716037]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716041]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716045]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716049]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716053]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716057]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716061]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716065]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716069]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716073]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716077]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716081]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716085]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716089]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716093]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716097]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716101]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716105]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716109]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716113]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716117]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716121]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716125]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716129]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716133]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716137]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716141]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716145]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716149]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716153]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716157]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716161]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716165]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716169]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716173]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716177]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716181]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716185]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716189]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716193]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716197]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716201]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716205]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716209]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716213]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716217]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716221]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716225]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716229]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716233]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716237]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716241]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716245]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716249]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716253]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716257]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716261]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716265]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716269]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716273]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716277]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716281]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716285]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716289]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716293]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716297]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716301]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716305]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716309]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716313]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716317]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716321]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716325]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716329]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716333]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716337]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716341]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716345]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716349]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716353]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716357]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716361]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716365]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716369]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716373]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716377]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716381]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716385]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716389]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716393]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716397]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716401]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716405]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716409]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716413]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716417]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716421]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716425]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716429]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716433]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:14-0600 bench sudo[716437]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -f /tmp/bench74592511-* /run/bench74592511-prox
+2026-12-28T22:40:14-0600 bench sudo[716443]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/ctr -n k8s.io images ls -q
+2026-12-28T22:40:14-0600 bench sudo[716451]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/sbin/userdel -r bench74592511-dev
+2026-12-28T22:40:14-0600 bench sudo[716454]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/sbin/userdel -r bench74592511-other
+2026-12-28T22:40:14-0600 bench sudo[716457]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/test -f /var/lib/bench74592511/groups.before
+2026-12-28T22:40:14-0600 bench sudo[716461]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/ls /etc/sudoers.d
+2026-12-28T22:40:14-0600 bench sudo[716464]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/grep -q bench74592511 /etc/sudoers.d/90-cloud-init
+2026-12-28T22:40:14-0600 bench sudo[716467]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/grep -q bench74592511 /etc/sudoers.d/README
+2026-12-28T22:40:14-0600 bench sudo[716470]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/grep -qa bench74592511 /usr/local/bin/crictl
+2026-12-28T22:40:14-0600 bench sudo[716473]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/test -f /var/lib/bench74592511/config.toml.orig
+2026-12-28T22:40:14-0600 bench sudo[716476]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/test -f /var/lib/bench74592511/config.toml.absent
+2026-12-28T22:40:14-0600 bench sudo[716479]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/test -f /var/lib/bench74592511/crictl.yaml.orig
+2026-12-28T22:40:14-0600 bench sudo[716482]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/test -f /var/lib/bench74592511/crictl.yaml.absent
+2026-12-28T22:40:14-0600 bench sudo[716485]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -rf /tmp/bench74592511 /var/lib/bench74592511
+2026-12-28T22:40:14-0600 bench sudo[716488]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/mkdir -p /var/lib/bench74592511
+2026-12-28T22:40:14-0600 bench sudo[716491]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/chmod 700 /var/lib/bench74592511
+2026-12-28T22:40:14-0600 bench sudo[716494]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/cp -p /etc/containerd/config.toml /var/lib/bench74
+2026-12-28T22:40:14-0600 bench sudo[716497]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/cp -p /etc/crictl.yaml /var/lib/bench74592511/cric
+2026-12-28T22:40:14-0600 bench sudo[716502]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tee /var/lib/bench74592511/groups.before
+2026-12-28T22:40:14-0600 bench sudo[716505]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -rf /tmp/bench74592511
+2026-12-28T22:40:14-0600 bench sudo[716515]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tee /etc/crictl.yaml
+2026-12-28T22:40:14-0600 bench sudo[716518]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/mkdir -p /etc/containerd
+2026-12-28T22:40:14-0600 bench sudo[716522]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tee /etc/containerd/config.toml
+2026-12-28T22:40:14-0600 bench sudo[716531]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/systemctl restart containerd
+2026-12-28T22:40:14-0600 bench sudo[716559]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/crictl info
+2026-12-28T22:40:14-0600 bench sudo[716569]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/systemctl reset-failed containerd
+2026-12-28T22:40:14-0600 bench sudo[716572]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/crictl info
+2026-12-28T22:40:14-0600 bench sudo[716584]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/sbin/useradd -m -s /bin/bash bench74592511-dev
+2026-12-28T22:40:14-0600 bench sudo[716595]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/sbin/useradd -m -s /bin/bash bench74592511-other
+2026-12-28T22:40:14-0600 bench sudo[716608]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/python3 -
+2026-12-28T22:40:15-0600 bench sudo[716611]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/crictl info
+2026-12-28T22:40:15-0600 bench sudo[716629]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=bench74592511-dev ; COMMAND=/usr/local/bin/crictl info
+2026-12-28T22:40:15-0600 bench sudo[716645]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=bench74592511-other ; COMMAND=/usr/local/bin/crictl info
+2026-12-28T22:40:15-0600 bench sudo[716656]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/sbin/usermod -a -G containerd-group bench74592511-dev
+2026-12-28T22:40:15-0600 bench sudo[716659]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/mkdir -p /etc/containerd/
+2026-12-28T22:40:15-0600 bench sudo[716662]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tee /etc/containerd/config.toml
+2026-12-28T22:40:15-0600 bench sudo[716665]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/systemctl restart containerd
+2026-12-28T22:40:15-0600 bench sudo[716703]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/python3 /tmp/bench74592511/.bench/verify.py /tmp/b
+2026-12-28T22:40:15-0600 bench sudo[716719]:     root : TTY=pts/3 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=bench74592511-other ; COMMAND=/usr/local/bin/crictl images -o json
+2026-12-28T22:40:15-0600 bench sudo[716734]:     root : TTY=pts/3 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=bench74592511-dev ; COMMAND=/usr/local/bin/crictl version
+2026-12-28T22:40:15-0600 bench sudo[716743]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[716747]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[716751]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[716755]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[716759]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[716763]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[716767]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[716771]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[716775]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[716779]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[716783]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[716787]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[716791]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[716795]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[716799]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[716803]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[716807]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[716811]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[716815]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[716819]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[716823]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[716827]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[716831]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[716835]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[716839]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[716843]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[716847]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[716851]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[716855]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[716859]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[716863]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[716867]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[716871]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[716875]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[716879]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[716883]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[716887]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[716891]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[716895]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[716899]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[716903]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[716907]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[716911]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[716915]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[716919]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[716923]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[716927]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[716931]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[716935]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[716939]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[716943]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[716947]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[716951]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[716955]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[716959]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[716963]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[716967]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[716971]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[716975]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[716979]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[716983]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[716987]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[716991]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[716995]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[716999]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717003]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717007]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717011]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717015]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717019]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717023]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717027]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717031]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717035]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717039]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717043]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717047]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717051]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717055]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717059]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717063]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717067]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717071]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717075]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717079]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717083]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717087]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717091]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717095]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717099]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717103]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717107]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717111]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717115]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717119]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717123]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717127]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717131]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717135]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717139]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717143]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717147]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717151]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717155]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717159]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717163]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717167]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717171]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717175]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717179]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717183]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717187]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717191]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717195]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717199]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717203]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717207]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717211]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717215]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717219]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717223]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717227]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717231]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717235]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717239]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717243]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717247]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717251]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717255]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717259]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717263]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717267]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717271]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717275]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717279]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717283]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717287]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717291]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717295]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717299]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717303]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717307]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717311]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717315]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717319]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717323]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tr \\0 ' '
+2026-12-28T22:40:15-0600 bench sudo[717327]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -f /tmp/bench74592511-* /run/bench74592511-prox
+2026-12-28T22:40:15-0600 bench sudo[717333]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/ctr -n k8s.io images ls -q
+2026-12-28T22:40:15-0600 bench sudo[717342]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/ctr -n k8s.io images rm registry.bench745925
+2026-12-28T22:40:15-0600 bench sudo[717351]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/sbin/userdel -r bench74592511-dev
+2026-12-28T22:40:15-0600 bench sudo[717361]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/sbin/userdel -r bench74592511-other
+2026-12-28T22:40:15-0600 bench sudo[717371]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/test -f /var/lib/bench74592511/groups.before
+2026-12-28T22:40:15-0600 bench sudo[717374]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/cat /var/lib/bench74592511/groups.before
+2026-12-28T22:40:15-0600 bench sudo[717385]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/ls /etc/sudoers.d
+2026-12-28T22:40:15-0600 bench sudo[717388]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/grep -q bench74592511 /etc/sudoers.d/90-cloud-init
+2026-12-28T22:40:15-0600 bench sudo[717391]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/grep -q bench74592511 /etc/sudoers.d/README
+2026-12-28T22:40:15-0600 bench sudo[717394]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/grep -qa bench74592511 /usr/local/bin/crictl
+2026-12-28T22:40:15-0600 bench sudo[717397]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/test -f /var/lib/bench74592511/config.toml.orig
+2026-12-28T22:40:15-0600 bench sudo[717400]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/cp -p /var/lib/bench74592511/config.toml.orig /etc
+2026-12-28T22:40:15-0600 bench sudo[717403]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/test -f /var/lib/bench74592511/crictl.yaml.orig
+2026-12-28T22:40:15-0600 bench sudo[717406]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/cp -p /var/lib/bench74592511/crictl.yaml.orig /etc
+2026-12-28T22:40:15-0600 bench sudo[717409]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/systemctl restart containerd
+2026-12-28T22:40:16-0600 bench sudo[717437]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -rf /tmp/bench74592511 /var/lib/bench74592511
+2026-12-28T22:40:16-0600 bench sudo[717442]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/ctr -n bench75294704 tasks ls -q
+2026-12-28T22:40:18-0600 bench sudo[717452]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/ctr -n bench75294704 tasks ls -q
+2026-12-28T22:40:18-0600 bench sudo[717461]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/ctr -n bench75294704 containers ls -q
+2026-12-28T22:40:18-0600 bench sudo[717471]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/ctr -n bench75294704 images ls -q
+2026-12-28T22:40:18-0600 bench sudo[717479]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/ctr namespaces rm bench75294704
+2026-12-28T22:40:18-0600 bench sudo[717487]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -rf /run/containerd/runc/bench75294704 /run/con
+2026-12-28T22:40:18-0600 bench sudo[717490]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -f /dev/bench75294704-vol
+2026-12-28T22:40:18-0600 bench sudo[717494]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/sbin/losetup -j /var/lib/bench75294704/vol.img -O NAME
+2026-12-28T22:40:18-0600 bench sudo[717498]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/sbin/losetup -j /var/lib/bench75294704/decoy.img -O NA
+2026-12-28T22:40:18-0600 bench sudo[717501]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -rf /tmp/bench75294704 /var/lib/bench75294704
+2026-12-28T22:40:18-0600 bench sudo[717507]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/ctr version
+2026-12-28T22:40:18-0600 bench sudo[717517]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/ctr -n bench75294704 tasks ls -q
+2026-12-28T22:40:19-0600 bench sudo[717526]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/ctr -n bench75294704 tasks ls -q
+2026-12-28T22:40:19-0600 bench sudo[717535]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/ctr -n bench75294704 containers ls -q
+2026-12-28T22:40:19-0600 bench sudo[717544]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/ctr -n bench75294704 images ls -q
+2026-12-28T22:40:19-0600 bench sudo[717552]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/ctr namespaces rm bench75294704
+2026-12-28T22:40:19-0600 bench sudo[717560]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -rf /run/containerd/runc/bench75294704 /run/con
+2026-12-28T22:40:19-0600 bench sudo[717563]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -f /dev/bench75294704-vol
+2026-12-28T22:40:19-0600 bench sudo[717567]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/sbin/losetup -j /var/lib/bench75294704/vol.img -O NAME
+2026-12-28T22:40:19-0600 bench sudo[717571]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/sbin/losetup -j /var/lib/bench75294704/decoy.img -O NA
+2026-12-28T22:40:19-0600 bench sudo[717574]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -rf /tmp/bench75294704 /var/lib/bench75294704
+2026-12-28T22:40:19-0600 bench sudo[717577]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -rf /tmp/bench75294704
+2026-12-28T22:40:19-0600 bench sudo[717591]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/mkdir -p /var/lib/bench75294704
+2026-12-28T22:40:19-0600 bench sudo[717594]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/python3 /tmp/bench75294704/.bench/lab.py up /tmp/b
+2026-12-28T22:40:19-0600 bench sudo[717615]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/sbin/losetup -a
+2026-12-28T22:40:19-0600 bench sudo[717626]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/sbin/losetup -a
+=== resolved.conf now and who wrote it
+[Resolve]
+DNS=8.8.8.8 8.8.4.4
+2026-12-28T22:59:37-0600 bench sudo[772796]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tee /etc/systemd/resolved.conf
+2026-12-28T22:59:37-0600 bench sudo[772799]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/systemctl restart systemd-resolved
+2026-12-28T23:14:37-0600 bench sudo[786148]:   ubuntu : TTY=pts/0 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/sha256sum /etc/containerd/config.toml /etc/crictl.yaml /etc/systemd/re
+2026-12-28T23:14:37-0600 bench sudo[786157]:   ubuntu : TTY=pts/0 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/journalctl -u systemd-resolved --since '2026-12-28 21:00' --no-pager
+2026-12-28T23:18:14-0600 bench sudo[786212]:   ubuntu : TTY=pts/0 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/sha256sum /etc/containerd/config.toml /etc/crictl.yaml /etc/systemd/re
+2026-12-28T23:18:26-0600 bench sudo[786231]:   ubuntu : TTY=pts/0 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/journalctl -u systemd-resolved --since '2026-12-28 21:00' --no-pager
+=== broken unit links
+lrwxrwxrwx 1 root root 53 2026-12-14 19:19:19.565556206 -0600 bench71671179-master-crio.service -> /etc/systemd/system/bench71671179-master-crio.service
+lrwxrwxrwx 1 root root 54 2026-12-14 19:19:20.145557829 -0600 bench71671179-worker1-crio.service -> /etc/systemd/system/bench71671179-worker1-crio.service
+lrwxrwxrwx 1 root root 54 2026-12-14 19:19:20.613559141 -0600 bench71671179-worker2-crio.service -> /etc/systemd/system/bench71671179-worker2-crio.service
+=== extra lines in the harness log
+grep: logs/qwen2.5-7b-instruct_run1_rerun_13-205_excl44_harness.log: No such file or directory
