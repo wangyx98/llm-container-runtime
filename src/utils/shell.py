@@ -58,6 +58,10 @@ def _run(cmd: list[str], timeout: int) -> ShellResult:
             stdin=subprocess.DEVNULL,
             capture_output=True,
             text=True,
+            # a solution may print non-UTF-8 bytes; that must not crash the driver
+            # (it used to skip the case's cleanup and leave helpers running)
+            encoding="utf-8",
+            errors="replace",
             timeout=timeout,
         )
     except subprocess.TimeoutExpired as exc:
