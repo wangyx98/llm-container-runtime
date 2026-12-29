@@ -1,0 +1,16 @@
+rows without verdict in the rerun: []
+originally without verdict: 11 | had verdict: 151
+  A q78814823 verdict oracle_passed = False
+  A q74562978 verdict oracle_passed = False
+  A q74595635 verdict oracle_passed = False
+  A q74849789 verdict oracle_passed = False
+  A q71218538 verdict oracle_passed = False
+  A q74595501 verdict oracle_passed = False
+  A q75385049 verdict oracle_passed = False
+  A q65393959 verdict oracle_passed = False
+  A q70714501 verdict oracle_passed = False
+  A q74592511 verdict oracle_passed = False
+  A q75757759 verdict oracle_passed = False
+B) oracle result differs among rows with a verdict in both runs: 0 []
+   passes in the original within 44-205: [] | passes in the rerun: []
+D) pause-straddling row q60714937 | original verdict: True oracle: False | rerun verdict: True oracle: False

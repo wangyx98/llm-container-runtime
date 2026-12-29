@@ -1,0 +1,6 @@
+Phi-3.5-mini-instruct, C0. For each run: raw results, clean-host re-execution, official merged results.
+run1: raw results/2026-12-25_05-07-03 | rerun results/2026-12-27_18-16-39 | merged results/2026-12-25_phi-3.5-mini_run1_merged
+run2: raw results/2026-12-27_20-16-52 | rerun results/2026-12-28_02-29-55 | merged results/2026-12-27_phi-3.5-mini_run2_merged
+run3: raw results/2026-12-28_05-10-34 | rerun results/2026-12-28_18-04-03 | merged results/2026-12-28_phi-3.5-mini_run3_merged
+Model outputs: samples/generated/full/C0/phi-3.5-mini-instruct/run{1,2,3}.json and hpc/raw/phi-3.5-mini-instruct/
+Host-fault evidence: logs/phi-3.5-mini_run{2,3}_* (sudo timeline, containerd journal, orphan processes, clock evidence)
