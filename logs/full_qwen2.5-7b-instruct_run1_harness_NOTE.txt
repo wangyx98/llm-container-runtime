@@ -1,0 +1,5 @@
+The original console log of this run was overwritten by mistake (compute_pass_at_1.py output was piped into this file name).
+This file was recovered from the tmux scrollback of the benchmark session (tmux capture-pane), starting at the line "running 205 sample(s)" and ending at "wrote 205 rows".
+It was checked line by line against results/2026-12-28_20-00-41/results.csv: 205 case lines, same order, same PASS/FAIL.
+The compute output that overwrote it is saved as logs/full_qwen2.5-7b-instruct_run1_compute.txt.
+One line (q73910486) carries the prefix "[sudo] password for ubuntu: ", printed by a sudo call during that case.

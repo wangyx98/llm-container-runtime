@@ -1,0 +1,75 @@
+ubuntu@bench:~/c0-baseline/llm-container-runtime$ cd ~/c0-baseline/llm-container-runtime
+ubuntu@bench:~/c0-baseline/llm-container-runtime$ LOGF=logs/full_qwen2.5-7b-instruct_run1_harness.log
+while true; do
+  A=$(systemctl show containerd -p ActiveState --value); R=$(systemctl show containerd -p NRestarts --value)
+  N=$(grep -c -E "^\[q[0-9]+\]" "$LOGF" 2>/dev/null)
+  echo "$(date +%T) done=${N:-0}/205 containerd=$A NRestarts=$R"
+  if [ "$A" != active ] || [ "$R" != 0 ]; then echo "!!! containerd is not healthy: do not touch anything, paste this out
+put"; fi
+  sleep 120
+done
+  if [ "$A" != active ] || [ "$R" != 0 ]; then echo "LOGF=logs/full_qwen2.5-7b-instruct_run1_harness.log! containerd is n
+ot healthy: do not touch anything, paste this output"; fi
+18:20:02 done=2/205 containerd=active NRestarts=0
+18:22:02 done=10/205 containerd=active NRestarts=0
+18:24:03 done=11/205 containerd=active NRestarts=0
+18:26:03 done=17/205 containerd=active NRestarts=0
+18:28:03 done=25/205 containerd=active NRestarts=0
+18:30:03 done=25/205 containerd=active NRestarts=0
+18:32:03 done=25/205 containerd=active NRestarts=0
+18:34:03 done=27/205 containerd=active NRestarts=0
+18:36:03 done=31/205 containerd=active NRestarts=0
+18:38:03 done=31/205 containerd=active NRestarts=0
+18:40:03 done=34/205 containerd=active NRestarts=0
+18:42:03 done=45/205 containerd=active NRestarts=0
+18:44:03 done=50/205 containerd=active NRestarts=0
+18:46:03 done=50/205 containerd=active NRestarts=0
+18:48:03 done=53/205 containerd=active NRestarts=0
+18:50:03 done=53/205 containerd=active NRestarts=0
+18:52:03 done=62/205 containerd=active NRestarts=0
+18:54:03 done=68/205 containerd=active NRestarts=0
+18:56:03 done=68/205 containerd=active NRestarts=0
+18:58:03 done=76/205 containerd=active NRestarts=0
+19:00:04 done=80/205 containerd=active NRestarts=0
+19:02:04 done=85/205 containerd=active NRestarts=0
+19:04:04 done=86/205 containerd=active NRestarts=0
+19:06:04 done=92/205 containerd=active NRestarts=0
+19:08:04 done=104/205 containerd=active NRestarts=0
+19:10:04 done=109/205 containerd=active NRestarts=0
+19:12:04 done=119/205 containerd=active NRestarts=0
+19:14:04 done=122/205 containerd=active NRestarts=0
+19:16:04 done=126/205 containerd=active NRestarts=0
+19:18:04 done=130/205 containerd=active NRestarts=0
+19:20:05 done=131/205 containerd=active NRestarts=0
+19:22:05 done=132/205 containerd=active NRestarts=0
+19:24:05 done=143/205 containerd=active NRestarts=0
+19:26:05 done=149/205 containerd=active NRestarts=0
+19:28:05 done=160/205 containerd=active NRestarts=0
+19:30:05 done=164/205 containerd=active NRestarts=0
+19:32:05 done=164/205 containerd=active NRestarts=0
+19:34:05 done=167/205 containerd=active NRestarts=0
+19:36:05 done=170/205 containerd=active NRestarts=0
+19:38:05 done=175/205 containerd=active NRestarts=0
+19:40:05 done=175/205 containerd=active NRestarts=0
+19:42:05 done=184/205 containerd=active NRestarts=0
+19:44:05 done=189/205 containerd=active NRestarts=0
+19:46:05 done=189/205 containerd=active NRestarts=0
+19:48:06 done=194/205 containerd=active NRestarts=0
+19:50:06 done=194/205 containerd=active NRestarts=0
+19:52:06 done=194/205 containerd=active NRestarts=0
+19:54:06 done=194/205 containerd=active NRestarts=0
+19:56:06 done=194/205 containerd=active NRestarts=0
+19:58:06 done=198/205 containerd=active NRestarts=0
+20:00:06 done=203/205 containerd=active NRestarts=0
+20:02:06 done=205/205 containerd=active NRestarts=0
+20:04:07 done=205/205 containerd=active NRestarts=0
+20:06:07 done=205/205 containerd=active NRestarts=0
+20:08:07 done=205/205 containerd=active NRestarts=0
+20:10:07 done=205/205 containerd=active NRestarts=0
+20:12:07 done=205/205 containerd=active NRestarts=0
+20:14:08 done=205/205 containerd=active NRestarts=0
+20:16:08 done=205/205 containerd=active NRestarts=0
+20:18:08 done=205/205 containerd=active NRestarts=0
+20:20:08 done=205/205 containerd=active NRestarts=0
+^C
+ubuntu@bench:~/c0-baseline/llm-container-runtime$

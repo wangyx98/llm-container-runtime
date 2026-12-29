@@ -1,0 +1,46 @@
+======================================================================
+position 13 q59811664
+driver exception: 'utf-8' codec can't decode byte 0xb7 in position 1042: invalid start byte
+======================================================================
+position 52 q77040211
+setup.sh failed: openssl, gcc, sudo...
+containerd github.com/containerd/containerd/v2 v2.2.1 dea7da592f5d1d2b7755e3a161be07f43fad8f75
+crictl version v1.34.0
+[setup] clearing leftovers from a previous run (idempotency)...
+[setup] checking that port 5000 is free...
+[setup] ERROR: something already listens on port 5000 
+======================================================================
+position 92 q77602468
+driver exception: 'utf-8' codec can't decode byte 0xb7 in position 4626: invalid start byte
+======================================================================
+position 93 q77827486
+setup.sh failed: e up; last log lines:
+time="2026-12-28T19:06:03-06:00" level=error msg="reading system config \"/etc/containers/containers.conf.d/crun-wasm.conf\": decode configuration /etc/containers/containers.conf.d/crun-wasm.conf: open /etc/containers/containers.conf.d/crun-wasm.conf: no such file or directory" time="2026-12-28T19:06:01-06:00" level=error msg="reading system config \"/etc/containers/containers.conf.d/crun-wasm.conf\": decode configuration /etc/containers/containers.conf.d/crun-wasm.conf: open /etc/containers/containers.conf.d/crun-wasm.conf: no such file or directory"
+======================================================================
+position 112 q68471241
+precondition failed: environment not in expected initial state:  the node: plain HTTP gives metrics, a TLS client fails...
+  -> scrape: curl: (35) error:0A00010B:SSL routines::wrong version number
+[precondition] the upgrade boundary, measured with CRI-Os beside the node (same drop-in, port 5556 and 5557)...
+  -> v1.21.0: plain HTTP metrics, no TLS (the certificate is ignored, as in 1.20)
+[precondition] FAIL: a CRI-O v1.22.4 could not be started beside the node
+======================================================================
+position 136 q75346313
+setup.sh failed: pid 256020: /usr/local/bin/dockerd --host unix:///run/bench77602468/docker.sock --pidfile /run/bench77602468/docker.pid --data-root ).
+[setup]        This case unloads the docker-default AppArmor profile from the kernel; stop that daemon first (for example: sudo systemctl stop docker docker.socket). 
+======================================================================
+position 145 q59763024
+setup.sh failed:  touched.
+containerd github.com/containerd/containerd/v2 v2.2.1 dea7da592f5d1d2b7755e3a161be07f43fad8f75
+[setup] clearing leftovers from a previous run (idempotency)...
+[setup] NOT APPLICABLE: something listens on port 80 of this machine (the controller of the exercise needs it, on the host network) 
+======================================================================
+position 193 q65724285
+setup.sh failed: setup] clearing leftovers from a previous run (idempotency)...
+[setup] checking that 192.168.252.7:5000 (the lab's registry) is free, and gcc is there (two tiny static programs, so nothing but the lab's registry has to be pulled from)...
+[setup] ERROR: something already listens on 192.168.252.7:5000 
+======================================================================
+position 194 q69672550
+setup.sh failed: etup] clearing leftovers from a previous run (idempotency)...
+[setup] making sure host port 5000 is free: nothing listens on it and no NAT rule
+[setup] mentions it (this case owns that port while it runs)...
+[setup] ERROR: something on this machine already listens on port 5000; stop it and run again 

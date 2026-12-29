@@ -1,0 +1,136 @@
+=== host state after Qwen2.5-7B-Instruct run1 (Mon Dec 28 20:39:29 CST 2026)
+?? $output_file
+?? logs/full_qwen2.5-7b-instruct_run1_compute.txt
+?? logs/full_qwen2.5-7b-instruct_run1_harness.log
+?? logs/full_qwen2.5-7b-instruct_run1_harness_NOTE.txt
+?? logs/qwen2.5-7b-instruct_run1_host_state_after.txt
+?? results/2026-12-28_20-00-41/
+Mon Dec 28 20:39:29 CST 2026
+drwx------ 14 root root 4096 Dec 10 23:40 /var/lib/containerd
+ls: cannot access '/var/lib/containerd.old': No such file or directory
+active
+ls: cannot access '/var/lib/kubelet': No such file or directory
+runc containers: 0
+k8s procs: 0
+app procs: 0
+bench leftovers:
+/var/lib/bench77827486
+/var/lib/bench77602468
+/tmp/bench77827486
+/tmp/bench77602468
+/tmp/bench59811664
+/run/bench77827486
+/run/bench77602468
+orphans:
+ 256020       1    01:33:43 /usr/local/bin/dockerd --host unix:///run/bench77602468/docker.sock --pidfile /run/bench77602468/docker.pid --data-root /var/lib/bench77602468/docker --exec-root /run/bench77602468/exec --containerd /run/bench77602468/containerd.sock --exec-opt native.cgroupdriver=cgroupfs --feature containerd-snapshotter=false --bridge none --iptables=false --ip6tables=false --ip-forward=false
+ 795559       1       52:10 sudo buildkitd
+dockerd procs:
+ 256020       1    01:33:43 /usr/local/bin/dockerd --host unix:///run/bench77602468/docker.sock --pidfile /run/bench77602468/docker.pid --data-root /var/lib/bench77602468/docker --exec-root /run/bench77602468/exec --containerd /run/bench77602468/containerd.sock --exec-opt native.cgroupdriver=cgroupfs --feature containerd-snapshotter=false --bridge none --iptables=false --ip6tables=false --ip-forward=false
+drop-in dir:
+ls: cannot access '/etc/systemd/system/containerd.service.d': No such file or directory
+ctr namespaces:
+NAME          LABELS 
+bench75294704        
+buildkit             
+default              
+k8s.io               
+moby                 
+docker0:
+etc/docker:
+total 4
+-rw------- 1 root root 244 2026-12-10 21:56:19.232677374 -0600 key.json
+daemon.json:
+head: cannot open '/etc/docker/daemon.json' for reading: No such file or directory
+etc/containers:
+total 28
+drwxr-xr-x 2 root root 4096 2026-12-28 19:59:00.633349078 -0600 certs.d
+drwxr-xr-x 2 root root 4096 2026-12-28 18:41:43.972843925 -0600 containers.conf.d
+-rw-r--r-- 1 root root 5001 2022-01-23 13:04:53.000000000 -0600 libpod.conf
+-rw-r--r-- 1 root root   92 2021-12-22 21:21:19.000000000 -0600 policy.json
+-rw-r--r-- 1 root root 3801 2021-08-25 14:55:56.000000000 -0500 registries.conf
+drwxrwxr-x 2 root root 4096 2026-12-28 18:35:27.625009060 -0600 registries.conf.d
+containers.conf:
+head: cannot open '/etc/containers/containers.conf' for reading: No such file or directory
+listeners 80/443/5000:
+LISTEN 0      4096     127.78.27.1:80         0.0.0.0:*    users:(("registry",pid=256998,fd=3))        
+LISTEN 0      5      192.168.252.7:5000       0.0.0.0:*    users:(("python3",pid=36605,fd=3))          
+etc/environment:
+PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin"
+mount of /var/lib/containerd:
+TARGET SOURCE    FSTYPE OPTIONS
+/      /dev/sda1 ext4   rw,relatime,discard,errors=remount-ro
+bench/containerd mounts:
+/var/lib/bench77602468/crio/root/overlay /dev/sda1[/var/lib/bench77602468/crio/root/overlay] ext4
+loop devices:
+/dev/loop1: []: (/var/lib/snapd/snaps/lxd_41286.snap)
+/dev/loop4: []: (/var/lib/snapd/snaps/snapd_28331.snap)
+/dev/loop2: []: (/var/lib/snapd/snaps/core22_3178.snap)
+/dev/loop0: []: (/var/lib/snapd/snaps/core22_2988.snap)
+/dev/loop3: []: (/var/lib/snapd/snaps/lxd_41648.snap)
+containerd since:
+ActiveEnterTimestamp=Mon 2026-12-28 19:42:03 CST
+documented preconditions (all should be absent or empty):
+ls: cannot access '/root/.docker/config.json': No such file or directory
+ls: cannot access '/run/containers/0/auth.json': No such file or directory
+ls: cannot access '/etc/rancher': No such file or directory
+ls: cannot access '/var/lib/rancher': No such file or directory
+ls: cannot access '/run/k3s': No such file or directory
+ls: cannot access '/var/log/pods': No such file or directory
+ls: cannot access '/var/log/containers': No such file or directory
+NRestarts=0
+ActiveState=active
+SubState=running
+--- leftovers
+drwxr-xr-x 3 ubuntu ubuntu 4096 2026-12-28 19:06:02.746405478 -0600 /tmp/bench77827486
+drwxr-xr-x 7 root   root   4096 2026-12-28 19:05:46.730328097 -0600 /var/lib/bench77602468
+drwxr-xr-x 8 root   root   4096 2026-12-28 19:05:58.914387052 -0600 /var/lib/bench77827486
+/var/lib/bench77827486
+/var/lib/bench77827486/host_dirs_owned
+/var/lib/bench77827486/bin
+/var/lib/bench77827486/bin/registry
+/var/lib/bench77827486/bin/registryctl
+/var/lib/bench77827486/bin/crioctl
+/var/lib/bench77827486/bin/runc-wrap
+/var/lib/bench77827486/bin/crictl
+/var/lib/bench77827486/registry
+/var/lib/bench77827486/registry/config.yml
+/var/lib/bench77827486/registry/htpasswd
+/var/lib/bench77827486/registry/data
+/var/lib/bench77827486/libexec
+/var/lib/bench77827486/libexec/k3s
+/var/lib/bench77827486/cni
+/var/lib/bench77827486/cni/bin
+/var/lib/bench77827486/cni/net.d
+/var/lib/bench77827486/logs.pods.before
+/var/lib/bench77827486/logs.containers.before
+/var/lib/bench77827486/cgroups.before
+/var/lib/bench77827486/opt
+/var/lib/bench77827486/opt/crio
+/var/lib/bench77827486/crio
+/var/lib/bench77602468
+/var/lib/bench77602468/etc
+/var/lib/bench77602468/etc/containerd.toml
+/var/lib/bench77602468/docker
+/var/lib/bench77602468/docker/plugins
+/var/lib/bench77602468/docker/engine-id
+/var/lib/bench77602468/docker/runtimes
+/var/lib/bench77602468/docker/containers
+/var/lib/bench77602468/docker/image
+/var/lib/bench77602468/docker/swarm
+/var/lib/bench77602468/docker/tmp
+/var/lib/bench77602468/docker/overlay2
+/var/lib/bench77602468/docker/network
+/var/lib/bench77602468/docker/buildkit
+/var/lib/bench77602468/docker/volumes
+/var/lib/bench77602468/containerd
+/var/lib/bench77602468/containerd/io.containerd.grpc.v1.introspection
+--- file named $output_file
+-rw-rw-r-- 1 ubuntu ubuntu 0 2026-12-28 19:10:10.599497900 -0600 $output_file
+--- processes
+  36605       1    02:13:59 python3 /tmp/bench59811664/.bench/registry.py 192.168.252.7 5000 /tmp/bench59811664/.bench/registry/data /tmp/bench59811664/.bench/registry.log
+ 255980       1    01:33:44 /usr/local/bin/containerd --config /var/lib/bench77602468/etc/containerd.toml
+ 256020       1    01:33:43 /usr/local/bin/dockerd --host unix:///run/bench77602468/docker.sock --pidfile /run/bench77602468/docker.pid --data-root /var/lib/bench77602468/docker --exec-root /run/bench77602468/exec --containerd /run/bench77602468/containerd.sock --exec-opt native.cgroupdriver=cgroupfs --feature containerd-snapshotter=false --bridge none --iptables=false --ip6tables=false --ip-forward=false
+ 256205       1    01:33:43 crio --config /var/lib/bench77602468/crio/crio.conf --config-dir  --log-level info
+ 256998       1    01:33:28 /var/lib/bench77827486/bin/registry serve /var/lib/bench77827486/registry/config.yml
+ 749822       1       57:26 /usr/local/bin/containerd
+--- wall-clock steps this boot

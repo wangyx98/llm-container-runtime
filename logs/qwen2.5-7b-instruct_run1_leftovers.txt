@@ -1,0 +1,40 @@
+=== leftover processes, ports and mounts after Qwen2.5-7B-Instruct run1 (Mon Dec 28 20:43:07 CST 2026)
+  36605       1 Mon Dec 28 18:25:30 2026    02:17:37 python3 /tmp/bench59811664/.bench/registry.py 192.168.252.7 5000 /tmp/bench59811664/.bench/registry/data /tmp/bench59811664/.bench/registry.log
+ 255980       1 Mon Dec 28 19:05:45 2026    01:37:22 /usr/local/bin/containerd --config /var/lib/bench77602468/etc/containerd.toml
+ 256020       1 Mon Dec 28 19:05:46 2026    01:37:21 /usr/local/bin/dockerd --host unix:///run/bench77602468/docker.sock --pidfile /run/bench77602468/docker.pid --data-root /var/lib/bench77602468/docker --exec-root /run/bench77602468/exec --containerd /run/bench77602468/containerd.sock --exec-opt native.cgroupdriver=cgroupfs --feature containerd-snapshotter=false --bridge none --iptables=false --ip6tables=false --ip-forward=false
+ 256205       1 Mon Dec 28 19:05:46 2026    01:37:21 crio --config /var/lib/bench77602468/crio/crio.conf --config-dir  --log-level info
+ 256998       1 Mon Dec 28 19:06:01 2026    01:37:06 /var/lib/bench77827486/bin/registry serve /var/lib/bench77827486/registry/config.yml
+ 436434       1 Mon Dec 28 19:27:19 2026    01:15:48 /usr/bin/crio
+--- listening sockets
+LISTEN 0      4096     127.78.27.1:80         0.0.0.0:*    users:(("registry",pid=256998,fd=3))        
+LISTEN 0      4096       127.0.0.1:37509      0.0.0.0:*    users:(("crio",pid=256205,fd=10))           
+LISTEN 0      4096       127.0.0.1:46433      0.0.0.0:*    users:(("containerd",pid=749822,fd=16))     
+LISTEN 0      4096       127.0.0.1:38365      0.0.0.0:*    users:(("crio",pid=436434,fd=10))           
+LISTEN 0      5      192.168.252.7:5000       0.0.0.0:*    users:(("python3",pid=36605,fd=3))          
+u_str LISTEN 0      4096               /run/bench77602468/containerd.sock.ttrpc 1596358            * 0    users:(("containerd",pid=255980,fd=10))                                        
+u_str LISTEN 0      4096                     /run/bench77602468/containerd.sock 1596359            * 0    users:(("containerd",pid=255980,fd=11))                                        
+u_str LISTEN 0      4096                         /run/bench77602468/docker.sock 1597363            * 0    users:(("dockerd",pid=256020,fd=3))                                            
+u_str LISTEN 0      4096                   /run/bench77602468/exec/metrics.sock 1597370            * 0    users:(("dockerd",pid=256020,fd=7))                                            
+u_str LISTEN 0      4096   /run/bench77602468/exec/libnetwork/3784a7da56e1.sock 1599439            * 0    users:(("dockerd",pid=256020,fd=12))                                           
+u_str LISTEN 0      4096                           /run/bench77602468/crio.sock 1598118            * 0    users:(("crio",pid=256205,fd=8))                                               
+--- IP aliases
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp0s1           UP             192.168.252.7/24 metric 100 fd36:2b5d:1619:9d8a:5054:ff:fe7a:43e5/64 fe80::5054:ff:fe7a:43e5/64 
+cni-podman0      DOWN           10.88.0.1/16 fe80::e425:98ff:fef8:e1b/64 
+nerdctl0         DOWN           10.4.0.1/24 fe80::241e:97ff:fefa:8120/64 
+--- mounts and cgroups mentioning bench
+/dev/sda1 on /var/lib/bench77602468/crio/root/overlay type ext4 (rw,relatime,discard,errors=remount-ro)
+/sys/fs/cgroup/bench72753140-other
+/sys/fs/cgroup/bench75294704
+/sys/fs/cgroup/bench75009921-a
+/sys/fs/cgroup/bench67990667-ops
+/sys/fs/cgroup/bench67990667-pay
+/sys/fs/cgroup/bench67171982
+/sys/fs/cgroup/bench67990667-shop
+/sys/fs/cgroup/bench67820679
+/sys/fs/cgroup/bench71419398
+/sys/fs/cgroup/bench72753140
+--- driver exceptions in all result files
+results/2026-09-13_22-01-30/results.csv
+results/2026-09-20_23-31-39/results.csv
+results/2026-12-28_20-00-41/results.csv

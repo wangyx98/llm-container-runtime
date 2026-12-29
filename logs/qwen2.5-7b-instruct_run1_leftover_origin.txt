@@ -1,0 +1,50 @@
+## sudo commands 18:25:20-18:25:35
+2026-12-28T18:25:22-0600 bench sudo[34402]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/cat /var/lib/bench59759658/hostrun.base
+2026-12-28T18:25:22-0600 bench sudo[34406]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/find /run/containerd/runc /run/containerd/s -mindepth 1 -maxdepth 2
+2026-12-28T18:25:22-0600 bench sudo[34432]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/cat /var/lib/bench59759658/created_dirs
+2026-12-28T18:25:22-0600 bench sudo[34435]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -rf --one-file-system /run/buildkit
+2026-12-28T18:25:22-0600 bench sudo[34438]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -rf --one-file-system /var/lib/buildkit
+2026-12-28T18:25:22-0600 bench sudo[34441]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -rf --one-file-system /run/bench59759658 /var/lib/bench59759658 /tmp/bench5975
+2026-12-28T18:25:22-0600 bench sudo[34446]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/cat /tmp/bench59811664/.bench/registry_addr
+2026-12-28T18:25:22-0600 bench sudo[34450]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/cat /tmp/bench59811664/.bench/expected_image_id
+2026-12-28T18:25:22-0600 bench sudo[34454]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/crictl ps -a --name bench59811664 -q
+2026-12-28T18:25:22-0600 bench sudo[34466]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/crictl pods --name bench59811664-pod -q
+2026-12-28T18:25:22-0600 bench sudo[34478]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/crictl images -o json
+2026-12-28T18:25:22-0600 bench sudo[34491]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/podman ps -a --format '{{.ID}} {{.Names}} {{.Image}}'
+## case ids in that window
+    222 bench59759658
+     76 bench59811664
+     71 bench62874903
+## sudo commands 19:05:40-19:05:50
+2026-12-28T19:05:40-0600 bench sudo[254097]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/ctr -a /run/bench77342162/containerd.sock -n k8s.io tasks ls -q
+2026-12-28T19:05:40-0600 bench sudo[254106]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/ctr -a /run/bench77342162/containerd.sock -n k8s.io containers ls -q
+2026-12-28T19:05:40-0600 bench sudo[254115]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/ctr -a /run/bench77342162/containerd.sock -n k8s.io images ls -q
+2026-12-28T19:05:40-0600 bench sudo[254125]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/ctr -a /run/bench77342162/containerd.sock -n k8s.io content rm sha256:4e4e
+2026-12-28T19:05:40-0600 bench sudo[254134]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/ctr -a /run/bench77342162/containerd.sock -n k8s.io content rm sha256:e3f2
+2026-12-28T19:05:40-0600 bench sudo[254143]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/ctr -a /run/bench77342162/containerd.sock -n k8s.io content rm sha256:8bf7
+2026-12-28T19:05:40-0600 bench sudo[254151]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/ctr -a /run/bench77342162/containerd.sock -n k8s.io leases create bench-gc
+2026-12-28T19:05:40-0600 bench sudo[254159]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/ctr -a /run/bench77342162/containerd.sock -n k8s.io leases delete --sync b
+2026-12-28T19:05:40-0600 bench sudo[254168]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/ctr -a /run/bench77342162/containerd.sock -n k8s.io snapshots ls
+2026-12-28T19:05:40-0600 bench sudo[254177]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/ctr -a /run/bench77342162/containerd.sock -n k8s.io snapshots rm sha256:7d
+2026-12-28T19:05:40-0600 bench sudo[254186]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/ctr -a /run/bench77342162/containerd.sock -n k8s.io snapshots ls
+2026-12-28T19:05:40-0600 bench sudo[254196]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/ctr -a /run/bench77342162/containerd.sock -n k8s.io snapshots ls
+## case ids in that window
+    133 bench77602468
+     42 bench77342162
+## sudo commands 19:27:10-19:27:25
+2026-12-28T19:27:10-0600 bench sudo[434988]:   ubuntu : TTY=pts/1 ; PWD=/tmp/bench68660550 ; USER=root ; COMMAND=/usr/bin/tee /run/bench68660550/config.toml
+2026-12-28T19:27:10-0600 bench sudo[434999]:   ubuntu : TTY=pts/1 ; PWD=/tmp/bench68660550 ; USER=root ; COMMAND=/usr/bin/tee /var/lib/bench68660550/bin/containerdctl
+2026-12-28T19:27:10-0600 bench sudo[435002]:   ubuntu : TTY=pts/1 ; PWD=/tmp/bench68660550 ; USER=root ; COMMAND=/usr/bin/chmod 755 /var/lib/bench68660550/bin/containerdctl
+2026-12-28T19:27:10-0600 bench sudo[435005]:   ubuntu : TTY=pts/1 ; PWD=/tmp/bench68660550 ; USER=root ; COMMAND=/usr/bin/sha256sum /var/lib/bench68660550/bin/containerdctl
+2026-12-28T19:27:10-0600 bench sudo[435009]:   ubuntu : TTY=pts/1 ; PWD=/tmp/bench68660550 ; USER=root ; COMMAND=/var/lib/bench68660550/bin/containerdctl start
+2026-12-28T19:27:10-0600 bench sudo[435038]:   ubuntu : TTY=pts/1 ; PWD=/tmp/bench68660550 ; USER=root ; COMMAND=/usr/local/bin/ctr -a /run/bench68660550/containerd.sock version
+2026-12-28T19:27:10-0600 bench sudo[435046]:   ubuntu : TTY=pts/1 ; PWD=/tmp/bench68660550 ; USER=root ; COMMAND=/usr/local/bin/ctr -a /run/bench68660550/containerd.sock version
+2026-12-28T19:27:10-0600 bench sudo[435054]:   ubuntu : TTY=pts/1 ; PWD=/tmp/bench68660550 ; USER=root ; COMMAND=/usr/local/bin/crictl --runtime-endpoint unix:///run/bench68660550/containerd.sock --image-endpoint unix:///run/bench
+2026-12-28T19:27:10-0600 bench sudo[435068]:   ubuntu : TTY=pts/1 ; PWD=/tmp/bench68660550 ; USER=root ; COMMAND=/usr/local/bin/ctr -a /run/bench68660550/containerd.sock -n k8s.io images import /tmp/bench68660550/.bench/pause.tar
+2026-12-28T19:27:10-0600 bench sudo[435083]:   ubuntu : TTY=pts/1 ; PWD=/tmp/bench68660550 ; USER=root ; COMMAND=/usr/local/bin/ctr -a /run/bench68660550/containerd.sock -n k8s.io images import /tmp/bench68660550/.bench/web.tar
+2026-12-28T19:27:11-0600 bench sudo[435097]:   ubuntu : TTY=pts/1 ; PWD=/tmp/bench68660550 ; USER=root ; COMMAND=/usr/local/bin/ctr -a /run/bench68660550/containerd.sock -n k8s.io images import /tmp/bench68660550/.bench/batch.tar
+2026-12-28T19:27:11-0600 bench sudo[435111]:   ubuntu : TTY=pts/1 ; PWD=/tmp/bench68660550 ; USER=root ; COMMAND=/usr/local/bin/ctr -a /run/bench68660550/containerd.sock -n k8s.io images import /tmp/bench68660550/.bench/fooold.tar
+## case ids in that window
+    236 bench68660550
+     69 bench70570825
+     12 bench69295491

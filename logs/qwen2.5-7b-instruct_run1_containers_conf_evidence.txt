@@ -1,0 +1,25 @@
+=== /etc/containers now
+/etc/containers/:
+total 36
+drwxrwxr-x   5 root root 4096 2026-12-11 06:33:50.096701569 -0600 .
+drwxr-xr-x 108 root root 4096 2026-12-28 20:00:41.422755924 -0600 ..
+drwxr-xr-x   2 root root 4096 2026-12-28 19:59:00.633349078 -0600 certs.d
+drwxr-xr-x   2 root root 4096 2026-12-28 18:41:43.972843925 -0600 containers.conf.d
+-rw-r--r--   1 root root 5001 2022-01-23 13:04:53.000000000 -0600 libpod.conf
+-rw-r--r--   1 root root   92 2021-12-22 21:21:19.000000000 -0600 policy.json
+-rw-r--r--   1 root root 3801 2021-08-25 14:55:56.000000000 -0500 registries.conf
+drwxrwxr-x   2 root root 4096 2026-12-28 18:35:27.625009060 -0600 registries.conf.d
+
+/etc/containers/containers.conf.d/:
+total 8
+drwxr-xr-x 2 root root 4096 2026-12-28 18:41:43.972843925 -0600 .
+drwxrwxr-x 5 root root 4096 2026-12-11 06:33:50.096701569 -0600 ..
+lrwxrwxrwx 1 root root   28 2026-12-28 18:41:43.972843925 -0600 crun-wasm.conf -> /usr/local/libexec/crun-wasm
+=== who started the bare /usr/bin/crio (pid 436434) at 19:27:19
+2026-12-28T19:27:19-0600 bench sudo[436389]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/mkdir -p /etc/crio/crio.conf.d
+2026-12-28T19:27:19-0600 bench sudo[436393]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tee /etc/crio/crio.conf.d/01-cgroup-manager.conf
+2026-12-28T19:27:19-0600 bench sudo[436397]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/systemctl enable crio.service
+2026-12-28T19:27:19-0600 bench sudo[436430]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/systemctl restart crio.service
+2026-12-28T19:27:22-0600 bench sudo[436518]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/systemctl is-active crio.service
+2026-12-28T19:27:23-0600 bench sudo[436560]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/systemctl is-active --quiet crio.service
+2026-12-28T19:27:23-0600 bench sudo[436610]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/systemctl is-active --quiet crio.service
