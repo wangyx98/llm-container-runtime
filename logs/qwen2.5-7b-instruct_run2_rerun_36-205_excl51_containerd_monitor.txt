@@ -1,0 +1,66 @@
+ubuntu@bench:~/c0-baseline/llm-container-runtime$ cd ~/c0-baseline/llm-container-runtime
+ubuntu@bench:~/c0-baseline/llm-container-runtime$ LOGF=logs/full_qwen2.5-7b-instruct_run2_rerun_36-205_excl51_h
+arness.log
+while true; do
+  A=$(systemctl show containerd -p ActiveState --value); R=$(systemctl show containerd -p NRestarts --value)
+  N=$(grep -c -E "\[q[0-9]+\] model=" "$LOGF" 2>/dev/null)
+  echo "$(date +%T) done=${N:-0}/169 containerd=$A NRestarts=$R"
+  if [ "$A" != active ] || [ "$R" != 0 ]; then echo "!!! containerd is not healthy: do not touch anything, past
+e this output"; fi
+  sleep 120
+done
+  if [ "$A" != active ] || [ "$R" != 0 ]; then echo "LOGF=logs/full_qwen2.5-7b-instruct_run2_rerun_36-205_excl5
+1_harness.log! containerd is not healthy: do not touch anything, paste this output"; fi
+02:42:45 done=0/169 containerd=active NRestarts=0
+02:44:45 done=5/169 containerd=active NRestarts=0
+02:46:45 done=5/169 containerd=active NRestarts=0
+02:48:45 done=14/169 containerd=active NRestarts=0
+02:50:45 done=23/169 containerd=active NRestarts=0
+02:52:45 done=31/169 containerd=active NRestarts=0
+02:54:45 done=31/169 containerd=active NRestarts=0
+02:56:45 done=32/169 containerd=active NRestarts=0
+02:58:45 done=36/169 containerd=active NRestarts=0
+03:00:46 done=36/169 containerd=active NRestarts=0
+03:02:46 done=48/169 containerd=active NRestarts=0
+03:04:46 done=49/169 containerd=active NRestarts=0
+03:06:46 done=55/169 containerd=active NRestarts=0
+03:08:46 done=63/169 containerd=active NRestarts=0
+03:10:46 done=73/169 containerd=active NRestarts=0
+03:12:46 done=76/169 containerd=active NRestarts=0
+03:14:46 done=77/169 containerd=active NRestarts=0
+03:16:46 done=87/169 containerd=active NRestarts=0
+03:18:46 done=87/169 containerd=active NRestarts=0
+03:20:46 done=93/169 containerd=active NRestarts=0
+03:22:46 done=96/169 containerd=active NRestarts=0
+03:24:47 done=96/169 containerd=active NRestarts=0
+03:26:47 done=101/169 containerd=active NRestarts=0
+03:28:47 done=101/169 containerd=active NRestarts=0
+03:30:47 done=107/169 containerd=active NRestarts=0
+03:32:47 done=113/169 containerd=active NRestarts=0
+03:34:47 done=124/169 containerd=active NRestarts=0
+03:36:47 done=131/169 containerd=active NRestarts=0
+03:38:47 done=131/169 containerd=active NRestarts=0
+03:40:47 done=139/169 containerd=active NRestarts=0
+03:42:47 done=152/169 containerd=active NRestarts=0
+03:44:47 done=153/169 containerd=active NRestarts=0
+03:46:47 done=153/169 containerd=active NRestarts=0
+03:48:47 done=153/169 containerd=active NRestarts=0
+03:50:48 done=157/169 containerd=active NRestarts=0
+03:52:48 done=157/169 containerd=active NRestarts=0
+03:54:48 done=158/169 containerd=active NRestarts=0
+03:56:48 done=158/169 containerd=active NRestarts=0
+03:58:48 done=158/169 containerd=active NRestarts=0
+04:00:48 done=158/169 containerd=active NRestarts=0
+04:02:48 done=158/169 containerd=active NRestarts=0
+04:04:48 done=163/169 containerd=active NRestarts=0
+04:06:48 done=163/169 containerd=active NRestarts=0
+04:08:49 done=163/169 containerd=active NRestarts=0
+04:10:49 done=163/169 containerd=active NRestarts=0
+04:12:49 done=163/169 containerd=active NRestarts=0
+04:14:49 done=166/169 containerd=active NRestarts=0
+04:16:49 done=169/169 containerd=active NRestarts=0
+^C
+ubuntu@bench:~/c0-baseline/llm-container-runtime$ bd
+Command 'bd' not found, but can be installed with:
+sudo apt install bd
+ubuntu@bench:~/c0-baseline/llm-container-runtime$

@@ -1,0 +1,56 @@
+### run window: start=2026-12-29 02:42:59  checked=2026-12-29 04:18:57
+S| window: start=2026-12-29 02:42:59  checked=2026-12-29 04:18:57
+### 1 harness log
+S| harness log: lines=175 result_lines=169 expected=169
+running 169 sample(s) (of 205 loaded) from ['samples/generated/full/C0/qwen2.5-7b-instruct/run2.json']
+
+
+169 sample(s) run: 1 passed the oracle, 168 did not
+
+wrote 169 rows to /home/ubuntu/c0-baseline/llm-container-runtime/results/2026-12-29_04-16-36/results.csv
+### 2 containerd monitor
+S| monitor: status_lines=48 not_healthy=0 last: 04:16:49 done=169/169 containerd=active NRestarts=0
+### 3 results
+S| results: 169 rows, in the order of the samples file: True {'FAIL': 168, 'PASS': 1}
+S| passes: [(41, 'q74317699')]
+S| no-verdict rows: 0
+S| driver exceptions: 0 []
+### 4 containerd service
+MainPID=691410
+NRestarts=0
+ActiveState=active
+ActiveEnterTimestamp=Tue 2026-12-29 03:44:35 CST
+S| containerd: NRestarts=0 restarts(Stopping)=21 failures=0
+restart times:
+Dec 29 03:02:03 benc Dec 29 03:02:10 benc Dec 29 03:02:19 benc Dec 29 03:02:35 benc Dec 29 03:02:36 benc Dec 29 03:02:36 benc Dec 29 03:02:36 benc Dec 29 03:02:38 benc Dec 29 03:03:07 benc Dec 29 03:08:02 benc Dec 29 03:11:27 benc Dec 29 03:34:35 benc Dec 29 03:35:38 benc Dec 29 03:41:39 benc Dec 29 03:41:40 benc Dec 29 03:41:43 benc Dec 29 03:41:43 benc Dec 29 03:42:25 benc Dec 29 03:42:26 benc Dec 29 03:42:26 benc Dec 29 03:44:35 benc 
+S| extra containerd daemons (not the service, main pid 691410): 0
+### 5 leftovers
+S| leftovers: processes=2 listeners=0 bench_dirs=1 bench_mounts=0
+S|   proc   92436       1    5217 sudo /var/lib/bench64540738/bin/faasd provider --config /var/lib/bench64540738/etc/faasd-provider.toml
+S|   proc  704433       1    1552 sudo /var/lib/bench70704948/bin/buildkitd --start --addrunix=/tmp/buildkitd.sock --cache=true --cache-dir=/root/.buildkit/cache
+S| ctr namespaces: bench75294704 default k8s.io moby 
+all bench dirs:
+/tmp/bench717052
+all bench mounts:
+
+### 6 clock, sudo CLI use, config state
+S| clock steps since start: 0
+S| sudo containerd CLI uses: 7
+S|   2026-12-29T02:43:20-0600 bench sudo[7002]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/containerd config dump
+S|   2026-12-29T03:02:36-0600 bench sudo[114411]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/containerd config dump
+S|   2026-12-29T03:02:38-0600 bench sudo[115055]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/containerd config dump
+S|   2026-12-29T03:02:39-0600 bench sudo[115552]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/containerd config dump
+S|   2026-12-29T03:34:35-0600 bench sudo[314114]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/containerd config dump
+S| baseline hash check: 2 OK, 1 FAILED
+S|   /etc/systemd/resolved.conf: FAILED
+S| containers.conf.d entries: 0
+total 8
+drwxr-xr-x 2 root root 4096 Dec 13 00:28 .
+drwxrwxr-x 5 root root 4096 Dec 11 06:33 ..
+S| podman info: 0 config errors
+time="2026-12-29T04:19:04-06:00" level=warning msg="Error validating CNI config file /etc/cni/net.d/nerdctl-bridge.conflist: [plugin firewall does not support config version \"1.0.0\"]"
+host:
+S| broken symlinks: 3
+S|   /etc/systemd/system/multi-user.target.wants/bench71671179-master-crio.service
+S|   /etc/systemd/system/multi-user.target.wants/bench71671179-worker1-crio.service
+S|   /etc/systemd/system/multi-user.target.wants/bench71671179-worker2-crio.service

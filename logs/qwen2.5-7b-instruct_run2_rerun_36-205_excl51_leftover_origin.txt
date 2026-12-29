@@ -1,0 +1,13 @@
+    PID    PPID                  STARTED ELAPSED COMMAND
+  92436       1 Tue Dec 29 02:51:59 2026    5830 sudo /var/lib/bench64540738/bin/faasd provider --config /var/lib/bench64540738/etc/faasd-provider.toml
+ 704433       1 Tue Dec 29 03:53:04 2026    2165 sudo /var/lib/bench70704948/bin/buildkitd --start --addrunix=/tmp/buildkitd.sock --cache=true --cache-dir=/root/.buildkit/cache
+
+pid 92436 sudo line: NOT FOUND
+pid 704433 sudo line: NOT FOUND
+=== second look, by command text and case id (the pid lookup above found nothing)
+== command text: faasd provider | sudo lines: 0
+  case q64540738 position 68 | sudo lines mentioning its bench id: 80
+   first: 2026-12-29T02:51:53-0600 bench sudo[90714]:   ubuntu : TTY=p | last: 2026-12-29T02:55:03-0600 bench sudo[93891]:   ubuntu : TTY=p
+== command text: buildkitd --start | sudo lines: 0
+  case q70704948 position 195 | sudo lines mentioning its bench id: 63
+   first: 2026-12-29T03:52:57-0600 bench sudo[703132]:   ubuntu : TTY= | last: 2026-12-29T04:03:10-0600 bench sudo[707216]:   ubuntu : TTY=

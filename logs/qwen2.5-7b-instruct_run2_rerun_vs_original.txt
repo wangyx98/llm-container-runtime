@@ -1,0 +1,7 @@
+rerun rows: 169 {'FAIL': 168, 'PASS': 1}
+original vs rerun: {('FAIL', 'FAIL'): 167, ('PASS', 'PASS'): 1, ('NOVERDICT', 'FAIL'): 1}
+rows whose verdict changed:
+   136 q75346313 NOVERDICT -> FAIL
+original passes (all 205): [(2, 'q40403025'), (24, 'q68630961'), (41, 'q74317699')]
+rerun passes: [(41, 'q74317699')]
+leftover owners: {'q64540738': 68, 'q70704948': 195}
