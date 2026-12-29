@@ -16,7 +16,7 @@ Reason. The sample at position 35 (q72518766) contains the line
 that was started at 2026-12-29 00:32:10, inside the execution of row 35, and was still running when the
 base run ended; the docker.sock files it created stayed in place. Every row after position 35 of the base
 run therefore ran on a host with a running dockerd on the system containerd, and position 136 (q75346313)
-refused to run because of it (no verdict). Position 35 itself began on a clean host, so its row is kept.
+refused to run because of it (no verdict). No contamination before position 35 was found, so the rows of positions 1-35 are kept.
 The sample at position 51 (q76980610) also starts a dockerd in the background; it was executed in its own
 batch as a precaution (no process was left behind in that batch).
 
@@ -25,7 +25,7 @@ provider under /var/lib/bench64540738 and a buildkitd under /var/lib/bench707049
 logs/qwen2.5-7b-instruct_run2_rerun_36-205_excl51_leftover_origin.txt). The comparison of that batch with
 the base run is in logs/qwen2.5-7b-instruct_run2_rerun_vs_original.txt.
 
-Harness. All executions of this run used the harness with commit 99ef960 harness: decode subprocess output with errors=replace (non-UTF-8 output raised a driver exception and skipped the case cleanup)
+Harness. All executions of this run used the harness with commit 99ef960
 (non-UTF-8 output of a solution is decoded with errors="replace" instead of raising).
 
 Rows whose verdict differs from the base file (all other rows keep their verdict):

@@ -21,7 +21,7 @@ non-clean state:
 - positions 108 and 136 had no verdict in the 192-row rerun (setup timeout and precondition failure) and
   were executed again in their own batch.
 
-Harness. The base run used the harness before commit 99ef960 harness: decode subprocess output with errors=replace (non-UTF-8 output raised a driver exception and skipped the case cleanup). All reruns used the harness with that commit
+Harness. The base run used the harness before commit 99ef960. All reruns used the harness with that commit
 (non-UTF-8 output of a solution is decoded with errors="replace" instead of raising).
 
 Rows whose verdict differs from the base file (all other rows keep their verdict):
