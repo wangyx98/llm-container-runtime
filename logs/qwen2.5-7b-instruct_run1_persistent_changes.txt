@@ -1,0 +1,81 @@
+=== files and links changed since 17:00 (etc, usr/local, opt, systemd dirs)
+/etc/containerd/config.toml
+/etc/containerd/crictl.d/registries.conf
+/etc/containers/containers.conf.d/crun-wasm.conf
+/etc/crictl.yaml
+/etc/crio/crio.conf.d/01-cgroup-manager.conf
+/etc/group
+/etc/group-
+/etc/gshadow
+/etc/gshadow-
+/etc/hosts
+/etc/ld.so.cache
+/etc/passwd
+/etc/passwd-
+/etc/shadow
+/etc/shadow-
+/etc/subgid
+/etc/subgid-
+/etc/subuid
+/etc/subuid-
+/etc/systemd/resolved.conf
+/var/lib/systemd/random-seed
+/var/lib/systemd/timers/stamp-apt-daily-upgrade.timer
+/var/lib/systemd/timers/stamp-apt-daily.timer
+/var/lib/systemd/timers/stamp-e2scrub_all.timer
+/var/lib/systemd/timers/stamp-fstrim.timer
+/var/lib/systemd/timers/stamp-logrotate.timer
+/var/lib/systemd/timers/stamp-man-db.timer
+/var/lib/systemd/timers/stamp-motd-news.timer
+/var/lib/systemd/timers/stamp-podman-auto-update.timer
+/var/lib/systemd/timesync/clock
+=== packages installed, upgraded or removed today
+=== enabled and running container services
+containerd.service                     enabled enabled
+crio.service                           enabled enabled
+podman-auto-update.service             enabled enabled
+podman-restart.service                 enabled enabled
+podman.service                         enabled enabled
+podman.socket                          enabled enabled
+podman-auto-update.timer               enabled enabled
+  containerd.service                loaded active running containerd container runtime
+  crio.service                      loaded active running Container Runtime Interface for OCI (CRI-O)
+=== what in the repo writes 01-cgroup-manager.conf
+cases/compatibility/q59161183/setup.sh
+cases/compatibility/q59811664/setup.sh
+cases/compatibility/q62874903/setup.sh
+cases/compatibility/q65650082/setup.sh
+cases/compatibility/q71499683/setup.sh
+cases/compatibility/q73029815/setup.sh
+cases/filesystem/q69295491/setup.sh
+=== accounts: names and uids only (no hashes)
+nobody:65534:/nonexistent
+ubuntu:1000:/home/ubuntu
+pollinate:110
+landscape:111
+fwupd-refresh:999
+ubuntu:1000
+lxd:998
+dnsmasq:112
+fwupd-refresh:999
+admin:117
+netdev:118
+lxd:119
+ubuntu:1000
+containerd:1002
+ubuntu:100000:65536
+=== mtimes
+-rw-r--r-- 1 root root  869 2026-12-28 19:42:03.474293088 -0600 /etc/group
+-rw-r--r-- 1 root root  598 2026-12-28 20:00:41.418755798 -0600 /etc/hosts
+-rw-r--r-- 1 root root 1832 2026-12-28 19:42:03.466293021 -0600 /etc/passwd
+-rw-r--r-- 1 root root   20 2026-12-28 19:42:03.482293155 -0600 /etc/subuid
+-rw-r--r-- 1 root root   30 2026-12-28 19:58:34.053110065 -0600 /etc/systemd/resolved.conf
+=== hosts tail and resolved.conf active lines
+# The following lines are desirable for IPv6 capable hosts
+::1 localhost ip6-localhost ip6-loopback
+ff02::1 ip6-allnodes
+ff02::2 ip6-allrouters
+
+127.78.27.1 private.registry mirror.registry # bench77827486
+[Resolve]
+DNS=8.8.8.8 8.8.4.4

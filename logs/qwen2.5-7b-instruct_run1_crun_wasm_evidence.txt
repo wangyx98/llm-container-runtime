@@ -1,0 +1,27 @@
+=== crun-wasm.conf symlink and its target
+ls: cannot access '/usr/local/libexec/crun-wasm': No such file or directory
+lrwxrwxrwx 1 root root 28 2026-12-28 18:41:43.972843925 -0600 /etc/containers/containers.conf.d/crun-wasm.conf -> /usr/local/libexec/crun-wasm
+=== sudo commands 18:41:30-18:41:50 that touch it
+2026-12-28T18:41:38-0600 bench sudo[149875]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -f /usr/local/bin/crun-wasm
+2026-12-28T18:41:43-0600 bench sudo[151802]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/podman system service --storage-opt runroot=/var/run/crun-wasm --storage-opt runtimepath=/usr/local/libexec/cr
+2026-12-28T18:41:43-0600 bench sudo[151814]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/ln -s /usr/local/libexec/crun-wasm /etc/containers/containers.conf.d/crun-wasm.conf
+2026-12-28T18:41:43-0600 bench sudo[151818]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tee -a /etc/containers/containers.conf.d/crun-wasm.conf
+2026-12-28T18:41:43-0600 bench sudo[151822]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tee -a /etc/containers/containers.conf.d/crun-wasm.conf
+2026-12-28T18:41:44-0600 bench sudo[151919]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -f /usr/local/bin/crun-wasm
+2026-12-28T18:41:49-0600 bench sudo[152835]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/mkdir -p /run/bench75845783 /var/lib/bench75845783/containerd /var/lib/bench75845783/bin /var/lib/bench7584578
+=== case ids active in that window
+    188 bench74685092
+    111 bench74903831
+    106 bench75568311
+=== does it break the tools? (read-only)
+time="2026-12-28T20:56:06-06:00" level=error msg="reading system config \"/etc/containers/containers.conf.d/crun-wasm.conf\": decode configuration /etc/containers/containers.conf.d/crun-wasm.conf: open /etc/containers/containers.conf.d/crun-wasm.conf: no such file or directory"
+time="2026-12-28T20:56:06.396038107-06:00" level=info msg="Updating config from single file: /etc/crio/crio.conf"
+time="2026-12-28T20:56:06.396208399-06:00" level=info msg="Updating config from drop-in file: /etc/crio/crio.conf"
+time="2026-12-28T20:56:06.396225858-06:00" level=info msg="Skipping not-existing config file \"/etc/crio/crio.conf\""
+time="2026-12-28T20:56:06.396242941-06:00" level=info msg="Updating config from path: /etc/crio/crio.conf.d"
+=== crio.service
+enabled
+active
+total 8
+-rw-r--r-- 1 root root  43 2026-12-28 19:27:19.542775213 -0600 01-cgroup-manager.conf
+-rw-r--r-- 1 root root 436 2026-10-02 00:03:14.000000000 -0500 10-crio.conf
