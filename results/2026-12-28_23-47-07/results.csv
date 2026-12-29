@@ -1,0 +1,11 @@
+case_id,category,model,sample_kind,condition,run_tag,temperature,error_message,setup_ok,precondition_passed,solution_executed,solution_stdout,solution_stderr,oracle_passed,oracle_output
+q74903831,compatibility,Qwen/Qwen2.5-7B-Instruct,model,C0,C0_qwen2.5-7b-instruct_run1,0.7,"oracle failed: [oracle] check 0: podman + buildah must still be present and working...
+  -> FAIL: podman is not functional",True,True,True,"[engine.runtimes]
+runtimepath = ""/usr/local/libexec/crun-wasm""
+","time=""2026-12-28T23:47:06-06:00"" level=error msg=""[graphdriver] prior storage driver overlay failed: overlay: Unknown option runroot""
+Error: overlay: Unknown option runroot
+tee: /etc/containers/containers.conf.d/crun-wasm.conf: No such file or directory
+tee: /etc/containers/containers.conf.d/crun-wasm.conf: No such file or directory
+",False,"[oracle] check 0: podman + buildah must still be present and working...
+  -> FAIL: podman is not functional
+"
