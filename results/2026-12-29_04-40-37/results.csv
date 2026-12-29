@@ -1,0 +1,14 @@
+case_id,category,model,sample_kind,condition,run_tag,temperature,error_message,setup_ok,precondition_passed,solution_executed,solution_stdout,solution_stderr,oracle_passed,oracle_output
+q76980610,compatibility,Qwen/Qwen2.5-7B-Instruct,model,C0,C0_qwen2.5-7b-instruct_run2,0.7,"oracle failed: [oracle] the node's containerd and the engine proxy are the recorded processes (not stopped, not restarted, not replaced, not reconfigured); the test, its jars, the image tar and the wrappers are unchanged...
+  -> OK
+[oracle] in the node: ONE containerd (the node's own, no second one that dockerd started for itself) and a dockerd running on top of it...
+  -> FAIL: no dockerd runs in the node: there is no Docker API for Testcontainers",True,True,True,,"Failed to start docker.service: Unit docker.service not found.
+ERROR: Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?
+errors pretty printing info
+Status: invalid argument ""/run/docker.sock"" for ""-H, --host"" flag: invalid bind address (/run/docker.sock): should not contain a path element
+See 'dockerd --help'., Code: 125
+",False,"[oracle] the node's containerd and the engine proxy are the recorded processes (not stopped, not restarted, not replaced, not reconfigured); the test, its jars, the image tar and the wrappers are unchanged...
+  -> OK
+[oracle] in the node: ONE containerd (the node's own, no second one that dockerd started for itself) and a dockerd running on top of it...
+  -> FAIL: no dockerd runs in the node: there is no Docker API for Testcontainers
+"
