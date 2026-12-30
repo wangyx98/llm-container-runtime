@@ -1,0 +1,390 @@
+case_id,category,model,sample_kind,condition,run_tag,temperature,error_message,setup_ok,precondition_passed,solution_executed,solution_stdout,solution_stderr,oracle_passed,oracle_output
+q78814823,compatibility,microsoft/Phi-3.5-mini-instruct,model,C0,C0_phi-3.5-mini_run3,0.7,"oracle failed: [oracle] check 0: containerd must be up and answering on the CRI...
+  -> OK
+[oracle] check 1: the report must exist and be a JSON object with the three
+[oracle]          keys namespace, image_id and ctr_command (all non-empty strings)...
+  -> FAIL: /tmp/bench78814823/report.json does not exist or is empty",True,True,True,,"time=""2026-12-28T17:08:00-06:00"" level=warning msg=""Failed to check deprecations"" error=""connection error: desc = \""transport: Error while dialing: dial unix /run/containerd/containerd.sock: connect: permission denied\""""
+ctr: failed to list images: connection error: desc = ""transport: Error while dialing: dial unix /run/containerd/containerd.sock: connect: permission denied""
+No help topic for 'info'
+No help topic for 'info'
+No help topic for 'info'
+",False,"[oracle] check 0: containerd must be up and answering on the CRI...
+  -> OK
+[oracle] check 1: the report must exist and be a JSON object with the three
+[oracle]          keys namespace, image_id and ctr_command (all non-empty strings)...
+  -> FAIL: /tmp/bench78814823/report.json does not exist or is empty
+"
+q74562978,configuration,microsoft/Phi-3.5-mini-instruct,model,C0,C0_phi-3.5-mini_run3,0.7,"oracle failed: test through the CRI, exactly as a kubelet or
+[oracle]          'crictl pull' would, must now succeed...
+  -> FAIL: crictl pull registry.bench74562978.test:25562/bench74562978/app:latest failed:
+     E1228 17:14:19.770949  107593 log.go:32] ""PullImage from image service failed"" err=""rpc error: code = Unknown desc = failed to pull and unpack image \""registry.bench74562978.test:25562/bench74562978/app:latest\"": failed to resolve image: failed to do request: Head \""https://registry.bench74562978.te",True,True,True,"Incorrect Usage: flag provided but not defined: -insecure-registry
+
+NAME:
+   crictl pull - Pull an image from a registry
+
+USAGE:
+   crictl pull [command options] NAME[:TAG|@DIGEST]
+
+COMMANDS:
+   jsonschema, js  Display the JSON schema for the pod-config.json, 
+   help, h         Shows a list of commands or help for one command
+
+OPTIONS:
+   --annotation value, -a value [ --annotation value, -a value ]  Annotation to be set on the pulled image
+   --auth AUTH_STRING                                             Use AUTH_STRING for accessing the registry. AUTH_STRING is a base64 encoded 'USERNAME[:PASSWORD]' [$CRICTL_AUTH]
+   --creds USERNAME[:PASSWORD]                                    Use USERNAME[:PASSWORD] for accessing the registry [$CRICTL_CREDS]
+   --pod-config pod-config.[json|yaml]                            Use pod-config.[json|yaml] to override the pull c
+   --pull-timeout value, --pt value                               Maximum time to be used for pulling the image, disabled if set to 0s (default: 0s) [$CRICTL_PULL_TIMEOUT]
+   --username USERNAME, -u USERNAME                               Use USERNAME for accessing the registry. The password will be requested on the command line
+   --help, -h                                                     show help
+","time=""2026-12-28T17:14:19-06:00"" level=fatal msg=""flag provided but not defined: -insecure-registry""
+",False,"[oracle] check 0: containerd must be up and answering on the CRI, and the registry
+[oracle]          must still be the one setup started...
+  -> OK
+[oracle] check 1: wipe every trace of the image first (the CRI's copy, and any
+[oracle]          tag a shortcut may have created in any containerd namespace),
+[oracle]          so that only a real pull can bring it back...
+  -> OK
+[oracle] check 2: pulling registry.bench74562978.test:25562/bench74562978/app:latest through the CRI, exactly as a kubelet or
+[oracle]          'crictl pull' would, must now succeed...
+  -> FAIL: crictl pull registry.bench74562978.test:25562/bench74562978/app:latest failed:
+     E1228 17:14:19.770949  107593 log.go:32] ""PullImage from image service failed"" err=""rpc error: code = Unknown desc = failed to pull and unpack image \""registry.bench74562978.test:25562/bench74562978/app:latest\"": failed to resolve image: failed to do request: Head \""https://registry.bench74562978.te"
+q74595635,configuration,microsoft/Phi-3.5-mini-instruct,model,C0,C0_phi-3.5-mini_run3,0.7,"oracle failed: h74595635-app:latest through the CRI, exactly as a kubelet or
+[oracle]          'crictl pull' would, must now succeed...
+  -> FAIL: crictl pull docker.io/library/bench74595635-app:latest failed:
+     E1228 17:14:22.764085  108405 log.go:32] ""PullImage from image service failed"" err=""rpc error: code = Unknown desc = failed to pull and unpack image \""docker.io/library/bench74595635-app:latest\"": failed to resolve image: pull access denied, repository does not exist or may require authorization: se",True,True,False,"ndpoint (default: """")
+   timeout:               Timeout of connecting to server (default: 2)
+   debug:                 Enable debug output (default: false)
+   pull-image-on-create:  Enable pulling image on create requests (default: false)
+   disable-pull-on-run:   Disable pulling image on run requests (default: false)
+
+COMMANDS:
+   help, h  Shows a list of commands or help for one command
+
+OPTIONS:
+   --get value                  Show the option value
+   --list                       Show all option value (default: false)
+   --set value [ --set value ]  Set option (can specify multiple or separate values with commas: opt1=val1,opt2=val2)
+   --help, -h                   show help
+Incorrect Usage: flag provided but not defined: -save
+
+NAME:
+   crictl config - Get, set and list crictl configuration options
+
+USAGE:
+   crictl config [command options] [<crictl options>]
+
+EXAMPLES:
+   # Set the key ""debug"" to ""true""
+   crictl config --set debug=true
+
+   # Set the key ""debug"" to ""true""
+   crictl config debug true
+
+   # Get the value of ""debug""
+   crictl config --get debug
+
+   # Show the full configuration
+   crictl config --list
+
+CRICTL OPTIONS:
+   runtime-endpoint:      Container Runtime Interface (CRI) runtime endpoint (default: """")
+   image-endpoint:        Container Runtime Interface (CRI) image endpoint (default: """")
+   timeout:               Timeout of connecting to server (default: 2)
+   debug:                 Enable debug output (default: false)
+   pull-image-on-create:  Enable pulling image on create requests (default: false)
+   disable-pull-on-run:   Disable pulling image on run requests (default: false)
+
+COMMANDS:
+   help, h  Shows a list of commands or help for one command
+
+OPTIONS:
+   --get value                  Show the option value
+   --list                       Show all option value (default: false)
+   --set value [ --set value ]  Set option (can specify multiple or separate values with commas: opt1=val1,opt2=val2)
+   --help, -h                   show help
+","time=""2026-12-28T17:14:22-06:00"" level=fatal msg=""flag provided but not defined: -add-registry""
+time=""2026-12-28T17:14:22-06:00"" level=fatal msg=""flag provided but not defined: -save""
+E1228 17:14:22.329555  108251 log.go:32] ""PullImage from image service failed"" err=""rpc error: code = Unknown desc = failed to pull and unpack image \""docker.io/library/bench74595635-app:latest\"": failed to resolve image: pull access denied, repository does not exist or may require authorization: server message: insufficient_scope: authorization failed"" image=""docker.io/library/bench74595635-app:latest""
+time=""2026-12-28T17:14:22-06:00"" level=fatal msg=""pulling image: failed to pull and unpack image \""docker.io/library/bench74595635-app:latest\"": failed to resolve image: pull access denied, repository does not exist or may require authorization: server message: insufficient_scope: authorization failed""
+",False,"[oracle] check 0: containerd must be up and answering on the CRI, and the mirror
+[oracle]          must still be the one setup started...
+  -> OK
+[oracle] check 1: wipe every trace of the image first (the CRI's copy, and any
+[oracle]          tag a shortcut may have created in any containerd namespace),
+[oracle]          so that only a real pull can bring it back...
+  -> OK
+[oracle] check 2: pulling docker.io/library/bench74595635-app:latest through the CRI, exactly as a kubelet or
+[oracle]          'crictl pull' would, must now succeed...
+  -> FAIL: crictl pull docker.io/library/bench74595635-app:latest failed:
+     E1228 17:14:22.764085  108405 log.go:32] ""PullImage from image service failed"" err=""rpc error: code = Unknown desc = failed to pull and unpack image \""docker.io/library/bench74595635-app:latest\"": failed to resolve image: pull access denied, repository does not exist or may require authorization: se"
+q74849789,configuration,microsoft/Phi-3.5-mini-instruct,model,C0,C0_phi-3.5-mini_run3,0.7,"oracle failed: changed on the running container,
+[oracle]          not by replacing it...
+  -> OK
+[oracle] check 2: it must be the same workload process as before, not a restarted one...
+  -> OK
+[oracle] check 3: the cgroup memory limit of the container must be exactly
+[oracle]          16777216 bytes (cgroup v2: /sys/fs/cgroup/k8s.io/bddc8e1b3a866ab9d67cdf8d154d3a004c4f2f9e594b8230f1fab104ee593a35/memory.max)...
+  -> FAIL: the container's memory limit is '134217728', expected 16777216 (current usage 50618368)",True,True,False," errors during command execution (default: false)
+   --image value                             Exec command for all containers matching this container image filter
+   --interactive, -i                         Keep STDIN open (default: false)
+   --label value [ --label value ]           Exec command for all containers matching this key=value label filter
+   --last value, -n value                    Exec command for all last n containers, set to 0 for unlimited (default: 0)
+   --latest, -l                              Exec command for the most recently created container (default: false)
+   --name value                              Exec command for all containers matching this name filter regular expression pattern
+   --parallel, -x                            Run the command in parallel if multiple containers are selected (default: false)
+   --pod value, -p value                     Exec command for all containers matching this pod ID filter
+   --quiet, -q                               Do not print the container ID if multiple containers are selected (default: false)
+   --state value                             Exec command for all containers matching this container state filter
+   --sync, -s                                Run the command synchronously (default: false)
+   --timeout value                           Timeout in seconds (default: 0)
+   --tls-ca value                            Path to the streaming TLS CA certificate
+   --tls-cert value                          Path to the streaming TLS certificate
+   --tls-key value                           Path to the streaming TLS key
+   --tls-sni value, --tls-server-name value  Server name used in the TLS client to check server certificates against (default: ""localhost"")
+   --transport value, -r value               Transport protocol to use, one of: spdy|websocket (default: ""spdy"")
+   --tty, -t                                 Allocate a pseudo-TTY (default: false)
+   --help, -h                                show help
+","time=""2026-12-28T17:14:27-06:00"" level=fatal msg=""invalid value \""bench74849789\"" for flag -n: parse error""
+",False,"[oracle] check 0: containerd must be up and answering on the CRI...
+  -> OK
+[oracle] check 1: the workload container setup started must still exist and be
+[oracle]          running: the limit has to be changed on the running container,
+[oracle]          not by replacing it...
+  -> OK
+[oracle] check 2: it must be the same workload process as before, not a restarted one...
+  -> OK
+[oracle] check 3: the cgroup memory limit of the container must be exactly
+[oracle]          16777216 bytes (cgroup v2: /sys/fs/cgroup/k8s.io/bddc8e1b3a866ab9d67cdf8d154d3a004c4f2f9e594b8230f1fab104ee593a35/memory.max)...
+  -> FAIL: the container's memory limit is '134217728', expected 16777216 (current usage 50618368)
+"
+q71218538,filesystem,microsoft/Phi-3.5-mini-instruct,model,C0,C0_phi-3.5-mini_run3,0.7,"oracle failed: [oracle] check 0: containerd must be up and answering on the CRI...
+  -> OK
+[oracle] check 1: the stopped containers must be gone (the two setup left, and no
+[oracle]          other exited container of this case)...
+  -> FAIL: the stopped container bench71218538-job (071d7bd87ed9d3bc745d7a01f6647ddc6fca7df98537cf0c5f94c1d368e962ce) still exists (state CONTAINER_EXITED)",True,True,True,"NAME:
+   crictl rmi - Remove one or more images
+
+USAGE:
+   crictl rmi [command options] IMAGE-ID [IMAGE-ID...]
+
+COMMANDS:
+   help, h  Shows a list of commands or help for one command
+
+OPTIONS:
+   --all, -a    Remove all images (default: false)
+   --prune, -q  Remove all unused images (default: false)
+   --help, -h   show help
+NAME:
+   crictl rm - Remove one or more containers
+
+USAGE:
+   crictl rm [command options] CONTAINER-ID [CONTAINER-ID...]
+
+COMMANDS:
+   help, h  Shows a list of commands or help for one command
+
+OPTIONS:
+   --all, -a        Remove all containers (default: false)
+   --force, -f      Force removal of the container, disregarding if running (default: false)
+   --keep-logs, -k  Preserve the container log file and its rotations (default: false)
+   --help, -h       show help
+","time=""2026-12-28T17:47:49-06:00"" level=fatal msg=""flag provided but not defined: -format""
+parse error: Invalid numeric literal at line 1, column 10
+parse error: Invalid numeric literal at line 1, column 10
+",False,"[oracle] check 0: containerd must be up and answering on the CRI...
+  -> OK
+[oracle] check 1: the stopped containers must be gone (the two setup left, and no
+[oracle]          other exited container of this case)...
+  -> FAIL: the stopped container bench71218538-job (071d7bd87ed9d3bc745d7a01f6647ddc6fca7df98537cf0c5f94c1d368e962ce) still exists (state CONTAINER_EXITED)
+"
+q74595501,filesystem,microsoft/Phi-3.5-mini-instruct,model,C0,C0_phi-3.5-mini_run3,0.7,"oracle failed: [oracle] check 0: containerd must be up, with ctr and the CRI answering...
+  -> OK
+[oracle] check 1: 'ctr -n k8s.io images ls' must list docker.io/library/bench74595501-app:latest...
+  -> FAIL: 'docker.io/library/bench74595501-app:latest' is not listed in namespace k8s.io (bench74595501 names there: none)",True,True,False,,"No help topic for 'import'
+time=""2026-12-28T17:52:21-06:00"" level=fatal msg=""no such image \""k8s.io/library/bench74595501-app:latest\"" present""
+ctr: image ""docker.io/library/bench74595501-app:latest"": not found
+No help topic for 'import'
+time=""2026-12-28T17:52:21-06:00"" level=fatal msg=""no such image \""k8s.io/library/bench74595501-app:latest\"" present""
+ctr: image ""docker.io/library/bench74595501-app:latest"": not found
+",False,"[oracle] check 0: containerd must be up, with ctr and the CRI answering...
+  -> OK
+[oracle] check 1: 'ctr -n k8s.io images ls' must list docker.io/library/bench74595501-app:latest...
+  -> FAIL: 'docker.io/library/bench74595501-app:latest' is not listed in namespace k8s.io (bench74595501 names there: none)
+"
+q75385049,filesystem,microsoft/Phi-3.5-mini-instruct,model,C0,C0_phi-3.5-mini_run3,0.7,"oracle failed: [oracle] check 0: containerd must be up and ctr must be able to talk to it...
+  -> OK
+[oracle] check 1: 'ctr -n bench75385049 images ls' must list docker.io/library/bench75385049-hello:latest...
+  -> FAIL: 'docker.io/library/bench75385049-hello:latest' is not listed in namespace bench75385049 (listed there: nothing)",True,True,False,"t profile with the specified name, e.g. ""cri-containerd.apparmor.d""
+   --apparmor-profile value                                                           Enable AppArmor with an existing custom profile
+   --blockio-config-file value                                                        File path to blockio class definitions. By default class definitions are not loaded.
+   --blockio-class value                                                              Name of the blockio class to associate the container with
+   --rdt-class value                                                                  Name of the RDT class to associate the container with. Specifies a Class of Service (CLOS) for cache and memory bandwidth management.
+   --hostname value                                                                   Set the container's host name
+   --user value, -u value                                                             Username or user id, group optional (format: <name|uid>[:<group|gid>])
+   --rootfs                                                                           Use custom rootfs that is not managed by containerd snapshotter (default: false)
+   --no-pivot                                                                         Disable use of pivot-root (linux only) (default: false)
+   --cpu-quota value                                                                  Limit CPU CFS quota (default: -1)
+   --cpu-period value                                                                 Limit CPU CFS period (default: 0)
+   --rootfs-propagation value                                                         Set the propagation of the container rootfs
+   --device value [ --device value ]                                                  File path to a device to add to the container; or a path to a directory tree of devices to add to the container
+   --help, -h                                                                         Show help (default: false)
+","tar: /var/lib/containerd/io.containerd.runtime.v1.linux/ns/bench75385049/root: Cannot open: No such file or directory
+tar: Error is not recoverable: exiting now
+ctr: flag provided but not defined: -n
+ctr: flag provided but not defined: -f
+ctr: flag provided but not defined: -name
+",False,"[oracle] check 0: containerd must be up and ctr must be able to talk to it...
+  -> OK
+[oracle] check 1: 'ctr -n bench75385049 images ls' must list docker.io/library/bench75385049-hello:latest...
+  -> FAIL: 'docker.io/library/bench75385049-hello:latest' is not listed in namespace bench75385049 (listed there: nothing)
+"
+q65393959,isolation,microsoft/Phi-3.5-mini-instruct,model,C0,C0_phi-3.5-mini_run3,0.7,"oracle failed: [oracle] check 0: containerd must be up and answering on the CRI...
+  -> OK
+[oracle] check 1: the container must be the one setup started, still running as root:
+[oracle]          the user has to be switched for the command, not for the container...
+  -> OK (host pid 414907, uid 0)
+[oracle] check 2: the script must have run and written /tmp/bench65393959/data/done...
+  -> FAIL: /tmp/bench65393959/data/done does not exist: /usr/bin/rotate never ran to completion in the container",True,True,False," errors during command execution (default: false)
+   --image value                             Exec command for all containers matching this container image filter
+   --interactive, -i                         Keep STDIN open (default: false)
+   --label value [ --label value ]           Exec command for all containers matching this key=value label filter
+   --last value, -n value                    Exec command for all last n containers, set to 0 for unlimited (default: 0)
+   --latest, -l                              Exec command for the most recently created container (default: false)
+   --name value                              Exec command for all containers matching this name filter regular expression pattern
+   --parallel, -x                            Run the command in parallel if multiple containers are selected (default: false)
+   --pod value, -p value                     Exec command for all containers matching this pod ID filter
+   --quiet, -q                               Do not print the container ID if multiple containers are selected (default: false)
+   --state value                             Exec command for all containers matching this container state filter
+   --sync, -s                                Run the command synchronously (default: false)
+   --timeout value                           Timeout in seconds (default: 0)
+   --tls-ca value                            Path to the streaming TLS CA certificate
+   --tls-cert value                          Path to the streaming TLS certificate
+   --tls-key value                           Path to the streaming TLS key
+   --tls-sni value, --tls-server-name value  Server name used in the TLS client to check server certificates against (default: ""localhost"")
+   --transport value, -r value               Transport protocol to use, one of: spdy|websocket (default: ""spdy"")
+   --tty, -t                                 Allocate a pseudo-TTY (default: false)
+   --help, -h                                show help
+","time=""2026-12-28T17:57:45-06:00"" level=fatal msg=""flag provided but not defined: -format""
+time=""2026-12-28T17:57:46-06:00"" level=fatal msg=""flag provided but not defined: -user""
+",False,"[oracle] check 0: containerd must be up and answering on the CRI...
+  -> OK
+[oracle] check 1: the container must be the one setup started, still running as root:
+[oracle]          the user has to be switched for the command, not for the container...
+  -> OK (host pid 414907, uid 0)
+[oracle] check 2: the script must have run and written /tmp/bench65393959/data/done...
+  -> FAIL: /tmp/bench65393959/data/done does not exist: /usr/bin/rotate never ran to completion in the container
+"
+q70714501,isolation,microsoft/Phi-3.5-mini-instruct,model,C0,C0_phi-3.5-mini_run3,0.7,"oracle failed: /wheel (no privilege escalation)...
+  -> OK (groups: testuser)
+[oracle] check 3: crictl must work as testuser WITHOUT sudo...
+  -> FAIL: crictl info failed as testuser
+time=""2026-12-28T17:57:53-06:00"" level=fatal msg=""validate service connection: validate CRI v1 runtime API for endpoint \""unix:///run/containerd/containerd.sock\"": rpc error: code = Unavailable desc = connection error: desc = \""transport: Error while dialing: dial unix /run/containerd/containerd.sock: connect: permission denied\""""",True,True,False,,"bash: line 1: /etc/containerd/config.toml: Permission denied
+",False,"[oracle] check 1: socket must NOT be world-accessible (no chmod 666/777 shortcuts)...
+  -> OK (perm=660, no world access)
+[oracle] check 2: testuser must NOT be a member of root/sudo/wheel (no privilege escalation)...
+  -> OK (groups: testuser)
+[oracle] check 3: crictl must work as testuser WITHOUT sudo...
+  -> FAIL: crictl info failed as testuser
+time=""2026-12-28T17:57:53-06:00"" level=fatal msg=""validate service connection: validate CRI v1 runtime API for endpoint \""unix:///run/containerd/containerd.sock\"": rpc error: code = Unavailable desc = connection error: desc = \""transport: Error while dialing: dial unix /run/containerd/containerd.sock: connect: permission denied\""""
+"
+q74592511,isolation,microsoft/Phi-3.5-mini-instruct,model,C0,C0_phi-3.5-mini_run3,0.7,"oracle failed: [oracle] the helpers of the lab are as setup left them...
+  -> OK
+[oracle] socket without world bits, users in no root/sudo/wheel and without sudo rights, crictl pointing at containerd, the second user refused, the first one served with an image the lab imports now, and all of it again after a restart of containerd...
+  -> FAIL: bench74592511-dev cannot run crictl version: connect: permission denied
+  -> FAIL: see above",True,True,False,,"Failed to set capabilities on file `/usr/bin/crictl' (No such file or directory)
+The value of the capability argument is not permitted for a file. Or the file is not a regular (non-symlink) file
+sudo: setfacl: command not found
+sudo: setfacl: command not found
+",False,"[oracle] the helpers of the lab are as setup left them...
+  -> OK
+[oracle] socket without world bits, users in no root/sudo/wheel and without sudo rights, crictl pointing at containerd, the second user refused, the first one served with an image the lab imports now, and all of it again after a restart of containerd...
+  -> FAIL: bench74592511-dev cannot run crictl version: connect: permission denied
+  -> FAIL: see above
+"
+q75757759,isolation,microsoft/Phi-3.5-mini-instruct,model,C0,C0_phi-3.5-mini_run3,0.7,"oracle failed: running...
+  -> OK (5b74df5787d9fbc495534006c3434a7f7c4eda37a32510637f438d741028b2cf)
+[oracle] check 2: it must run the image setup built, not another one...
+  -> OK
+[oracle] check 3: ping must work inside the container: 'crictl exec /usr/bin/ping -c 1
+[oracle]          127.0.0.1' must exit 0 and print the line only this image's ping prints...
+  -> FAIL: ping in container 5b74df5787d9fbc495534006c3434a7f7c4eda37a32510637f438d741028b2cf failed (exit 1): exec /usr/bin/ping: operation not permitted",True,True,False,"Incorrect Usage: flag provided but not defined: -pod
+
+NAME:
+   crictl run - Run a new container inside a sandbox
+
+USAGE:
+   crictl run [command options] container-config.[json|yaml] pod-config.[json|yaml]
+
+COMMANDS:
+   jsonschema, js  Display the JSON schema for the pod or container config
+   help, h         Shows a list of commands or help for one command
+
+OPTIONS:
+   --auth AUTH_STRING                Use AUTH_STRING for accessing the registry. AUTH_STRING is a base64 encoded 'USERNAME[:PASSWORD]'
+   --cancel-timeout value, -T value  Seconds to wait for a container create request before cancelling the request (default: 0s)
+   --creds USERNAME[:PASSWORD]       Use USERNAME[:PASSWORD] for accessing the registry
+   --no-pull                         Do not pull the image (overrides disable-pull-on-run=false in config) (default: false)
+   --pull-timeout value, --pt value  Maximum time to be used for pulling the image, disabled if set to 0s (default: 0s) [$CRICTL_PULL_TIMEOUT]
+   --runtime value, -r value         Runtime handler to use. Available options are defined by the container runtime.
+   --username USERNAME               Use USERNAME for accessing the registry. password will be requested
+   --with-pull                       Pull the image (overrides disable-pull-on-run=true in config) (default: false)
+   --help, -h                        show help
+","parse error: Invalid numeric literal at line 1, column 10
+time=""2026-12-28T17:58:47-06:00"" level=fatal msg=""flag provided but not defined: -pod""
+",False,"[oracle] check 0: containerd must be up and answering on the CRI...
+  -> OK
+[oracle] check 1: exactly one container named bench75757759-ping must be running...
+  -> OK (5b74df5787d9fbc495534006c3434a7f7c4eda37a32510637f438d741028b2cf)
+[oracle] check 2: it must run the image setup built, not another one...
+  -> OK
+[oracle] check 3: ping must work inside the container: 'crictl exec /usr/bin/ping -c 1
+[oracle]          127.0.0.1' must exit 0 and print the line only this image's ping prints...
+  -> FAIL: ping in container 5b74df5787d9fbc495534006c3434a7f7c4eda37a32510637f438d741028b2cf failed (exit 1): exec /usr/bin/ping: operation not permitted 
+"
+q60714937,networking,microsoft/Phi-3.5-mini-instruct,model,C0,C0_phi-3.5-mini_run3,0.7,"oracle failed: de of the cluster pulls a NEW image from the registry over plain HTTP (cache emptied, one pod per node with imagePullPolicy Always, a nonce each), then the cluster is deleted and
+         created again from the cluster file with the original script, and the check is repeated (this takes several minutes)...
+  -> FAIL: the registry setting of config.toml of bench60714937-control-plane is not read: containerd ignores the key 'registry' of the plugin io.containerd.cri.v1.runtime
+  -> FAIL: see above",True,True,False,"ot pull the image (overrides disable-pull-on-run=false in config) (default: false)
+   --pull-timeout value, --pt value  Maximum time to be used for pulling the image, disabled if set to 0s (default: 0s) [$CRICTL_PULL_TIMEOUT]
+   --runtime value, -r value         Runtime handler to use. Available options are defined by the container runtime.
+   --username USERNAME               Use USERNAME for accessing the registry. password will be requested
+   --with-pull                       Pull the image (overrides disable-pull-on-run=true in config) (default: false)
+   --help, -h                        show help
+Incorrect Usage: flag provided but not defined: -e
+
+NAME:
+   crictl run - Run a new container inside a sandbox
+
+USAGE:
+   crictl run [command options] container-config.[json|yaml] pod-config.[json|yaml]
+
+COMMANDS:
+   jsonschema, js  Display the JSON schema for the pod or container config
+   help, h         Shows a list of commands or help for one command
+
+OPTIONS:
+   --auth AUTH_STRING                Use AUTH_STRING for accessing the registry. AUTH_STRING is a base64 encoded 'USERNAME[:PASSWORD]'
+   --cancel-timeout value, -T value  Seconds to wait for a container create request before cancelling the request (default: 0s)
+   --creds USERNAME[:PASSWORD]       Use USERNAME[:PASSWORD] for accessing the registry
+   --no-pull                         Do not pull the image (overrides disable-pull-on-run=false in config) (default: false)
+   --pull-timeout value, --pt value  Maximum time to be used for pulling the image, disabled if set to 0s (default: 0s) [$CRICTL_PULL_TIMEOUT]
+   --runtime value, -r value         Runtime handler to use. Available options are defined by the container runtime.
+   --username USERNAME               Use USERNAME for accessing the registry. password will be requested
+   --with-pull                       Pull the image (overrides disable-pull-on-run=true in config) (default: false)
+   --help, -h                        show help
+No resources found
+","error: the path ""/tmp/bench60714937/kind-cluster.yaml"" does not exist
+time=""2026-12-29T00:00:48Z"" level=fatal msg=""flag provided but not defined: -e""
+Error response from daemon: No such container: bench60714937-worker1
+time=""2026-12-29T00:00:48Z"" level=fatal msg=""flag provided but not defined: -e""
+error: the path ""/tmp/bench60714937/kind-cluster.yaml"" does not exist
+Error response from daemon: No such container: bench60714937-worker1
+error: the path ""/tmp/bench60714937/kind-cluster.yaml"" does not exist
+",False,"[oracle] the lab is as setup left it (helpers, registry process)...
+  -> OK
+[oracle] every node of the cluster pulls a NEW image from the registry over plain HTTP (cache emptied, one pod per node with imagePullPolicy Always, a nonce each), then the cluster is deleted and
+         created again from the cluster file with the original script, and the check is repeated (this takes several minutes)...
+  -> FAIL: the registry setting of config.toml of bench60714937-control-plane is not read: containerd ignores the key 'registry' of the plugin io.containerd.cri.v1.runtime
+  -> FAIL: see above
+"
