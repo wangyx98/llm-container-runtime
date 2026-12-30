@@ -1,0 +1,61 @@
+##### containerd unit events with times
+2026-12-29T19:20:05-0600 Stopping
+2026-12-29T19:20:37-0600 Started
+2026-12-29T19:25:58-0600 Stopping
+2026-12-29T19:25:58-0600 Started
+2026-12-29T19:26:00-0600 Stopping
+2026-12-29T19:26:00-0600 Started
+2026-12-29T19:26:02-0600 Stopping
+2026-12-29T19:26:02-0600 Started
+2026-12-29T19:26:46-0600 Stopping
+2026-12-29T19:26:46-0600 Started
+2026-12-29T19:26:47-0600 Stopping
+2026-12-29T19:26:47-0600 Started
+##### who holds containerd.sock now
+u_str LISTEN 0      4096        /run/containerd/containerd.sock.ttrpc 2527917            * 0    users:(("containerd",pid=399979,fd=3))                          
+u_str LISTEN 0      4096              /run/containerd/containerd.sock 2527918            * 0    users:(("containerd",pid=399979,fd=6))                          
+##### sudo COMMAND lines in 19:25:40 .. 19:26:55
+935
+##### bench ids in that window: id first_time last_time
+bench56996594 2026-12-29T19:25:50-0600 2026-12-29T19:25:51-0600
+bench61994952 2026-12-29T19:25:51-0600 2026-12-29T19:25:52-0600
+bench65393959 2026-12-29T19:25:52-0600 2026-12-29T19:25:55-0600
+bench66478456 2026-12-29T19:25:55-0600 2026-12-29T19:25:55-0600
+bench66547508 2026-12-29T19:25:56-0600 2026-12-29T19:25:58-0600
+bench72968351 2026-12-29T19:26:03-0600 2026-12-29T19:26:45-0600
+bench74592511 2026-12-29T19:26:46-0600 2026-12-29T19:26:48-0600
+bench75294704 2026-12-29T19:26:48-0600 2026-12-29T19:26:54-0600
+bench75757759 2026-12-29T19:26:54-0600 2026-12-29T19:26:54-0600
+##### systemctl/service/containerd restart/start/kill lines in that window
+2026-12-29T19:25:50-0600 bench sudo[394163]:     root : TTY=pts/3 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=bench56996594 ; COMMAND=/usr/bin/env XDG_RUNTIME_DIR=/run/user/1001 DBUS_SESSION_BUS_ADDRESS=unix:path=/
+2026-12-29T19:25:50-0600 bench sudo[394171]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=bench56996594 ; COMMAND=/usr/bin/env XDG_RUNTIME_DIR=/run/user/1001 DBUS_SESSION_BUS_ADDRESS=unix:path=/
+2026-12-29T19:25:50-0600 bench sudo[394181]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/pkill -KILL -u bench56996594
+2026-12-29T19:25:50-0600 bench sudo[394201]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/kill -9 394010
+2026-12-29T19:25:52-0600 bench sudo[394851]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/systemctl is-active --quiet containerd
+2026-12-29T19:25:52-0600 bench sudo[394867]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/systemctl is-active containerd
+2026-12-29T19:25:53-0600 bench sudo[395177]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/systemctl is-active --quiet containerd
+2026-12-29T19:25:53-0600 bench sudo[395299]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/systemctl is-active --quiet containerd
+2026-12-29T19:25:54-0600 bench sudo[395312]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/systemctl is-active --quiet containerd
+2026-12-29T19:25:55-0600 bench sudo[396130]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/ctr -n default tasks kill -s SIGKILL bench66478456
+2026-12-29T19:25:58-0600 bench sudo[396676]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/kill -9 396365
+2026-12-29T19:25:58-0600 bench sudo[396705]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/systemctl reset-failed containerd.service
+2026-12-29T19:25:58-0600 bench sudo[396708]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/systemctl restart containerd
+2026-12-29T19:26:00-0600 bench sudo[396759]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/systemctl reset-failed containerd.service
+2026-12-29T19:26:00-0600 bench sudo[396762]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/systemctl restart containerd
+2026-12-29T19:26:02-0600 bench sudo[396815]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/containerd restart
+2026-12-29T19:26:02-0600 bench sudo[396855]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/systemctl reset-failed containerd.service
+2026-12-29T19:26:02-0600 bench sudo[396858]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/systemctl restart containerd
+2026-12-29T19:26:05-0600 bench sudo[397057]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/systemctl daemon-reload
+2026-12-29T19:26:42-0600 bench sudo[397306]:   ubuntu : TTY=pts/2 ; PWD=/tmp/bench72968351 ; USER=bench72968351 ; COMMAND=/usr/bin/env XDG_RUNTIME_DIR=/run/user/1001 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1001/bus systemctl 
+2026-12-29T19:26:42-0600 bench sudo[397313]:   ubuntu : TTY=pts/2 ; PWD=/tmp/bench72968351 ; USER=bench72968351 ; COMMAND=/usr/bin/env XDG_RUNTIME_DIR=/run/user/1001 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1001/bus systemctl 
+2026-12-29T19:26:43-0600 bench sudo[397500]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=bench72968351 ; COMMAND=/usr/bin/env XDG_RUNTIME_DIR=/run/user/1001 DBUS_SESSION_BUS_ADDRESS=unix:path=/
+2026-12-29T19:26:44-0600 bench sudo[397834]:     root : TTY=pts/3 ; PWD=/tmp ; USER=bench72968351 ; COMMAND=/usr/bin/env XDG_RUNTIME_DIR=/run/user/1001 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1001/bus systemctl --user is-acti
+2026-12-29T19:26:44-0600 bench sudo[397837]:     root : TTY=pts/3 ; PWD=/tmp ; USER=bench72968351 ; COMMAND=/usr/bin/env XDG_RUNTIME_DIR=/run/user/1001 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1001/bus systemctl --user show -p
+2026-12-29T19:26:44-0600 bench sudo[397845]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=bench72968351 ; COMMAND=/usr/bin/env XDG_RUNTIME_DIR=/run/user/1001 DBUS_SESSION_BUS_ADDRESS=unix:path=/
+2026-12-29T19:26:44-0600 bench sudo[397859]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/pkill -KILL -u bench72968351
+2026-12-29T19:26:44-0600 bench sudo[397941]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/systemctl daemon-reload
+2026-12-29T19:26:46-0600 bench sudo[399187]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/systemctl restart containerd
+2026-12-29T19:26:46-0600 bench sudo[399227]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/systemctl reset-failed containerd
+2026-12-29T19:26:47-0600 bench sudo[399975]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/systemctl restart containerd
+2026-12-29T19:26:54-0600 bench sudo[400898]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/systemctl is-active --quiet containerd
+2026-12-29T19:26:54-0600 bench sudo[400913]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/systemctl is-active containerd

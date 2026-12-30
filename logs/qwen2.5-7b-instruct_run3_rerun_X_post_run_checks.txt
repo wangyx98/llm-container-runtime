@@ -1,0 +1,54 @@
+### run window: start=2026-12-29 19:09:39  checked=2026-12-29 19:51:25
+S| window: start=2026-12-29 19:09:39  checked=2026-12-29 19:51:25
+### 1 harness log
+S| harness log: lines=75 result_lines=69 expected=69
+running 69 sample(s) (of 205 loaded) from ['samples/generated/full/C0/qwen2.5-7b-instruct/run3.json']
+
+
+69 sample(s) run: 0 passed the oracle, 69 did not
+
+wrote 69 rows to /home/ubuntu/c0-baseline/llm-container-runtime/results/2026-12-29_19-43-47/results.csv
+### 2 containerd monitor
+S| monitor: status_lines=0 not_healthy=0 last: 
+### 3 results
+S| results: 69 rows, in the order of the samples file: True {'FAIL': 69}
+S| passes: []
+S| no-verdict rows: 0
+S| driver exceptions: 0 []
+### 4 containerd service
+MainPID=399979
+NRestarts=0
+ActiveState=active
+ActiveEnterTimestamp=Tue 2026-12-29 19:26:47 CST
+S| containerd: NRestarts=0 restarts(Stopping)=6 failures=0
+restart times:
+Dec 29 19:20:05 benc Dec 29 19:25:58 benc Dec 29 19:26:00 benc Dec 29 19:26:02 benc Dec 29 19:26:46 benc Dec 29 19:26:47 benc 
+S| extra containerd daemons (not the service, main pid 399979): 0
+### 5 leftovers
+S| leftovers: processes=1 listeners=0 bench_dirs=0 bench_mounts=0
+S|   proc  439782       1    1235 sudo /var/lib/bench70704948/bin/buildkitd --addr unix:///tmp/buildkitd.sock
+S| ctr namespaces: bench75294704 default k8s.io moby 
+all bench dirs:
+
+all bench mounts:
+
+### 6 clock, sudo CLI use, config state
+S| clock steps since start: 0
+S| sudo containerd CLI uses: 4
+S|   2026-12-29T19:19:02-0600 bench sudo[107592]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/containerd config dump
+S|   2026-12-29T19:25:52-0600 bench sudo[394886]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/containerd config dump
+S|   2026-12-29T19:26:02-0600 bench sudo[396815]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/containerd restart
+S|   2026-12-29T19:26:54-0600 bench sudo[400932]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/containerd config dump
+S| baseline hash check: 2 OK, 1 FAILED
+S|   /etc/systemd/resolved.conf: FAILED
+S| containers.conf.d entries: 0
+total 8
+drwxr-xr-x 2 root root 4096 Dec 13 00:28 .
+drwxrwxr-x 5 root root 4096 Dec 11 06:33 ..
+S| podman info: 0 config errors
+time="2026-12-29T19:51:27-06:00" level=warning msg="Error validating CNI config file /etc/cni/net.d/nerdctl-bridge.conflist: [plugin firewall does not support config version \"1.0.0\"]"
+host:
+S| broken symlinks: 3
+S|   /etc/systemd/system/multi-user.target.wants/bench71671179-master-crio.service
+S|   /etc/systemd/system/multi-user.target.wants/bench71671179-worker1-crio.service
+S|   /etc/systemd/system/multi-user.target.wants/bench71671179-worker2-crio.service

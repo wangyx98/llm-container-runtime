@@ -1,0 +1,32 @@
+##### 1. run window
+2026-12-29 19:09:39
+2026-12-29 19:50:49
+##### 2. tmux and monitor script
+qwen7b3x: 1 windows (created Tue Dec 29 19:09:43 2026)
+-rwxrwxr-x 1 ubuntu ubuntu 449 Dec 29 19:09 /tmp/monitor_x.sh
+##### 3. rows
+rows: 69 | case order equals the id list: True
+no-verdict rows: 0 []
+rows with a non-empty error_message: 69
+    32 q71572715 oracle failed: [oracle] check 1: the pre-installed containerd and its workload were not disturbed...   -> OK [oracle] check 2: k3s runs again (not the
+    131 q73550556 oracle failed: [oracle] the lab's files, containerd, the collector, the container of setup... [oracle] FAIL: the node's containerd (the program of the
+    139 q76119356 oracle failed: [oracle] reading the sources the solution left in /tmp/bench76119356/app...   -> FAIL: main.go is still the starter
+    140 q77179505 oracle failed: [oracle] the lab's files and the node's containerd... [oracle] the report against the record of the lab... [oracle] FAIL: the report ha
+    141 q78432931 oracle failed: [oracle] check 0: the containerd and the registry of setup are still the same processes, config and helpers unchanged...   -> OK [oracl
+    142 q78687277 oracle failed: [oracle] the lab's files, the node's containerd and the container app... [oracle] FAIL: there is no executable /var/lib/bench78687277/p
+    143 q50335957 oracle failed: [oracle] FAIL: the container does not start (runc exit 1): time="2026-12-29T19:14:49-06:00" level=error msg="runc run failed: unable to
+    144 q58642878 oracle failed: [oracle] FAIL: before the new import: containerd's io.containerd.metadata.v1.bolt/meta.db (root /var/lib/bench58642878/k3s/agent/contai
+verdicts (oracle_passed): {'False': 69}
+rows with socket/containerd error text (pos, hits): [(131, 2), (145, 1), (163, 1), (171, 1), (177, 3), (182, 3), (193, 2), (195, 2), (197, 2), (198, 2), (199, 3), (200, 4)]
+== pos 131 q73550556: oracle_passed=False 'did not answer' in output: True | 'is not running' in output: True
+    ...nodectl: containerd did not answer on /run/bench73550556/containerd.sock within 30 s; see /run/bench73550556/containerd.log  nodectl: containe
+    ...le] FAIL: the node's containerd (the program of the lab) is not running 
+== pos 159 q70936917: oracle_passed=False 'did not answer' in output: False | 'is not running' in output: False
+##### 4. containerd unit events in the run window
+events (S=Stopping T=Started F=Failed): 12 STSTSTSTSTST
+Stopping not directly followed by Started: none | failures: 0
+last event: ('2026-12-29T19:26:47-0600', 'T')
+active
+MainPID=399979
+NRestarts=0
+##### 5. clock changes in the run window
