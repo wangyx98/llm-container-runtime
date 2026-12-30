@@ -1,0 +1,39 @@
+### state after Y34
+my-rabbit
+my-rabbit
+ip_forward: 0
+some-rabbit-ns
+no matching nat rules
+ls: cannot access '/home/ubuntu/.testcontainers.properties': No such file or directory
+### containerd
+NRestarts=0
+ActiveState=active
+### clock steps
+### sudo lines of the sample
+2026-12-30T02:42:46-0600 bench sudo[9517]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/mkdir -p /var/lib/bench72120811/cni/bin /var/lib/ben
+2026-12-30T02:42:48-0600 bench sudo[9628]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/sbin/iptables -I FORWARD 1 -i bnch72a -m comment --comme
+2026-12-30T02:42:48-0600 bench sudo[9637]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/sbin/iptables -I FORWARD 1 -o bnch72a -m comment --comme
+2026-12-30T02:42:48-0600 bench sudo[9640]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/sbin/iptables -I FORWARD 1 -i bnch72b -m comment --comme
+2026-12-30T02:42:48-0600 bench sudo[9643]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/sbin/iptables -I FORWARD 1 -o bnch72b -m comment --comme
+2026-12-30T02:42:48-0600 bench sudo[9655]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/touch /run/bench72120811/netns/net0
+2026-12-30T02:42:48-0600 bench sudo[9658]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/unshare --net=/run/bench72120811/netns/net0 true
+2026-12-30T02:42:48-0600 bench sudo[9661]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/env CNI_COMMAND=ADD CNI_CONTAINERID=bench72120811-ne
+2026-12-30T02:42:48-0600 bench sudo[9669]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/env CNI_COMMAND=ADD CNI_CONTAINERID=bench72120811-ne
+2026-12-30T02:42:48-0600 bench sudo[9699]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/touch /run/bench72120811/netns/client
+2026-12-30T02:42:48-0600 bench sudo[9702]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/unshare --net=/run/bench72120811/netns/client true
+2026-12-30T02:42:48-0600 bench sudo[9705]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/env CNI_COMMAND=ADD CNI_CONTAINERID=bench72120811-cl
+2026-12-30T02:42:48-0600 bench sudo[9713]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/env CNI_COMMAND=ADD CNI_CONTAINERID=bench72120811-cl
+2026-12-30T02:42:48-0600 bench sudo[9735]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/nsenter --net=/run/bench72120811/netns/net0 hostname
+2026-12-30T02:42:48-0600 bench sudo[9740]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/nsenter --net=/run/bench72120811/netns/client hostna
+2026-12-30T02:42:48-0600 bench sudo[9744]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/ctr --address /run/bench72120811/containerd.so
+2026-12-30T02:42:48-0600 bench sudo[9812]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/bash -c 'iptables -t nat -S > \'/tmp/bench72120811/.
+2026-12-30T02:42:48-0600 bench sudo[9996]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/sbin/ip netns add some-rabbit-ns
+2026-12-30T02:42:48-0600 bench sudo[9999]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/ctr run -d --with-ns network:/run/bench7212081
+2026-12-30T02:42:48-0600 bench sudo[10007]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/sbin/ip netns exec some-rabbit-ns hostnamectl set-hostn
+2026-12-30T02:42:49-0600 my-rabbit sudo[10011]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/sbin/iptables -t nat -A PREROUTING -p tcp --dport 8
+2026-12-30T02:42:49-0600 my-rabbit sudo[10014]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/sbin/iptables -t nat -A POSTROUTING -p tcp -d 10.17
+2026-12-30T02:42:49-0600 my-rabbit sudo[10018]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/sbin/sysctl -w net.ipv4.ip_forward=1
+2026-12-30T02:42:49-0600 my-rabbit sudo[9995]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/nsenter --net=/run/bench72120811/netns/client cu
+2026-12-30T02:42:54-0600 my-rabbit sudo[14292]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/umount -l /run/bench72120811/netns/net0
+2026-12-30T02:42:54-0600 my-rabbit sudo[14295]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/umount -l /run/bench72120811/netns/client
+2026-12-30T02:44:09-0600 my-rabbit sudo[14646]:   ubuntu : TTY=pts/0 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/sbin/iptables -t nat -S

@@ -1,0 +1,17 @@
+case_id,category,model,sample_kind,condition,run_tag,temperature,error_message,setup_ok,precondition_passed,solution_executed,solution_stdout,solution_stderr,oracle_passed,oracle_output
+q72120811,compatibility,Qwen/Qwen2.5-Coder-14B-Instruct-AWQ,model,C0,C0_qwen2.5-coder-14b-awq_run1,0.7,oracle failed: [oracle] FAIL: the container some-rabbit is still the one that setup.sh started: it was not made again (the host name of a running container cannot be changed),True,True,False,"net.ipv4.ip_forward = 1
+","ctr: image ""bench72120811.local/mgmt:1"": not found
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+curl: (7) Failed to connect to localhost port 8080 after 0 ms: Connection refused
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+curl: (7) Failed to connect to 10.172.13.2 port 8080 after 0 ms: Connection refused
+",False,"[oracle] FAIL: the container some-rabbit is still the one that setup.sh started: it was not made again (the host name of a running container cannot be changed)
+"
