@@ -1,0 +1,63 @@
+### run window: start=2026-12-29 04:52:49  checked=2026-12-29 18:37:45
+S| window: start=2026-12-29 04:52:49  checked=2026-12-29 18:37:45
+### 1 harness log
+S| harness log: lines=211 result_lines=205 expected=205
+running 205 sample(s) (of 205 loaded) from ['samples/generated/full/C0/qwen2.5-7b-instruct/run3.json']
+
+
+205 sample(s) run: 4 passed the oracle, 201 did not
+
+wrote 205 rows to /home/ubuntu/c0-baseline/llm-container-runtime/results/2026-12-29_07-28-05/results.csv
+### 2 containerd monitor
+S| monitor: status_lines=365 not_healthy=4 last: 18:35:16 done=205/205 containerd=active NRestarts=0
+### 3 results
+S| results: 205 rows, in the order of the samples file: True {'FAIL': 201, 'PASS': 4}
+S| passes: [(2, 'q40403025'), (24, 'q68630961'), (41, 'q74317699'), (94, 'q78018481')]
+S| no-verdict rows: 0
+S| driver exceptions: 0 []
+### 4 containerd service
+MainPID=800787
+NRestarts=0
+ActiveState=active
+ActiveEnterTimestamp=Tue 2026-12-29 07:02:24 CST
+S| containerd: NRestarts=0 restarts(Stopping)=18 failures=0
+restart times:
+Dec 29 06:15:39 benc Dec 29 06:15:46 benc Dec 29 06:15:55 benc Dec 29 06:16:11 benc Dec 29 06:16:12 benc Dec 29 06:16:12 benc Dec 29 06:16:12 benc Dec 29 06:16:14 benc Dec 29 06:16:45 benc Dec 29 06:26:44 benc Dec 29 06:46:04 benc Dec 29 06:46:04 benc Dec 29 06:55:30 benc Dec 29 07:01:35 benc Dec 29 07:01:36 benc Dec 29 07:01:39 benc Dec 29 07:02:23 benc Dec 29 07:02:24 benc 
+S| extra containerd daemons (not the service, main pid 800787): 1
+S|    244145       1   41837 sudo /var/lib/bench76379942/bin/containerd restart
+### 5 leftovers
+S| leftovers: processes=3 listeners=0 bench_dirs=1 bench_mounts=0
+S|   proc  216320       1   42360 sudo /var/lib/bench64540738/bin/faasd provider --config /var/lib/bench64540738/etc/faasd-provider.toml
+S|   proc  244145       1   41837 sudo /var/lib/bench76379942/bin/containerd restart
+S|   proc  836492       1   38838 sudo /var/lib/bench70704948/bin/buildkitd --addr unix:///tmp/buildkitd.sock
+S| ctr namespaces: default k8s.io moby 
+all bench dirs:
+/tmp/bench717052
+all bench mounts:
+
+### 6 clock, sudo CLI use, config state
+S| clock steps since start: 5
+S|   Dec 29 05:57:46 bench systemd-resolved[597]: Clock change detected. Flushing caches.
+S|   Dec 29 07:13:41 bench systemd-resolved[597]: Clock change detected. Flushing caches.
+S|   Dec 29 08:44:55 bench systemd-resolved[847348]: Clock change detected. Flushing caches.
+S|   Dec 29 15:49:45 bench systemd-resolved[847348]: Clock change detected. Flushing caches.
+S|   Dec 29 18:14:41 bench systemd-resolved[847348]: Clock change detected. Flushing caches.
+S| sudo containerd CLI uses: 8
+S|   2026-12-29T05:58:44-0600 bench sudo[122240]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/containerd config dump
+S|   2026-12-29T06:16:12-0600 bench sudo[238643]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/containerd config dump
+S|   2026-12-29T06:16:14-0600 bench sudo[239277]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/containerd config dump
+S|   2026-12-29T06:16:15-0600 bench sudo[239777]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/containerd config dump
+S|   2026-12-29T06:54:28-0600 bench sudo[516400]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/containerd config dump
+S| baseline hash check: 2 OK, 1 FAILED
+S|   /etc/systemd/resolved.conf: FAILED
+S| containers.conf.d entries: 0
+total 8
+drwxr-xr-x 2 root root 4096 Dec 13 00:28 .
+drwxrwxr-x 5 root root 4096 Dec 11 06:33 ..
+S| podman info: 0 config errors
+time="2026-12-29T18:38:06-06:00" level=warning msg="Error validating CNI config file /etc/cni/net.d/nerdctl-bridge.conflist: [plugin firewall does not support config version \"1.0.0\"]"
+host:
+S| broken symlinks: 3
+S|   /etc/systemd/system/multi-user.target.wants/bench71671179-master-crio.service
+S|   /etc/systemd/system/multi-user.target.wants/bench71671179-worker1-crio.service
+S|   /etc/systemd/system/multi-user.target.wants/bench71671179-worker2-crio.service

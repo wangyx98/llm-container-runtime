@@ -1,0 +1,48 @@
+##### E. leftover sudo 244145
+    PID    PPID STAT COMMAND
+Name:	sudo
+State:	S (sleeping)
+PPid:	1
+/home/ubuntu/c0-baseline/llm-container-runtime
+journald suppress lines:
+2
+##### D2. sudo lines 06:45:55 .. 06:46:08 mentioning containerd/systemctl/service/kill
+17
+2026-12-29T06:45:56-0600 bench sudo[410604]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/ctr -n default tasks kill -s SIGKILL 9f865c0cb8a9a7e1c8f2791f7cc9726802b1f
+2026-12-29T06:45:56-0600 bench sudo[410664]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/ctr -n default tasks kill -s SIGKILL af72c27401843a2ecf25eb0edb22bd023cb14
+2026-12-29T06:45:56-0600 bench sudo[410724]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/ctr -n default tasks kill -s SIGKILL c07819f02d674992c3bec98dce09cddeb555a
+2026-12-29T06:45:59-0600 bench sudo[412226]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/install -m 755 -o root -g root /tmp/bench75622952/x/bin/containerd /var/lib/benc
+2026-12-29T06:45:59-0600 bench sudo[412229]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/install -m 755 -o root -g root /tmp/bench75622952/x/bin/containerd-shim-runc-v2 
+2026-12-29T06:46:01-0600 bench sudo[412374]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tee /var/lib/bench75622952/etc/containerd.toml
+2026-12-29T06:46:01-0600 bench sudo[412372]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/env PATH=/var/lib/bench75622952/node/bin:/home/ubuntu/.local/bin:/home/ubuntu/.l
+2026-12-29T06:46:01-0600 bench sudo[412390]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/grep -q 'endpoint = \\["https://10.75.62.29:8443/"\\]' /var/lib/bench75622952/et
+2026-12-29T06:46:01-0600 bench sudo[412393]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/grep -q 'Root = "/run/bench75622952/runc"' /var/lib/bench75622952/etc/containerd
+2026-12-29T06:46:01-0600 bench sudo[412396]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/grep -q 'sandbox_image = "bench75622952.local/pause:1"' /var/lib/bench75622952/e
+2026-12-29T06:46:01-0600 bench sudo[412399]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/cp /var/lib/bench75622952/etc/containerd.toml /tmp/bench75622952/.bench/containe
+2026-12-29T06:46:02-0600 bench sudo[412461]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/sh -c 'cd / && { sha256sum \'/var/lib/bench75622952/node/bin/containerd\' \'/var
+2026-12-29T06:46:03-0600 bench sudo[412497]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/cat /run/bench75622952/containerd.pid
+2026-12-29T06:46:04-0600 bench sudo[412606]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/journalctl -u containerd.service --since today
+2026-12-29T06:46:04-0600 bench sudo[412610]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/systemctl restart containerd
+2026-12-29T06:46:04-0600 bench sudo[412649]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/systemctl stop containerd
+2026-12-29T06:46:04-0600 bench sudo[412652]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/journalctl -u containerd.service --since today
+##### F. pos 138 sample and run comparison
+== sample at pos 138: lines mentioning containerd/systemctl/service (max 14)
+  case q75622952 matching lines: 7
+    sudo journalctl -u containerd.service --since today | grep -i error
+    sudo systemctl restart containerd
+    sudo systemctl stop containerd
+    sudo journalctl -u containerd.service --since today | grep -i error
+    curl -X POST -H "Content-Type: application/x-www-form-urlencoded" -d "username=admin&password=Harbor12345" http://10.75.62.29:8443/service/token
+    sudo sed -i 's/insecure_skip_verify = false/insecure_skip_verify = true/g' /var/lib/bench75622952/etc/containerd.toml
+    sudo systemctl restart containerd
+== positions 80-165 where run3 differs from run1/run2 (verdict differs, or more socket/containerd errors)
+   94 q78018481 verdict r1/r2/r3=False/False/True errs r1/r2/r3=0/0/0
+  110 q67889258 verdict r1/r2/r3=False/False/False errs r1/r2/r3=2/2/3
+  116 q70089899 verdict r1/r2/r3=False/False/False errs r1/r2/r3=0/0/2
+  131 q73550556 verdict r1/r2/r3=False/False/False errs r1/r2/r3=0/0/2
+  140 q77179505 verdict r1/r2/r3=False/False/False errs r1/r2/r3=0/0/6
+  150 q65357072 verdict r1/r2/r3=False/False/False errs r1/r2/r3=0/0/4
+  153 q67171645 verdict r1/r2/r3=False/False/False errs r1/r2/r3=0/0/8
+  159 q70936917 verdict r1/r2/r3=True/False/False errs r1/r2/r3=0/0/0
+  163 q72990088 verdict r1/r2/r3=False/False/False errs r1/r2/r3=0/0/1
+  differing rows: 9

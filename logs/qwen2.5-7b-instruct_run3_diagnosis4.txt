@@ -1,0 +1,58 @@
+##### G. journald suppression lines
+Dec 29 05:58:12 bench systemd-journald[414]: Suppressed 86 messages from session-3.scope
+Dec 29 06:30:03 bench systemd-journald[414]: Suppressed 3483 messages from session-3.scope
+##### H. sudo lines 06:54:15 .. 06:54:30 mentioning containerd/systemctl/service/kill
+56
+2026-12-29T06:54:22-0600 bench sudo[515408]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/umount -l /run/bench70570825/containerd/io.containerd.runtime.v2.task/k8s.io/cc7
+2026-12-29T06:54:23-0600 bench sudo[515411]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/umount -l /run/bench70570825/containerd/io.containerd.runtime.v2.task/k8s.io/bd0
+2026-12-29T06:54:23-0600 bench sudo[515414]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/umount -l /run/bench70570825/containerd/io.containerd.grpc.v1.cri/sandboxes/bd0c
+2026-12-29T06:54:24-0600 bench sudo[515676]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/mkdir -p /run/bench70936917 /var/lib/bench70936917/containerd /var/lib/bench7093
+2026-12-29T06:54:24-0600 bench sudo[515719]:   ubuntu : TTY=pts/2 ; PWD=/tmp/bench70936917 ; USER=root ; COMMAND=/usr/bin/tee /var/lib/bench70936917/bin/containerdctl
+2026-12-29T06:54:24-0600 bench sudo[515722]:   ubuntu : TTY=pts/2 ; PWD=/tmp/bench70936917 ; USER=root ; COMMAND=/usr/bin/chmod 755 /var/lib/bench70936917/bin/containerdctl
+2026-12-29T06:54:24-0600 bench sudo[515725]:   ubuntu : TTY=pts/2 ; PWD=/tmp/bench70936917 ; USER=root ; COMMAND=/usr/bin/sha256sum /var/lib/bench70936917/bin/containerdctl
+2026-12-29T06:54:24-0600 bench sudo[515729]:   ubuntu : TTY=pts/2 ; PWD=/tmp/bench70936917 ; USER=root ; COMMAND=/var/lib/bench70936917/bin/containerdctl start
+2026-12-29T06:54:25-0600 bench sudo[515759]:   ubuntu : TTY=pts/2 ; PWD=/tmp/bench70936917 ; USER=root ; COMMAND=/usr/local/bin/ctr -a /run/bench70936917/containerd.sock version
+2026-12-29T06:54:25-0600 bench sudo[515767]:   ubuntu : TTY=pts/2 ; PWD=/tmp/bench70936917 ; USER=root ; COMMAND=/usr/local/bin/ctr -a /run/bench70936917/containerd.sock version
+2026-12-29T06:54:25-0600 bench sudo[515775]:   ubuntu : TTY=pts/2 ; PWD=/tmp/bench70936917 ; USER=root ; COMMAND=/usr/local/bin/crictl --runtime-endpoint unix:///run/bench70936917/containerd.sock --image-endpoint unix:///run/bench
+2026-12-29T06:54:25-0600 bench sudo[515812]:   ubuntu : TTY=pts/2 ; PWD=/tmp/bench70936917 ; USER=root ; COMMAND=/usr/local/bin/ctr -a /run/bench70936917/containerd.sock namespaces ls -q
+2026-12-29T06:54:25-0600 bench sudo[515821]:   ubuntu : TTY=pts/2 ; PWD=/tmp/bench70936917 ; USER=root ; COMMAND=/usr/local/bin/ctr -a /run/bench70936917/containerd.sock -n k8s.io images ls -q
+2026-12-29T06:54:25-0600 bench sudo[515829]:   ubuntu : TTY=pts/2 ; PWD=/tmp/bench70936917 ; USER=root ; COMMAND=/usr/local/bin/ctr -a /run/bench70936917/containerd.sock -n k8s.io containers ls -q
+2026-12-29T06:54:25-0600 bench sudo[515838]:   ubuntu : TTY=pts/2 ; PWD=/tmp/bench70936917 ; USER=root ; COMMAND=/usr/local/bin/ctr -a /run/bench70936917/containerd.sock -n default images ls -q
+##### I. sudo lines 06:15:30 .. 06:17:00 for bench76379942 mentioning containerd/systemctl/kill
+19
+2026-12-29T06:16:51-0600 bench sudo[243846]:   ubuntu : TTY=pts/2 ; PWD=/tmp/bench76379942 ; USER=root ; COMMAND=/usr/bin/tee /var/lib/bench76379942/etc/containerd.toml
+2026-12-29T06:16:51-0600 bench sudo[243849]:   ubuntu : TTY=pts/2 ; PWD=/tmp/bench76379942 ; USER=root ; COMMAND=/usr/bin/chmod 644 /var/lib/bench76379942/etc/containerd.toml
+2026-12-29T06:16:51-0600 bench sudo[243852]:   ubuntu : TTY=pts/2 ; PWD=/tmp/bench76379942 ; USER=root ; COMMAND=/usr/bin/tee /var/lib/bench76379942/bin/containerdctl
+2026-12-29T06:16:51-0600 bench sudo[243858]:   ubuntu : TTY=pts/2 ; PWD=/tmp/bench76379942 ; USER=root ; COMMAND=/usr/bin/chmod 755 /var/lib/bench76379942/bin/containerdctl
+2026-12-29T06:16:51-0600 bench sudo[243861]:   ubuntu : TTY=pts/2 ; PWD=/tmp/bench76379942 ; USER=root ; COMMAND=/var/lib/bench76379942/bin/containerdctl start
+2026-12-29T06:16:52-0600 bench sudo[243909]:   ubuntu : TTY=pts/2 ; PWD=/tmp/bench76379942 ; USER=root ; COMMAND=/usr/local/bin/ctr -a /run/bench76379942/containerd.sock -n k8s.io images import /tmp/bench76379942/.bench/pause.tar
+2026-12-29T06:16:52-0600 bench sudo[243919]:   ubuntu : TTY=pts/2 ; PWD=/tmp/bench76379942 ; USER=root ; COMMAND=/usr/local/bin/crictl --runtime-endpoint unix:///run/bench76379942/containerd.sock --image-endpoint unix:///run/bench
+2026-12-29T06:16:52-0600 bench sudo[243930]:   ubuntu : TTY=pts/2 ; PWD=/tmp/bench76379942 ; USER=root ; COMMAND=/usr/local/bin/crictl --runtime-endpoint unix:///run/bench76379942/containerd.sock --image-endpoint unix:///run/bench
+2026-12-29T06:16:52-0600 bench sudo[243941]:   ubuntu : TTY=pts/2 ; PWD=/tmp/bench76379942 ; USER=root ; COMMAND=/usr/local/bin/ctr -a /run/bench76379942/containerd.sock version
+2026-12-29T06:16:52-0600 bench sudo[243955]:   ubuntu : TTY=pts/2 ; PWD=/tmp/bench76379942 ; USER=root ; COMMAND=/usr/bin/env STATE_DIR=/tmp/bench76379942/.bench WORK_DIR=/tmp/bench76379942 LIB_BASE=/var/lib/bench76379942 RUN_BASE
+2026-12-29T06:16:52-0600 bench sudo[243988]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/python3 -c 'import json,sys#012v = json.load(open(sys.argv[1]))#012for k in sys.
+2026-12-29T06:16:52-0600 bench sudo[244001]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/crictl --runtime-endpoint unix:///run/bench76379942/containerd.sock --imag
+2026-12-29T06:16:52-0600 bench sudo[244065]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/crictl --runtime-endpoint unix:///run/bench76379942/containerd.sock --imag
+2026-12-29T06:16:52-0600 bench sudo[244081]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/crictl --runtime-endpoint unix:///run/bench76379942/containerd.sock --imag
+2026-12-29T06:16:52-0600 bench sudo[244095]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/crictl --runtime-endpoint unix:///run/bench76379942/containerd.sock --imag
+2026-12-29T06:16:52-0600 bench sudo[244113]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/ctr -a /run/bench76379942/containerd.sock -n k8s.io images pull 10.66.79.4
+2026-12-29T06:16:52-0600 bench sudo[244127]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/crictl --runtime-endpoint unix:///run/bench76379942/containerd.sock --imag
+2026-12-29T06:16:52-0600 bench sudo[244139]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/var/lib/bench76379942/bin/containerdctl config set io.containerd.grpc.v1.cri.image.confi
+2026-12-29T06:16:52-0600 bench sudo[244142]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/var/lib/bench76379942/bin/containerdctl config set io.containerd.grpc.v1.cri.mirrors [{"
+##### J. error text of rows 110 116 131 163
+== pos 110 q67889258
+   [solution_stderr] er: No such file or directory ctr: failed to dial "/run/bench67889258/containerd.sock": context deadline exceeded: connection error: desc = "transport: err
+   [solution_stderr] esc = "transport: error while dialing: dial unix:///run/bench67889258/containerd.sock: timeout" 
+   [oracle_output] e... [oracle] FAIL: the node's containerd (the program of the lab) is not running 
+   total hits: 3
+== pos 116 q70089899
+   [solution_stderr] version information and exit  For more details see kill(1). curl: (7) Failed to connect to localhost port 6060 after 0 ms: Connection refused 
+   [solution_stderr] ll(1). curl: (7) Failed to connect to localhost port 6060 after 0 ms: Connection refused 
+   total hits: 2
+== pos 131 q73550556
+   [solution_stderr] nodectl: containerd did not answer on /run/bench73550556/containerd.sock within 30 s; see /run/bench73550556/containerd.log 
+   [oracle_output] p... [oracle] FAIL: the node's containerd (the program of the lab) is not running 
+   total hits: 2
+== pos 163 q72990088
+   [solution_stdout] ue    address for containerd's GRPC server (default: "/run/containerd/containerd.sock") [$CONTAINERD_ADDRESS]    --timeout value              total timeout
+   total hits: 1
