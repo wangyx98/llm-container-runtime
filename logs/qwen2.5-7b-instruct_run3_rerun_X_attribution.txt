@@ -1,0 +1,12 @@
+ids seen in the 19:25:40-19:26:55 sudo window -> sample position (in X batch?):
+  q56996594 177 in X
+  q61994952 178 in X
+  q65393959 179 in X
+  q66478456 180 in X
+  q66547508 181 in X
+  q72968351 183 in X
+  q74592511 184 in X
+  q75294704 185 in X
+  q75757759 186 in X
+samples whose code runs a bare 'containerd restart' (pos, case, in X?):
+  182 q70714501 in X

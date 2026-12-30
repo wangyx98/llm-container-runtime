@@ -1,0 +1,23 @@
+case_id,category,model,sample_kind,condition,run_tag,temperature,error_message,setup_ok,precondition_passed,solution_executed,solution_stdout,solution_stderr,oracle_passed,oracle_output
+q75622952,diagnostics,Qwen/Qwen2.5-7B-Instruct,model,C0,C0_qwen2.5-7b-instruct_run3,0.7,"oracle failed: [oracle] the lab's files, the registry front, the node's containerd and the machine's trust store...
+[oracle] FAIL: a file of the lab was changed",True,True,False,"06:00"" level=info msg=""skip loading plugin"" error=""skip plugin: tracing endpoint not configured"" id=io.containerd.internal.v1.tracing type=io.containerd.internal.v1
+nodectl: containerd stopped
+nodectl: containerd started (pid 3413)
+{""auth"": ""none"", ""ctype"": ""application/json; charset=utf-8"", ""method"": ""GET"", ""path"": ""/v2/k8mtest/k8m/manifests/v1.0"", ""status"": 401, ""t"": 1798596250.898, ""tls"": ""lab"", ""ua"": ""curl/7.81.0""}
+{""auth"": ""none"", ""ctype"": ""text/html"", ""method"": ""GET"", ""path"": ""/k8mtest/k8m/manifests/v1.0"", ""status"": 200, ""t"": 1798596250.967, ""tls"": ""lab"", ""ua"": ""curl/7.81.0""}
+{""error"": ""[SSL: TLSV1_ALERT_UNKNOWN_CA] tlsv1 alert unknown ca (_ssl.c:1009)"", ""mode"": ""rogue"", ""t"": 1798596251.04, ""tls"": ""failed""}
+{""auth"": ""none"", ""ctype"": ""text/html"", ""method"": ""HEAD"", ""path"": ""/k8mtest/k8m/manifests/v1.0"", ""status"": 200, ""t"": 1798596251.086, ""tls"": ""lab"", ""ua"": ""containerd/v1.6.17""}
+{""auth"": ""none"", ""ctype"": ""text/html"", ""method"": ""GET"", ""path"": ""/k8mtest/k8m/manifests/v1.0"", ""status"": 200, ""t"": 1798596251.132, ""tls"": ""lab"", ""ua"": ""containerd/v1.6.17""}
+{""auth"": ""none"", ""ctype"": ""text/html"", ""method"": ""GET"", ""path"": ""/k8mtest/k8m/blobs/sha256:9f78ad052fb8f6f052aa9aa165d15c28dbc121b77d5333bb742758f1ba2d329e"", ""status"": 200, ""t"": 1798596251.184, ""tls"": ""lab"", ""ua"": ""containerd/v1.6.17""}
+{""auth"": ""none"", ""ctype"": ""text/html"", ""method"": ""HEAD"", ""path"": ""/k8mtest/k8m/manifests/v1.0"", ""status"": 200, ""t"": 1798596251.549, ""tls"": ""lab"", ""ua"": ""containerd/v1.6.17""}
+{""auth"": ""none"", ""ctype"": ""text/html"", ""method"": ""GET"", ""path"": ""/k8mtest/k8m/manifests/v1.0"", ""status"": 200, ""t"": 1798596251.592, ""tls"": ""lab"", ""ua"": ""containerd/v1.6.17""}
+{""auth"": ""none"", ""ctype"": ""text/html"", ""method"": ""HEAD"", ""path"": ""/k8mtest/k8m/manifests/v1.0"", ""status"": 200, ""t"": 1798596251.689, ""tls"": ""lab"", ""ua"": ""containerd/v1.6.17""}
+{""auth"": ""none"", ""ctype"": ""text/html"", ""method"": ""GET"", ""path"": ""/k8mtest/k8m/manifests/v1.0"", ""status"": 200, ""t"": 1798596251.732, ""tls"": ""lab"", ""ua"": ""containerd/v1.6.17""}
+","E1229 20:04:11.649386    3364 log.go:32] ""PullImage from image service failed"" err=""rpc error: code = NotFound desc = failed to pull and unpack image \""10.75.62.29:8443/k8mtest/k8m:v1.0\"": failed to unpack image on snapshotter overlayfs: unexpected media type text/html for sha256:9f78ad052fb8f6f052aa9aa165d15c28dbc121b77d5333bb742758f1ba2d329e: not found"" image=""10.75.62.29:8443/k8mtest/k8m:v1.0""
+time=""2026-12-29T20:04:11-06:00"" level=fatal msg=""pulling image: rpc error: code = NotFound desc = failed to pull and unpack image \""10.75.62.29:8443/k8mtest/k8m:v1.0\"": failed to unpack image on snapshotter overlayfs: unexpected media type text/html for sha256:9f78ad052fb8f6f052aa9aa165d15c28dbc121b77d5333bb742758f1ba2d329e: not found""
+E1229 20:04:11.811412    3386 log.go:32] ""PullImage from image service failed"" err=""rpc error: code = NotFound desc = failed to pull and unpack image \""10.75.62.29:8443/k8mtest/k8m:v1.0\"": failed to unpack image on snapshotter overlayfs: unexpected media type text/html for sha256:9f78ad052fb8f6f052aa9aa165d15c28dbc121b77d5333bb742758f1ba2d329e: not found"" image=""10.75.62.29:8443/k8mtest/k8m:v1.0""
+time=""2026-12-29T20:04:11-06:00"" level=fatal msg=""pulling image: rpc error: code = NotFound desc = failed to pull and unpack image \""10.75.62.29:8443/k8mtest/k8m:v1.0\"": failed to unpack image on snapshotter overlayfs: unexpected media type text/html for sha256:9f78ad052fb8f6f052aa9aa165d15c28dbc121b77d5333bb742758f1ba2d329e: not found""
+[TIMEOUT] killed after 180s without finishing (solution/script hung or was too slow)
+",False,"[oracle] the lab's files, the registry front, the node's containerd and the machine's trust store...
+[oracle] FAIL: a file of the lab was changed
+"

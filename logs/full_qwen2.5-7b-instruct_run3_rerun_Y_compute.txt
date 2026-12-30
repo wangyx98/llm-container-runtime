@@ -1,0 +1,11 @@
+model                     attempted  passed  pass@1_pct
+------------------------  ---------  ------  ----------
+Qwen/Qwen2.5-7B-Instruct  1          0       0.0%      
+
+[Qwen/Qwen2.5-7B-Instruct] failed cases: q75622952
+--- strict
+model                     attempted  passed  pass@1_pct
+------------------------  ---------  ------  ----------
+Qwen/Qwen2.5-7B-Instruct  1          0       0.0%      
+
+[Qwen/Qwen2.5-7B-Instruct] failed cases: q75622952
