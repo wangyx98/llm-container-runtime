@@ -1,0 +1,25 @@
+### dockerd and related processes
+   6345       1 Wed Dec 30 02:49:56 2026 sudo dockerd --containerd=/run/containerd/containerd.sock
+   6347    6345 Wed Dec 30 02:49:56 2026 sudo dockerd --containerd=/run/containerd/containerd.sock
+   6348    6347 Wed Dec 30 02:49:56 2026 dockerd --containerd=/run/containerd/containerd.sock
+### docker sockets
+ls: cannot access '/run/docker.raw.sock': No such file or directory
+srw-rw---- 1 root root 0 Dec 30 02:49 /run/docker.sock
+srw-rw---- 1 root root 0 Dec 30 02:49 /var/run/docker.sock
+### listeners
+u_str LISTEN 0      4096                           /var/run/docker.sock 62714            * 0    users:(("dockerd",pid=6348,fd=3))                               
+u_str LISTEN 0      4096                   /var/run/docker/metrics.sock 62727            * 0    users:(("dockerd",pid=6348,fd=7))                               
+u_str LISTEN 0      4096   /var/run/docker/libnetwork/d279ac2b58de.sock 62079            * 0    users:(("dockerd",pid=6348,fd=12))                              
+### ctr namespaces
+default k8s.io moby 
+### containerd
+NRestarts=0
+ActiveState=active
+### clock steps
+### sudo lines of the sample
+2026-12-30T02:49:53-0600 bench sudo[5291]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/env STATE_DIR=/tmp/bench76980610/.bench WORK_DIR=/tmp/bench769
+2026-12-30T02:49:53-0600 bench sudo[5371]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/python3 -c 'import json,sys; d=json.load(open(sys.argv[1] + "/
+2026-12-30T02:49:53-0600 bench sudo[5374]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/nsenter --mount=/proc/5238/ns/mnt -- /usr/local/bin/dockerd --
+2026-12-30T02:49:56-0600 bench sudo[6345]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/dockerd --containerd=/run/containerd/containerd.sock
+### testcontainers file
+ls: cannot access '/home/ubuntu/.testcontainers.properties': No such file or directory

@@ -1,0 +1,12 @@
+### plain
+model                                attempted  passed  pass@1_pct
+-----------------------------------  ---------  ------  ----------
+Qwen/Qwen2.5-Coder-14B-Instruct-AWQ  1          0       0.0%      
+
+[Qwen/Qwen2.5-Coder-14B-Instruct-AWQ] failed cases: q76980610
+### strict
+model                                attempted  passed  pass@1_pct
+-----------------------------------  ---------  ------  ----------
+Qwen/Qwen2.5-Coder-14B-Instruct-AWQ  1          0       0.0%      
+
+[Qwen/Qwen2.5-Coder-14B-Instruct-AWQ] failed cases: q76980610
