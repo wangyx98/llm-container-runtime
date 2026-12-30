@@ -1,0 +1,77 @@
+### run window: start=2026-12-29 21:11:30  checked=2026-12-30 00:38:10
+S| window: start=2026-12-29 21:11:30  checked=2026-12-30 00:38:10
+### 1 harness log
+S| harness log: lines=211 result_lines=205 expected=205
+running 205 sample(s) (of 205 loaded) from ['samples/generated/full/C0/qwen2.5-coder-14b-instruct-awq/run1.json']
+
+
+205 sample(s) run: 13 passed the oracle, 192 did not
+
+wrote 205 rows to /home/ubuntu/c0-baseline/llm-container-runtime/results/2026-12-30_00-34-15/results.csv
+### 2 containerd monitor
+S| monitor: status_lines=46 not_healthy=0 last: 00:37:55 done=205/205 containerd=active NRestarts=0
+### 3 results
+S| results: 205 rows, in the order of the samples file: True {'FAIL': 185, 'PASS': 13, 'NOVERDICT': 7}
+S| passes: [(2, 'q40403025'), (8, 'q58370120'), (16, 'q64513122'), (24, 'q68630961'), (29, 'q71419398'), (41, 'q74317699'), (47, 'q76466526'), (62, 'q58429514'), (94, 'q78018481'), (159, 'q70936917'), (178, 'q61994952'), (189, 'q60208766'), (198, 'q71671179')]
+S| no-verdict rows: 7
+S|    117 q70105718 setup.sh failed: eeps)... [setup] writing the image in 'docker save' layout (manifest.json + config blob + one [setup] layer holding /usr/bin/workload, which is the image
+S|    136 q75346313 setup.sh failed:  (idempotency)... [setup] ERROR: another Docker daemon is running (pid 178093: dockerd --containerd=/run/containerd/containerd.sock ). [setup]        Thi
+S|    160 q71218538 setup.sh failed: st  id sha256:e0ca9f759b1c1d419c071864b47ef6eaed74e6883460b72d013c30462f401233 [setup] waiting until the CRI lists the three images... [setup] writing th
+S|    173 q75798292 setup.sh failed: ctr: blob sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc expected at /var/lib/containerd/io.containerd.content.v1.content/blobs/
+S|    179 q65393959 setup.sh failed: : /tmp/bench65393959/data/state, owned by 5014:6717 (the host side [setup] of the container's /data)... [setup] writing the pod and container configs (th
+S|    186 q75757759 setup.sh failed: ench75757759-ping:latest  id sha256:60184000907a1549e335973d4226e69e8b712e7f75b58652252beaa514fb14fb [setup] writing the pod and container configs. The c
+S|    201 q73631968 setup.sh failed. --- stdout (tail) ---  0.0 B (0.0 B/s)                                          docker.io/library/busybox:1.36: resolving      |[32m[0m----------------
+S| driver exceptions: 0 []
+### 4 containerd service
+MainPID=956102
+NRestarts=0
+ActiveState=active
+ActiveEnterTimestamp=Wed 2026-12-30 00:24:30 CST
+S| containerd: NRestarts=0 restarts(Stopping)=17 failures=0
+restart times:
+Dec 29 21:15:56 benc Dec 29 23:41:44 my-r Dec 29 23:42:20 my-r Dec 29 23:42:21 my-r Dec 29 23:42:22 my-r Dec 29 23:42:22 my-r Dec 29 23:42:24 my-r Dec 29 23:42:58 my-r Dec 30 00:02:31 my-r Dec 30 00:16:18 my-r Dec 30 00:17:21 my-r Dec 30 00:23:40 my-r Dec 30 00:23:42 my-r Dec 30 00:23:44 my-r Dec 30 00:23:44 my-r Dec 30 00:24:28 my-r Dec 30 00:24:30 my-r 
+S| extra containerd daemons (not the service, main pid 956102): 0
+### 5 leftovers
+S| leftovers: processes=7 listeners=0 bench_dirs=6 bench_mounts=0
+S|   proc  178090       1    4048 sudo dockerd --containerd=/run/containerd/containerd.sock
+S|   proc  178092  178090    4048 sudo dockerd --containerd=/run/containerd/containerd.sock
+S|   proc  178093  178092    4048 dockerd --containerd=/run/containerd/containerd.sock
+S|   proc  258902       1    3259 sudo /tmp/bench77602468/bin/crictl load -i /tmp/app.tar
+S|   proc  558007  558005    1601 xargs -I {} sudo /var/lib/bench77179505/bin/ctr --address /run/bench77179505/containerd.sock -n --version, -v                print the version containers inspect {}
+S|   proc  558020  558007    1601 sudo /var/lib/bench77179505/bin/ctr --address /run/bench77179505/containerd.sock -n --version, -v                print the version containers inspect Cannot use two forms of the same fla
+S|   proc  988112       1     341 python3 -m http.server 18973 --bind 0.0.0.0 --directory /tmp/bench73631968/dummy_site
+S| ctr namespaces: bench75294704 default k8s.io moby 
+all bench dirs:
+/tmp/bench65393959
+/tmp/bench70105718
+/tmp/bench71218538
+/tmp/bench73631968
+/tmp/bench75757759
+/tmp/bench76466526_app_v1.tar
+all bench mounts:
+
+### 6 clock, sudo CLI use, config state
+S| clock steps since start: 7
+S|   Dec 29 22:39:10 bench systemd-resolved[608]: Clock change detected. Flushing caches.
+S|   Dec 29 22:42:44 bench systemd-resolved[608]: Clock change detected. Flushing caches.
+S|   Dec 29 22:51:50 bench systemd-resolved[608]: Clock change detected. Flushing caches.
+S|   Dec 29 23:18:43 my-rabbit systemd-resolved[608]: Clock change detected. Flushing caches.
+S|   Dec 29 23:25:06 my-rabbit systemd-resolved[608]: Clock change detected. Flushing caches.
+S| sudo containerd CLI uses: 7
+S|   2026-12-29T23:19:17-0600 my-rabbit sudo[126023]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/containerd config dump
+S|   2026-12-29T23:42:21-0600 my-rabbit sudo[245911]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/containerd config dump
+S|   2026-12-29T23:42:23-0600 my-rabbit sudo[246554]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/containerd config dump
+S|   2026-12-29T23:42:25-0600 my-rabbit sudo[247055]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/containerd config dump
+S|   2026-12-30T00:16:18-0600 my-rabbit sudo[655153]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/containerd config dump
+S| baseline hash check: 3 OK, 0 FAILED
+S| containers.conf.d entries: 0
+total 8
+drwxr-xr-x 2 root root 4096 Dec 13 00:28 .
+drwxrwxr-x 5 root root 4096 Dec 11 06:33 ..
+S| podman info: 0 config errors
+time="2026-12-30T00:38:20-06:00" level=warning msg="Error validating CNI config file /etc/cni/net.d/nerdctl-bridge.conflist: [plugin firewall does not support config version \"1.0.0\"]"
+host:
+S| broken symlinks: 3
+S|   /etc/systemd/system/multi-user.target.wants/bench71671179-master-crio.service
+S|   /etc/systemd/system/multi-user.target.wants/bench71671179-worker1-crio.service
+S|   /etc/systemd/system/multi-user.target.wants/bench71671179-worker2-crio.service

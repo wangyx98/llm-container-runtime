@@ -1,0 +1,105 @@
+### A host state
+my-rabbit
+my-rabbit
+no my-rabbit in /etc/hosts
+no matching nat rules
+net.ipv4.ip_forward = 1
+some-rabbit-ns
+cni-e377fd93-6dbe-db86-0810-dd3dd3e52cc4
+cni-fd461bde-3430-c192-5814-a1cd7b465392
+-rw-rw-r-- 1 ubuntu ubuntu 40 Dec 29 23:18 /home/ubuntu/.testcontainers.properties
+docker.host=unix:///var/run/docker.sock
+### B clock steps (all)
+Dec 29 22:39:10 bench systemd-resolved[608]: Clock change detected. Flushing caches.
+Dec 29 22:42:44 bench systemd-resolved[608]: Clock change detected. Flushing caches.
+Dec 29 22:51:50 bench systemd-resolved[608]: Clock change detected. Flushing caches.
+Dec 29 23:18:43 my-rabbit systemd-resolved[608]: Clock change detected. Flushing caches.
+Dec 29 23:25:06 my-rabbit systemd-resolved[608]: Clock change detected. Flushing caches.
+Dec 29 23:25:43 my-rabbit systemd-resolved[608]: Clock change detected. Flushing caches.
+Dec 29 23:27:54 my-rabbit systemd-resolved[608]: Clock change detected. Flushing caches.
+### C process start times
+    PID                  STARTED CMD
+ 178090 Tue Dec 29 23:30:41 2026 sudo dockerd --containerd=/run/containerd/containerd.sock
+ 178093 Tue Dec 29 23:30:41 2026 dockerd --containerd=/run/containerd/containerd.sock
+ 258902 Tue Dec 29 23:43:50 2026 sudo /tmp/bench77602468/bin/crictl load -i /tmp/app.tar
+ 988112 Wed Dec 30 00:32:28 2026 python3 -m http.server 18973 --bind 0.0.0.0 --directory /tmp/bench73631968/dummy_site
+### D sudo lines of the leftover pids
+2026-12-29T23:30:42-0600 my-rabbit sudo[178090]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/dockerd --containerd=/run/containerd/con
+2026-12-29T23:30:42-0600 my-rabbit sudo[178090]: pam_unix(sudo:session): session opened for user root(uid=0) by ubuntu(uid=1000)
+### E first/last sudo line per bench id, positions 29-36
+== 71419398
+2026-12-29T21:22:15-0600 bench sudo[85006]:   ubuntu : TTY=pts/1 ; PWD
+2026-12-29T23:36:38-0600 my-rabbit sudo[216584]:   ubuntu : TTY=pts/1 
+== 71499683
+2026-12-29T21:22:21-0600 bench sudo[86706]:   ubuntu : TTY=pts/1 ; PWD
+2026-12-29T21:23:33-0600 bench sudo[90670]:   ubuntu : TTY=pts/1 ; PWD
+== 71557667
+2026-12-29T21:23:34-0600 bench sudo[90700]:   ubuntu : TTY=pts/1 ; PWD
+2026-12-29T21:23:36-0600 bench sudo[91454]:   ubuntu : TTY=pts/1 ; PWD
+== 71572715
+2026-12-29T21:23:37-0600 bench sudo[92079]:   ubuntu : TTY=pts/1 ; PWD
+2026-12-29T22:52:37-0600 bench sudo[99327]:   ubuntu : TTY=pts/1 ; PWD
+== 71709053
+2026-12-29T22:52:38-0600 bench sudo[99462]:   ubuntu : TTY=pts/1 ; PWD
+2026-12-29T22:52:43-0600 bench sudo[100234]:   ubuntu : TTY=pts/1 ; PW
+== 72120811
+2026-12-29T22:52:50-0600 bench sudo[103849]:   ubuntu : TTY=pts/1 ; PW
+2026-12-29T22:53:09-0600 my-rabbit sudo[112222]:   ubuntu : TTY=pts/1 
+== 72518766
+2026-12-29T22:53:11-0600 my-rabbit sudo[113767]:   ubuntu : TTY=pts/1 
+2026-12-29T23:18:57-0600 my-rabbit sudo[120738]:   ubuntu : TTY=pts/1 
+== 72753140
+2026-12-29T23:18:57-0600 my-rabbit sudo[120768]:   ubuntu : TTY=pts/1 
+2026-12-29T23:56:44-0600 my-rabbit sudo[324856]:   ubuntu : TTY=pts/1 
+### F containerd Stopping/Started
+Dec 29 21:15:56 bench systemd[1]: Stopping containerd container runtime...
+Dec 29 21:15:56 bench systemd[1]: Stopped containerd container runtime.
+Dec 29 21:15:56 bench systemd[1]: Started containerd container runtime.
+Dec 29 23:41:44 my-rabbit systemd[1]: Stopping containerd container runtime...
+Dec 29 23:41:44 my-rabbit systemd[1]: Stopped containerd container runtime.
+Dec 29 23:41:44 my-rabbit systemd[1]: Started containerd container runtime.
+Dec 29 23:42:20 my-rabbit systemd[1]: Stopping containerd container runtime...
+Dec 29 23:42:20 my-rabbit systemd[1]: Stopped containerd container runtime.
+Dec 29 23:42:20 my-rabbit systemd[1]: Started containerd container runtime.
+Dec 29 23:42:21 my-rabbit systemd[1]: Stopping containerd container runtime...
+Dec 29 23:42:21 my-rabbit systemd[1]: Stopped containerd container runtime.
+Dec 29 23:42:21 my-rabbit systemd[1]: Started containerd container runtime.
+Dec 29 23:42:22 my-rabbit systemd[1]: Stopping containerd container runtime...
+Dec 29 23:42:22 my-rabbit systemd[1]: Stopped containerd container runtime.
+Dec 29 23:42:22 my-rabbit systemd[1]: Started containerd container runtime.
+Dec 29 23:42:22 my-rabbit systemd[1]: Stopping containerd container runtime...
+Dec 29 23:42:22 my-rabbit systemd[1]: Stopped containerd container runtime.
+Dec 29 23:42:22 my-rabbit systemd[1]: Started containerd container runtime.
+Dec 29 23:42:24 my-rabbit systemd[1]: Stopping containerd container runtime...
+Dec 29 23:42:24 my-rabbit systemd[1]: Stopped containerd container runtime.
+Dec 29 23:42:24 my-rabbit systemd[1]: Started containerd container runtime.
+Dec 29 23:42:58 my-rabbit systemd[1]: Stopping containerd container runtime...
+Dec 29 23:42:58 my-rabbit systemd[1]: Stopped containerd container runtime.
+Dec 29 23:42:58 my-rabbit systemd[1]: Started containerd container runtime.
+Dec 30 00:02:31 my-rabbit systemd[1]: Stopping containerd container runtime...
+Dec 30 00:02:31 my-rabbit systemd[1]: Stopped containerd container runtime.
+Dec 30 00:02:31 my-rabbit systemd[1]: Started containerd container runtime.
+Dec 30 00:16:18 my-rabbit systemd[1]: Stopping containerd container runtime...
+Dec 30 00:16:18 my-rabbit systemd[1]: Stopped containerd container runtime.
+Dec 30 00:16:18 my-rabbit systemd[1]: Started containerd container runtime.
+Dec 30 00:17:21 my-rabbit systemd[1]: Stopping containerd container runtime...
+Dec 30 00:17:21 my-rabbit systemd[1]: Stopped containerd container runtime.
+Dec 30 00:17:22 my-rabbit systemd[1]: Started containerd container runtime.
+Dec 30 00:23:40 my-rabbit systemd[1]: Stopping containerd container runtime...
+Dec 30 00:23:40 my-rabbit systemd[1]: Stopped containerd container runtime.
+Dec 30 00:23:41 my-rabbit systemd[1]: Started containerd container runtime.
+Dec 30 00:23:42 my-rabbit systemd[1]: Stopping containerd container runtime...
+Dec 30 00:23:42 my-rabbit systemd[1]: Stopped containerd container runtime.
+Dec 30 00:23:42 my-rabbit systemd[1]: Started containerd container runtime.
+Dec 30 00:23:44 my-rabbit systemd[1]: Stopping containerd container runtime...
+Dec 30 00:23:44 my-rabbit systemd[1]: Stopped containerd container runtime.
+Dec 30 00:23:44 my-rabbit systemd[1]: Started containerd container runtime.
+Dec 30 00:23:44 my-rabbit systemd[1]: Stopping containerd container runtime...
+Dec 30 00:23:44 my-rabbit systemd[1]: Stopped containerd container runtime.
+Dec 30 00:23:44 my-rabbit systemd[1]: Started containerd container runtime.
+Dec 30 00:24:28 my-rabbit systemd[1]: Stopping containerd container runtime...
+Dec 30 00:24:28 my-rabbit systemd[1]: Stopped containerd container runtime.
+Dec 30 00:24:29 my-rabbit systemd[1]: Started containerd container runtime.
+Dec 30 00:24:30 my-rabbit systemd[1]: Stopping containerd container runtime...
+Dec 30 00:24:30 my-rabbit systemd[1]: Stopped containerd container runtime.
+Dec 30 00:24:30 my-rabbit systemd[1]: Started containerd container runtime.

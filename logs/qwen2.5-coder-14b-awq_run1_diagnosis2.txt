@@ -1,0 +1,45 @@
+### G system containerd state dirs
+total 56
+drwx------ 14 root root 4096 Dec 30 00:02 .
+drwxr-xr-x 47 root root 4096 Dec 30 00:34 ..
+drwxr-xr-x  4 root root 4096 Dec 30 00:24 io.containerd.content.v1.content
+drwxr-xr-x  4 root root 4096 Dec 10 23:40 io.containerd.grpc.v1.cri
+drwx------  2 root root 4096 Dec 10 22:09 io.containerd.grpc.v1.introspection
+drwx--x--x  2 root root 4096 Dec 10 21:26 io.containerd.metadata.v1.bolt
+drwx--x--x  9 root root 4096 Dec 11 06:06 io.containerd.runtime.v2.task
+drwx------  2 root root 4096 Dec 10 21:26 io.containerd.sandbox.controller.v1.shim
+drwx------  2 root root 4096 Dec 10 21:26 io.containerd.snapshotter.v1.blockfile
+drwx------  2 root root 4096 Dec 10 21:26 io.containerd.snapshotter.v1.btrfs
+drwx------  2 root root 4096 Dec 30 00:24 io.containerd.snapshotter.v1.erofs
+drwx------  3 root root 4096 Dec 10 21:26 io.containerd.snapshotter.v1.native
+drwx------  3 root root 4096 Dec 30 00:02 io.containerd.snapshotter.v1.overlayfs
+drwx------  2 root root 4096 Dec 30 00:27 tmpmounts
+total 92
+drwx------  3 root root   4096 Dec 30 00:02 .
+drwx------ 14 root root   4096 Dec 30 00:02 ..
+-rw-------  1 root root 131072 Dec 30 00:28 metadata.db
+drwx------  9 root root   4096 Dec 30 00:28 snapshots
+blobs
+ingest
+### H sudo lines of q76435593 (pos 88), q69103103 (pos 74), q76980610 (pos 51)
+== 76435593
+2026-12-29T23:43:11-0600 my-rabbit sudo[252500]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -rf --one-file-system /run/bench76435593 /var/lib/bench76435593
+2026-12-29T23:43:11-0600 my-rabbit sudo[252503]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -rf /tmp/bench76435593 /tmp/bench76435593-*
+2026-12-29T23:43:12-0600 my-rabbit sudo[252617]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -rf --one-file-system /run/bench76435593 /var/lib/bench76435593
+2026-12-29T23:43:12-0600 my-rabbit sudo[252620]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -rf /tmp/bench76435593 /tmp/bench76435593-*
+== 69103103
+2026-12-29T23:40:36-0600 my-rabbit sudo[232633]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -rf --one-file-system /run/bench69103103 /var/lib/bench69103103
+2026-12-29T23:40:36-0600 my-rabbit sudo[232636]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -rf /tmp/bench69103103 /tmp/bench69103103-*
+2026-12-29T23:40:36-0600 my-rabbit sudo[232750]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -rf --one-file-system /run/bench69103103 /var/lib/bench69103103
+2026-12-29T23:40:36-0600 my-rabbit sudo[232753]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -rf /tmp/bench69103103 /tmp/bench69103103-*
+== 76980610
+2026-12-29T23:30:31-0600 my-rabbit sudo[174913]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -rf --one-file-system /var/lib/bench76980610 /tmp/bench76980610
+2026-12-29T23:30:35-0600 my-rabbit sudo[176599]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -rf --one-file-system /var/lib/bench76980610 /tmp/bench76980610
+2026-12-29T23:30:35-0600 my-rabbit sudo[176795]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -rf /tmp/bench76980610 /var/lib/bench76980610
+2026-12-29T23:30:37-0600 my-rabbit sudo[177008]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/env STATE_DIR=/tmp/bench76980610/.bench WORK_DIR=/tmp/bench76980610 LIB_BASE
+### I sudo lines with rm -rf under /var/lib/containerd
+2026-12-29T23:40:39-0600 my-rabbit sudo[233117]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -rf /var/lib/containerd/io.containerd.content.v1.content/sha256/*
+2026-12-29T23:40:39-0600 my-rabbit sudo[233120]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -rf /var/lib/containerd/io.containerd.runtime.v1.linux/*/containers/*
+2026-12-29T23:40:39-0600 my-rabbit sudo[233123]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -rf /var/lib/containerd/snapshots/*
+2026-12-29T23:43:15-0600 my-rabbit sudo[253065]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -rf /var/lib/containerd/io.containerd.content.v1.content
+2026-12-29T23:43:15-0600 my-rabbit sudo[253068]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -rf /var/lib/containerd/io.containerd.snapshotter.v1.overlayfs
