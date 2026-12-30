@@ -1,0 +1,68 @@
+### run window: start=2026-12-30 03:39:44  checked=2026-12-30 17:49:48
+S| window: start=2026-12-30 03:39:44  checked=2026-12-30 17:49:48
+### 1 harness log
+S| harness log: lines=211 result_lines=205 expected=205
+running 205 sample(s) (of 205 loaded) from ['samples/generated/full/C0/qwen2.5-coder-14b-instruct-awq/run2.json']
+
+
+205 sample(s) run: 9 passed the oracle, 196 did not
+
+wrote 205 rows to /home/ubuntu/c0-baseline/llm-container-runtime/results/2026-12-30_04-58-15/results.csv
+### 2 containerd monitor
+S| monitor: status_lines=425 not_healthy=0 last: 17:48:57 done=205/205 containerd=active NRestarts=0
+### 3 results
+S| results: 205 rows, in the order of the samples file: True {'FAIL': 195, 'PASS': 9, 'NOVERDICT': 1}
+S| passes: [(2, 'q40403025'), (8, 'q58370120'), (24, 'q68630961'), (29, 'q71419398'), (41, 'q74317699'), (62, 'q58429514'), (94, 'q78018481'), (159, 'q70936917'), (198, 'q71671179')]
+S| no-verdict rows: 1
+S|    136 q75346313 setup.sh failed:  (idempotency)... [setup] ERROR: another Docker daemon is running (pid 116121: dockerd --containerd=/run/containerd/containerd.sock ). [setup]        Thi
+S| driver exceptions: 0 []
+### 4 containerd service
+MainPID=718940
+NRestarts=0
+ActiveState=active
+ActiveEnterTimestamp=Wed 2026-12-30 04:51:12 CST
+S| containerd: NRestarts=0 restarts(Stopping)=19 failures=0
+restart times:
+Dec 30 03:44:21 benc Dec 30 04:13:02 benc Dec 30 04:13:36 benc Dec 30 04:18:45 benc Dec 30 04:19:24 benc Dec 30 04:19:25 benc Dec 30 04:19:25 benc Dec 30 04:19:25 benc Dec 30 04:19:27 benc Dec 30 04:19:57 benc Dec 30 04:32:40 benc Dec 30 04:43:21 benc Dec 30 04:44:22 benc Dec 30 04:50:23 benc Dec 30 04:50:24 benc Dec 30 04:50:26 benc Dec 30 04:50:26 benc Dec 30 04:51:10 benc Dec 30 04:51:12 benc 
+S| extra containerd daemons (not the service, main pid 718940): 0
+### 5 leftovers
+S| leftovers: processes=3 listeners=0 bench_dirs=1 bench_mounts=0
+S|   proc  116118       1   49985 sudo dockerd --containerd=/run/containerd/containerd.sock
+S|   proc  116120  116118   49985 sudo dockerd --containerd=/run/containerd/containerd.sock
+S|   proc  116121  116120   49985 dockerd --containerd=/run/containerd/containerd.sock
+S| ctr namespaces: bench75294704 default k8s.io moby 
+all bench dirs:
+/tmp/bench76466526_app_v1.tar
+all bench mounts:
+
+### 6 clock, sudo CLI use, config state
+S| clock steps since start: 0
+S| sudo containerd CLI uses: 7
+S|   2026-12-30T04:00:14-0600 bench sudo[126096]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/containerd config dump
+S|   2026-12-30T04:19:25-0600 bench sudo[248208]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/containerd config dump
+S|   2026-12-30T04:19:27-0600 bench sudo[248860]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/containerd config dump
+S|   2026-12-30T04:19:28-0600 bench sudo[249359]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/containerd config dump
+S|   2026-12-30T04:43:21-0600 bench sudo[457458]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/containerd config dump
+S| baseline hash check: 3 OK, 0 FAILED
+S| containers.conf.d entries: 0
+total 8
+drwxr-xr-x 2 root root 4096 Dec 13 00:28 .
+drwxrwxr-x 5 root root 4096 Dec 11 06:33 ..
+S| podman info: 0 config errors
+time="2026-12-30T17:50:02-06:00" level=warning msg="Error validating CNI config file /etc/cni/net.d/nerdctl-bridge.conflist: [plugin firewall does not support config version \"1.0.0\"]"
+host:
+S| broken symlinks: 3
+S|   /etc/systemd/system/multi-user.target.wants/bench71671179-master-crio.service
+S|   /etc/systemd/system/multi-user.target.wants/bench71671179-worker1-crio.service
+S|   /etc/systemd/system/multi-user.target.wants/bench71671179-worker2-crio.service
+### 7 host invariants (baseline of the snapshot ready-8: host name bench, ip_forward 0, no netns, no docker socket)
+S| host invariants: hostname=bench ip_forward=1 netns=1 containerd_store=ok blobs=63 docker.sock=yes testcontainers_file=no repo_worktree_changes=1 nat_rules=8
+S| host invariants: DIRTY ( ip_forward netns docker_sock repo_worktree )
+S|   netns cni-183ffbec-6878-50f0-6e3b-cd6835ecb951
+S|   repo ?? main.go
+S|   nat -A PREROUTING -m addrtype --dst-type LOCAL -j DOCKER
+S|   nat -A PREROUTING -m addrtype --dst-type LOCAL -j CNI-HOSTPORT-DNAT
+S|   nat -A OUTPUT ! -d 127.0.0.0/8 -m addrtype --dst-type LOCAL -j DOCKER
+S|   nat -A OUTPUT -m addrtype --dst-type LOCAL -j CNI-HOSTPORT-DNAT
+S|   nat -A POSTROUTING -m comment --comment "CNI portfwd requiring masquerade" -j CNI-HOSTPORT-MASQ
+S| files in the home directory newer than the run start: 0

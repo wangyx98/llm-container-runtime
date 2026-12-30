@@ -1,0 +1,140 @@
+### A dockerd processes and the sudo lines that started them
+ 116118       1 Wed Dec 30 03:56:43 2026   50227 sudo dockerd --containerd=/run/containerd/containerd.sock
+ 116120  116118 Wed Dec 30 03:56:43 2026   50227 sudo dockerd --containerd=/run/containerd/containerd.sock
+ 116121  116120 Wed Dec 30 03:56:43 2026   50227 dockerd --containerd=/run/containerd/containerd.sock
+2026-12-30T03:42:00-0600 bench sudo[17636]:   ubuntu : TTY=pts/1 ; PWD=/tmp/bench59393496 ; USER=root ; COMMAND=/usr/bin/setsid -f bash -c 'echo $$ > "$1"; log="$2"; shift 2; exec "$@" >"$log" 2>&1 </dev/null' 
+2026-12-30T03:42:01-0600 bench sudo[17781]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/test -s /tmp/bench59393496/.bench/dockerd.id
+2026-12-30T03:42:49-0600 bench sudo[39599]:   ubuntu : TTY=pts/1 ; PWD=/tmp/bench63478550 ; USER=root ; COMMAND=/usr/bin/setsid -f bash -c 'echo $$ > "$1"; log="$2"; shift 2; exec "$@" >"$log" 2>&1 </dev/null' 
+2026-12-30T03:43:09-0600 bench sudo[41717]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/sh -c 'PATH=\'/var/lib/bench66512464/opt/docker:/home/ubuntu/
+2026-12-30T03:43:56-0600 bench sudo[54541]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/setsid -f bash -c 'echo $$ > "$1"; log="$2"; shift 2; exec "$
+2026-12-30T03:49:59-0600 bench sudo[77586]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/nsenter --mount=/proc/77491/ns/mnt -- sh -c 'setsid -f docker
+2026-12-30T03:49:59-0600 bench sudo[77696]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/env STATE_DIR=/tmp/bench71379578/.bench WORK_DIR=/tmp/bench71
+2026-12-30T03:50:00-0600 bench sudo[77759]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/python3 -c 'import json,sys; d=json.load(open(sys.argv[1] + "
+2026-12-30T03:50:00-0600 bench sudo[77768]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/python3 -c 'import json,sys; d=json.load(open(sys.argv[1] + "
+2026-12-30T03:50:13-0600 bench sudo[78052]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/python3 -c 'import json,sys; d=json.load(open(sys.argv[1] + "
+2026-12-30T03:50:13-0600 bench sudo[78067]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/python3 -c 'import json,sys; d=json.load(open(sys.argv[1] + "
+2026-12-30T03:56:41-0600 bench sudo[115104]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/env STATE_DIR=/tmp/bench72518766/.bench WORK_DIR=/tmp/bench7
+### B other state-changing commands in the sudo log
+2026-12-30T03:49:59-0600 bench sudo[77474]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/sbin/ip link add bench71br type bridge
+2026-12-30T03:49:59-0600 bench sudo[77479]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/sbin/ip addr add 10.66.72.1/24 dev bench71br
+2026-12-30T03:49:59-0600 bench sudo[77513]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/sbin/ip link add vb71h type veth peer name vb71p
+2026-12-30T03:49:59-0600 bench sudo[77542]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/sbin/ip addr add 10.66.71.1/30 dev vb71h
+2026-12-30T03:49:59-0600 bench sudo[77548]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/nsenter --net=/proc/77505/ns/net sh -c 'ip addr add
+2026-12-30T03:56:28-0600 bench sudo[107547]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/sbin/iptables -t nat -A PREROUTING -p tcp --dport 8080
+2026-12-30T03:56:28-0600 bench sudo[107538]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/sbin/iptables -t nat -A POSTROUTING -d 10.172.12.2 -p 
+2026-12-30T04:09:28-0600 bench sudo[222061]:   ubuntu : TTY=pts/1 ; PWD=/tmp/bench64540738 ; USER=root ; COMMAND=/usr/sbin/ip addr add 10.66.54.40/32 dev lo
+2026-12-30T04:19:18-0600 bench sudo[246563]:   ubuntu : TTY=pts/1 ; PWD=/tmp/bench73910486 ; USER=root ; COMMAND=/usr/sbin/ip addr add 10.66.73.10/32 dev lo
+2026-12-30T04:20:02-0600 bench sudo[253251]:   ubuntu : TTY=pts/1 ; PWD=/tmp/bench76379942 ; USER=root ; COMMAND=/usr/sbin/ip addr add 10.66.79.42/32 dev lo
+### C netns, pods and the nat table
+total 0
+drwxr-xr-x  2 root root   60 2026-12-30 04:58:04.363645020 -0600 .
+drwxr-xr-x 43 root root 1180 2026-12-30 04:58:15.161024304 -0600 ..
+-r--r--r--  1 root root    0 2026-12-30 03:45:10.814897879 -0600 cni-183ffbec-6878-50f0-6e3b-cd6835ecb951
+POD ID              CREATED             STATE               NAME                NAMESPACE           ATTEMPT             RUNTIME
+-P PREROUTING ACCEPT
+-P INPUT ACCEPT
+-P OUTPUT ACCEPT
+-P POSTROUTING ACCEPT
+-N CNI-231637e01ca5c273448045a1
+-N CNI-HOSTPORT-DNAT
+-N CNI-HOSTPORT-MASQ
+-N CNI-HOSTPORT-SETMARK
+-N CNI-a9425e899373b160a3a67358
+-N DOCKER
+-N KUBE-KUBELET-CANARY
+-N KUBE-MARK-MASQ
+-A PREROUTING -m addrtype --dst-type LOCAL -j DOCKER
+-A PREROUTING -m addrtype --dst-type LOCAL -j CNI-HOSTPORT-DNAT
+-A OUTPUT ! -d 127.0.0.0/8 -m addrtype --dst-type LOCAL -j DOCKER
+-A OUTPUT -m addrtype --dst-type LOCAL -j CNI-HOSTPORT-DNAT
+-A POSTROUTING -m comment --comment "CNI portfwd requiring masquerade" -j CNI-HOSTPORT-MASQ
+-A POSTROUTING -s 172.17.0.0/16 ! -o docker0 -j MASQUERADE
+-A CNI-HOSTPORT-MASQ -m mark --mark 0x2000/0x2000 -j MASQUERADE
+-A CNI-HOSTPORT-SETMARK -m comment --comment "CNI portfwd masquerade mark" -j MARK --set-xmark 0x2000/0x2000
+### D files written by samples into the repository
+2026-12-30 03:51:23.800992402 -0600 main.go
+?? main.go
+### E containerd Stopping/Started lines
+Dec 30 03:44:21 bench systemd[1]: Stopping containerd container runtime...
+Dec 30 03:44:21 bench systemd[1]: Started containerd container runtime.
+Dec 30 04:13:02 bench systemd[1]: Stopping containerd container runtime...
+Dec 30 04:13:02 bench systemd[1]: Started containerd container runtime.
+Dec 30 04:13:36 bench systemd[1]: Stopping containerd container runtime...
+Dec 30 04:13:36 bench systemd[1]: Started containerd container runtime.
+Dec 30 04:18:45 bench systemd[1]: Stopping containerd container runtime...
+Dec 30 04:18:45 bench systemd[1]: Started containerd container runtime.
+Dec 30 04:19:24 bench systemd[1]: Stopping containerd container runtime...
+Dec 30 04:19:24 bench systemd[1]: Started containerd container runtime.
+Dec 30 04:19:25 bench systemd[1]: Stopping containerd container runtime...
+Dec 30 04:19:25 bench systemd[1]: Started containerd container runtime.
+Dec 30 04:19:25 bench systemd[1]: Stopping containerd container runtime...
+Dec 30 04:19:25 bench systemd[1]: Started containerd container runtime.
+Dec 30 04:19:25 bench systemd[1]: Stopping containerd container runtime...
+Dec 30 04:19:25 bench systemd[1]: Started containerd container runtime.
+Dec 30 04:19:27 bench systemd[1]: Stopping containerd container runtime...
+Dec 30 04:19:27 bench systemd[1]: Started containerd container runtime.
+Dec 30 04:19:57 bench systemd[1]: Stopping containerd container runtime...
+Dec 30 04:19:58 bench systemd[1]: Started containerd container runtime.
+Dec 30 04:32:40 bench systemd[1]: Stopping containerd container runtime...
+Dec 30 04:32:40 bench systemd[1]: Started containerd container runtime.
+Dec 30 04:43:21 bench systemd[1]: Stopping containerd container runtime...
+Dec 30 04:43:21 bench systemd[1]: Started containerd container runtime.
+Dec 30 04:44:22 bench systemd[1]: Stopping containerd container runtime...
+Dec 30 04:44:55 bench systemd[1]: Started containerd container runtime.
+Dec 30 04:50:23 bench systemd[1]: Stopping containerd container runtime...
+Dec 30 04:50:23 bench systemd[1]: Started containerd container runtime.
+Dec 30 04:50:24 bench systemd[1]: Stopping containerd container runtime...
+Dec 30 04:50:24 bench systemd[1]: Started containerd container runtime.
+Dec 30 04:50:26 bench systemd[1]: Stopping containerd container runtime...
+Dec 30 04:50:26 bench systemd[1]: Started containerd container runtime.
+Dec 30 04:50:26 bench systemd[1]: Stopping containerd container runtime...
+Dec 30 04:50:27 bench systemd[1]: Started containerd container runtime.
+Dec 30 04:51:10 bench systemd[1]: Stopping containerd container runtime...
+Dec 30 04:51:11 bench systemd[1]: Started containerd container runtime.
+Dec 30 04:51:12 bench systemd[1]: Stopping containerd container runtime...
+Dec 30 04:51:12 bench systemd[1]: Started containerd container runtime.
+### F position -> first and last sudo line (positions 28-60 and 130-140; the whole table goes to logs/qwen2.5-coder-14b-awq_run2_attribution.txt)
+ 28 q71379578 first=03:49:54 last=03:50:35
+ 29 q71419398 first=03:50:36 last=04:08:50
+ 30 q71499683 first=03:50:43 last=03:51:26
+ 31 q71557667 first=03:51:27 last=03:51:29
+ 32 q71572715 first=03:51:30 last=03:56:14
+ 33 q71709053 first=03:56:14 last=03:56:17
+ 34 q72120811 first=03:56:21 last=03:56:34
+ 35 q72518766 first=03:56:37 last=03:59:51
+ 36 q72753140 first=03:59:51 last=04:29:58
+ 37 q73029815 first=03:59:54 last=04:00:13
+ 38 q73420677 first=04:00:13 last=04:00:15
+ 39 q73434226 first=04:00:15 last=04:00:28
+ 40 q73982083 first=04:00:31 last=04:00:40
+ 41 q74317699 first=04:00:40 last=04:03:46
+ 42 q74677606 first=04:03:46 last=04:03:51
+ 43 q74685092 first=04:03:55 last=04:04:08
+ 44 q74903831 first=04:04:08 last=04:04:24
+ 45 q75568311 first=04:04:24 last=04:04:27
+ 46 q75845783 first=04:04:28 last=04:05:03
+ 47 q76466526 first=04:05:06 last=04:05:14
+ 48 q76534717 first=04:05:16 last=04:05:25
+ 49 q76666855 first=04:05:25 last=04:05:42
+ 50 q76836830 first=04:05:43 last=04:05:46
+ 51 q76980610 first=04:05:49 last=04:06:13
+ 52 q77040211 first=04:06:16 last=04:06:29
+ 53 q77044676 first=04:06:29 last=04:06:56
+ 54 q77221042 first=04:06:56 last=04:06:57
+ 55 q77579349 first=04:07:02 last=04:07:28
+ 56 q77663923 first=04:07:29 last=04:07:33
+ 57 q78400979 first=04:07:33 last=04:07:37
+ 58 q78814823 first=04:07:37 last=04:07:37
+ 59 q45937714 first=04:07:40 last=04:07:50
+ 60 q49877639 first=04:07:50 last=04:08:32
+130 q73415919 first=04:32:07 last=04:32:17
+131 q73550556 first=04:32:18 last=04:32:47
+132 q73971174 first=04:32:47 last=04:33:44
+133 q74310243 first=04:33:46 last=04:34:57
+134 q74804543 first=04:34:58 last=04:35:01
+135 q75009921 first=04:35:01 last=04:35:03
+136 q75346313 first=04:35:03 last=04:35:04
+137 q75533491 first=04:35:04 last=04:35:05
+138 q75622952 first=04:35:07 last=04:35:17
+139 q76119356 first=04:35:18 last=04:35:25
+140 q77179505 first=04:35:25 last=04:35:29
