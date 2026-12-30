@@ -1,0 +1,54 @@
+### git status
+ M container-config.json
+?? config.json
+?? logs/qwen2.5-coder-14b-awq_run1_repo_cwd_writes.txt
+?? main.go
+?? received_logs.txt
+### mtime of files written into the repo working directory
+2026-12-30 00:15:50.192731973 -0600 280 bytes container-config.json
+2026-12-29 23:51:51.865099447 -0600 2500 bytes config.json
+2026-12-29 21:23:29.494174979 -0600 1151 bytes main.go
+2026-12-30 00:04:23.689625418 -0600 0 bytes received_logs.txt
+### diff of the tracked container-config.json
+diff --git a/container-config.json b/container-config.json
+index ca90920..c6064ad 100644
+--- a/container-config.json
++++ b/container-config.json
+@@ -5,14 +5,12 @@
+   "image": {
+     "image": "busybox"
+   },
+-  "command": [
+-    "sh",
+-    "-c",
+-    "sleep infinity"
+-  ],
+-  "mounts": [{
+-    "host_path": "/tmp/bench69295491/hostdir",
+-    "container_path": "/data",
+-    "readonly": false
+-  }]
++  "command": ["/bin/sh", "-c", "sleep infinity"],
++  "mounts": [
++    {
++      "container_path": "/data",
++      "host_path": "/tmp/bench69295491/hostdir",
++      "readonly": false
++    }
++  ]
+ }
+### sudo lines mentioning these file names
+2026-12-29T21:14:34-0600 bench sudo[41518]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/crictl create -n bench65650082-pod -c contain
+2026-12-29T21:16:18-0600 bench sudo[68187]:   ubuntu : TTY=pts/1 ; PWD=/tmp/bench68770534 ; USER=root ; COMMAND=/usr/local/bin/crictl --runtime-endpoint unix:///run/bench68770534/containerd.sock --ima
+2026-12-29T21:16:18-0600 bench sudo[68315]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/crictl --runtime-endpoint unix:///run/bench68
+2026-12-29T21:16:18-0600 bench sudo[68341]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/crictl --runtime-endpoint unix:///run/bench68
+2026-12-29T23:19:24-0600 my-rabbit sudo[126130]:   ubuntu : TTY=pts/1 ; PWD=/tmp/bench73420677 ; USER=root ; COMMAND=/usr/local/bin/crictl --runtime-endpoint unix:///run/containerd/containerd.sock --i
+2026-12-29T23:19:24-0600 my-rabbit sudo[126214]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/crictl --runtime-endpoint unix:///run/co
+2026-12-29T23:19:25-0600 my-rabbit sudo[126250]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/crictl create f0a9cd82ae8df8de011a4532d9
+2026-12-29T23:28:25-0600 my-rabbit sudo[143617]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/var/lib/bench74685092/bin/crictl --runtime-endpoint un
+2026-12-29T23:28:26-0600 my-rabbit sudo[143882]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/tmp/bench74685092/master/crictl create 919ab9bca43ac2a
+2026-12-29T23:28:26-0600 my-rabbit sudo[143917]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/tmp/bench74685092/master/crictl create /tmp/bench74685
+2026-12-29T23:28:46-0600 my-rabbit sudo[151751]:   ubuntu : TTY=pts/1 ; PWD=/tmp/bench75568311 ; USER=root ; COMMAND=/usr/local/bin/crictl --runtime-endpoint unix:///run/bench75568311/node-b/container
+2026-12-29T23:28:47-0600 my-rabbit sudo[151892]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/crictl --runtime-endpoint unix:///run/be
+2026-12-29T23:28:47-0600 my-rabbit sudo[151940]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/crictl --runtime-endpoint unix:///run/be
+2026-12-30T00:15:50-0600 my-rabbit sudo[640372]:   ubuntu : (command continued) of: json|yaml|table (default: "table") --pod value, -p value Filter by pod id --quiet, -q Only display container IDs (de
