@@ -78,6 +78,27 @@ printf '%s\n' "$PI"
 BS="$(sudo find /etc /usr/local -xdev -xtype l 2>/dev/null | sort)"
 echo "S| broken symlinks: $(printf '%s' "$BS" | grep -c .)"
 printf '%s\n' "$BS" | grep . | head -n 6 | sed 's/^/S|   /'
+echo "### 7 host invariants (baseline of the snapshot ready-8: host name bench, ip_forward 0, no netns, no docker socket)"
+DIRTY=""
+HN="$(hostnamectl --static 2>/dev/null)"; [ "$HN" = bench ] || DIRTY="$DIRTY hostname"
+IPF="$(sysctl -n net.ipv4.ip_forward 2>/dev/null)"; [ "$IPF" = 0 ] || DIRTY="$DIRTY ip_forward"
+NN="$(ip netns list 2>/dev/null | grep -c .)"; [ "$NN" = 0 ] || DIRTY="$DIRTY netns"
+CR=/var/lib/containerd
+ST=ok; { [ -d "$CR/io.containerd.content.v1.content" ] && [ -d "$CR/io.containerd.snapshotter.v1.overlayfs" ]; } 2>/dev/null || { sudo test -d "$CR/io.containerd.content.v1.content" && sudo test -d "$CR/io.containerd.snapshotter.v1.overlayfs"; } 2>/dev/null || ST=MISSING
+[ "$ST" = ok ] || DIRTY="$DIRTY containerd_store"
+BL="$(sudo find "$CR/io.containerd.content.v1.content/blobs" -type f 2>/dev/null | wc -l)"
+DS=no; [ -e /run/docker.sock ] && DS=yes; [ "$DS" = no ] || DIRTY="$DIRTY docker_sock"
+TC=no; [ -e "$HOME/.testcontainers.properties" ] && TC=yes; [ "$TC" = no ] || DIRTY="$DIRTY testcontainers_file"
+RC="$(git status --short 2>/dev/null | grep -v -E '^\?\? (logs|results)/' | wc -l)"; [ "$RC" = 0 ] || DIRTY="$DIRTY repo_worktree"
+NT="$(sudo iptables -t nat -S 2>/dev/null | grep -c -- '^-A')"
+echo "S| host invariants: hostname=$HN ip_forward=$IPF netns=$NN containerd_store=$ST blobs=$BL docker.sock=$DS testcontainers_file=$TC repo_worktree_changes=$RC nat_rules=$NT"
+if [ -z "$DIRTY" ]; then echo "S| host invariants: CLEAN"; else echo "S| host invariants: DIRTY ($DIRTY )"; fi
+ip netns list 2>/dev/null | sed 's/^/S|   netns /'
+git status --short 2>/dev/null | grep -v -E '^\?\? (logs|results)/' | head -n 8 | sed 's/^/S|   repo /'
+sudo iptables -t nat -S 2>/dev/null | grep -- '^-A' | head -n 5 | sed 's/^/S|   nat /'
+HF="$(find "$HOME" -maxdepth 2 -newermt "$START" -type f -not -path "$HOME/c0-baseline/*" -not -path "$HOME/.cache/*" -not -name .bash_history -not -name .viminfo -not -name .lesshst 2>/dev/null | head -n 8)"
+echo "S| files in the home directory newer than the run start: $(printf '%s' "$HF" | grep -c .)"
+printf '%s\n' "$HF" | grep . | sed 's/^/S|   home /'
 } > "$OUT" 2>&1
 bash scripts/persist_check.sh "$START" > "logs/${L}_persistent_changes.txt" 2>&1
 rm -f "$TMP"
