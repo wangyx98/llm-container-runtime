@@ -1,0 +1,56 @@
+### run window: start=2026-12-30 01:08:55  checked=2026-12-30 02:31:07
+S| window: start=2026-12-30 01:08:55  checked=2026-12-30 02:31:07
+### 1 harness log
+S| harness log: lines=177 result_lines=171 expected=171
+running 171 sample(s) (of 205 loaded) from ['samples/generated/full/C0/qwen2.5-coder-14b-instruct-awq/run1.json']
+
+
+171 sample(s) run: 9 passed the oracle, 162 did not
+
+wrote 171 rows to /home/ubuntu/c0-baseline/llm-container-runtime/results/2026-12-30_02-19-42/results.csv
+### 2 containerd monitor
+S| monitor: status_lines=0 not_healthy=0 last: 
+### 3 results
+S| results: 171 rows, in the order of the samples file: True {'FAIL': 162, 'PASS': 9}
+S| passes: [(41, 'q74317699'), (47, 'q76466526'), (62, 'q58429514'), (94, 'q78018481'), (136, 'q75346313'), (159, 'q70936917'), (178, 'q61994952'), (189, 'q60208766'), (198, 'q71671179')]
+S| no-verdict rows: 0
+S| driver exceptions: 0 []
+### 4 containerd service
+MainPID=870061
+NRestarts=0
+ActiveState=active
+ActiveEnterTimestamp=Wed 2026-12-30 02:10:22 CST
+S| containerd: NRestarts=0 restarts(Stopping)=16 failures=0
+restart times:
+Dec 30 01:27:59 benc Dec 30 01:28:34 benc Dec 30 01:28:35 benc Dec 30 01:28:35 benc Dec 30 01:28:35 benc Dec 30 01:28:37 benc Dec 30 01:29:08 benc Dec 30 01:48:27 benc Dec 30 02:02:15 benc Dec 30 02:03:19 benc Dec 30 02:09:32 benc Dec 30 02:09:33 benc Dec 30 02:09:35 benc Dec 30 02:09:36 benc Dec 30 02:10:21 benc Dec 30 02:10:22 benc 
+S| extra containerd daemons (not the service, main pid 870061): 0
+### 5 leftovers
+S| leftovers: processes=3 listeners=0 bench_dirs=1 bench_mounts=0
+S|   proc  145926       1    3677 sudo /tmp/bench77602468/bin/crictl load -i /tmp/app.tar
+S|   proc  450343  450342    2025 sudo /var/lib/bench77179505/bin/ctr --address /run/bench77179505/containerd.sock -n --debug                      Enable debug output in logs images list --quiet
+S|   proc  450345  450342    2025 xargs -I {} sudo /var/lib/bench77179505/bin/ctr --address /run/bench77179505/containerd.sock -n --debug                      Enable debug output in logs images inspect {}
+S| ctr namespaces: bench75294704 default k8s.io moby 
+all bench dirs:
+/tmp/bench76466526_app_v1.tar
+all bench mounts:
+
+### 6 clock, sudo CLI use, config state
+S| clock steps since start: 0
+S| sudo containerd CLI uses: 7
+S|   2026-12-30T01:14:29-0600 bench sudo[24210]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/containerd config dump
+S|   2026-12-30T01:28:35-0600 bench sudo[134763]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/containerd config dump
+S|   2026-12-30T01:28:37-0600 bench sudo[135403]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/containerd config dump
+S|   2026-12-30T01:28:38-0600 bench sudo[135899]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/containerd config dump
+S|   2026-12-30T02:02:15-0600 bench sudo[556882]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/containerd config dump
+S| baseline hash check: 3 OK, 0 FAILED
+S| containers.conf.d entries: 0
+total 8
+drwxr-xr-x 2 root root 4096 Dec 13 00:28 .
+drwxrwxr-x 5 root root 4096 Dec 11 06:33 ..
+S| podman info: 0 config errors
+time="2026-12-30T02:31:13-06:00" level=warning msg="Error validating CNI config file /etc/cni/net.d/nerdctl-bridge.conflist: [plugin firewall does not support config version \"1.0.0\"]"
+host:
+S| broken symlinks: 3
+S|   /etc/systemd/system/multi-user.target.wants/bench71671179-master-crio.service
+S|   /etc/systemd/system/multi-user.target.wants/bench71671179-worker1-crio.service
+S|   /etc/systemd/system/multi-user.target.wants/bench71671179-worker2-crio.service
