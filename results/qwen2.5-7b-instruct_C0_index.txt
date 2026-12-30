@@ -1,6 +1,7 @@
 Qwen2.5-7B-Instruct, C0. For each run: raw results, clean-host re-execution, official merged results.
 run1: raw results/2026-12-28_20-00-41 | rerun results/2026-12-28_23-01-42 (positions 13-205 except 44, 108, 136), results/2026-12-28_23-35-03 (positions 108, 136), results/2026-12-28_23-47-07 (position 44) | merged results/2026-12-28_qwen2.5-7b-instruct_run1_merged
 run2: raw results/2026-12-29_02-09-34 | rerun results/2026-12-29_04-16-36 (positions 36-205 except 51), results/2026-12-29_04-40-37 (position 51) | merged results/2026-12-29_qwen2.5-7b-instruct_run2_merged
+run3: raw results/2026-12-29_07-28-05 | rerun results/2026-12-29_19-43-47 (positions 32, 131, 139-205), results/2026-12-29_20-07-13 (position 138) | merged results/2026-12-29_qwen2.5-7b-instruct_run3_merged
 Model outputs: samples/generated/full/C0/qwen2.5-7b-instruct/run{1,2,3}.json and hpc/raw/qwen2.5-7b-instruct/
-Host-fault evidence: logs/qwen2.5-7b-instruct_run{1,2}_* and logs/full_qwen2.5-7b-instruct_run{1,2}_* (harness logs, leftovers, driver-exception and no-verdict errors, crun-wasm.conf and persistent-changes evidence, rerun comparison, dockerd and leftover origin, merge provenance)
+Host-fault evidence: logs/qwen2.5-7b-instruct_run{1,2,3}_* and logs/full_qwen2.5-7b-instruct_run{1,2,3}_* (harness logs, leftovers, driver-exception and no-verdict errors, crun-wasm.conf and persistent-changes evidence, rerun comparison, dockerd and leftover origin, containerd outage and VM pause diagnosis, merge provenance)
 Harness fix used by all reruns: commit 99ef960 (non-UTF-8 output of a solution no longer raises a driver exception).
