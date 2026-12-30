@@ -1,0 +1,46 @@
+### A sudo rm lines of the sample (system containerd root)
+2026-12-30T03:07:16-0600 bench sudo[2293]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -rf /var/lib/containerd/io.containerd.content.v1.content
+2026-12-30T03:07:16-0600 bench sudo[2296]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -rf /var/lib/containerd/io.containerd.snapshotter.v1.overlayfs
+### B state of the system containerd root
+total 48
+drwx------ 12 root root 4096 2026-12-30 03:07:16.527959632 -0600 .
+drwxr-xr-x 46 root root 4096 2026-12-30 03:07:18.800634905 -0600 ..
+drwxr-xr-x  4 root root 4096 2026-12-10 23:40:03.995929446 -0600 io.containerd.grpc.v1.cri
+drwx------  2 root root 4096 2026-12-10 22:09:33.764510894 -0600 io.containerd.grpc.v1.introspection
+drwx--x--x  2 root root 4096 2026-12-10 21:26:48.367206827 -0600 io.containerd.metadata.v1.bolt
+drwx--x--x  9 root root 4096 2026-12-11 06:06:00.625945653 -0600 io.containerd.runtime.v2.task
+drwx------  2 root root 4096 2026-12-10 21:26:48.375206823 -0600 io.containerd.sandbox.controller.v1.shim
+drwx------  2 root root 4096 2026-12-10 21:26:48.363206828 -0600 io.containerd.snapshotter.v1.blockfile
+drwx------  2 root root 4096 2026-12-10 21:26:48.363206828 -0600 io.containerd.snapshotter.v1.btrfs
+drwx------  2 root root 4096 2026-12-30 03:05:46.104000003 -0600 io.containerd.snapshotter.v1.erofs
+drwx------  3 root root 4096 2026-12-10 21:26:48.363206828 -0600 io.containerd.snapshotter.v1.native
+drwx------  2 root root 4096 2026-12-15 23:54:13.240783591 -0600 tmpmounts
+--- overlayfs
+ls: cannot access '/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs': No such file or directory
+--- content
+ls: cannot access '/var/lib/containerd/io.containerd.content.v1.content': No such file or directory
+--- number of blobs
+0
+### C does containerd still know images whose blobs are gone? (ctr images check = read only)
+5
+time="2026-12-30T03:10:25-06:00" level=error msg="unable to check registry.k8s.io/pause:3.10.1" error="failed to check image sha256:278fb9dbcca9518083ad1e11276933a2e96f23de604a3a08cc3c80002767d24c: rp
+time="2026-12-30T03:10:25-06:00" level=error msg="unable to check unpack for registry.k8s.io/pause:3.10.1" error="rpc error: code = NotFound desc = blob sha256:278fb9dbcca9518083ad1e11276933a2e96f23de
+time="2026-12-30T03:10:25-06:00" level=error msg="unable to check registry.k8s.io/pause@sha256:278fb9dbcca9518083ad1e11276933a2e96f23de604a3a08cc3c80002767d24c" error="failed to check image sha256:278
+time="2026-12-30T03:10:25-06:00" level=error msg="unable to check unpack for registry.k8s.io/pause@sha256:278fb9dbcca9518083ad1e11276933a2e96f23de604a3a08cc3c80002767d24c" error="rpc error: code = Not
+time="2026-12-30T03:10:25-06:00" level=error msg="unable to check sha256:148f0983aee06fb16ea9b9a4477da9724fdae5f8110c9276df01bbc9f78dc339" error="failed to check image sha256:a4f3e9fa99086f6e77abd21e7
+time="2026-12-30T03:10:25-06:00" level=error msg="unable to check unpack for sha256:148f0983aee06fb16ea9b9a4477da9724fdae5f8110c9276df01bbc9f78dc339" error="rpc error: code = NotFound desc = blob sha2
+time="2026-12-30T03:10:25-06:00" level=error msg="unable to check sha256:d7b100cd9a77ba782c5e428c8dd5a1df4a1e79d4cb6294acd7d01290ab3babbd" error="failed to check image sha256:278fb9dbcca9518083ad1e112
+time="2026-12-30T03:10:25-06:00" level=error msg="unable to check unpack for sha256:d7b100cd9a77ba782c5e428c8dd5a1df4a1e79d4cb6294acd7d01290ab3babbd" error="rpc error: code = NotFound desc = blob sha2
+time="2026-12-30T03:10:25-06:00" level=error msg="unable to check docker.io/library/alpine:3.20" error="failed to check image sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc: r
+time="2026-12-30T03:10:25-06:00" level=error msg="unable to check unpack for docker.io/library/alpine:3.20" error="rpc error: code = NotFound desc = blob sha256:d9e853e87e55526f6b2917df91a2115c36dd7c6
+time="2026-12-30T03:10:25-06:00" level=error msg="unable to check docker.io/library/busybox:1.36" error="failed to check image sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662: 
+time="2026-12-30T03:10:25-06:00" level=error msg="unable to check unpack for docker.io/library/busybox:1.36" error="rpc error: code = NotFound desc = blob sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ed
+time="2026-12-30T03:10:25-06:00" level=error msg="unable to check docker.io/library/busybox:latest" error="failed to check image sha256:a46257e06c82ad85242d0d38077d0a52d9896389ca60a1a59d3463db586e5fa4
+time="2026-12-30T03:10:25-06:00" level=error msg="unable to check unpack for docker.io/library/busybox:latest" error="rpc error: code = NotFound desc = blob sha256:a46257e06c82ad85242d0d38077d0a52d989
+REF                              TYPE                                    DIGEST                                                                  STATUS SIZE UNPACKED 
+docker.io/library/alpine:3.20    application/vnd.oci.image.index.v1+json sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc error  -    false
+### D containerd state
+NRestarts=0
+ActiveState=active
+### E containerd journal since start
+### F clock steps

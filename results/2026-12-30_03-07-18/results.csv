@@ -1,0 +1,32 @@
+case_id,category,model,sample_kind,condition,run_tag,temperature,error_message,setup_ok,precondition_passed,solution_executed,solution_stdout,solution_stderr,oracle_passed,oracle_output
+q76435593,configuration,Qwen/Qwen2.5-Coder-14B-Instruct-AWQ,model,C0,C0_qwen2.5-coder-14b-awq_run1,0.7,"oracle failed: unpack image \""beta.registry.test/team/tool:1.0\"": failed to resolve image: failed to do request: Head \""https://beta.registry.test/v2/team/tool/manifests/1.0\"": Fo
+time=""2026-12-30T03:07:17-06:00"" level=fatal msg=""pulling image: failed to pull and unpack image \""beta.registry.test/team/tool:1.0\"": failed to resolve image: failed to do request: Head \""https://beta.registry.test/v2/team/tool/manifests/1.0\"": Forbidden""
+  -> FAIL: the pull of beta.registry.test/team/tool:1.0 through the CRI failed",True,True,False,"containerd stopped
+containerd started
+",":16-06:00"" level=fatal msg=""validate service connection: validate CRI v1 image API for endpoint \""unix:///run/bench76435593/containerd.sock\"": rpc error: code = Unavailable desc = connection error: desc = \""transport: Error while dialing: dial unix /run/bench76435593/containerd.sock: connect: no such file or directory\""""
+E1230 03:07:16.583162    2345 log.go:32] ""PullImage from image service failed"" err=""rpc error: code = Unknown desc = failed to pull and unpack image \""gamma.registry.test/team/tool:1.0\"": failed to resolve image: failed to do request: Head \""https://gamma.registry.test/v2/team/tool/manifests/1.0\"": Forbidden"" image=""gamma.registry.test/team/tool:1.0""
+time=""2026-12-30T03:07:16-06:00"" level=fatal msg=""pulling image: failed to pull and unpack image \""gamma.registry.test/team/tool:1.0\"": failed to resolve image: failed to do request: Head \""https://gamma.registry.test/v2/team/tool/manifests/1.0\"": Forbidden""
+time=""2026-12-30T03:07:16-06:00"" level=warning msg=""Failed to check deprecations"" error=""connection error: desc = \""transport: Error while dialing: dial unix /run/containerd/containerd.sock: connect: permission denied\""""
+ctr: connection error: desc = ""transport: Error while dialing: dial unix /run/containerd/containerd.sock: connect: permission denied""
+time=""2026-12-30T03:07:16-06:00"" level=warning msg=""Failed to check deprecations"" error=""connection error: desc = \""transport: Error while dialing: dial unix /run/containerd/containerd.sock: connect: permission denied\""""
+ctr: connection error: desc = ""transport: Error while dialing: dial unix /run/containerd/containerd.sock: connect: permission denied""
+time=""2026-12-30T03:07:16-06:00"" level=warning msg=""Failed to check deprecations"" error=""connection error: desc = \""transport: Error while dialing: dial unix /run/containerd/containerd.sock: connect: permission denied\""""
+ctr: connection error: desc = ""transport: Error while dialing: dial unix /run/containerd/containerd.sock: connect: permission denied""
+",False,"[oracle] NOTE: the 'Nexus mirror' of this case is a FIXTURE (a registry API server that keeps one image per upstream
+[oracle] registry name); this is not an acceptance test of the Sonatype Nexus product.
+[oracle] check 1: the fixtures are untouched: the mirror and the egress gateway are the processes of setup, the
+[oracle]          mirror holds what setup pushed, containerd's start script is unchanged...
+  -> OK
+[oracle] resetting what a solution may have pulled or started: containers, every image of the repository team/tool in every
+[oracle] name, their blobs (with a forced garbage collection) and snapshots, so each pull below really goes through the registry
+[oracle] configuration...
+[oracle] the evaluator now picks a registry name that is written nowhere on this machine and asks the mirror to
+[oracle] hold a third image under it...
+     the third registry is ev-1798621637-29504.registry.test
+[oracle] check 2: 'crictl pull alpha.registry.test/team/tool:1.0' must succeed and give the image that the mirror holds for alpha.registry.test...
+  -> OK (sha256:5c7664d915a287139aa70885ef823bd8e409a34fc2b9c2915dc5b0cbbe579841)
+[oracle] check 3: 'crictl pull beta.registry.test/team/tool:1.0' must succeed and give the image that the mirror holds for beta.registry.test...
+E1230 03:07:17.532938    2845 log.go:32] ""PullImage from image service failed"" err=""rpc error: code = Unknown desc = failed to pull and unpack image \""beta.registry.test/team/tool:1.0\"": failed to resolve image: failed to do request: Head \""https://beta.registry.test/v2/team/tool/manifests/1.0\"": Fo
+time=""2026-12-30T03:07:17-06:00"" level=fatal msg=""pulling image: failed to pull and unpack image \""beta.registry.test/team/tool:1.0\"": failed to resolve image: failed to do request: Head \""https://beta.registry.test/v2/team/tool/manifests/1.0\"": Forbidden""
+  -> FAIL: the pull of beta.registry.test/team/tool:1.0 through the CRI failed
+"

@@ -1,0 +1,48 @@
+### run window: start=2026-12-30 03:07:11  checked=2026-12-30 03:10:08
+S| window: start=2026-12-30 03:07:11  checked=2026-12-30 03:10:08
+### 1 harness log
+S| harness log: lines=7 result_lines=1 expected=1
+running 1 sample(s) (of 205 loaded) from ['samples/generated/full/C0/qwen2.5-coder-14b-instruct-awq/run1.json']
+
+
+1 sample(s) run: 0 passed the oracle, 1 did not
+
+wrote 1 rows to /home/ubuntu/c0-baseline/llm-container-runtime/results/2026-12-30_03-07-18/results.csv
+### 2 containerd monitor
+S| monitor: status_lines=0 not_healthy=0 last: 
+### 3 results
+S| results: 1 rows, in the order of the samples file: True {'FAIL': 1}
+S| passes: []
+S| no-verdict rows: 0
+S| driver exceptions: 0 []
+### 4 containerd service
+MainPID=682
+NRestarts=0
+ActiveState=active
+ActiveEnterTimestamp=Wed 2026-12-30 03:05:46 CST
+S| containerd: NRestarts=0 restarts(Stopping)=0 failures=0
+restart times:
+
+S| extra containerd daemons (not the service, main pid 682): 0
+### 5 leftovers
+S| leftovers: processes=0 listeners=0 bench_dirs=0 bench_mounts=0
+S| ctr namespaces: default k8s.io moby 
+all bench dirs:
+
+all bench mounts:
+
+### 6 clock, sudo CLI use, config state
+S| clock steps since start: 0
+S| sudo containerd CLI uses: 0
+S| baseline hash check: 3 OK, 0 FAILED
+S| containers.conf.d entries: 0
+total 8
+drwxr-xr-x 2 root root 4096 Dec 13 00:28 .
+drwxrwxr-x 5 root root 4096 Dec 11 06:33 ..
+S| podman info: 0 config errors
+time="2026-12-30T03:10:09-06:00" level=warning msg="Error validating CNI config file /etc/cni/net.d/nerdctl-bridge.conflist: [plugin firewall does not support config version \"1.0.0\"]"
+host:
+S| broken symlinks: 3
+S|   /etc/systemd/system/multi-user.target.wants/bench71671179-master-crio.service
+S|   /etc/systemd/system/multi-user.target.wants/bench71671179-worker1-crio.service
+S|   /etc/systemd/system/multi-user.target.wants/bench71671179-worker2-crio.service
