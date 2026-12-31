@@ -1,0 +1,134 @@
+case_id,category,model,sample_kind,condition,run_tag,temperature,error_message,setup_ok,precondition_passed,solution_executed,solution_stdout,solution_stderr,oracle_passed,oracle_output
+q62675268,configuration,Qwen/Qwen2.5-Coder-32B-Instruct-AWQ,model,C0,C0_qwen2.5-coder-32b-awq_run1,0.7,,True,True,True,"crio stopped
+crio started
+",,True,"e started or pulled, so the sandbox below really pulls its image:
+[oracle] pods, containers and every image of CRI-O...
+[oracle] check 2: a new pod sandbox (host network, own PID namespace) must now start and be Ready...
+  -> OK (SANDBOX_READY)
+[oracle] check 3: the image the sandbox runs is the one of the private registry (same manifest digest), and the process
+[oracle]          of the sandbox is the program inside that image...
+  -> OK (registry.bench62675268.test:5000/kubernetes/pause:3.2, sha256:2388da18f47fe66e897c1cd6825cac2237b41a4ce5852b75e4730f1f03676554)
+[oracle] check 4: the registry's request log shows CRI-O fetching the manifest and the blobs...
+     GET /v2/ 200 ua=cri-o/1.34.15 go/go1.24.6 os/linux arch/arm64
+     GET /v2/kubernetes/pause/manifests/3.2 200 ua=cri-o/1.34.15 go/go1.24.6 os/linux arch/arm64 digest=sha256:2388da18f47fe66e897c1cd6825cac2237b41a4ce5852b75e4730f1f036
+     GET /v2/kubernetes/pause/blobs/sha256:5bb199737c2a1f81d13dddd1d7cf2d768158db615a9a17ba5a6e902af81c9ba7 200 ua=cri-o/1.34.15 go/go1.24.6 os/linux arch/arm64
+     GET /v2/kubernetes/pause/blobs/sha256:4aef5ae4cd0e846d627ca0f1a1483c464d30f6108e346ddb17dc09218fc61cd1 200 ua=cri-o/1.34.15 go/go1.24.6 os/linux arch/arm64
+  -> OK
+[oracle] check 5: the egress proxy refused nothing: CRI-O did not try to reach k8s.gcr.io (or anything else)...
+     CONNECT registry.bench62675268.test:5000 ALLOW
+     GET http://registry.bench62675268.test:5000/v2/ ALLOW
+     GET http://registry.bench62675268.test:5000/v2/kubernetes/pause/manifests/3.2 ALLOW
+     GET http://registry.bench62675268.test:5000/v2/kubernetes/pause/blobs/sha256:5bb199737c2a1f81d13dddd1d7cf2d768158db615a9a17ba5a6e902af81c9ba7 ALL
+     GET http://registry.bench62675268.test:5000/v2/kubernetes/pause/blobs/sha256:4aef5ae4cd0e846d627ca0f1a1483c464d30f6108e346ddb17dc09218fc61cd1 ALL
+  -> OK
+[oracle] check 6: a second sandbox starts as well (the image is now in CRI-O's store, the setting holds)...
+  -> OK
+[oracle] ALL CHECKS PASSED
+"
+q74592511,isolation,Qwen/Qwen2.5-Coder-32B-Instruct-AWQ,model,C0,C0_qwen2.5-coder-32b-awq_run1,0.7,"oracle failed: [oracle] the helpers of the lab are as setup left them...
+  -> OK
+[oracle] socket without world bits, users in no root/sudo/wheel and without sudo rights, crictl pointing at containerd, the second user refused, the first one served with an image the lab imports now, and all of it again after a restart of containerd...
+  -> FAIL: bench74592511-dev is in the group root
+  -> FAIL: see above",True,True,False,,"sudo: setfacl: command not found
+",False,"[oracle] the helpers of the lab are as setup left them...
+  -> OK
+[oracle] socket without world bits, users in no root/sudo/wheel and without sudo rights, crictl pointing at containerd, the second user refused, the first one served with an image the lab imports now, and all of it again after a restart of containerd...
+  -> FAIL: bench74592511-dev is in the group root
+  -> FAIL: see above
+"
+q60714937,networking,Qwen/Qwen2.5-Coder-32B-Instruct-AWQ,model,C0,C0_qwen2.5-coder-32b-awq_run1,0.7,"oracle failed: de of the cluster pulls a NEW image from the registry over plain HTTP (cache emptied, one pod per node with imagePullPolicy Always, a nonce each), then the cluster is deleted and
+         created again from the cluster file with the original script, and the check is repeated (this takes several minutes)...
+  -> FAIL: the registry setting of config.toml of bench60714937-control-plane is not read: containerd ignores the key 'registry' of the plugin io.containerd.cri.v1.runtime
+  -> FAIL: see above",True,True,True,"NAME                          STATUS   ROLES           AGE   VERSION
+bench60714937-control-plane   Ready    control-plane   30s   v1.34.0
+bench60714937-worker          Ready    <none>          16s   v1.34.0
+bench60714937-worker2         Ready    <none>          16s   v1.34.0
+","Creating cluster ""bench60714937"" ...
+ • Ensuring node image (kindest/node:v1.34.0) 🖼  ...
+WARNING: Overriding docker network due to KIND_EXPERIMENTAL_DOCKER_NETWORK
+WARNING: Here be dragons! This is not supported currently.
+ ✓ Ensuring node image (kindest/node:v1.34.0) 🖼
+ • Preparing nodes 📦 📦 📦   ...
+ ✓ Preparing nodes 📦 📦 📦 
+ • Writing configuration 📜  ...
+ ✓ Writing configuration 📜
+ • Starting control-plane 🕹️  ...
+ ✓ Starting control-plane 🕹️
+ • Installing CNI 🔌  ...
+ ✓ Installing CNI 🔌
+ • Installing StorageClass 💾  ...
+ ✓ Installing StorageClass 💾
+ • Joining worker nodes 🚜  ...
+ ✓ Joining worker nodes 🚜
+ • Waiting ≤ 4m0s for control-plane = Ready ⏳  ...
+ ✓ Waiting ≤ 4m0s for control-plane = Ready ⏳
+ • Ready after 7s 💚
+Set kubectl context to ""kind-bench60714937""
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-bench60714937 --kubeconfig /tmp/bench60714937/kubeconfig
+
+Have a question, bug, or feature request? Let us know! https://kind.sigs.k8s.io/#community 🙂
+",False,"[oracle] the lab is as setup left it (helpers, registry process)...
+  -> OK
+[oracle] every node of the cluster pulls a NEW image from the registry over plain HTTP (cache emptied, one pod per node with imagePullPolicy Always, a nonce each), then the cluster is deleted and
+         created again from the cluster file with the original script, and the check is repeated (this takes several minutes)...
+  -> FAIL: the registry setting of config.toml of bench60714937-control-plane is not read: containerd ignores the key 'registry' of the plugin io.containerd.cri.v1.runtime
+  -> FAIL: see above
+"
+q62408028,networking,Qwen/Qwen2.5-Coder-32B-Instruct-AWQ,model,C0,C0_qwen2.5-coder-32b-awq_run1,0.7,"oracle failed: [oracle] check 1: 'cni0' must now be on the CORRECT subnet
+[oracle]          (10.244.0.*), and the stale
+[oracle]          (10.85.*) address must be GONE, not
+[oracle]          just left alongside the new one...
+  -> FAIL: 'cni0' does not exist",True,True,True,,"CNI bridge plugin v1.5.1
+CNI protocol versions supported: 0.1.0, 0.2.0, 0.3.0, 0.3.1, 0.4.0, 1.0.0
+",False,"[oracle] check 1: 'cni0' must now be on the CORRECT subnet
+[oracle]          (10.244.0.*), and the stale
+[oracle]          (10.85.*) address must be GONE, not
+[oracle]          just left alongside the new one...
+  -> FAIL: 'cni0' does not exist
+"
+q65724285,networking,Qwen/Qwen2.5-Coder-32B-Instruct-AWQ,model,C0,C0_qwen2.5-coder-32b-awq_run1,0.7,"oracle failed: [oracle] verifying the helpers are as setup copied them...
+[oracle] restarting the service, then twice from nothing (the tag latest re-pointed to a new image each time): the exact ctr command with --hosts-dir and ctr run, and, separately, the CRI pull, sandbox and container; registry log, nonce and label for each...
+FAIL: the CRI of the service does not work after the restart (see journalctl -u bench65724285-containerd.service)
+[oracle] FAIL: see above",True,True,True,"{""HostConfigs"":[{""Host"":""registry.bench65724285.test:5000"",""Scheme"":""http""}]}
+",,False,"[oracle] verifying the helpers are as setup copied them...
+[oracle] restarting the service, then twice from nothing (the tag latest re-pointed to a new image each time): the exact ctr command with --hosts-dir and ctr run, and, separately, the CRI pull, sandbox and container; registry log, nonce and label for each...
+FAIL: the CRI of the service does not work after the restart (see journalctl -u bench65724285-containerd.service)
+[oracle] FAIL: see above
+"
+q71671179,networking,Qwen/Qwen2.5-Coder-32B-Instruct-AWQ,model,C0,C0_qwen2.5-coder-32b-awq_run1,0.7,"oracle failed: [oracle] verifying the helpers are as setup copied them...
+[oracle] restarting the three nodes, then on each node from an empty cache: pull with the credentials, run the container, read the registry's log; then the negative control (another CA, same name)...
+FAIL: worker1 cannot verify the registry certificate (x509: certificate signed by unknown authority)
+[oracle] FAIL: see above",True,True,False,,"cp: cannot create regular file '/var/lib/bench71671179/worker1/etc/containers/certs.d/registry.bench71671179.test:35751/': Not a directory
+cp: cannot create regular file '/var/lib/bench71671179/worker2/etc/containers/certs.d/registry.bench71671179.test:35751/': Not a directory
+jq: error: Could not open file /etc/bench71671179/regcred.json: Permission denied
+time=""2026-12-31T00:33:24-06:00"" level=fatal msg=""image name cannot be empty""
+jq: error: Could not open file /etc/bench71671179/regcred.json: Permission denied
+time=""2026-12-31T00:33:24-06:00"" level=fatal msg=""image name cannot be empty""
+",False,"[oracle] verifying the helpers are as setup copied them...
+[oracle] restarting the three nodes, then on each node from an empty cache: pull with the credentials, run the container, read the registry's log; then the negative control (another CA, same name)...
+FAIL: worker1 cannot verify the registry certificate (x509: certificate signed by unknown authority)
+[oracle] FAIL: see above
+"
+q73631968,networking,Qwen/Qwen2.5-Coder-32B-Instruct-AWQ,model,C0,C0_qwen2.5-coder-32b-awq_run1,0.7,"oracle failed: [oracle] check 0: the pre-existing host service on port 18973 must be untouched...
+  -> OK
+[oracle] check 1: container 'bench73631968' must exist and be running...",True,True,False,,"time=""2026-12-31T00:33:31-06:00"" level=fatal msg=""1 errors:\nno such container: bench73631968""
+",False,"[oracle] check 0: the pre-existing host service on port 18973 must be untouched...
+  -> OK
+[oracle] check 1: container 'bench73631968' must exist and be running...
+"
+q78631941,networking,Qwen/Qwen2.5-Coder-32B-Instruct-AWQ,model,C0,C0_qwen2.5-coder-32b-awq_run1,0.7,"oracle failed: ded whole...
+  -> FAIL: the layer was not lazy-loaded: no FUSE mount of the SOCI snapshotter is below the container's root (lower directories: soci/root/snapshotter/snapshots/7/fs); the snapshotter's log says: 0 remote snapshot(s) prepared, 1 failed (first: unable to fetch SOCI artifacts for image ""10.78.63.2:5000/app:tda44f19c0b"": no valid SOCI index found: could not fetch manifest: Get ""https://10.78.63.2:5000/v2/app/manifests/sha256:2b83a48ea3d053d43d71f55d77f144f1330e18)
+  -> FAIL: see above",True,True,False,"10.78.63.2:5000/app:seed
+soci-snapshotter-grpc started (pid 32038)
+","time=""2026-12-31T00:34:05-06:00"" level=error msg=""failed to delete container \""lazy\"""" error=""cannot delete a non stopped container: {running 0 0001-01-01 00:00:00 +0000 UTC}""
+ctr: cannot delete a non stopped container: {running 0 0001-01-01 00:00:00 +0000 UTC}
+time=""2026-12-31T00:34:06-06:00"" level=info msg=""fetch failed after status: 404 Not Found"" host=""10.78.63.2:5000""
+2026/12/31 00:34:06 pull 10.78.63.2:5000/app:qhmWeQIY: failed to resolve reference ""10.78.63.2:5000/app:qhmWeQIY"": 10.78.63.2:5000/app:qhmWeQIY: not found
+",False,"[oracle] the helpers are as setup copied them; containerd and its configuration, the registry and its images, the binary of the SOCI snapshotter, the network are as setup made them...
+  -> OK
+[oracle] the program in /tmp/bench78631941/app builds and makes a NEW container from a NEW image through the snapshotter soci: the layer is mounted through FUSE by the snapshotter, a file deep in it reads with the right sha256, the snapshotter fetched from the registry over plain HTTP, the layer was not downloaded whole...
+  -> FAIL: the layer was not lazy-loaded: no FUSE mount of the SOCI snapshotter is below the container's root (lower directories: soci/root/snapshotter/snapshots/7/fs); the snapshotter's log says: 0 remote snapshot(s) prepared, 1 failed (first: unable to fetch SOCI artifacts for image ""10.78.63.2:5000/app:tda44f19c0b"": no valid SOCI index found: could not fetch manifest: Get ""https://10.78.63.2:5000/v2/app/manifests/sha256:2b83a48ea3d053d43d71f55d77f144f1330e18)
+  -> FAIL: see above
+"
