@@ -1,0 +1,13 @@
+### run start
+2026-12-30 21:05:30
+### git status (repository working tree)
+?? logs/full_qwen2.5-coder-14b-awq_run3_T2_compute.txt
+?? logs/full_qwen2.5-coder-14b-awq_run3_T2_harness.log
+?? logs/qwen2.5-coder-14b-awq_run3_T2_containerd_journal.txt
+?? logs/qwen2.5-coder-14b-awq_run3_T2_containerd_monitor.txt
+?? logs/qwen2.5-coder-14b-awq_run3_T2_persistent_changes.txt
+?? logs/qwen2.5-coder-14b-awq_run3_T2_post_run_checks.txt
+?? logs/qwen2.5-coder-14b-awq_run3_T2_repo_cwd_writes.txt
+?? results/2026-12-30_21-21-33/
+### top-level files changed after the run start (mtime, name)
+### diff of the tracked files

@@ -1,0 +1,46 @@
+running 40 sample(s) (of 205 loaded) from ['samples/generated/full/C0/qwen2.5-coder-14b-instruct-awq/run3.json']
+
+[q59759658] model=Qwen/Qwen2.5-Coder-14B-Instruct-AWQ -> FAIL
+[q67371561] model=Qwen/Qwen2.5-Coder-14B-Instruct-AWQ -> FAIL
+[q68630961] model=Qwen/Qwen2.5-Coder-14B-Instruct-AWQ -> PASS
+[q70231694] model=Qwen/Qwen2.5-Coder-14B-Instruct-AWQ -> FAIL
+[q72120811] model=Qwen/Qwen2.5-Coder-14B-Instruct-AWQ -> FAIL
+[q73029815] model=Qwen/Qwen2.5-Coder-14B-Instruct-AWQ -> FAIL
+[q74903831] model=Qwen/Qwen2.5-Coder-14B-Instruct-AWQ -> FAIL
+[q75845783] model=Qwen/Qwen2.5-Coder-14B-Instruct-AWQ -> FAIL
+[q77221042] model=Qwen/Qwen2.5-Coder-14B-Instruct-AWQ -> PASS
+[q49877639] model=Qwen/Qwen2.5-Coder-14B-Instruct-AWQ -> FAIL
+[q61058619] model=Qwen/Qwen2.5-Coder-14B-Instruct-AWQ -> FAIL
+[q62439583] model=Qwen/Qwen2.5-Coder-14B-Instruct-AWQ -> FAIL
+[q62675268] model=Qwen/Qwen2.5-Coder-14B-Instruct-AWQ -> FAIL
+[q65681045] model=Qwen/Qwen2.5-Coder-14B-Instruct-AWQ -> FAIL
+[q69103103] model=Qwen/Qwen2.5-Coder-14B-Instruct-AWQ -> FAIL
+[q72298729] model=Qwen/Qwen2.5-Coder-14B-Instruct-AWQ -> FAIL
+[q72419513] model=Qwen/Qwen2.5-Coder-14B-Instruct-AWQ -> FAIL
+[q74562978] model=Qwen/Qwen2.5-Coder-14B-Instruct-AWQ -> FAIL
+[q74595635] model=Qwen/Qwen2.5-Coder-14B-Instruct-AWQ -> FAIL
+[q75817724] model=Qwen/Qwen2.5-Coder-14B-Instruct-AWQ -> FAIL
+[q76136482] model=Qwen/Qwen2.5-Coder-14B-Instruct-AWQ -> FAIL
+[q76729881] model=Qwen/Qwen2.5-Coder-14B-Instruct-AWQ -> FAIL
+[q77827486] model=Qwen/Qwen2.5-Coder-14B-Instruct-AWQ -> FAIL
+[q78132064] model=Qwen/Qwen2.5-Coder-14B-Instruct-AWQ -> FAIL
+[q78402595] model=Qwen/Qwen2.5-Coder-14B-Instruct-AWQ -> FAIL
+[q57009928] model=Qwen/Qwen2.5-Coder-14B-Instruct-AWQ -> FAIL
+[q64401699] model=Qwen/Qwen2.5-Coder-14B-Instruct-AWQ -> FAIL
+[q68471241] model=Qwen/Qwen2.5-Coder-14B-Instruct-AWQ -> FAIL
+[q73415919] model=Qwen/Qwen2.5-Coder-14B-Instruct-AWQ -> FAIL
+[q73550556] model=Qwen/Qwen2.5-Coder-14B-Instruct-AWQ -> FAIL
+[q67990326] model=Qwen/Qwen2.5-Coder-14B-Instruct-AWQ -> FAIL
+[q73329982] model=Qwen/Qwen2.5-Coder-14B-Instruct-AWQ -> FAIL
+[q75052934] model=Qwen/Qwen2.5-Coder-14B-Instruct-AWQ -> FAIL
+[q66478456] model=Qwen/Qwen2.5-Coder-14B-Instruct-AWQ -> FAIL
+[q70714501] model=Qwen/Qwen2.5-Coder-14B-Instruct-AWQ -> FAIL
+[q60714937] model=Qwen/Qwen2.5-Coder-14B-Instruct-AWQ -> FAIL
+[q62408028] model=Qwen/Qwen2.5-Coder-14B-Instruct-AWQ -> PASS
+[q65724285] model=Qwen/Qwen2.5-Coder-14B-Instruct-AWQ -> FAIL
+[q73631968] model=Qwen/Qwen2.5-Coder-14B-Instruct-AWQ -> FAIL
+[q78631941] model=Qwen/Qwen2.5-Coder-14B-Instruct-AWQ -> FAIL
+
+40 sample(s) run: 3 passed the oracle, 37 did not
+
+wrote 40 rows to /home/ubuntu/c0-baseline/llm-container-runtime/results/2026-12-30_21-21-33/results.csv

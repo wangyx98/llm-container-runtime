@@ -1,0 +1,19 @@
+### stat and content of /etc/crictl.yaml
+2026-12-30 21:16:47.919788635 -0600  root:root  644  136 bytes
+runtime-endpoint: unix:///run/containerd/containerd.sock
+image-endpoint: unix:///run/containerd/containerd.sock
+timeout: 2
+debug: false
+### hash now / baseline
+741ee2fd83f68e53578d44469f9a17be05711428dc7ebc1de475b294ff81fc5e  /etc/crictl.yaml
+d2725490e1fb2e6f565605f09871c1440371b85e04de5d70bbac05954d827f72  /etc/crictl.yaml
+### sudo journal lines that write or mention crictl.yaml in the window
+2026-12-30T21:07:02-0600 bench sudo[35827]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tee /etc/crictl.yaml
+2026-12-30T21:11:47-0600 bench sudo[49349]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tee /etc/crictl.yaml
+2026-12-30T21:12:46-0600 bench sudo[57012]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tee /etc/crictl.yaml
+2026-12-30T21:12:47-0600 bench sudo[57657]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tee /etc/crictl.yaml
+2026-12-30T21:16:47-0600 bench sudo[86519]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/tee /etc/crictl.yaml
+2026-12-30T21:25:45-0600 bench sudo[116962]:   ubuntu : TTY=pts/0 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/sha256sum /etc/containerd/config.toml /etc/crictl.yaml /etc/systemd/resolved.con
+2026-12-30T21:28:22-0600 bench sudo[117039]:   ubuntu : TTY=pts/0 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/stat -c '%y  %U:%G  %a  %s bytes' /etc/crictl.yaml
+2026-12-30T21:28:22-0600 bench sudo[117042]:   ubuntu : TTY=pts/0 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/cat /etc/crictl.yaml
+2026-12-30T21:28:22-0600 bench sudo[117045]:   ubuntu : TTY=pts/0 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/sha256sum /etc/crictl.yaml
