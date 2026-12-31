@@ -1,0 +1,27 @@
+case_id,category,model,sample_kind,condition,run_tag,temperature,error_message,setup_ok,precondition_passed,solution_executed,solution_stdout,solution_stderr,oracle_passed,oracle_output
+q78018481,configuration,Qwen/Qwen2.5-Coder-32B-Instruct-AWQ,model,C0,C0_qwen2.5-coder-32b-awq_run1,0.7,"oracle failed:  a NEW sandbox (a new pod, host network) must start...
+  -> OK (sandbox 346046d8229822180070af59c1c4b374976926e7ed2d6fe126df5baa8f9b5975 is SANDBOX_READY)
+[oracle] check 3: containerd reports that this sandbox runs the NEW pause image (asked of containerd at run time,
+[oracle]          not read from a file)...
+     sandbox image: 127.0.0.1:18081/google_containers/pause:3.6
+  -> FAIL: the new sandbox runs 127.0.0.1:18081/google_containers/pause:3.6, not 127.0.0.1:18082/google_containers/pause:3.6",True,True,False,"Deleted: 127.0.0.1:18081/google_containers/pause:3.6
+containerd stopped
+containerd started
+","pod sandbox ""9bbe65f63ed5022d950e529a1f82075ed0dbfea78544587c78b988e91657c661"" is running, please stop it first
+no such image 127.0.0.1:18082/google_containers/pause:3.6
+time=""2026-12-31T00:54:25-06:00"" level=fatal msg=""validate service connection: validate CRI v1 runtime API for endpoint \""unix:///run/bench78018481/containerd.sock\"": rpc error: code = Unavailable desc = connection error: desc = \""transport: Error while dialing: dial unix /run/bench78018481/containerd.sock: connect: no such file or directory\""""
+time=""2026-12-31T00:54:25-06:00"" level=fatal msg=""validate service connection: validate CRI v1 runtime API for endpoint \""unix:///run/bench78018481/containerd.sock\"": rpc error: code = Unavailable desc = connection error: desc = \""transport: Error while dialing: dial unix /run/bench78018481/containerd.sock: connect: no such file or directory\""""
+time=""2026-12-31T00:54:25-06:00"" level=error msg=""No IDs provided or nothing found per filter""
+",False,"[oracle] check 1: the fixtures are untouched: the two registries are the processes of setup and hold what setup
+[oracle]          pushed, containerd's start script is unchanged, containerd runs on its own socket...
+  -> OK
+[oracle] resetting what the solution may have started or pulled, so that the NEW sandbox below is judged on its
+[oracle] own: every pod and container is removed (the existing sandbox, which keeps its OLD pause, proves nothing),
+[oracle] and the NEW pause image is removed from containerd with its blobs, so it has to be downloaded...
+[oracle] check 2: a NEW sandbox (a new pod, host network) must start...
+  -> OK (sandbox 346046d8229822180070af59c1c4b374976926e7ed2d6fe126df5baa8f9b5975 is SANDBOX_READY)
+[oracle] check 3: containerd reports that this sandbox runs the NEW pause image (asked of containerd at run time,
+[oracle]          not read from a file)...
+     sandbox image: 127.0.0.1:18081/google_containers/pause:3.6
+  -> FAIL: the new sandbox runs 127.0.0.1:18081/google_containers/pause:3.6, not 127.0.0.1:18082/google_containers/pause:3.6
+"

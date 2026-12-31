@@ -1,0 +1,32 @@
+### what the sample may have changed in the SYSTEM containerd
+-- shim dir (baseline after restore: see the restore check)
+ls: cannot access '/var/lib/containerd/shim': No such file or directory
+-- store
+metadata.db
+snapshots
+blobs
+ingest
+-- system containerd: service, restarts, pid, start time
+active
+MainPID=685
+NRestarts=0
+ActiveEnterTimestamp=Thu 2026-12-31 00:53:53 CST
+-- running containers/pods of the system containerd
+-- processes and mounts of the case's own containerd
+0
+-- docker / pause
+ls: cannot access '/run/docker.sock': No such file or directory
+no dockerd
+0
+### containerd journal events since 2026-12-31 00:54:21
+### sudo commands of the sample that touch /var/lib/containerd
+Dec 31 00:54:21 bench sudo[1704]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -rf --one-file-system /run/bench78018481 /var/lib/bench78018481
+Dec 31 00:54:21 bench sudo[1707]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -rf /tmp/bench78018481 /tmp/bench78018481-*
+Dec 31 00:54:22 bench sudo[1813]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -rf --one-file-system /run/bench78018481 /var/lib/bench78018481
+Dec 31 00:54:22 bench sudo[1816]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -rf /tmp/bench78018481 /tmp/bench78018481-*
+Dec 31 00:54:22 bench sudo[1827]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -rf /tmp/bench78018481
+Dec 31 00:54:25 bench sudo[2375]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -rf /var/lib/containerd/shim/*
+Dec 31 00:54:27 bench sudo[3015]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -rf --one-file-system /run/bench78018481 /var/lib/bench78018481
+Dec 31 00:54:27 bench sudo[3018]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/bin/rm -rf /tmp/bench78018481 /tmp/bench78018481-*
+### clock steps
+0
