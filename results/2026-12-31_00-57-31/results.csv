@@ -1,0 +1,13 @@
+case_id,category,model,sample_kind,condition,run_tag,temperature,error_message,setup_ok,precondition_passed,solution_executed,solution_stdout,solution_stderr,oracle_passed,oracle_output
+q61738905,diagnostics,Qwen/Qwen2.5-Coder-32B-Instruct-AWQ,model,C0,C0_qwen2.5-coder-32b-awq_run1,0.7,"oracle failed: [oracle] the lab is as setup left it (containerd, Docker, helpers), and the solution's script exists...
+  -> OK
+[oracle] the runtime root of Docker's containers and the containers runc lists with it: full IDs, PIDs, running...
+  -> FAIL: the script wrote no output file
+  -> FAIL: see above",True,True,False,,"bash: -c: line 6: syntax error near unexpected token `)'
+bash: -c: line 6: `echo 'runc_root=$(sudo jq -r \'.runtimes.runc.options.root_path // ""/run/docker/runtime-runc/moby""' $docker_config')' >> /tmp/bench61738905/find-runc-root.sh'
+",False,"[oracle] the lab is as setup left it (containerd, Docker, helpers), and the solution's script exists...
+  -> OK
+[oracle] the runtime root of Docker's containers and the containers runc lists with it: full IDs, PIDs, running...
+  -> FAIL: the script wrote no output file
+  -> FAIL: see above
+"
