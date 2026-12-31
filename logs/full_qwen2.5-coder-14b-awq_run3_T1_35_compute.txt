@@ -1,0 +1,17 @@
+### plain
+model                                attempted  passed  pass@1_pct
+-----------------------------------  ---------  ------  ----------
+Qwen/Qwen2.5-Coder-14B-Instruct-AWQ  1          0       0.0%      
+### --strict
+model                                attempted  passed  pass@1_pct
+-----------------------------------  ---------  ------  ----------
+Qwen/Qwen2.5-Coder-14B-Instruct-AWQ  1          0       0.0%      
+### row
+case_id = q72518766
+setup_ok = True
+precondition_passed = True
+solution_executed = False
+oracle_passed = False
+error_message = oracle failed: [oracle] the node's containerd is the recorded process (not stopped, not restarted, not reconfigured); the test, its jars, the image tar and the wrappers are unchanged... |   -> OK | [oracle] in the node: ONE containerd (the node's own, no second one that dockerd started for itself) and a
+solution_stderr = time="2026-12-30T21:39:00.880271805-06:00" level=info msg="Starting up" | time="2026-12-30T21:39:00.882353804-06:00" level=warning msg="could not change group /var/run/docker.sock to docker: group docker not found" | time="2026-12-30T21:39:00.885100636-06:00" level=info msg="OTEL tracing is not configur
+oracle_output = [oracle] the node's containerd is the recorded process (not stopped, not restarted, not reconfigured); the test, its jars, the image tar and the wrappers are unchanged... |   -> OK | [oracle] in the node: ONE containerd (the node's own, no second one that dockerd started for itself) and a dockerd runnin
