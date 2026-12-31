@@ -1,0 +1,19 @@
+### note: /tmp/run_start.txt was 00:41:38 (written after the run ended at 00:41:23); the window below starts at 2026-12-31 00:38:00
+### tmux and harness processes
+mon32r1T135: 1 windows (created Thu Dec 31 00:38:06 2026)
+run32r1T135: 1 windows (created Thu Dec 31 00:38:06 2026)
+### containerd journal events since 2026-12-31 00:38:00 (count, then lines)
+0
+### docker residue
+docker0          DOWN           02:42:0e:2e:3a:76 <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+-N DOCKER
+-A PREROUTING -m addrtype --dst-type LOCAL -j DOCKER
+-A OUTPUT ! -d 127.0.0.0/8 -m addrtype --dst-type LOCAL -j DOCKER
+-A POSTROUTING -s 172.17.0.0/16 ! -o docker0 -j MASQUERADE
+-A DOCKER -i docker0 -j RETURN
+/run/docker
+/var/lib/docker
+### clock steps since the window
+0
+### sudo containerd CLI uses since the window
+22

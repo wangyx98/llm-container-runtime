@@ -1,0 +1,44 @@
+=== files and links changed since 2026-12-31 00:41:38
+=== broken symlinks under /etc and /usr/local
+/etc/systemd/system/multi-user.target.wants/bench71671179-master-crio.service
+/etc/systemd/system/multi-user.target.wants/bench71671179-worker1-crio.service
+/etc/systemd/system/multi-user.target.wants/bench71671179-worker2-crio.service
+=== sha256 of tracked config files (compare with logs/ready-8_baseline_config_hashes.txt)
+d131c6bb5467d76264fd5111029aa91256144471f628ad269c5da60e766636bd  /etc/containerd/config.toml
+d2725490e1fb2e6f565605f09871c1440371b85e04de5d70bbac05954d827f72  /etc/crictl.yaml
+d3e598631f09d1b8851e7f888750869f51c98145754ec18c021a02e9d8b50fad  /etc/systemd/resolved.conf
+=== passwd/group sizes and mtimes
+-rw-r--r-- 1 root root  869 2026-12-15 23:53:55.652705296 -0600 /etc/group
+-rw-r--r-- 1 root root 1832 2026-12-15 23:53:55.648705278 -0600 /etc/passwd
+-rw-r--r-- 1 root root   20 2026-12-15 23:53:55.660705331 -0600 /etc/subuid
+=== hosts bench lines, resolved.conf active lines
+8:127.0.1.1 bench bench
+[Resolve]
+=== dir listings
+/etc/containerd/:
+total 64
+drwxr-xr-x   2 root root 4096 2026-12-14 19:14:46.737171729 -0600 .
+drwxr-xr-x 108 root root 4096 2026-12-22 06:01:30.364411709 -0600 ..
+-rw-r--r--   1 root root 8017 2026-12-15 23:53:50.156681243 -0600 config.toml
+-rw-r--r--   1 root root 8017 2026-12-15 23:53:52.404691057 -0600 config.toml.bak
+-rw-r--r--   1 root root 7974 2026-12-14 01:07:19.607273120 -0600 config.toml.bak.1797232041
+-rw-r--r--   1 root root 8017 2026-12-14 01:34:08.672705705 -0600 config.toml.bak.1797233649
+-rw-r--r--   1 root root 8020 2026-12-14 17:46:53.151192912 -0600 config.toml.bak.1797292014
+-rw-r--r--   1 root root 7974 2026-12-14 17:46:55.315204415 -0600 config.toml.bak.1797292016
+-rw-r--r--   1 root root 8017 2026-12-14 19:14:46.725171745 -0600 config.toml.bak.1797297286
+
+/etc/containers/containers.conf.d/:
+total 8
+drwxr-xr-x 2 root root 4096 2026-12-13 00:28:00.952439145 -0600 .
+drwxrwxr-x 5 root root 4096 2026-12-11 06:33:50.096701569 -0600 ..
+
+/etc/crio/crio.conf.d/:
+total 16
+drwxrwxr-x 2 root root 4096 2026-12-14 17:41:05.305346957 -0600 .
+drwxrwxr-x 5 root root 4096 2026-12-14 17:41:22.073435770 -0600 ..
+-rw-r--r-- 1 root root   43 2026-12-14 19:10:08.998533977 -0600 01-cgroup-manager.conf
+-rw-r--r-- 1 root root  436 2026-10-02 00:03:14.000000000 -0500 10-crio.conf
+=== services
+enabled
+active
+=== dpkg changes on the run day
