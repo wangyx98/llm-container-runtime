@@ -1,8 +1,9 @@
 samples: samples/generated/full/C0/qwen2.5-coder-32b-instruct-awq/run2.json
-T0 (clean batch): 168 | T2 (one shared batch): 35 | T1 (alone, one batch each): 2 | batches: 4
+T0 (clean batch): 167 | T2 (one shared batch): 35 | T1 (alone, one batch each): 3 | batches: 5
 
 T1   35 q72518766  dockerd-start  | sudo -E dockerd --host=unix:///tmp/bench72518766/home/docker.sock --containerd=/run/contai
 T1   51 q76980610  dockerd-start  | sudo dockerd --host=unix:///var/run/docker.sock --containerd=/run/containerd/containerd.so
+T1  121 q71482106  solo-case  | precondition counts the pause processes of the whole host
 T2   12 q59759658  detached-daemon  | sudo /var/lib/bench59759658/bin/buildkitd --addr unix:///run/bench59759658/buildkitd.sock 
 T2   20 q66762671  system-config-write  | ADDRESS=$(grep address /etc/docker/daemon.json | awk -F\" '{print $4}')
 T2   24 q68630961  second-containerd  | ExecStart=/opt/bench68630961/bin/containerd -c /opt/bench68630961/etc/config.toml

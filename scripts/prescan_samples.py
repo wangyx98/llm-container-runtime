@@ -6,7 +6,9 @@ Usage:
 
 Reads the sample text only (nothing is executed) and sorts every sample into one tier:
   T1  can leave a lasting change that corrupts LATER rows (host name, a docker daemon started by the sample,
-      a wiped containerd store, a system runtime stopped and never started again). Each T1 sample is run ALONE,
+      a wiped containerd store, a system runtime stopped and never started again, a systemd drop-in of a system
+      runtime service with ExecStart*, a file in /etc/containers/containers.conf.d, and the cases whose precondition
+      counts processes on the whole host). Each T1 sample is run ALONE,
       in its own batch, on a freshly restored host.
   T2  touches shared host state but is recoverable or was harmless before (a second containerd, writes under /etc,
       listeners on 80/443/5000, package installs, iptables/netns, rm -rf below /var/lib, restarts of the system
@@ -22,7 +24,14 @@ T1_RULES = [
     ("dockerd-start", r"^(?!.*\b(crictl|docker|ctr|kubectl|nerdctl|podman)\b.*\bexec\b).*\bdockerd\b"),
     ("rm-containerd-store", r"\brm\s+-\w*[rf]\w*\s+.*(/var/lib/containerd\b|/var/run/containerd\b|/run/containerd\b|/var/lib/docker\b|/var/lib/containers\b|/var/lib/kubelet\b|/var/lib/crio\b)(?!\S*bench\d{6,})"),
     ("reboot", r"\b(reboot|shutdown|poweroff|halt)\b"),
+    ("containers-conf-d-write", r"/etc/containers/containers\.conf\.d/"),
 ]
+# cases whose precondition counts processes of the whole host, so any leftover of an earlier row makes them fail
+# (q71482106: exactly 3 processes named pause). Run alone on a freshly restored host.
+SOLO_CASES = {"q71482106": "precondition counts the pause processes of the whole host"}
+# systemd drop-ins of the runtime services of the HOST; a drop-in with ExecStart*, User or Group may outlive the cleanup of the case
+SVC_DROPIN = re.compile(r"/etc/systemd/system/(containerd|docker|crio|cri-o|kubelet|cri-docker|systemd-resolved)\.service\.d\b|\bsystemctl\s+edit\s+(containerd|docker|crio|cri-o|kubelet)\b")
+SVC_EXEC = re.compile(r"\b(ExecStart|ExecStartPre|ExecStartPost|ExecStop|ExecReload|User|Group)\s*=")
 T2_RULES = [
     ("second-containerd", r"(^|[;&|\s])(sudo\s+)?(\S*/)?containerd\s+(--|-c\b|-a\b)|(^|[;&|\s])(sudo\s+)?(\S*/)?containerd\s*(&|$)"),
     ("system-runtime-restart", r"\bsystemctl\s+(stop|restart|disable|mask|kill|start)\s+(containerd|docker|crio|cri-o|podman|kubelet|systemd-resolved)(\.service)?\b"),
@@ -33,6 +42,7 @@ T2_RULES = [
     ("listener-80-443-5000", r"(-p\s+|--publish[= ]|-P\s+)(\d+\.\d+\.\d+\.\d+:)?(80|443|5000):|(http\.server|--port[= ]|-port[= ]|:)(80|443|5000)\b(?!\d)"),
     ("global-rm-rf", r"\brm\s+-\w*r\w*f\w*\s+(/var/lib/|/etc/|/usr/|/opt/|/run/|/var/)(?!\S*bench\d{6,})"),
     ("home-write", r"(\$HOME|~|/home/\w+)/\.[A-Za-z]|testcontainers\.properties"),
+    ("host-service-dropin", r"/etc/systemd/system/(containerd|docker|crio|cri-o|kubelet|cri-docker|systemd-resolved)\.service\.d\b|\bsystemctl\s+edit\s+(containerd|docker|crio|cri-o|kubelet)\b"),
     ("detached-daemon", r"\bsudo\s+\S*(containerd|crio|buildkitd|registry|faasd)\S*\s.*&\s*$"),
 ]
 RX1 = [(n, re.compile(r)) for n, r in T1_RULES]
@@ -65,6 +75,12 @@ def scan(code):
             later = [x for k, x in L if k > ln and re.search(r"\bsystemctl\s+(start|restart)\s+%s(\.service)?\b" % re.escape(name), x)]
             if not later:
                 hits1.append(("system-runtime-stopped-not-restarted", ln, l.strip()[:140]))
+    # a drop-in for a runtime service of the host that also has ExecStart*/User/Group lines can break every later start of the service
+    for ln, l in L:
+        if SVC_DROPIN.search(l):
+            if any(SVC_EXEC.search(x) for k, x in L):
+                hits1.append(("host-service-dropin-with-exec", ln, l.strip()[:140]))
+            break
     return hits1, hits2
 
 
@@ -72,6 +88,8 @@ def plan(samples):
     out = []
     for pos, s in enumerate(samples, 1):
         h1, h2 = scan(s["code"])
+        if s["case_id"] in SOLO_CASES:
+            h1 = h1 + [("solo-case", 0, SOLO_CASES[s["case_id"]])]
         tier = "T1" if h1 else ("T2" if h2 else "T0")
         out.append((pos, s["case_id"], tier, h1, h2))
     return out

@@ -1,14 +1,15 @@
 samples: samples/generated/full/C0/qwen2.5-coder-32b-instruct-awq/run3.json
-T0 (clean batch): 168 | T2 (one shared batch): 35 | T1 (alone, one batch each): 2 | batches: 4
+T0 (clean batch): 167 | T2 (one shared batch): 34 | T1 (alone, one batch each): 4 | batches: 6
 
 T1   35 q72518766  dockerd-start  | sudo -E dockerd --host=unix:///tmp/bench72518766/home/docker.sock --containerd=/run/contai
+T1   44 q74903831  containers-conf-d-write  | echo '[engine.runtimes]' | sudo tee /etc/containers/containers.conf.d/wasm.conf
 T1   51 q76980610  dockerd-start  | sudo setsid dockerd --host=unix:///run/docker.sock --containerd=/run/containerd/containerd
+T1  121 q71482106  solo-case  | precondition counts the pause processes of the whole host
 T2   12 q59759658  detached-daemon  | sudo /var/lib/bench59759658/bin/buildkitd --addr unix:///run/bench59759658/buildkitd.sock 
 T2   24 q68630961  second-containerd  | ExecStart=/opt/bench68630961/bin/containerd -c /opt/bench68630961/etc/config.toml
 T2   26 q69088569  system-config-write  | sudo /var/lib/bench69088569/bin/mk8s ctr config default | sed 's#https://registry.k8s.io#h
 T2   34 q72120811  iptables-netns  | sudo ctr run -d --hostname my-rabbit --with-ns network:/run/bench72120811/netns/net0 bench
 T2   37 q73029815  package-or-mount  | sudo crictl exec -i $(sudo crictl ps -a | grep bench73029815-shop | awk '{print $1}') sh -
-T2   44 q74903831  package-or-mount,system-config-write  | sudo dnf install -y crun-wasm
 T2   46 q75845783  home-write,package-or-mount,second-containerd  | sudo /var/lib/bench75845783/bin/kubectl exec nerdctl-pod -- sh -c 'mount --bind /var/lib/b
 T2   52 q77040211  listener-80-443-5000  | echo "[plugins.\"io.containerd.grpc.v1.cri\".registry.mirrors.\"10.77.40.11:5000\"]
 T2   54 q77221042  package-or-mount  | sudo runc exec -u 0 bench77221042 apt-get update && \
