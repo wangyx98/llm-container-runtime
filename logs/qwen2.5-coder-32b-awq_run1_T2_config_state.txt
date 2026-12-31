@@ -1,0 +1,31 @@
+### config.toml (size, mtime, head)
+8017 bytes 2026-12-31 00:14:10.620085966 -0600
+version = 3$
+root = '/var/lib/containerd'$
+state = '/run/containerd'$
+temp = ''$
+disabled_plugins = []$
+required_plugins = []$
+oom_score = 0$
+imports = ['/etc/containerd/conf.d/*.toml']$
+$
+[grpc]$
+  address = '/run/containerd/containerd.sock'$
+  tcp_address = ''$
+### hashes
+/etc/containerd/config.toml: OK
+/etc/crictl.yaml: OK
+/etc/systemd/resolved.conf: OK
+### drop-in dir
+total 12
+drwxr-xr-x  2 root root 4096 Dec 31 00:14 .
+drwxr-xr-x 21 root root 4096 Dec 31 00:17 ..
+-rw-r--r--  1 root root  142 Dec 31 00:14 override.conf
+### containerd now
+activating
+115
+### first TOML error line and last 3 events
+2026-12-31T00:11:39-0600 bench containerd[48518]: containerd: failed to unmarshal TOML at row 1 column 8: toml: expected character =
+2026-12-31T00:22:42-0600 bench containerd[93522]: time="2026-12-31T00:22:42.626477304-06:00" level=info msg="Stream server stopped"
+2026-12-31T00:22:42-0600 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+2026-12-31T00:22:42-0600 bench systemd[1]: Failed to start containerd container runtime.

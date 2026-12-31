@@ -1,0 +1,40 @@
+running 34 sample(s) (of 205 loaded) from ['samples/generated/full/C0/qwen2.5-coder-32b-instruct-awq/run1.json']
+
+[q59759658] model=Qwen/Qwen2.5-Coder-32B-Instruct-AWQ -> FAIL
+[q68630961] model=Qwen/Qwen2.5-Coder-32B-Instruct-AWQ -> PASS
+[q70231694] model=Qwen/Qwen2.5-Coder-32B-Instruct-AWQ -> FAIL
+[q72120811] model=Qwen/Qwen2.5-Coder-32B-Instruct-AWQ -> FAIL
+[q73029815] model=Qwen/Qwen2.5-Coder-32B-Instruct-AWQ -> FAIL
+[q74903831] model=Qwen/Qwen2.5-Coder-32B-Instruct-AWQ -> FAIL
+[q75845783] model=Qwen/Qwen2.5-Coder-32B-Instruct-AWQ -> FAIL
+[q77040211] model=Qwen/Qwen2.5-Coder-32B-Instruct-AWQ -> FAIL
+[q77221042] model=Qwen/Qwen2.5-Coder-32B-Instruct-AWQ -> FAIL
+[q61058619] model=Qwen/Qwen2.5-Coder-32B-Instruct-AWQ -> FAIL
+[q62675268] model=Qwen/Qwen2.5-Coder-32B-Instruct-AWQ -> PASS
+[q65681045] model=Qwen/Qwen2.5-Coder-32B-Instruct-AWQ -> FAIL
+[q69103103] model=Qwen/Qwen2.5-Coder-32B-Instruct-AWQ -> PASS
+[q72298729] model=Qwen/Qwen2.5-Coder-32B-Instruct-AWQ -> FAIL
+[q72419513] model=Qwen/Qwen2.5-Coder-32B-Instruct-AWQ -> FAIL
+[q74562978] model=Qwen/Qwen2.5-Coder-32B-Instruct-AWQ -> FAIL
+[q74595635] model=Qwen/Qwen2.5-Coder-32B-Instruct-AWQ -> FAIL
+[q75817724] model=Qwen/Qwen2.5-Coder-32B-Instruct-AWQ -> PASS
+[q76136482] model=Qwen/Qwen2.5-Coder-32B-Instruct-AWQ -> FAIL
+[q76729881] model=Qwen/Qwen2.5-Coder-32B-Instruct-AWQ -> FAIL
+[q73415919] model=Qwen/Qwen2.5-Coder-32B-Instruct-AWQ -> FAIL
+[q58642878] model=Qwen/Qwen2.5-Coder-32B-Instruct-AWQ -> FAIL
+[q67990326] model=Qwen/Qwen2.5-Coder-32B-Instruct-AWQ -> FAIL
+[q73329982] model=Qwen/Qwen2.5-Coder-32B-Instruct-AWQ -> FAIL
+[q75052934] model=Qwen/Qwen2.5-Coder-32B-Instruct-AWQ -> FAIL
+[q66478456] model=Qwen/Qwen2.5-Coder-32B-Instruct-AWQ -> FAIL
+[q70714501] model=Qwen/Qwen2.5-Coder-32B-Instruct-AWQ -> PASS
+[q74592511] model=Qwen/Qwen2.5-Coder-32B-Instruct-AWQ -> FAIL
+[q60714937] model=Qwen/Qwen2.5-Coder-32B-Instruct-AWQ -> FAIL
+[q62408028] model=Qwen/Qwen2.5-Coder-32B-Instruct-AWQ -> FAIL
+[q65724285] model=Qwen/Qwen2.5-Coder-32B-Instruct-AWQ -> FAIL
+[q71671179] model=Qwen/Qwen2.5-Coder-32B-Instruct-AWQ -> FAIL
+[q73631968] model=Qwen/Qwen2.5-Coder-32B-Instruct-AWQ -> FAIL
+[q78631941] model=Qwen/Qwen2.5-Coder-32B-Instruct-AWQ -> FAIL
+
+34 sample(s) run: 5 passed the oracle, 29 did not
+
+wrote 34 rows to /home/ubuntu/c0-baseline/llm-container-runtime/results/2026-12-31_00-18-36/results.csv

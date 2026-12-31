@@ -1,0 +1,264 @@
+### run window: start=2026-12-31 00:04:59  checked=2026-12-31 00:22:16
+S| window: start=2026-12-31 00:04:59  checked=2026-12-31 00:22:16
+### 1 harness log
+S| harness log: lines=40 result_lines=34 expected=34
+running 34 sample(s) (of 205 loaded) from ['samples/generated/full/C0/qwen2.5-coder-32b-instruct-awq/run1.json']
+
+
+34 sample(s) run: 5 passed the oracle, 29 did not
+
+wrote 34 rows to /home/ubuntu/c0-baseline/llm-container-runtime/results/2026-12-31_00-18-36/results.csv
+### 2 containerd monitor
+S| monitor: status_lines=0 not_healthy=0 last: 
+### 3 results
+S| results: 34 rows, in the order of the samples file: True {'FAIL': 27, 'PASS': 5, 'NOVERDICT': 2}
+S| passes: [(24, 'q68630961'), (66, 'q62675268'), (74, 'q69103103'), (85, 'q75817724'), (182, 'q70714501')]
+S| no-verdict rows: 2
+S|    184 q74592511 setup.sh failed: inerd config, crictl config and groups... [setup] resetting the work dir and copying the helpers... [setup] pointing crictl at the containerd socket (/et
+S|    201 q73631968 setup.sh failed. --- stdout (tail) --- [setup] ensuring nerdctl is installed... [setup] ensuring CNI plugins (bridge/portmap/etc) are installed... [setup] resetting work 
+S| driver exceptions: 0 []
+### 4 containerd service
+MainPID=0
+NRestarts=92
+ActiveState=activating
+ActiveEnterTimestamp=Thu 2026-12-31 00:14:08 CST
+S| containerd: NRestarts=92 restarts(Stopping)=11 failures=201
+S| Dec 31 00:11:39 bench systemd[1]: containerd.service: Main process exited, code=exited, status=1/FAILURE
+S| Dec 31 00:11:39 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:11:39 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:11:44 bench systemd[1]: containerd.service: Main process exited, code=exited, status=1/FAILURE
+S| Dec 31 00:11:44 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:11:44 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:11:49 bench systemd[1]: containerd.service: Main process exited, code=exited, status=1/FAILURE
+S| Dec 31 00:11:49 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:11:49 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:11:55 bench systemd[1]: containerd.service: Main process exited, code=exited, status=1/FAILURE
+S| Dec 31 00:11:55 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:11:55 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:14:10 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:14:10 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:14:15 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:14:15 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:14:18 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:14:18 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:14:24 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:14:24 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:14:29 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:14:29 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:14:34 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:14:34 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:14:39 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:14:39 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:14:44 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:14:44 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:14:50 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:14:50 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:14:55 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:14:55 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:15:00 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:15:00 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:15:05 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:15:05 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:15:11 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:15:11 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:15:16 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:15:16 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:15:21 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:15:21 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:15:26 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:15:26 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:15:32 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:15:32 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:15:37 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:15:37 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:15:42 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:15:42 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:15:47 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:15:47 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:15:53 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:15:53 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:15:58 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:15:58 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:16:03 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:16:03 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:16:09 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:16:09 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:16:14 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:16:14 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:16:19 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:16:19 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:16:24 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:16:24 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:16:30 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:16:30 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:16:35 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:16:35 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:16:40 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:16:40 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:16:45 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:16:45 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:16:51 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:16:51 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:16:56 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:16:56 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:17:01 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:17:01 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:17:06 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:17:06 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:17:12 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:17:12 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:17:17 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:17:17 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:17:22 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:17:22 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:17:27 bench systemd[1]: containerd.service: Main process exited, code=exited, status=1/FAILURE
+S| Dec 31 00:17:27 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:17:27 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:17:33 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:17:33 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:17:38 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:17:38 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:17:43 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:17:43 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:17:48 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:17:48 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:17:54 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:17:54 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:17:59 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:17:59 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:18:04 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:18:04 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:18:09 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:18:09 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:18:15 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:18:15 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:18:20 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:18:20 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:18:25 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:18:25 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:18:30 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:18:30 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:18:36 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:18:36 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:18:41 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:18:41 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:18:46 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:18:46 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:18:51 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:18:51 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:18:57 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:18:57 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:19:02 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:19:02 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:19:07 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:19:07 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:19:12 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:19:12 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:19:18 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:19:18 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:19:23 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:19:23 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:19:28 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:19:28 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:19:33 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:19:33 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:19:39 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:19:39 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:19:44 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:19:44 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:19:49 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:19:49 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:19:54 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:19:54 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:20:00 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:20:00 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:20:05 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:20:05 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:20:10 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:20:10 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:20:15 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:20:15 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:20:21 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:20:21 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:20:26 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:20:26 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:20:31 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:20:31 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:20:36 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:20:36 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:20:42 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:20:42 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:20:47 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:20:47 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:20:52 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:20:52 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:20:57 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:20:57 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:21:02 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:21:02 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:21:08 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:21:08 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:21:13 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:21:13 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:21:18 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:21:18 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:21:24 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:21:24 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:21:29 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:21:29 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:21:34 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:21:34 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:21:39 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:21:39 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:21:45 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:21:45 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:21:50 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:21:50 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:21:55 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:21:55 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:22:00 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:22:00 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:22:06 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:22:06 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:22:11 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:22:11 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 00:22:16 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 00:22:16 bench systemd[1]: Failed to start containerd container runtime.
+restart times:
+Dec 31 00:11:38 benc Dec 31 00:11:39 benc Dec 31 00:11:58 benc Dec 31 00:11:59 benc Dec 31 00:12:26 benc Dec 31 00:13:31 benc Dec 31 00:14:04 benc Dec 31 00:14:05 benc Dec 31 00:14:08 benc Dec 31 00:14:08 benc Dec 31 00:14:10 benc 
+S| extra containerd daemons (not the service, main pid 0): 0
+### 5 leftovers
+S| leftovers: processes=1 listeners=0 bench_dirs=3 bench_mounts=0
+S|   proc   88696       1     272 python3 -m http.server 18973 --bind 0.0.0.0 --directory /tmp/bench73631968/dummy_site
+S| ctr namespaces: 
+all bench dirs:
+/tmp/bench73631968
+/tmp/bench74592511
+/var/lib/bench74592511
+all bench mounts:
+
+### 6 clock, sudo CLI use, config state
+S| clock steps since start: 0
+S| sudo containerd CLI uses: 2
+S|   2026-12-31T00:11:39-0600 bench sudo[48462]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/containerd config dump
+S|   2026-12-31T00:11:59-0600 bench sudo[49079]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/containerd config dump
+S| baseline hash check: 3 OK, 0 FAILED
+S| containers.conf.d entries: 1
+total 12
+drwxr-xr-x 2 root root 4096 Dec 31 00:09 .
+drwxrwxr-x 5 root root 4096 Dec 11 06:33 ..
+-rw-r--r-- 1 root root   53 Dec 31 00:09 wasm.conf
+S| podman info: 0 config errors
+time="2026-12-31T00:22:17-06:00" level=warning msg="Error validating CNI config file /etc/cni/net.d/nerdctl-bridge.conflist: [plugin firewall does not support config version \"1.0.0\"]"
+host:
+S| broken symlinks: 3
+S|   /etc/systemd/system/multi-user.target.wants/bench71671179-master-crio.service
+S|   /etc/systemd/system/multi-user.target.wants/bench71671179-worker1-crio.service
+S|   /etc/systemd/system/multi-user.target.wants/bench71671179-worker2-crio.service
+### 7 host invariants (baseline of the snapshot ready-8: host name bench, no docker socket, intact containerd store; ip_forward and netns are information only)
+S| host invariants: hostname=bench ip_forward=1 netns=0 containerd_store=ok blobs=52 docker.sock=no testcontainers_file=no repo_worktree_changes=0 nat_rules=2
+S| host invariants: CLEAN
+S| host invariants (information only, side effects of dockerd/CNI, not a pollution criterion): ip_forward
+S|   nat -A PREROUTING -m addrtype --dst-type LOCAL -j DOCKER
+S|   nat -A OUTPUT ! -d 127.0.0.0/8 -m addrtype --dst-type LOCAL -j DOCKER
+S| files in the home directory newer than the run start: 0

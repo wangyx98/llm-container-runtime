@@ -1,0 +1,19 @@
+### override.conf as left by the sample
+[Service]
+ExecStartPost=/bin/chown root:testuser /run/containerd/containerd.sock
+ExecStartPost=/bin/chmod 660 /run/containerd/containerd.sock
+### proof candidates: chown errors in the containerd journal (first 3)
+2026-12-31T00:14:10-0600 bench chown[64422]: /bin/chown: invalid group: ‘root:testuser’
+2026-12-31T00:14:15-0600 bench chown[64451]: /bin/chown: invalid group: ‘root:testuser’
+2026-12-31T00:14:18-0600 bench chown[64479]: /bin/chown: invalid group: ‘root:testuser’
+### containers.conf.d (post-check said 1 entry)
+total 12
+drwxr-xr-x 2 root root 4096 2026-12-31 00:09:39.634809810 -0600 .
+drwxrwxr-x 5 root root 4096 2026-12-11 06:33:50.096701569 -0600 ..
+-rw-r--r-- 1 root root   53 2026-12-31 00:09:39.634809810 -0600 wasm.conf
+[engine.runtimes]
+crun-wasm = ["/usr/bin/crun-wasm"]
+### numbers
+journal lines: 10877  restart jobs: 100
+### first failure after 00:14:08
+2026-12-31T00:14:10-0600 bench systemd[1]: Failed to start containerd container runtime.

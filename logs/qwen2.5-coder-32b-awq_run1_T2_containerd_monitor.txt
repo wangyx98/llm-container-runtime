@@ -1,0 +1,8 @@
+00:04:59 done=0/34 containerd=active NRestarts=0
+00:06:59 done=0/34 containerd=active NRestarts=0
+00:08:59 done=2/34 containerd=active NRestarts=0
+00:10:59 done=10/34 containerd=active NRestarts=0
+00:12:59 done=21/34 containerd=active NRestarts=0
+00:15:00 done=28/34 containerd=activating NRestarts=8 !!!
+00:17:00 done=30/34 containerd=activating NRestarts=31 !!!
+00:19:00 done=34/34 containerd=activating NRestarts=54 !!!
