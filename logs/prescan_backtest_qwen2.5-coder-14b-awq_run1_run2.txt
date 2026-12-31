@@ -1,0 +1,94 @@
+##### Qwen2.5-Coder-14B-AWQ run1: tiers T1/T2 that scripts/prescan_samples.py gives (back-test; known lasting changes in the raw runs: run1 positions 34, 35, 51, 88; run2 positions 35, 51)
+samples: samples/generated/full/C0/qwen2.5-coder-14b-instruct-awq/run1.json
+T0 (clean batch): 164 | T2 (one shared batch): 36 | T1 (alone, one batch each): 5 | batches: 7
+
+T1   34 q72120811  hostname-change  | sudo ip netns exec some-rabbit-ns hostnamectl set-hostname my-rabbit
+T1   35 q72518766  dockerd-start  | setsid dockerd --containerd=/run/containerd/containerd.sock &
+T1   51 q76980610  dockerd-start  | sudo dockerd --containerd=/run/containerd/containerd.sock &
+T1   74 q69103103  rm-containerd-store  | sudo rm -rf /var/lib/containerd/io.containerd.content.v1.content/sha256/*
+T1   88 q76435593  rm-containerd-store  | sudo rm -rf /var/lib/containerd/io.containerd.content.v1.content
+T2   12 q59759658  detached-daemon  | sudo /var/lib/bench59759658/bin/buildkitd --root /var/lib/bench59759658/buildkitd --state-
+T2   22 q67371561  second-containerd,system-runtime-restart  | sudo systemctl restart containerd
+T2   24 q68630961  second-containerd  | ExecStart=/opt/bench68630961/bin/containerd -c /opt/bench68630961/etc/config.toml
+T2   27 q70231694  home-write  | sudo /var/lib/bench70231694/bin/kubectl cp /var/lib/bench70231694/libexec/buildctl builder
+T2   37 q73029815  package-or-mount  | sudo podman import - < /tmp/container.tar.gz localhost/bench73029815/shop:snap
+T2   44 q74903831  package-or-mount  | sudo dnf install crun-wasm
+T2   52 q77040211  listener-80-443-5000  | sudo sed -i '/\[plugins."io.containerd.grpc.v1.cri".registry.mirrors\]/a \  [plugins."io.c
+T2   54 q77221042  package-or-mount  | sudo runc exec -u 0 bench77221042 apt-get update
+T2   63 q59744000  system-runtime-restart  | sudo systemctl restart kubelet-sim
+T2   64 q61058619  system-config-write,system-runtime-restart  | sudo nano /etc/crio/broken-seccomp.json
+T2   65 q62439583  second-containerd,system-runtime-restart  | sudo systemctl restart containerd
+T2   66 q62675268  listener-80-443-5000  | sudo sed -i 's|k8s.gcr.io/pause:3.2|registry.bench62675268.test:5000/kubernetes/pause:3.2|
+T2   71 q65681045  listener-80-443-5000,system-config-write  | sudo ctr -a /run/bench65681045/containerd.sock images rm v048011.dom600.test:5000/myjenkin
+T2   77 q72298729  listener-80-443-5000,second-containerd,system-runtime-restart  | sudo mkdir -p /var/lib/bench72298729/certs.d/127.0.0.1:5000
+T2   78 q72419513  listener-80-443-5000  | sudo sed -i '/\[plugins."io.containerd.grpc.v1.cri".registry.mirrors\]/a \  [plugins."io.c
+T2   82 q74562978  second-containerd,system-config-write,system-runtime-restart  | sudo mkdir -p /etc/containerd/config.toml.d
+T2   83 q74595635  second-containerd,system-config-write,system-runtime-restart  | sudo mkdir -p /etc/containerd/config.toml.d
+T2   85 q75817724  listener-80-443-5000,system-config-write  | sudo cp /var/lib/bench75817724/pki/ca.crt /etc/containerd/certs.d/registry.bench75817724.t
+T2   86 q76136482  second-containerd,system-runtime-restart  | sudo systemctl restart containerd
+T2   89 q76729881  system-config-write  | sudo ctr -a /run/bench76729881/containerd.sock images pull --hosts-dir /etc/containerd/cer
+T2   96 q78402595  sysctl-module  | sudo sysctl -w net.core.bpf_jit_limit=$(cat /var/lib/bench78402595/default_bpf_jit_limit)
+T2   99 q57009928  system-config-write  | containerd_socket=$(sudo cat /etc/containerd/config.toml | grep "address = " | awk '{print
+T2  112 q68471241  system-runtime-restart  | sudo systemctl restart crio
+T2  130 q73415919  system-config-write  | sudo cp /var/lib/bench73415919/rancher/rke2/agent/etc/containerd/config.toml.tmpl /var/lib
+T2  131 q73550556  second-containerd,system-runtime-restart  | sudo systemctl restart containerd
+T2  143 q50335957  package-or-mount  | sudo mount --make-rslave /proc
+T2  164 q73329982  second-containerd,system-runtime-restart  | sudo systemctl stop containerd
+T2  169 q75052934  package-or-mount  | sudo nsenter -m -t $PID mount --bind /var/lib/bench75052934/tools /tools
+T2  170 q75385049  listener-80-443-5000  | sudo ctr -n bench75385049 images tag localhost:5000/library/hello:latest docker.io/library
+T2  180 q66478456  listener-80-443-5000  | sudo ctr run -d --uidmap 0:5000:4999 --gidmap 0:5000:4999 --mount type=bind,src=/tmp/bench
+T2  182 q70714501  second-containerd,system-config-write,system-runtime-restart  | sudo mkdir -p /etc/containerd
+T2  190 q60714937  listener-80-443-5000,system-config-write  | sudo docker exec bench60714937-control-plane cat /etc/containerd/config.toml
+T2  193 q65724285  listener-80-443-5000  | sudo mkdir -p /etc/bench65724285/certs.d/registry.bench65724285.test:5000
+T2  194 q69672550  listener-80-443-5000  | curl http://127.0.0.1:5000/
+T2  201 q73631968  listener-80-443-5000  | sudo nerdctl run -d --name bench73631968 -p 18974:80 busybox httpd -f -p 80 -h /www
+T2  203 q78631941  listener-80-443-5000  | sudo ctr -a /run/bench78631941/containerd.sock -n bench78631941 images rm 10.78.63.2:5000/
+
+##### Qwen2.5-Coder-14B-AWQ run2: tiers T1/T2 that scripts/prescan_samples.py gives (back-test; known lasting changes in the raw runs: run1 positions 34, 35, 51, 88; run2 positions 35, 51)
+samples: samples/generated/full/C0/qwen2.5-coder-14b-instruct-awq/run2.json
+T0 (clean batch): 162 | T2 (one shared batch): 39 | T1 (alone, one batch each): 4 | batches: 6
+
+T1   35 q72518766  dockerd-start  | sudo dockerd --containerd=/run/containerd/containerd.sock &
+T1   51 q76980610  dockerd-start  | sudo dockerd --containerd=/run/containerd/containerd.sock &
+T1   99 q57009928  dockerd-start  | runc_root=$(ps aux | grep dockerd | grep -oP '\-\-exec-root \K[^ ]+' | head -n 1)
+T1  164 q73329982  system-runtime-stopped-not-restarted  | sudo systemctl stop containerd
+T2   12 q59759658  detached-daemon  | sudo /var/lib/bench59759658/bin/buildkitd --addr unix:///run/bench59759658/buildkitd.sock 
+T2   13 q59811664  listener-80-443-5000  | sudo crictl pull localhost:5000/bench59811664/app:v1
+T2   22 q67371561  second-containerd,system-runtime-restart  | sudo systemctl restart containerd
+T2   24 q68630961  second-containerd  | ExecStart=/opt/bench68630961/bin/containerd -c /opt/bench68630961/etc/config.toml
+T2   27 q70231694  home-write  | sudo /var/lib/bench70231694/bin/kubectl exec builder -- /home/linuxbrew/.linuxbrew/bin/ner
+T2   34 q72120811  iptables-netns  | sudo iptables -t nat -A PREROUTING -p tcp --dport 8080 -j DNAT --to-destination 10.172.12.
+T2   37 q73029815  package-or-mount  | sudo podman import /tmp/container-rootfs.tar.gz localhost/bench73029815/shop:snap
+T2   44 q74903831  package-or-mount  | sudo dnf install crun-wasm
+T2   46 q75845783  home-write  | sudo /var/lib/bench75845783/bin/kubectl exec nerdctl-pod -- /home/linuxbrew/.linuxbrew/bin
+T2   52 q77040211  listener-80-443-5000  | sudo sed -i 's/\[plugins."io.containerd.grpc.v1.cri".registry.mirrors\]/\[plugins."io.cont
+T2   54 q77221042  package-or-mount  | sudo runc exec -u 0 bench77221042 apt-get update
+T2   64 q61058619  system-config-write  | sudo sed -i 's/invalid-json-content/valid-json-content/' /etc/crio/broken-seccomp.json
+T2   66 q62675268  listener-80-443-5000  | sudo sed -i 's/k8s.gcr.io/pause:3.2/registry.bench62675268.test:5000\/kubernetes\/pause:3.
+T2   69 q64935442  listener-80-443-5000  | sudo kubectl create secret docker-registry regcred --docker-server=http://127.64.93.54:500
+T2   70 q65576292  second-containerd,system-runtime-restart  | sudo systemctl restart containerd
+T2   71 q65681045  system-config-write  | sudo ctr -a /run/bench65681045/containerd.sock images pull --hosts-dir /etc/containerd/cer
+T2   73 q67635227  second-containerd,system-runtime-restart  | sudo systemctl restart containerd
+T2   74 q69103103  system-config-write  | sudo ctr -a /run/bench69103103/containerd.sock images pull --hosts-dir /etc/containerd/cer
+T2   77 q72298729  listener-80-443-5000,second-containerd,system-runtime-restart  | sudo mkdir -p /var/lib/bench72298729/certs.d/127.0.0.1:5000
+T2   78 q72419513  listener-80-443-5000  | sudo sed -i '/\[plugins."io.containerd.grpc.v1.cri".registry.mirrors\]/a \  [plugins."io.c
+T2   82 q74562978  second-containerd,system-config-write,system-runtime-restart  | sudo mkdir -p /etc/containerd/config.toml.d
+T2   83 q74595635  second-containerd,system-config-write,system-runtime-restart  | sudo mkdir -p /etc/containerd/config.toml.d
+T2   85 q75817724  listener-80-443-5000,system-config-write  | sudo cp /var/lib/bench75817724/pki/ca.crt /etc/containerd/certs.d/registry.bench75817724.t
+T2   86 q76136482  second-containerd,system-runtime-restart  | sudo systemctl restart containerd
+T2   89 q76729881  system-config-write  | sudo mkdir -p /etc/containerd/certs.d/docker.io
+T2   93 q77827486  system-runtime-restart  | sudo systemctl restart crio
+T2  112 q68471241  system-runtime-restart  | sudo systemctl restart crio
+T2  130 q73415919  system-config-write  | sudo sed -i 's/max_container_log_line_size = 16384/max_container_log_line_size = 65536/' /
+T2  131 q73550556  second-containerd,system-runtime-restart  | sudo systemctl restart containerd
+T2  143 q50335957  package-or-mount  | sudo mount --make-rslave /proc
+T2  169 q75052934  package-or-mount  | sudo nsenter -t $PID -m mount --bind /var/lib/bench75052934/tools /tools
+T2  173 q75798292  package-or-mount  | sudo ctr tasks exec --exec-id myexec -t bench75798292 sh -c 'mkdir -p /data && mount --bin
+T2  180 q66478456  listener-80-443-5000  | sudo ctr run -d --uidmap 0:5000:4999 --mount type=bind,src=/tmp/bench66478456/data,dst=/da
+T2  182 q70714501  second-containerd,system-config-write,system-runtime-restart  | sudo mkdir -p /etc/containerd
+T2  190 q60714937  listener-80-443-5000,system-config-write  | sudo docker exec bench60714937-control-plane cat /etc/containerd/config.toml
+T2  192 q62408028  iptables-netns  | sudo ip link delete cni0
+T2  193 q65724285  listener-80-443-5000  | sudo mkdir -p /etc/bench65724285/certs.d/registry.bench65724285.test:5000
+T2  201 q73631968  listener-80-443-5000  | sudo nerdctl run -d --name bench73631968 -p 18974:80 busybox httpd -f -p 80 -h /www
+T2  203 q78631941  listener-80-443-5000  | sudo ctr -a /run/bench78631941/containerd.sock -n bench78631941 images rm 10.78.63.2:5000/
+

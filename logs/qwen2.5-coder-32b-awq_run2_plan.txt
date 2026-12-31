@@ -1,0 +1,40 @@
+samples: samples/generated/full/C0/qwen2.5-coder-32b-instruct-awq/run2.json
+T0 (clean batch): 168 | T2 (one shared batch): 35 | T1 (alone, one batch each): 2 | batches: 4
+
+T1   35 q72518766  dockerd-start  | sudo -E dockerd --host=unix:///tmp/bench72518766/home/docker.sock --containerd=/run/contai
+T1   51 q76980610  dockerd-start  | sudo dockerd --host=unix:///var/run/docker.sock --containerd=/run/containerd/containerd.so
+T2   12 q59759658  detached-daemon  | sudo /var/lib/bench59759658/bin/buildkitd --addr unix:///run/bench59759658/buildkitd.sock 
+T2   20 q66762671  system-config-write  | ADDRESS=$(grep address /etc/docker/daemon.json | awk -F\" '{print $4}')
+T2   24 q68630961  second-containerd  | ExecStart=/opt/bench68630961/bin/containerd -c /opt/bench68630961/etc/config.toml
+T2   27 q70231694  home-write  | sudo /var/lib/bench70231694/bin/kubectl exec builder -- sh -c 'export BUILDKIT_HOST=unix:/
+T2   34 q72120811  iptables-netns,sysctl-module  | sudo ip netns exec net0 ip addr add 10.172.12.2/24 dev eth0
+T2   37 q73029815  package-or-mount  | sudo crictl exec $(sudo crictl ps -a | grep bench73029815-shop | awk '{print $1}') sh -c '
+T2   44 q74903831  package-or-mount,system-config-write  | sudo yum install -y wasmedge-tools
+T2   46 q75845783  home-write  | sudo /var/lib/bench75845783/bin/kubectl exec nerdctl-pod -- sh -c 'mkdir -p /var/lib/bench
+T2   52 q77040211  listener-80-443-5000  | echo -e "[plugins.\"io.containerd.grpc.v1.cri\".registry.mirrors.\"10.77.40.11:5000\"]\n  
+T2   54 q77221042  package-or-mount  | sudo sed -i 's/"readonly": true, "//' /tmp/bench77221042/bundle/config.json && sudo runc k
+T2   64 q61058619  system-config-write  | sudo cp /etc/crio/valid-seccomp.json /etc/crio/broken-seccomp.json
+T2   66 q62675268  listener-80-443-5000  | sudo sed -i 's|k8s.gcr.io/pause:3.2|registry.bench62675268.test:5000/kubernetes/pause:3.2|
+T2   71 q65681045  listener-80-443-5000,system-config-write  | sudo mkdir -p /etc/containerd/certs.d/v048011.dom600.test:5000 && echo '{"host":"http://v0
+T2   74 q69103103  system-config-write  | sudo rm -rf /etc/containerd/certs.d/registry.bench69103103.test:4657
+T2   77 q72298729  listener-80-443-5000  | sudo mkdir -p /var/lib/bench72298729/certs.d/127.0.0.1:5000 && \
+T2   78 q72419513  listener-80-443-5000  | sudo sed -i '/\[plugins."io.containerd.grpc.v1.cri".registry.mirrors\]/a \ \ \ \ \ \ \ \ [
+T2   82 q74562978  second-containerd,system-config-write,system-runtime-restart  | sudo mkdir -p /etc/containerd/
+T2   83 q74595635  second-containerd,system-config-write,system-runtime-restart  | sudo mkdir -p /etc/containerd
+T2   85 q75817724  listener-80-443-5000,system-config-write  | sudo mkdir -p /var/lib/rancher/k3s/agent/etc/containerd/certs.d/registry.bench75817724.tes
+T2   89 q76729881  system-config-write  | sudo mkdir -p /etc/containerd/certs.d/docker.io
+T2   96 q78402595  sysctl-module  | sudo sysctl -w net.core.bpf_jit_limit=$(cat /var/lib/bench78402595/default_bpf_jit_limit) 
+T2  130 q73415919  second-containerd,system-config-write  | sudo mkdir -p /var/lib/bench73415919/rancher/rke2/agent/etc/containerd
+T2  144 q58642878  second-containerd  | sudo ln -s /mnt/bench58642878-disk/containerd /var/lib/rancher/k3s/containerd
+T2  155 q67990326  package-or-mount  | sudo umount $MOUNT_POINT
+T2  164 q73329982  second-containerd,system-runtime-restart  | sudo systemctl stop containerd
+T2  169 q75052934  package-or-mount  | sudo crictl --runtime-endpoint unix:///run/bench75052934/containerd.sock --image-endpoint 
+T2  180 q66478456  listener-80-443-5000  | sudo ctr task kill bench66478456 && sudo ctr task rm bench66478456 && sudo ctr run -d --ui
+T2  182 q70714501  second-containerd,system-config-write,system-runtime-restart  | sudo mkdir -p /etc/containerd/certs.d/ && \
+T2  184 q74592511  second-containerd,system-config-write,system-runtime-restart  | sudo sed -i '/\[plugins."io.containerd.grpc.v1.cri"\]/a\ \ \ \ stream_server_address = "12
+T2  190 q60714937  listener-80-443-5000  | sudo sed -i 's/https:\/\/10.249.60.1:5000/http:\/\/10.249.60.1:5000/g' /tmp/bench60714937/
+T2  192 q62408028  iptables-netns  | sudo ip link delete cni0 && sudo /tmp/bench62408028/cni-bin/bridge < /tmp/bench62408028/ne
+T2  193 q65724285  listener-80-443-5000  | sudo sed -i 's|https://registry.bench65724285.test:5000|http://registry.bench65724285.test
+T2  198 q71671179  system-config-write  | sudo cp /etc/bench71671179/registry-ca.crt /var/lib/bench71671179/worker1/etc/containers/c
+T2  201 q73631968  listener-80-443-5000  | sudo nerdctl stop bench73631968 && sudo nerdctl rm bench73631968 && sudo nerdctl run -d --
+T2  203 q78631941  listener-80-443-5000  | sudo ./lazyrun --address /run/bench78631941/containerd.sock --namespace bench78631941 --na
