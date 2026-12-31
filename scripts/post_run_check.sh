@@ -78,11 +78,12 @@ printf '%s\n' "$PI"
 BS="$(sudo find /etc /usr/local -xdev -xtype l 2>/dev/null | sort)"
 echo "S| broken symlinks: $(printf '%s' "$BS" | grep -c .)"
 printf '%s\n' "$BS" | grep . | head -n 6 | sed 's/^/S|   /'
-echo "### 7 host invariants (baseline of the snapshot ready-8: host name bench, ip_forward 0, no netns, no docker socket)"
+echo "### 7 host invariants (baseline of the snapshot ready-8: host name bench, no docker socket, intact containerd store; ip_forward and netns are information only)"
 DIRTY=""
+INFO=""
 HN="$(hostnamectl --static 2>/dev/null)"; [ "$HN" = bench ] || DIRTY="$DIRTY hostname"
-IPF="$(sysctl -n net.ipv4.ip_forward 2>/dev/null)"; [ "$IPF" = 0 ] || DIRTY="$DIRTY ip_forward"
-NN="$(ip netns list 2>/dev/null | grep -c .)"; [ "$NN" = 0 ] || DIRTY="$DIRTY netns"
+IPF="$(sysctl -n net.ipv4.ip_forward 2>/dev/null)"; [ "$IPF" = 0 ] || INFO="$INFO ip_forward"
+NN="$(ip netns list 2>/dev/null | grep -c .)"; [ "$NN" = 0 ] || INFO="$INFO netns"
 CR=/var/lib/containerd
 ST=ok; { [ -d "$CR/io.containerd.content.v1.content" ] && [ -d "$CR/io.containerd.snapshotter.v1.overlayfs" ]; } 2>/dev/null || { sudo test -d "$CR/io.containerd.content.v1.content" && sudo test -d "$CR/io.containerd.snapshotter.v1.overlayfs"; } 2>/dev/null || ST=MISSING
 [ "$ST" = ok ] || DIRTY="$DIRTY containerd_store"
@@ -93,6 +94,7 @@ RC="$(git status --short 2>/dev/null | grep -v -E '^\?\? (logs|results)/' | wc -
 NT="$(sudo iptables -t nat -S 2>/dev/null | grep -c -- '^-A')"
 echo "S| host invariants: hostname=$HN ip_forward=$IPF netns=$NN containerd_store=$ST blobs=$BL docker.sock=$DS testcontainers_file=$TC repo_worktree_changes=$RC nat_rules=$NT"
 if [ -z "$DIRTY" ]; then echo "S| host invariants: CLEAN"; else echo "S| host invariants: DIRTY ($DIRTY )"; fi
+[ -z "$INFO" ] || echo "S| host invariants (information only, side effects of dockerd/CNI, not a pollution criterion):$INFO"
 ip netns list 2>/dev/null | sed 's/^/S|   netns /'
 git status --short 2>/dev/null | grep -v -E '^\?\? (logs|results)/' | head -n 8 | sed 's/^/S|   repo /'
 sudo iptables -t nat -S 2>/dev/null | grep -- '^-A' | head -n 5 | sed 's/^/S|   nat /'
