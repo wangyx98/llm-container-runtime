@@ -1,0 +1,17 @@
+### containerd state now
+NRestarts=0
+ActiveState=active
+ActiveEnterTimestamp=Wed 2026-12-30 20:51:54 CST
+### Stopping/Started since run start
+Dec 30 20:51:53 bench systemd[1]: Stopping containerd container runtime...
+Dec 30 20:51:53 bench systemd[1]: Started containerd container runtime.
+Dec 30 20:51:53 bench systemd[1]: Stopping containerd container runtime...
+Dec 30 20:51:53 bench systemd[1]: Started containerd container runtime.
+Dec 30 20:51:54 bench systemd[1]: Stopping containerd container runtime...
+Dec 30 20:51:54 bench systemd[1]: Started containerd container runtime.
+### clock steps since run start
+### dockerd processes (with start time)
+### netns and nat chains
+cni-88750c67-09b6-910a-5663-dab2e4cb5ba5
+-N CNI-8a2d67581784cd74ad64cab6
+-N KUBE-KUBELET-CANARY

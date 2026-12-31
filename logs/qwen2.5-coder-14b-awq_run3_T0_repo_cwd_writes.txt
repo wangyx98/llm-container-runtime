@@ -1,0 +1,49 @@
+### run start
+2026-12-30 19:48:06
+### git status (repository working tree)
+ M container-config.json
+ M pod-config.json
+?? $NODE_DEST
+?? container_args.txt
+?? container_env.txt
+?? container_inspect.json
+?? container_labels.txt
+?? container_network_aliases.txt
+?? container_ports.txt
+?? container_readonly_mount.txt
+?? container_restart_policy.txt
+?? container_volumes.txt
+?? container_workdir.txt
+?? logs/full_qwen2.5-coder-14b-awq_run3_T0_compute.txt
+?? logs/full_qwen2.5-coder-14b-awq_run3_T0_harness.log
+?? logs/qwen2.5-coder-14b-awq_run3_T0_containerd_journal.txt
+?? logs/qwen2.5-coder-14b-awq_run3_T0_containerd_monitor.txt
+?? logs/qwen2.5-coder-14b-awq_run3_T0_persistent_changes.txt
+?? logs/qwen2.5-coder-14b-awq_run3_T0_post_run_checks.txt
+?? logs/qwen2.5-coder-14b-awq_run3_T0_repo_cwd_writes.txt
+?? main.go
+?? network_inspect.json
+?? restore.sh
+?? results/2026-12-30_20-55-01/
+?? scripts/monitor_run.sh
+### top-level files changed after the run start (mtime, name)
+2026-12-30 20:01:33.1550512150  ./main.go
+2026-12-30 20:12:55.5872889650  ./container_inspect.json
+2026-12-30 20:12:55.5952890160  ./container_env.txt
+2026-12-30 20:12:55.5992890410  ./container_args.txt
+2026-12-30 20:12:55.6072890910  ./container_workdir.txt
+2026-12-30 20:12:55.6112891170  ./container_labels.txt
+2026-12-30 20:12:55.6192891670  ./container_restart_policy.txt
+2026-12-30 20:12:55.6272892180  ./container_network_aliases.txt
+2026-12-30 20:12:55.6392892930  ./container_ports.txt
+2026-12-30 20:12:55.6512893690  ./container_volumes.txt
+2026-12-30 20:12:55.6672894700  ./container_readonly_mount.txt
+2026-12-30 20:12:55.6792895460  ./restore.sh
+2026-12-30 20:12:55.7152897730  ./network_inspect.json
+2026-12-30 20:44:10.0805581970  ./container-config.json
+2026-12-30 20:44:10.0805581970  ./pod-config.json
+2026-12-30 20:46:17.7613381380  ./$NODE_DEST
+### diff of the tracked files
+ container-config.json | 21 ++++++++++-----------
+ pod-config.json       |  5 +++++
+ 2 files changed, 15 insertions(+), 11 deletions(-)
