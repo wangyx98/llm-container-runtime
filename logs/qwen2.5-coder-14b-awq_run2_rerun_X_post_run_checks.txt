@@ -1,0 +1,62 @@
+### run window: start=2026-12-30 18:01:23  checked=2026-12-30 19:11:34
+S| window: start=2026-12-30 18:01:23  checked=2026-12-30 19:11:34
+### 1 harness log
+S| harness log: lines=175 result_lines=169 expected=169
+running 169 sample(s) (of 205 loaded) from ['samples/generated/full/C0/qwen2.5-coder-14b-instruct-awq/run2.json']
+
+
+169 sample(s) run: 6 passed the oracle, 163 did not
+
+wrote 169 rows to /home/ubuntu/c0-baseline/llm-container-runtime/results/2026-12-30_18-59-23/results.csv
+### 2 containerd monitor
+S| monitor: status_lines=33 not_healthy=0 last: 19:10:08 done=169/169 containerd=active NRestarts=0
+### 3 results
+S| results: 169 rows, in the order of the samples file: True {'FAIL': 163, 'PASS': 6}
+S| passes: [(41, 'q74317699'), (62, 'q58429514'), (94, 'q78018481'), (136, 'q75346313'), (159, 'q70936917'), (198, 'q71671179')]
+S| no-verdict rows: 0
+S| driver exceptions: 0 []
+### 4 containerd service
+MainPID=584338
+NRestarts=0
+ActiveState=active
+ActiveEnterTimestamp=Wed 2026-12-30 18:51:54 CST
+S| containerd: NRestarts=0 restarts(Stopping)=18 failures=0
+restart times:
+Dec 30 18:13:51 benc Dec 30 18:14:25 benc Dec 30 18:19:33 benc Dec 30 18:20:11 benc Dec 30 18:20:12 benc Dec 30 18:20:13 benc Dec 30 18:20:13 benc Dec 30 18:20:15 benc Dec 30 18:20:45 benc Dec 30 18:33:30 benc Dec 30 18:44:09 benc Dec 30 18:45:12 benc Dec 30 18:51:09 benc Dec 30 18:51:10 benc Dec 30 18:51:12 benc Dec 30 18:51:12 benc Dec 30 18:51:53 benc Dec 30 18:51:54 benc 
+S| extra containerd daemons (not the service, main pid 584338): 0
+### 5 leftovers
+S| leftovers: processes=0 listeners=0 bench_dirs=1 bench_mounts=0
+S| ctr namespaces: bench75294704 default k8s.io moby 
+all bench dirs:
+/tmp/bench76466526_app_v1.tar
+all bench mounts:
+
+### 6 clock, sudo CLI use, config state
+S| clock steps since start: 0
+S| sudo containerd CLI uses: 7
+S|   2026-12-30T18:01:47-0600 bench sudo[7261]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/containerd config dump
+S|   2026-12-30T18:20:12-0600 bench sudo[118619]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/containerd config dump
+S|   2026-12-30T18:20:14-0600 bench sudo[119273]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/containerd config dump
+S|   2026-12-30T18:20:16-0600 bench sudo[119772]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/containerd config dump
+S|   2026-12-30T18:44:09-0600 bench sudo[325296]:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/containerd config dump
+S| baseline hash check: 3 OK, 0 FAILED
+S| containers.conf.d entries: 0
+total 8
+drwxr-xr-x 2 root root 4096 Dec 13 00:28 .
+drwxrwxr-x 5 root root 4096 Dec 11 06:33 ..
+S| podman info: 0 config errors
+time="2026-12-30T19:11:40-06:00" level=warning msg="Error validating CNI config file /etc/cni/net.d/nerdctl-bridge.conflist: [plugin firewall does not support config version \"1.0.0\"]"
+host:
+S| broken symlinks: 3
+S|   /etc/systemd/system/multi-user.target.wants/bench71671179-master-crio.service
+S|   /etc/systemd/system/multi-user.target.wants/bench71671179-worker1-crio.service
+S|   /etc/systemd/system/multi-user.target.wants/bench71671179-worker2-crio.service
+### 7 host invariants (baseline of the snapshot ready-8: host name bench, ip_forward 0, no netns, no docker socket)
+S| host invariants: hostname=bench ip_forward=1 netns=0 containerd_store=ok blobs=61 docker.sock=no testcontainers_file=no repo_worktree_changes=0 nat_rules=7
+S| host invariants: DIRTY ( ip_forward )
+S|   nat -A PREROUTING -m addrtype --dst-type LOCAL -j DOCKER
+S|   nat -A PREROUTING -m addrtype --dst-type LOCAL -j CNI-HOSTPORT-DNAT
+S|   nat -A OUTPUT ! -d 127.0.0.0/8 -m addrtype --dst-type LOCAL -j DOCKER
+S|   nat -A OUTPUT -m addrtype --dst-type LOCAL -j CNI-HOSTPORT-DNAT
+S|   nat -A POSTROUTING -m comment --comment "CNI portfwd requiring masquerade" -j CNI-HOSTPORT-MASQ
+S| files in the home directory newer than the run start: 0
