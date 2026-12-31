@@ -1,6 +1,7 @@
 Qwen2.5-Coder-14B-Instruct-AWQ, C0. For each run: raw results, clean-host re-execution, official merged results.
 run1: raw results/2026-12-30_00-34-15 | rerun results/2026-12-30_02-19-42 (positions 32-205 except 34, 51, 88), results/2026-12-30_02-42-54 (position 34), results/2026-12-30_02-53-02 (position 51), results/2026-12-30_03-07-18 (position 88) | merged results/2026-12-30_qwen2.5-coder-14b-awq_run1_merged
 run2: raw results/2026-12-30_04-58-15 | rerun results/2026-12-30_18-59-23 (positions 36-205 except 51), results/2026-12-30_19-20-01 (position 35), results/2026-12-30_19-29-04 (position 51) | merged results/2026-12-30_qwen2.5-coder-14b-awq_run2_merged
+run3 (protocol B, no raw run; batches planned by scripts/prescan_samples.py): T0 results/2026-12-30_20-55-01 (163 rows) | T2 results/2026-12-30_21-21-33 (40 rows) | T1 position 35 results/2026-12-30_21-42-07 | T1 position 51 results/2026-12-30_21-55-00 | merged results/2026-12-30_qwen2.5-coder-14b-awq_run3_merged
 Model outputs: samples/generated/full/C0/qwen2.5-coder-14b-instruct-awq/run{1,2,3}.json
 Host-fault evidence: logs/qwen2.5-coder-14b-awq_run1_* and logs/full_qwen2.5-coder-14b-awq_run1_* (harness logs, diagnosis, state of the host after each single-row batch, repository working-directory writes)
 Harness fix used by all reruns: commit 99ef960 (non-UTF-8 output of a solution no longer raises a driver exception).
