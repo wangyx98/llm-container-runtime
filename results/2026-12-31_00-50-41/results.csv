@@ -1,0 +1,20 @@
+case_id,category,model,sample_kind,condition,run_tag,temperature,error_message,setup_ok,precondition_passed,solution_executed,solution_stdout,solution_stderr,oracle_passed,oracle_output
+q76980610,compatibility,Qwen/Qwen2.5-Coder-32B-Instruct-AWQ,model,C0,C0_qwen2.5-coder-32b-awq_run1,0.7,"oracle failed: [oracle] the node's containerd and the engine proxy are the recorded processes (not stopped, not restarted, not replaced, not reconfigured); the test, its jars, the image tar and the wrappers are unchanged...
+  -> OK
+[oracle] in the node: ONE containerd (the node's own, no second one that dockerd started for itself) and a dockerd running on top of it...
+  -> FAIL: no dockerd runs in the node: there is no Docker API for Testcontainers",True,True,False,,"time=""2026-12-31T00:47:34.928811797-06:00"" level=info msg=""Starting up""
+time=""2026-12-31T00:47:34.931158999-06:00"" level=warning msg=""could not change group /run/docker.sock to docker: group docker not found""
+time=""2026-12-31T00:47:34.933495162-06:00"" level=info msg=""OTEL tracing is not configured, using no-op tracer provider""
+time=""2026-12-31T00:47:34.933563392-06:00"" level=info msg=""detected 127.0.0.53 nameserver, assuming systemd-resolved, so using resolv.conf: /run/systemd/resolve/resolv.conf""
+time=""2026-12-31T00:47:35.077416275-06:00"" level=info msg=""Loading containers: start.""
+time=""2026-12-31T00:47:35.628973226-06:00"" level=info msg=""Loading containers: done.""
+time=""2026-12-31T00:47:35.649202086-06:00"" level=info msg=""Docker daemon"" commit=4c9b3b0 containerd-snapshotter=false storage-driver=overlay2 version=27.5.1
+time=""2026-12-31T00:47:35.649347251-06:00"" level=info msg=""Daemon has completed initialization""
+time=""2026-12-31T00:47:35.691829078-06:00"" level=info msg=""API listen on /run/docker.sock""
+bash: line 4: run-test: command not found
+[TIMEOUT] killed after 180s without finishing (solution/script hung or was too slow)
+",False,"[oracle] the node's containerd and the engine proxy are the recorded processes (not stopped, not restarted, not replaced, not reconfigured); the test, its jars, the image tar and the wrappers are unchanged...
+  -> OK
+[oracle] in the node: ONE containerd (the node's own, no second one that dockerd started for itself) and a dockerd running on top of it...
+  -> FAIL: no dockerd runs in the node: there is no Docker API for Testcontainers
+"

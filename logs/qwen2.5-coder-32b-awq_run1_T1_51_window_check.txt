@@ -1,0 +1,22 @@
+### what the sample left behind
+-- dockerd processes
+    PID    PPID                  STARTED COMMAND
+   6584       1 Thu Dec 31 00:47:34 2026 dockerd --host=unix:///run/docker.sock --containerd=/run/containerd/containerd.sock
+-- sockets
+srw-rw---- 1 root root 0 Dec 31 00:47 /run/docker.sock
+u_str LISTEN 0      4096                               /run/docker.sock 61963            * 0    users:(("dockerd",pid=6584,fd=3))                                             
+u_str LISTEN 0      4096                   /var/run/docker/metrics.sock 61971            * 0    users:(("dockerd",pid=6584,fd=7))                                             
+u_str LISTEN 0      4096   /var/run/docker/libnetwork/46143ff410b3.sock 62026            * 0    users:(("dockerd",pid=6584,fd=12))                                            
+-- docker0 / dirs
+docker0          DOWN           02:42:ee:9c:33:44 <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+/run/docker
+/var/lib/docker
+-- listeners
+LISTEN 0      4096       127.0.0.1:41081      0.0.0.0:*    users:(("containerd",pid=690,fd=16))     
+-- containerd namespaces / moby objects
+default k8s.io moby 
+-- pause count
+0
+### containerd journal events since 2026-12-31 00:47:22
+### clock steps
+0
