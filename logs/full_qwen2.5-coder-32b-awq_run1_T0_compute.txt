@@ -1,0 +1,11 @@
+### plain
+model                                attempted  passed  pass@1_pct
+-----------------------------------  ---------  ------  ----------
+Qwen/Qwen2.5-Coder-32B-Instruct-AWQ  167        13      7.8%      
+### --strict (setup and precondition ok)
+model                                attempted  passed  pass@1_pct
+-----------------------------------  ---------  ------  ----------
+Qwen/Qwen2.5-Coder-32B-Instruct-AWQ  167        13      7.8%      
+### finish-normally (oracle and solution_executed)
+rows 167 | oracle passes 13 | also exited normally 11 | not: ['q74317699', 'q58429514']
+pass positions: [2, 8, 15, 16, 41, 47, 62, 134, 136, 159, 168, 189, 194]

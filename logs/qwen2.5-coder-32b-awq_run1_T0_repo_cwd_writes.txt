@@ -1,0 +1,21 @@
+### run start
+2026-12-30 22:21:22
+### git status (repository working tree)
+ M container-config.json
+?? docs/audit_C0_qwen2.5-coder-14b-awq_run3.md
+?? logs/full_qwen2.5-coder-32b-awq_run1_T0_compute.txt
+?? logs/full_qwen2.5-coder-32b-awq_run1_T0_harness.log
+?? logs/qwen2.5-coder-32b-awq_run1_T0_containerd_journal.txt
+?? logs/qwen2.5-coder-32b-awq_run1_T0_containerd_monitor.txt
+?? logs/qwen2.5-coder-32b-awq_run1_T0_persistent_changes.txt
+?? logs/qwen2.5-coder-32b-awq_run1_T0_post_run_checks.txt
+?? logs/qwen2.5-coder-32b-awq_run1_T0_repo_cwd_writes.txt
+?? main.go
+?? results/2026-12-30_23-28-29/
+### top-level files changed after the run start (mtime, name)
+2026-12-30 22:43:21.3172694740  ./main.go
+2026-12-30 23:17:53.5269568790  ./container-config.json
+2026-12-30 23:17:53.5309569900  ./pod-config.json
+### diff of the tracked files
+ container-config.json | 25 ++++++++++++++++---------
+ 1 file changed, 16 insertions(+), 9 deletions(-)

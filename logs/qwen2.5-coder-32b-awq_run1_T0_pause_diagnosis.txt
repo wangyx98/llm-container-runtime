@@ -1,0 +1,78 @@
+### pause processes now (count by pgrep -cx pause)
+1
+  58649       1 Wed Dec 30 22:41:37 2026 /pause
+ 507802    1529 Wed Dec 30 23:44:29 2026 tee logs/qwen2.5-coder-32b-awq_run1_T0_pause_diagnosis.txt
+### birth and change time of the leftover net namespace
+/run/netns/cni-a79f2876-d50c-a2ad-8f49-a28cd832aa1b  birth=-  change=2026-12-30 22:41:37.445984247 -0600
+### sudo journal: commands that create pods or sandboxes (crictl runp / ctr run ... sandbox)
+2026-12-30T22:23:44-0600 bench sudo[16922]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/crictl runp -n bench59161183-pod /dev/fd/63
+2026-12-30T22:23:44-0600 bench sudo[16933]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/crictl create Incorrect Usage: flag provided but not de
+2026-12-30T22:24:19-0600 bench sudo[30698]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/crictl runp --runtime benchrt-verify /tmp/bench62874903
+2026-12-30T22:24:20-0600 bench sudo[30864]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/crictl runp --runtime benchrt /tmp/bench62874903/pod.js
+2026-12-30T22:41:07-0600 bench sudo[57379]:   ubuntu : TTY=pts/2 ; PWD=/tmp/bench68770534 ; USER=root ; COMMAND=/usr/local/bin/crictl --runtime-endpoint unix:///run/bench68770534/containerd.sock --image-endpoin
+2026-12-30T22:43:53-0600 bench sudo[80863]:   ubuntu : TTY=pts/2 ; PWD=/tmp/bench73420677 ; USER=root ; COMMAND=/usr/local/bin/crictl --runtime-endpoint unix:///run/containerd/containerd.sock --image-endpoint u
+2026-12-30T22:47:41-0600 bench sudo[98395]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/var/lib/bench74685092/bin/crictl --runtime-endpoint unix:///run/bench
+2026-12-30T22:47:41-0600 bench sudo[98558]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/var/lib/bench74685092/bin/crictl --runtime-endpoint unix:///run/bench
+2026-12-30T22:47:49-0600 bench sudo[102732]:   ubuntu : TTY=pts/2 ; PWD=/tmp/bench75568311 ; USER=root ; COMMAND=/usr/local/bin/crictl --runtime-endpoint unix:///run/bench75568311/node-b/containerd.sock --image
+2026-12-30T22:51:28-0600 bench sudo[176516]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/crictl runp /tmp/bench58429514/pod.json
+2026-12-30T22:51:28-0600 bench sudo[176545]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/crictl runp /tmp/bench58429514/pod.json
+2026-12-30T22:51:28-0600 bench sudo[176693]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/crictl runp /tmp/bench58429514/pod.json
+2026-12-30T22:51:35-0600 bench sudo[177776]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/crictl --runtime-endpoint unix:///run/bench59744000/co
+2026-12-30T22:51:35-0600 bench sudo[177997]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/crictl --runtime-endpoint unix:///run/bench59744000/co
+2026-12-30T22:57:22-0600 bench sudo[204561]:   ubuntu : TTY=pts/2 ; PWD=/tmp/bench74849789 ; USER=root ; COMMAND=/usr/local/bin/crictl --runtime-endpoint unix:///run/containerd/containerd.sock --image-endpoint 
+2026-12-30T22:57:56-0600 bench sudo[212857]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/crictl --runtime-endpoint unix:///run/bench77602468/cr
+2026-12-30T22:59:26-0600 bench sudo[221317]:   ubuntu : TTY=pts/2 ; PWD=/tmp/bench48616250 ; USER=root ; COMMAND=/usr/local/bin/crictl --runtime-endpoint unix:///run/bench48616250/containerd/containerd.sock --i
+2026-12-30T22:59:54-0600 bench sudo[232196]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/var/lib/bench63115522/bin/crictl runp /var/lib/bench63115522/pods/ho
+2026-12-30T22:59:54-0600 bench sudo[232304]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/var/lib/bench63115522/bin/crictl runp /var/lib/bench63115522/pods/is
+2026-12-30T22:59:54-0600 bench sudo[232413]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/var/lib/bench63115522/bin/crictl runp /var/lib/bench63115522/pods/pr
+2026-12-30T23:00:05-0600 bench sudo[235546]:   ubuntu : TTY=pts/2 ; PWD=/tmp/bench63515845 ; USER=root ; COMMAND=/usr/local/bin/crictl --runtime-endpoint unix:///run/bench63515845/crio.sock --image-endpoint uni
+2026-12-30T23:00:05-0600 bench sudo[235604]:   ubuntu : TTY=pts/2 ; PWD=/tmp/bench63515845 ; USER=root ; COMMAND=/usr/local/bin/crictl --runtime-endpoint unix:///run/bench63515845/crio.sock --image-endpoint uni
+2026-12-30T23:00:05-0600 bench sudo[235665]:   ubuntu : TTY=pts/2 ; PWD=/tmp/bench63515845 ; USER=root ; COMMAND=/usr/local/bin/crictl --runtime-endpoint unix:///run/bench63515845/crio.sock --image-endpoint uni
+2026-12-30T23:00:06-0600 bench sudo[235983]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/crictl --runtime-endpoint unix:///run/bench63515845/cr
+2026-12-30T23:00:16-0600 bench sudo[238825]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/var/lib/bench64401699/bin/crictl runp /var/lib/bench64401699/pods/we
+2026-12-30T23:00:16-0600 bench sudo[238926]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/var/lib/bench64401699/bin/crictl runp /var/lib/bench64401699/pods/ot
+2026-12-30T23:00:33-0600 bench sudo[242207]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/var/lib/bench65981878/bin/crictl runp /var/lib/bench65981878/pods/la
+2026-12-30T23:00:47-0600 bench sudo[244319]:   ubuntu : TTY=pts/2 ; PWD=/tmp/bench67480710 ; USER=root ; COMMAND=/usr/local/bin/crictl --runtime-endpoint unix:///run/bench67480710/containerd/containerd.sock --i
+2026-12-30T23:01:36-0600 bench sudo[246753]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/var/lib/bench67820623/bin/crictl runp /var/lib/bench67820623/pods/p1
+2026-12-30T23:01:36-0600 bench sudo[246853]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/var/lib/bench67820623/bin/crictl runp /var/lib/bench67820623/pods/p2
+2026-12-30T23:04:28-0600 bench sudo[259288]:   ubuntu : TTY=pts/2 ; PWD=/tmp/bench69636534 ; USER=root ; COMMAND=/usr/local/bin/crictl --runtime-endpoint unix:///run/bench69636534/containerd/containerd.sock --i
+2026-12-30T23:04:29-0600 bench sudo[259540]:   ubuntu : TTY=pts/2 ; PWD=/tmp/bench69636534 ; USER=root ; COMMAND=/usr/local/bin/crictl --runtime-endpoint unix:///run/bench69636534/containerd/containerd.sock --i
+2026-12-30T23:04:30-0600 bench sudo[259735]:   ubuntu : TTY=pts/2 ; PWD=/tmp/bench69636534 ; USER=root ; COMMAND=/usr/local/bin/crictl --runtime-endpoint unix:///run/bench69636534/containerd/containerd.sock --i
+2026-12-30T23:04:30-0600 bench sudo[259794]:   ubuntu : TTY=pts/2 ; PWD=/tmp/bench69636534 ; USER=root ; COMMAND=/usr/local/bin/crictl --runtime-endpoint unix:///run/bench69636534/containerd/containerd.sock --i
+2026-12-30T23:05:00-0600 bench sudo[264529]:   ubuntu : TTY=pts/2 ; PWD=/tmp/bench70948748 ; USER=root ; COMMAND=/usr/local/bin/crictl --runtime-endpoint unix:///run/bench70948748/containerd/containerd.sock --i
+2026-12-30T23:05:00-0600 bench sudo[264786]:   ubuntu : TTY=pts/2 ; PWD=/tmp/bench70948748 ; USER=root ; COMMAND=/usr/local/bin/crictl --runtime-endpoint unix:///run/bench70948748/containerd/containerd.sock --i
+2026-12-30T23:05:12-0600 bench sudo[267231]:   ubuntu : TTY=pts/2 ; PWD=/tmp/bench71034357 ; USER=root ; COMMAND=/usr/local/bin/crictl --runtime-endpoint unix:///run/bench71034357/containerd/containerd.sock --i
+2026-12-30T23:05:19-0600 bench sudo[268547]:   ubuntu : TTY=pts/2 ; PWD=/tmp/bench71482106 ; USER=root ; COMMAND=/usr/local/bin/crictl --runtime-endpoint unix:///run/bench71482106/containerd/containerd.sock --i
+2026-12-30T23:05:20-0600 bench sudo[268737]:   ubuntu : TTY=pts/2 ; PWD=/tmp/bench71482106 ; USER=root ; COMMAND=/usr/local/bin/crictl --runtime-endpoint unix:///run/bench71482106/containerd/containerd.sock --i
+2026-12-30T23:05:40-0600 bench sudo[271889]:   ubuntu : TTY=pts/2 ; PWD=/tmp/bench71705752 ; USER=root ; COMMAND=/usr/local/bin/crictl --runtime-endpoint unix:///run/bench71705752/containerd/containerd.sock --i
+2026-12-30T23:05:40-0600 bench sudo[272020]:   ubuntu : TTY=pts/2 ; PWD=/tmp/bench71705752 ; USER=root ; COMMAND=/usr/local/bin/crictl --runtime-endpoint unix:///run/bench71705752/containerd/containerd.sock --i
+2026-12-30T23:05:40-0600 bench sudo[272149]:   ubuntu : TTY=pts/2 ; PWD=/tmp/bench71705752 ; USER=root ; COMMAND=/usr/local/bin/crictl --runtime-endpoint unix:///run/bench71705752/containerd/containerd.sock --i
+2026-12-30T23:05:46-0600 bench sudo[273650]:   ubuntu : TTY=pts/2 ; PWD=/tmp/bench72361508 ; USER=root ; COMMAND=/usr/local/bin/crictl --runtime-endpoint unix:///run/bench72361508/containerd.sock --image-endpoi
+2026-12-30T23:05:51-0600 bench sudo[273913]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/crictl --runtime-endpoint unix:///run/bench72361508/co
+2026-12-30T23:06:15-0600 bench sudo[275767]:   ubuntu : TTY=pts/2 ; PWD=/tmp/bench73123230 ; USER=root ; COMMAND=/usr/local/bin/crictl --runtime-endpoint unix:///run/bench73123230/containerd/containerd.sock --i
+2026-12-30T23:06:25-0600 bench sudo[276768]:   ubuntu : TTY=pts/2 ; PWD=/tmp/bench73176776 ; USER=root ; COMMAND=/usr/local/bin/crictl --runtime-endpoint unix:///run/bench73176776/containerd/containerd.sock --i
+2026-12-30T23:11:15-0600 bench sudo[282263]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/var/lib/bench73550556/bin/crictl runp /var/lib/bench73550556/pods/po
+2026-12-30T23:11:39-0600 bench sudo[284962]:   ubuntu : TTY=pts/2 ; PWD=/tmp/bench73971174 ; USER=root ; COMMAND=/usr/local/bin/crictl --runtime-endpoint unix:///run/bench73971174/containerd.sock --image-endpoi
+2026-12-30T23:11:39-0600 bench sudo[285079]:   ubuntu : TTY=pts/2 ; PWD=/tmp/bench73971174 ; USER=root ; COMMAND=/usr/local/bin/crictl --runtime-endpoint unix:///run/bench73971174/containerd.sock --image-endpoi
+2026-12-30T23:11:50-0600 bench sudo[285561]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/crictl --runtime-endpoint unix:///run/bench73971174/co
+2026-12-30T23:11:59-0600 bench sudo[285889]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/crictl --runtime-endpoint unix:///run/bench73971174/co
+2026-12-30T23:12:41-0600 bench sudo[290797]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/var/lib/bench74310243/bin/crictl runp /var/lib/bench74310243/pods/po
+2026-12-30T23:14:37-0600 bench sudo[307622]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/var/lib/bench78687277/bin/crictl runp /var/lib/bench78687277/pods/ma
+2026-12-30T23:15:32-0600 bench sudo[330312]:   ubuntu : TTY=pts/2 ; PWD=/tmp/bench64460740 ; USER=root ; COMMAND=/usr/local/bin/crictl --runtime-endpoint unix:///run/bench64460740/containerd/containerd.sock --i
+2026-12-30T23:17:28-0600 bench sudo[376222]:   ubuntu : TTY=pts/2 ; PWD=/tmp/bench67171645 ; USER=root ; COMMAND=/usr/local/bin/crictl --runtime-endpoint unix:///run/bench67171645/containerd/containerd.sock --i
+2026-12-30T23:17:28-0600 bench sudo[376280]:   ubuntu : TTY=pts/2 ; PWD=/tmp/bench67171645 ; USER=root ; COMMAND=/usr/local/bin/crictl --runtime-endpoint unix:///run/bench67171645/containerd/containerd.sock --i
+2026-12-30T23:17:42-0600 bench sudo[379270]:   ubuntu : TTY=pts/2 ; PWD=/tmp/bench68660550 ; USER=root ; COMMAND=/usr/local/bin/crictl --runtime-endpoint unix:///run/bench68660550/containerd.sock --image-endpoi
+2026-12-30T23:17:53-0600 bench sudo[380615]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/crictl runp pod-config.json
+2026-12-30T23:18:21-0600 bench sudo[397664]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/crictl --runtime-endpoint unix:///run/bench70936917/co
+2026-12-30T23:18:24-0600 bench sudo[398724]:   ubuntu : TTY=pts/2 ; PWD=/tmp/bench71218538 ; USER=root ; COMMAND=/usr/local/bin/crictl --runtime-endpoint unix:///run/containerd/containerd.sock --image-endpoint 
+2026-12-30T23:18:57-0600 bench sudo[416406]:   ubuntu : TTY=pts/2 ; PWD=/tmp/bench72228017 ; USER=root ; COMMAND=/usr/local/bin/crictl --runtime-endpoint unix:///run/bench72228017/containerd.sock --image-endpoi
+2026-12-30T23:19:38-0600 bench sudo[441673]:   ubuntu : TTY=pts/2 ; PWD=/tmp/bench73941545 ; USER=root ; COMMAND=/usr/local/bin/crictl --runtime-endpoint unix:///run/bench73941545/k3s/containerd/containerd.sock
+2026-12-30T23:19:47-0600 bench sudo[443297]:   ubuntu : TTY=pts/2 ; PWD=/tmp/bench74546773 ; USER=root ; COMMAND=/usr/local/bin/crictl --runtime-endpoint unix:///run/bench74546773/containerd.sock --image-endpoi
+2026-12-30T23:20:33-0600 bench sudo[464124]:   ubuntu : TTY=pts/2 ; PWD=/tmp/bench76134722 ; USER=root ; COMMAND=/usr/local/bin/crictl --runtime-endpoint unix:///run/bench76134722/containerd.sock --image-endpoi
+2026-12-30T23:21:47-0600 bench sudo[483896]:   ubuntu : TTY=pts/2 ; PWD=/tmp/bench65393959 ; USER=root ; COMMAND=/usr/local/bin/crictl --runtime-endpoint unix:///run/containerd/containerd.sock --image-endpoint 
+2026-12-30T23:22:30-0600 bench sudo[485873]:     root : TTY=pts/3 ; PWD=/tmp ; USER=bench72968351 ; COMMAND=/usr/bin/env XDG_RUNTIME_DIR=/run/user/1001 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1001/bus sh -
+2026-12-30T23:25:40-0600 bench sudo[487274]:   ubuntu : TTY=pts/2 ; PWD=/tmp/bench75757759 ; USER=root ; COMMAND=/usr/local/bin/crictl --runtime-endpoint unix:///run/containerd/containerd.sock --image-endpoint 
+2026-12-30T23:25:41-0600 bench sudo[487685]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/crictl runp /tmp/bench75757759/pod.json
+### time window of q71482106 (position 121) in the sudo journal
+2026-12-30T23:05:17-0600 bench sudo[268199]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ;
+2026-12-30T23:05:22-0600 bench sudo[269610]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ;

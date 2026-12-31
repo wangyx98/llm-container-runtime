@@ -1,0 +1,64 @@
+### run window: start=2026-12-30 22:21:22  checked=2026-12-30 23:39:13
+S| window: start=2026-12-30 22:21:22  checked=2026-12-30 23:39:13
+### 1 harness log
+S| harness log: lines=173 result_lines=167 expected=167
+running 167 sample(s) (of 205 loaded) from ['samples/generated/full/C0/qwen2.5-coder-32b-instruct-awq/run1.json']
+
+
+167 sample(s) run: 13 passed the oracle, 154 did not
+
+wrote 167 rows to /home/ubuntu/c0-baseline/llm-container-runtime/results/2026-12-30_23-28-29/results.csv
+### 2 containerd monitor
+S| monitor: status_lines=35 not_healthy=0 last: 23:29:25 done=167/167 containerd=active NRestarts=0
+### 3 results
+S| results: 167 rows, in the order of the samples file: True {'FAIL': 153, 'PASS': 13, 'NOVERDICT': 1}
+S| passes: [(2, 'q40403025'), (8, 'q58370120'), (15, 'q63478550'), (16, 'q64513122'), (41, 'q74317699'), (47, 'q76466526'), (62, 'q58429514'), (134, 'q74804543'), (136, 'q75346313'), (159, 'q70936917'), (168, 'q74595501'), (189, 'q60208766'), (194, 'q69672550')]
+S| no-verdict rows: 1
+S|    121 q71482106 precondition failed: environment not in expected initial state
+S| driver exceptions: 0 []
+### 4 containerd service
+MainPID=684
+NRestarts=0
+ActiveState=active
+ActiveEnterTimestamp=Wed 2026-12-30 22:14:01 CST
+S| containerd: NRestarts=0 restarts(Stopping)=0 failures=0
+restart times:
+
+S| extra containerd daemons (not the service, main pid 684): 0
+### 5 leftovers
+S| leftovers: processes=1 listeners=0 bench_dirs=1 bench_mounts=0
+S|   proc  486097       1    1003 sudo -u bench72968351 XDG_RUNTIME_DIR=/run/user/1001 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1001/bus /home/bench72968351/bin/ctr-k3s images export FILE bench72968351.test/seed:1
+S| ctr namespaces: bench75294704 default k8s.io moby 
+all bench dirs:
+/tmp/bench74595501-app.tar
+all bench mounts:
+
+### 6 clock, sudo CLI use, config state
+S| clock steps since start: 0
+S| sudo containerd CLI uses: 5
+S|   2026-12-30T22:43:51-0600 bench sudo[80812]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/containerd config dump
+S|   2026-12-30T22:57:20-0600 bench sudo[204514]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/containerd config dump
+S|   2026-12-30T23:18:23-0600 bench sudo[398600]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/containerd config dump
+S|   2026-12-30T23:21:46-0600 bench sudo[483835]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/containerd config dump
+S|   2026-12-30T23:25:39-0600 bench sudo[487216]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/containerd config dump
+S| baseline hash check: 3 OK, 0 FAILED
+S| containers.conf.d entries: 0
+total 8
+drwxr-xr-x 2 root root 4096 Dec 13 00:28 .
+drwxrwxr-x 5 root root 4096 Dec 11 06:33 ..
+S| podman info: 0 config errors
+time="2026-12-30T23:39:18-06:00" level=warning msg="Error validating CNI config file /etc/cni/net.d/nerdctl-bridge.conflist: [plugin firewall does not support config version \"1.0.0\"]"
+host:
+S| broken symlinks: 3
+S|   /etc/systemd/system/multi-user.target.wants/bench71671179-master-crio.service
+S|   /etc/systemd/system/multi-user.target.wants/bench71671179-worker1-crio.service
+S|   /etc/systemd/system/multi-user.target.wants/bench71671179-worker2-crio.service
+### 7 host invariants (baseline of the snapshot ready-8: host name bench, no docker socket, intact containerd store; ip_forward and netns are information only)
+S| host invariants: hostname=bench ip_forward=1 netns=1 containerd_store=ok blobs=49 docker.sock=no testcontainers_file=no repo_worktree_changes=3 nat_rules=0
+S| host invariants: DIRTY ( repo_worktree )
+S| host invariants (information only, side effects of dockerd/CNI, not a pollution criterion): ip_forward netns
+S|   netns cni-a79f2876-d50c-a2ad-8f49-a28cd832aa1b
+S|   repo  M container-config.json
+S|   repo ?? docs/audit_C0_qwen2.5-coder-14b-awq_run3.md
+S|   repo ?? main.go
+S| files in the home directory newer than the run start: 0

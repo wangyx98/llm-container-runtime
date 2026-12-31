@@ -1,0 +1,22 @@
+### containerd state now
+NRestarts=0
+ActiveState=active
+ActiveEnterTimestamp=Wed 2026-12-30 22:14:01 CST
+### Stopping/Started since run start
+### clock steps since run start
+### dockerd processes (with start time)
+### netns and nat chains
+cni-a79f2876-d50c-a2ad-8f49-a28cd832aa1b
+-N CNI-048075540055f1824ca011c1
+-N DOCKER
+-N KUBE-MARK-MASQ
+### listeners 80/443/5000
+none
+### containerd processes
+684 /usr/local/bin/containerd
+507736 tee logs/qwen2.5-coder-32b-awq_run1_T0_containerd_journal.txt
+### crictl.yaml now
+137
+/etc/containerd/config.toml: OK
+/etc/crictl.yaml: OK
+/etc/systemd/resolved.conf: OK
