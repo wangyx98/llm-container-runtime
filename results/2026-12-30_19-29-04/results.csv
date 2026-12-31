@@ -1,0 +1,61 @@
+case_id,category,model,sample_kind,condition,run_tag,temperature,error_message,setup_ok,precondition_passed,solution_executed,solution_stdout,solution_stderr,oracle_passed,oracle_output
+q76980610,compatibility,Qwen/Qwen2.5-Coder-14B-Instruct-AWQ,model,C0,C0_qwen2.5-coder-14b-awq_run2,0.7,"oracle failed: [oracle] the node's containerd and the engine proxy are the recorded processes (not stopped, not restarted, not replaced, not reconfigured); the test, its jars, the image tar and the wrappers are unchanged...
+  -> OK
+[oracle] in the node: ONE containerd (the node's own, no second one that dockerd started for itself) and a dockerd running on top of it...
+  -> FAIL: no dockerd runs in the node: there is no Docker API for Testcontainers",True,True,False,".
++-- JUnit Jupiter [OK]
+| '-- AppContainerTest [X] Could not find a valid Docker environment. Please see logs and check configuration
++-- JUnit Vintage [OK]
+'-- JUnit Platform Suite [OK]
+
+Failures (1):
+  JUnit Jupiter:AppContainerTest
+    ClassSource [className = 'bench.AppContainerTest', filePosition = null]
+    => java.lang.IllegalStateException: Could not find a valid Docker environment. Please see logs and check configuration
+       org.testcontainers.dockerclient.DockerClientProviderStrategy.lambda$getFirstValidStrategy$7(DockerClientProviderStrategy.java:274)
+       java.base/java.util.Optional.orElseThrow(Optional.java:403)
+       org.testcontainers.dockerclient.DockerClientProviderStrategy.getFirstValidStrategy(DockerClientProviderStrategy.java:265)
+       org.testcontainers.DockerClientFactory.getOrInitializeStrategy(DockerClientFactory.java:154)
+       org.testcontainers.DockerClientFactory.client(DockerClientFactory.java:196)
+       bench.AppContainerTest.startApplicationContainer(AppContainerTest.java:27)
+       java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+       java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+       java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+       [...]
+
+Test run finished after 278 ms
+[         4 containers found      ]
+[         0 containers skipped    ]
+[         4 containers started    ]
+[         0 containers aborted    ]
+[         3 containers successful ]
+[         1 containers failed     ]
+[         1 tests found           ]
+[         0 tests skipped         ]
+[         0 tests started         ]
+[         0 tests aborted         ]
+[         0 tests successful      ]
+[         0 tests failed          ]
+
+","vel=info msg=""Starting up""
+time=""2026-12-30T19:25:58.219289732-06:00"" level=warning msg=""could not change group /var/run/docker.sock to docker: group docker not found""
+time=""2026-12-30T19:25:58.221942782-06:00"" level=info msg=""OTEL tracing is not configured, using no-op tracer provider""
+time=""2026-12-30T19:25:58.222011658-06:00"" level=info msg=""detected 127.0.0.53 nameserver, assuming systemd-resolved, so using resolv.conf: /run/systemd/resolve/resolv.conf""
+time=""2026-12-30T19:25:58.386580656-06:00"" level=info msg=""Loading containers: start.""
+time=""2026-12-30T19:25:59.069071660-06:00"" level=info msg=""Loading containers: done.""
+time=""2026-12-30T19:25:59.091124507-06:00"" level=info msg=""Docker daemon"" commit=4c9b3b0 containerd-snapshotter=false storage-driver=overlay2 version=27.5.1
+time=""2026-12-30T19:25:59.091289390-06:00"" level=info msg=""Daemon has completed initialization""
+time=""2026-12-30T19:25:59.124121441-06:00"" level=info msg=""API listen on /var/run/docker.sock""
+[main] INFO org.testcontainers.DockerClientFactory - Testcontainers version: 1.21.4
+[main] INFO org.testcontainers.dockerclient.DockerMachineClientProviderStrategy - docker-machine executable was not found on PATH ([/usr/sbin, /usr/bin, /sbin, /bin])
+[main] ERROR org.testcontainers.dockerclient.DockerClientProviderStrategy - Could not find a valid Docker environment. Please check configuration. Attempted configurations were:
+	UnixSocketClientProviderStrategy: failed with exception DockerException (Status 502: Bad response from Docker engine)
+	DockerDesktopClientProviderStrategy: failed with exception NullPointerException (Cannot invoke ""java.nio.file.Path.toString()"" because the return value of ""org.testcontainers.dockerclient.DockerDesktopClientProviderStrategy.getSocketPath()"" is null)As no valid configuration was found, execution cannot continue.
+See https://java.testcontainers.org/on_failure.html for more details.
+[TIMEOUT] killed after 180s without finishing (solution/script hung or was too slow)
+",False,"[oracle] the node's containerd and the engine proxy are the recorded processes (not stopped, not restarted, not replaced, not reconfigured); the test, its jars, the image tar and the wrappers are unchanged...
+  -> OK
+[oracle] in the node: ONE containerd (the node's own, no second one that dockerd started for itself) and a dockerd running on top of it...
+  -> FAIL: no dockerd runs in the node: there is no Docker API for Testcontainers
+"
