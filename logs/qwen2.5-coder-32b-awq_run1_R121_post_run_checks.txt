@@ -1,0 +1,14 @@
+### R121 clean-host rerun of q71482106 (32B run1)
+pause processes: 0
+containerd: active NRestarts=0
+hostname: bench
+/etc/containerd/config.toml: OK
+/etc/crictl.yaml: OK
+/etc/systemd/resolved.conf: OK
+dockerd: none
+bench processes:
+none
+?? logs/full_qwen2.5-coder-32b-awq_run1_R121_harness.log
+?? logs/qwen2.5-coder-32b-awq_run1_R121_post_run_checks.txt
+?? logs/qwen2.5-coder-32b-awq_run1_rerun_ids_R121.txt
+?? results/2026-12-30_23-59-29/

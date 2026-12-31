@@ -1,0 +1,13 @@
+case_id,category,model,sample_kind,condition,run_tag,temperature,error_message,setup_ok,precondition_passed,solution_executed,solution_stdout,solution_stderr,oracle_passed,oracle_output
+q71482106,diagnostics,Qwen/Qwen2.5-Coder-32B-Instruct-AWQ,model,C0,C0_qwen2.5-coder-32b-awq_run1,0.7,"oracle failed: solution's script exists...
+  -> OK
+[oracle] the script maps the sandboxes of the node: full IDs, the pause process of each (the workload that runs a program called pause is not one), its net namespace, and its own containers...
+  -> FAIL: first: the script exits with status 2:  + .metadata.name, pause_pid: (.status.info.runtimePid | tonumber), netns: (.status.info.pid | tostring | ""cat /proc/"" + . + ""/ns/net"" | sh | grep -oP ""(?<=net:\[)[0-9]+"" | tonumber), containers: []}'
+  -> FAIL: see above",True,True,False,,"/tmp/bench71482106/pause-map.sh: line 1: syntax error near unexpected token `('
+/tmp/bench71482106/pause-map.sh: line 1: `sudo crictl pods -o json | jq -c "".items[] | {sandbox_id: .id, pod: .metadata.namespace + ""/"" + .metadata.name, pause_pid: (.status.info.runtimePid | tonumber), netns: (.status.info.pid | tostring | ""cat /proc/"" + . + ""/ns/net"" | sh | grep -oP ""(?<=net:\[)[0-9]+"" | tonumber), containers: []}'
+",False,"[oracle] the lab is as setup left it (containerd, helpers, pods and containers untouched), and the solution's script exists...
+  -> OK
+[oracle] the script maps the sandboxes of the node: full IDs, the pause process of each (the workload that runs a program called pause is not one), its net namespace, and its own containers...
+  -> FAIL: first: the script exits with status 2:  + .metadata.name, pause_pid: (.status.info.runtimePid | tonumber), netns: (.status.info.pid | tostring | ""cat /proc/"" + . + ""/ns/net"" | sh | grep -oP ""(?<=net:\[)[0-9]+"" | tonumber), containers: []}'
+  -> FAIL: see above
+"
