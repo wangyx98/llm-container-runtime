@@ -1,0 +1,14 @@
+### containerd state now
+NRestarts=0
+ActiveState=active
+ActiveEnterTimestamp=Wed 2026-12-30 19:16:07 CST
+### Stopping/Started since run start
+### clock steps since run start
+### dockerd processes (with start time)
+   6102 Wed Dec 30 19:16:54 2026 sudo dockerd --containerd=/run/containerd/containerd.sock
+   6104 Wed Dec 30 19:16:54 2026 sudo dockerd --containerd=/run/containerd/containerd.sock
+   6105 Wed Dec 30 19:16:54 2026 dockerd --containerd=/run/containerd/containerd.sock
+### docker.sock
+srw-rw---- 1 root root 0 Dec 30 19:16 /run/docker.sock
+### netns and nat chains
+-N DOCKER
