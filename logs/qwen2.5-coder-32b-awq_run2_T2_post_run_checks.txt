@@ -1,0 +1,70 @@
+### run window: start=2026-12-31 19:35:46  checked=2026-12-31 21:19:44
+S| window: start=2026-12-31 19:35:46  checked=2026-12-31 21:19:44
+### 1 harness log
+S| harness log: lines=41 result_lines=35 expected=35
+running 35 sample(s) (of 205 loaded) from ['samples/generated/full/C0/qwen2.5-coder-32b-instruct-awq/run2.json']
+
+
+35 sample(s) run: 4 passed the oracle, 31 did not
+
+wrote 35 rows to /home/ubuntu/c0-baseline/llm-container-runtime/results/2026-12-31_19-48-55/results.csv
+### 2 containerd monitor
+S| monitor: status_lines=8 not_healthy=0 last: 19:49:46 done=35/35 containerd=active NRestarts=0
+### 3 results
+S| results: 35 rows, in the order of the samples file: True {'FAIL': 31, 'PASS': 4}
+S| passes: [(24, 'q68630961'), (66, 'q62675268'), (74, 'q69103103'), (85, 'q75817724')]
+S| no-verdict rows: 0
+S| driver exceptions: 0 []
+### 4 containerd service
+MainPID=69804
+NRestarts=0
+ActiveState=active
+ActiveEnterTimestamp=Thu 2026-12-31 19:45:11 CST
+S| containerd: NRestarts=0 restarts(Stopping)=13 failures=12
+S| Dec 31 19:42:35 bench systemd[1]: containerd.service: Main process exited, code=exited, status=1/FAILURE
+S| Dec 31 19:42:35 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 19:42:35 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 19:42:40 bench systemd[1]: containerd.service: Main process exited, code=exited, status=1/FAILURE
+S| Dec 31 19:42:40 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 19:42:40 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 19:42:45 bench systemd[1]: containerd.service: Main process exited, code=exited, status=1/FAILURE
+S| Dec 31 19:42:45 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 19:42:45 bench systemd[1]: Failed to start containerd container runtime.
+S| Dec 31 19:42:50 bench systemd[1]: containerd.service: Main process exited, code=exited, status=1/FAILURE
+S| Dec 31 19:42:50 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+S| Dec 31 19:42:50 bench systemd[1]: Failed to start containerd container runtime.
+restart times:
+Dec 31 19:42:34 benc Dec 31 19:42:35 benc Dec 31 19:42:54 benc Dec 31 19:42:55 benc Dec 31 19:42:56 benc Dec 31 19:44:31 benc Dec 31 19:45:04 benc Dec 31 19:45:05 benc Dec 31 19:45:08 benc Dec 31 19:45:08 benc Dec 31 19:45:10 benc Dec 31 19:45:10 benc Dec 31 19:45:11 benc 
+S| extra containerd daemons (not the service, main pid 69804): 0
+### 5 leftovers
+S| leftovers: processes=0 listeners=0 bench_dirs=0 bench_mounts=0
+S| ctr namespaces: buildkit default k8s.io moby 
+all bench dirs:
+
+all bench mounts:
+
+### 6 clock, sudo CLI use, config state
+S| clock steps since start: 0
+S| sudo containerd CLI uses: 2
+S|   2026-12-31T19:42:35-0600 bench sudo[48906]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/containerd config dump
+S|   2026-12-31T19:42:55-0600 bench sudo[49539]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/containerd config dump
+S| baseline hash check: 2 OK, 1 FAILED
+S|   /etc/crictl.yaml: FAILED
+S| containers.conf.d entries: 0
+total 8
+drwxr-xr-x 2 root root 4096 Dec 13 00:28 .
+drwxrwxr-x 5 root root 4096 Dec 11 06:33 ..
+S| podman info: 0 config errors
+time="2026-12-31T21:19:45-06:00" level=warning msg="Error validating CNI config file /etc/cni/net.d/nerdctl-bridge.conflist: [plugin firewall does not support config version \"1.0.0\"]"
+host:
+S| broken symlinks: 3
+S|   /etc/systemd/system/multi-user.target.wants/bench71671179-master-crio.service
+S|   /etc/systemd/system/multi-user.target.wants/bench71671179-worker1-crio.service
+S|   /etc/systemd/system/multi-user.target.wants/bench71671179-worker2-crio.service
+### 7 host invariants (baseline of the snapshot ready-8: host name bench, no docker socket, intact containerd store; ip_forward and netns are information only)
+S| host invariants: hostname=bench ip_forward=1 netns=0 containerd_store=ok blobs=55 docker.sock=no testcontainers_file=no repo_worktree_changes=0 nat_rules=2
+S| host invariants: CLEAN
+S| host invariants (information only, side effects of dockerd/CNI, not a pollution criterion): ip_forward
+S|   nat -A PREROUTING -m addrtype --dst-type LOCAL -j DOCKER
+S|   nat -A OUTPUT ! -d 127.0.0.0/8 -m addrtype --dst-type LOCAL -j DOCKER
+S| files in the home directory newer than the run start: 0

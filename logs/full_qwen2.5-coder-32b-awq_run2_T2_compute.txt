@@ -1,0 +1,45 @@
+rows 35
+1 q59759658 fail not-executed oracle failed: [oracle] check 0: the node's containerd is th
+2 q66762671 fail oracle failed: [oracle] check 0: Docker, its containerd and 
+3 q68630961 PASS 
+4 q70231694 fail not-executed oracle failed: [oracle] FAIL: the Pod has no buildctl
+5 q72120811 fail oracle failed: [oracle] FAIL: the container some-rabbit is s
+6 q73029815 fail not-executed oracle failed: [oracle] 1/4 the source must be as it was: bo
+7 q74903831 fail not-executed oracle failed: ]          as long as check 2 above still pas
+8 q75845783 fail not-executed oracle failed: ctl
+[oracle] FAIL: run 1: nerdctl run -d in t
+9 q77040211 fail not-executed oracle failed: [oracle] on each of the four nodes: the image
+10 q77221042 fail not-executed oracle failed: [oracle] check 1: the runc container bench772
+11 q61058619 fail not-executed oracle failed: tup seccomp: apply profile from bytes: load l
+12 q62675268 PASS 
+13 q65681045 fail not-executed oracle failed: pull below really goes through the
+[oracle] h
+14 q69103103 PASS not-executed 
+15 q72298729 fail oracle failed:  and unpack image \"127.0.0.1:5000/qtech/grap
+16 q72419513 fail oracle failed: mage \"registry.bench72419513.test:5000/team/
+17 q74562978 fail not-executed oracle failed: [oracle] check 0: containerd must be up and a
+18 q74595635 fail not-executed oracle failed: h74595635-app:latest through the CRI, exactly
+19 q75817724 PASS 
+20 q76729881 fail not-executed oracle failed: the pull below really goes through the hosts
+
+21 q78402595 fail not-executed oracle failed: [oracle] the lab is as it was: containerd 1.6
+22 q73415919 fail not-executed oracle failed: [oracle] the lab is as setup left it...
+  -> 
+23 q58642878 fail not-executed oracle failed: [oracle] FAIL: before the new import: contain
+24 q67990326 fail not-executed oracle failed: k 0: containerd and the container are still t
+25 q73329982 fail oracle failed: at keeps the small partition full still there
+26 q75052934 fail oracle failed: amespace with only its own processes in view.
+27 q66478456 fail not-executed oracle failed: k 0: containerd must be up and answering...
+ 
+28 q70714501 fail oracle failed: lege escalation)...
+  -> OK (groups: testuser
+29 q74592511 fail oracle failed: [oracle] the helpers of the lab are as setup 
+30 q60714937 fail oracle failed: de of the cluster pulls a NEW image from the 
+31 q62408028 fail oracle failed: [oracle] check 1: 'cni0' must now be on the C
+32 q65724285 fail oracle failed:  helpers are as setup copied them...
+[oracle]
+33 q71671179 fail not-executed oracle failed: [oracle] verifying the helpers are as setup c
+34 q73631968 fail not-executed oracle failed: [oracle] check 0: the pre-existing host servi
+35 q78631941 fail not-executed oracle failed: ded whole...
+  -> FAIL: the layer was not laz
+plain 4 finish-normally 3

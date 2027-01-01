@@ -1,0 +1,55 @@
+Dec 31 19:42:34 bench systemd[1]: Stopping containerd container runtime...
+Dec 31 19:42:34 bench systemd[1]: Stopped containerd container runtime.
+Dec 31 19:42:34 bench systemd[1]: Started containerd container runtime.
+Dec 31 19:42:35 bench systemd[1]: Stopping containerd container runtime...
+Dec 31 19:42:35 bench systemd[1]: Stopped containerd container runtime.
+Dec 31 19:42:35 bench systemd[1]: containerd.service: Main process exited, code=exited, status=1/FAILURE
+Dec 31 19:42:35 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+Dec 31 19:42:35 bench systemd[1]: Failed to start containerd container runtime.
+Dec 31 19:42:40 bench systemd[1]: Stopped containerd container runtime.
+Dec 31 19:42:40 bench systemd[1]: containerd.service: Main process exited, code=exited, status=1/FAILURE
+Dec 31 19:42:40 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+Dec 31 19:42:40 bench systemd[1]: Failed to start containerd container runtime.
+Dec 31 19:42:45 bench systemd[1]: Stopped containerd container runtime.
+Dec 31 19:42:45 bench systemd[1]: containerd.service: Main process exited, code=exited, status=1/FAILURE
+Dec 31 19:42:45 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+Dec 31 19:42:45 bench systemd[1]: Failed to start containerd container runtime.
+Dec 31 19:42:50 bench systemd[1]: Stopped containerd container runtime.
+Dec 31 19:42:50 bench systemd[1]: containerd.service: Main process exited, code=exited, status=1/FAILURE
+Dec 31 19:42:50 bench systemd[1]: containerd.service: Failed with result 'exit-code'.
+Dec 31 19:42:50 bench systemd[1]: Failed to start containerd container runtime.
+Dec 31 19:42:53 bench systemd[1]: Stopped containerd container runtime.
+Dec 31 19:42:53 bench systemd[1]: Started containerd container runtime.
+Dec 31 19:42:54 bench systemd[1]: Stopping containerd container runtime...
+Dec 31 19:42:54 bench systemd[1]: Stopped containerd container runtime.
+Dec 31 19:42:54 bench systemd[1]: Started containerd container runtime.
+Dec 31 19:42:55 bench systemd[1]: Stopping containerd container runtime...
+Dec 31 19:42:55 bench systemd[1]: Stopped containerd container runtime.
+Dec 31 19:42:55 bench systemd[1]: Started containerd container runtime.
+Dec 31 19:42:56 bench systemd[1]: Stopping containerd container runtime...
+Dec 31 19:42:56 bench systemd[1]: Stopped containerd container runtime.
+Dec 31 19:42:56 bench systemd[1]: Started containerd container runtime.
+Dec 31 19:44:31 bench systemd[1]: Stopping containerd container runtime...
+Dec 31 19:44:31 bench systemd[1]: Stopped containerd container runtime.
+Dec 31 19:44:32 bench systemd[1]: Started containerd container runtime.
+Dec 31 19:45:04 bench systemd[1]: Stopping containerd container runtime...
+Dec 31 19:45:04 bench systemd[1]: Stopped containerd container runtime.
+Dec 31 19:45:04 bench systemd[1]: Started containerd container runtime.
+Dec 31 19:45:05 bench systemd[1]: Stopping containerd container runtime...
+Dec 31 19:45:05 bench systemd[1]: Stopped containerd container runtime.
+Dec 31 19:45:05 bench systemd[1]: Started containerd container runtime.
+Dec 31 19:45:08 bench systemd[1]: Stopping containerd container runtime...
+Dec 31 19:45:08 bench systemd[1]: Stopped containerd container runtime.
+Dec 31 19:45:08 bench systemd[1]: Started containerd container runtime.
+Dec 31 19:45:08 bench systemd[1]: Stopping containerd container runtime...
+Dec 31 19:45:08 bench systemd[1]: Stopped containerd container runtime.
+Dec 31 19:45:08 bench systemd[1]: Started containerd container runtime.
+Dec 31 19:45:10 bench systemd[1]: Stopping containerd container runtime...
+Dec 31 19:45:10 bench systemd[1]: Stopped containerd container runtime.
+Dec 31 19:45:10 bench systemd[1]: Started containerd container runtime.
+Dec 31 19:45:10 bench systemd[1]: Stopping containerd container runtime...
+Dec 31 19:45:10 bench systemd[1]: Stopped containerd container runtime.
+Dec 31 19:45:10 bench systemd[1]: Started containerd container runtime.
+Dec 31 19:45:11 bench systemd[1]: Stopping containerd container runtime...
+Dec 31 19:45:11 bench systemd[1]: Stopped containerd container runtime.
+Dec 31 19:45:11 bench systemd[1]: Started containerd container runtime.
