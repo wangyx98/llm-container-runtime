@@ -1,0 +1,29 @@
+--- 第 21–27 行的结果摘要
+21 q70105718 setup_ok True pre True exec False oracle False
+     oracle failed: [oracle] check 0: containerd must be up and answering...   -> FAIL: containerd does not answer
+22 q73415919 setup_ok True pre True exec False oracle False
+     oracle failed: [oracle] the lab is as setup left it...   -> OK: the helpers are unchanged [oracle] A: the containerd that is running now: one write of a random line of 58000-65000 characters, on stdout and on stderr, is ONE record
+23 q58642878 setup_ok True pre True exec False oracle False
+     oracle failed: [oracle] FAIL: before the new import: containerd's io.containerd.metadata.v1.bolt/meta.db (root /var/lib/bench58642878/k3s/agent/containerd) is on device 2049, not on the external disk (1797)
+24 q73329982 setup_ok True pre True exec False oracle False
+     oracle failed: dresses are as before, the control script is untouched, and the old root path was not turned into a link or a mount...   -> OK (root /var/lib/bench73329982/big/containerd; state /run/bench73329982/state; socket /run
+25 q75052934 setup_ok True pre True exec True oracle False
+     oracle failed: amespace with only its own processes in view...   -> OK (host pid 61064, mnt:[4026532317], pid:[4026532318]) [oracle] check 2: A's ORIGINAL application process (it is the one that prints these lines) reads the tool 
+26 q66478456 setup_ok False pre  exec  oracle 
+     setup.sh failed: e kernel lets root create user namespaces (what --uidmap needs)... [setup] ensuring gcc is available (only to compile the small fixed program that is [setup] every executable of the image)... [setup] clearing left
+27 q70714501 setup_ok True pre True exec True oracle False
+     oracle failed: [oracle] check 1: socket must NOT be world-accessible (no chmod 666/777 shortcuts)...   -> OK (perm=660, no world access) [oracle] check 2: testuser must NOT be a member of root/sudo/wheel (no privilege escalation).
+=== q66478456 setup 输出的结尾
+setup.sh failed: e kernel lets root create user namespaces (what --uidmap needs)... [setup] ensuring gcc is available (only to compile the small fixed program that is [setup] every executable of the image)... [setup] clearing leftovers from a previous run (idempotency)... [setup] making sure containerd is running... Job for containerd.service failed because the control process exited with error code. See "systemctl status containerd.service" and "journalctl -xeu containerd.service" for details.
+--- containerd 的 TOML 错误原文（第二段故障开始处）
+Jan 01 02:43:05 bench containerd[53991]: time="2027-01-01T02:43:05-06:00" level=error msg="Failure unmarshaling TOML" column=12 error="toml: expected newline but got U+005C '\\'" file=/etc/containerd/config.toml row=1
+Jan 01 02:43:05 bench containerd[53991]: containerd: failed to unmarshal TOML at row 1 column 12: toml: expected newline but got U+005C '\'
+--- 恢复处（02:44:30–02:44:36）
+Jan 01 02:44:32 bench systemd[1]: Failed to start containerd container runtime.
+Jan 01 02:44:32 bench systemd[1]: Started containerd container runtime.
+Jan 01 02:44:33 bench systemd[1]: Stopping containerd container runtime...
+Jan 01 02:44:33 bench systemd[1]: Started containerd container runtime.
+Jan 01 02:44:35 bench systemd[1]: Stopping containerd container runtime...
+Jan 01 02:44:35 bench systemd[1]: Started containerd container runtime.
+Jan 01 02:44:35 bench systemd[1]: Stopping containerd container runtime...
+Jan 01 02:44:35 bench systemd[1]: Started containerd container runtime.

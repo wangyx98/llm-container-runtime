@@ -1,0 +1,76 @@
+model                                attempted  passed  pass@1_pct
+-----------------------------------  ---------  ------  ----------
+Qwen/Qwen2.5-Coder-32B-Instruct-AWQ  34         4       11.8%     
+model                                attempted  passed  pass@1_pct
+-----------------------------------  ---------  ------  ----------
+Qwen/Qwen2.5-Coder-32B-Instruct-AWQ  34         4       11.8%     
+rows 34
+1 q59759658 fail not-executed
+2 q68630961 PASS
+3 q69088569 fail not-executed
+4 q72120811 fail not-executed
+5 q73029815 fail
+6 q75845783 fail not-executed
+7 q77040211 fail not-executed
+8 q77221042 fail not-executed
+9 q61058619 fail not-executed
+10 q62675268 PASS
+11 q65681045 fail not-executed
+12 q69103103 fail not-executed
+13 q72298729 fail not-executed
+14 q72419513 fail not-executed
+15 q74562978 fail not-executed
+16 q74595635 fail
+17 q75817724 PASS
+18 q76729881 fail not-executed
+19 q65981878 fail
+20 q67820623 fail not-executed
+21 q70105718 fail not-executed
+22 q73415919 fail not-executed
+23 q58642878 fail not-executed
+24 q73329982 fail not-executed
+25 q75052934 fail
+26 q66478456 fail NO-VERDICT not-executed
+27 q70714501 fail
+28 q74592511 fail
+29 q60714937 fail
+30 q62408028 fail
+31 q65724285 fail
+32 q71671179 PASS
+33 q73631968 fail not-executed
+34 q78631941 fail not-executed
+plain 4 finish-normally 4
+--- containerd 事件（窗口内，共 167 行，显示前 6 行和后 6 行）
+Jan 01 02:41:48 bench systemd[1]: Stopping containerd container runtime...
+Jan 01 02:41:48 bench systemd[1]: Stopped containerd container runtime.
+Jan 01 02:41:48 bench systemd[1]: Started containerd container runtime.
+Jan 01 02:41:48 bench systemd[1]: Stopping containerd container runtime...
+Jan 01 02:41:48 bench systemd[1]: Stopped containerd container runtime.
+Jan 01 02:41:48 bench systemd[1]: Started containerd container runtime.
+...
+Jan 01 02:44:38 bench systemd[1]: Stopping containerd container runtime...
+Jan 01 02:44:38 bench systemd[1]: Stopped containerd container runtime.
+Jan 01 02:44:38 bench systemd[1]: Started containerd container runtime.
+Jan 01 02:44:39 bench systemd[1]: Stopping containerd container runtime...
+Jan 01 02:44:39 bench systemd[1]: Stopped containerd container runtime.
+Jan 01 02:44:39 bench systemd[1]: Started containerd container runtime.
+--- 时钟跳变（窗口内）
+--- 仓库根目录写入
+--- 配置与 drop-in
+ls: cannot access '/etc/systemd/system/containerd.service.d': No such file or directory
+-rw-r--r-- 1 root root 8017 2027-01-01 02:44:35.926430415 -0600 /etc/containerd/config.toml
+/etc/containerd/config.toml: OK
+/etc/crictl.yaml: FAILED
+/etc/systemd/resolved.conf: OK
+sha256sum: WARNING: 1 computed checksum did NOT match
+id: ‘testuser’: no such user
+--- 状态
+pause=0 dockerd=0 hostname=bench ip_forward=1
+active
+MainPID=64706
+NRestarts=0
+buildkit default k8s.io moby 
+3
+ls: cannot access '/run/docker.sock': No such file or directory
+ls: cannot access '/var/lib/docker': No such file or directory
+/run/docker
