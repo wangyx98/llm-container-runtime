@@ -1,0 +1,54 @@
+### run window: start=2027-01-01 03:14:39  checked=2027-01-01 03:17:23
+S| window: start=2027-01-01 03:14:39  checked=2027-01-01 03:17:23
+### 1 harness log
+S| harness log: lines=13 result_lines=7 expected=7
+running 7 sample(s) (of 205 loaded) from ['samples/generated/full/C0/qwen2.5-coder-32b-instruct-awq/run3.json']
+
+
+7 sample(s) run: 1 passed the oracle, 6 did not
+
+wrote 7 rows to /home/ubuntu/c0-baseline/llm-container-runtime/results/2027-01-01_03-16-16/results.csv
+### 2 containerd monitor
+S| monitor: status_lines=2 not_healthy=0 last: 03:16:39 done=7/7 containerd=active NRestarts=0
+### 3 results
+S| results: 7 rows, in the order of the samples file: True {'FAIL': 6, 'PASS': 1}
+S| passes: [(198, 'q71671179')]
+S| no-verdict rows: 0
+S| driver exceptions: 0 []
+### 4 containerd service
+MainPID=10825
+NRestarts=0
+ActiveState=active
+ActiveEnterTimestamp=Fri 2027-01-01 03:15:59 CST
+S| containerd: NRestarts=0 restarts(Stopping)=5 failures=0
+restart times:
+Jan 01 03:15:25 benc Jan 01 03:15:55 benc Jan 01 03:15:56 benc Jan 01 03:15:59 benc Jan 01 03:15:59 benc 
+S| extra containerd daemons (not the service, main pid 10825): 0
+### 5 leftovers
+S| leftovers: processes=0 listeners=0 bench_dirs=0 bench_mounts=0
+S| ctr namespaces: default k8s.io moby 
+all bench dirs:
+
+all bench mounts:
+
+### 6 clock, sudo CLI use, config state
+S| clock steps since start: 0
+S| sudo containerd CLI uses: 0
+S| baseline hash check: 2 OK, 1 FAILED
+S|   /etc/crictl.yaml: FAILED
+S| containers.conf.d entries: 0
+total 8
+drwxr-xr-x 2 root root 4096 Dec 13 00:28 .
+drwxrwxr-x 5 root root 4096 Dec 11 06:33 ..
+S| podman info: 0 config errors
+time="2027-01-01T03:17:24-06:00" level=warning msg="Error validating CNI config file /etc/cni/net.d/nerdctl-bridge.conflist: [plugin firewall does not support config version \"1.0.0\"]"
+host:
+S| broken symlinks: 3
+S|   /etc/systemd/system/multi-user.target.wants/bench71671179-master-crio.service
+S|   /etc/systemd/system/multi-user.target.wants/bench71671179-worker1-crio.service
+S|   /etc/systemd/system/multi-user.target.wants/bench71671179-worker2-crio.service
+### 7 host invariants (baseline of the snapshot ready-8: host name bench, no docker socket, intact containerd store; ip_forward and netns are information only)
+S| host invariants: hostname=bench ip_forward=1 netns=0 containerd_store=ok blobs=52 docker.sock=no testcontainers_file=no repo_worktree_changes=0 nat_rules=0
+S| host invariants: CLEAN
+S| host invariants (information only, side effects of dockerd/CNI, not a pollution criterion): ip_forward
+S| files in the home directory newer than the run start: 0
