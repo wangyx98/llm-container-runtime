@@ -1,0 +1,21 @@
+--- nat 规则
+-N CNI-839cc103bf5dd2ef0ede548f
+-N CNI-f8b6f7e1fb2dd424bf8e2ea7
+-N DOCKER
+--- /run/docker
+total 0
+drwx------  3 root root   60 2026-12-31 22:52:56.790303906 -0600 .
+drwxr-xr-x 42 root root 1120 2026-12-31 23:36:07.657674328 -0600 ..
+drwx------  2 root root   40 2026-12-31 22:52:56.790303906 -0600 plugins
+/run/docker
+/run/docker/plugins
+created: 2026-12-31 22:52:56
+--- 创建时间附近（±20 s）有 sudo 记录的案例
+--since= must be before --until=.
+--- home 新文件
+/home/ubuntu/.local/share/containers/storage/storage.lock
+/home/ubuntu/.local/share/containers/storage/overlay-layers/layers.lock
+src/utils/__pycache__/shell.cpython-310.pyc
+github.com/containerd/containerd
+--- 相关进程
+ 602185       1 Thu Dec 31 23:30:24 2026 sudo -u bench72968351 XDG_RUNTIME_DIR=/run/user/1001 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1001/bus /home/bench72968351/bi
