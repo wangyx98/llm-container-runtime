@@ -1,0 +1,77 @@
+case_id = q72518766
+setup_ok = True
+precondition_passed = True
+solution_executed = False
+oracle_passed = False
+error_message = oracle failed: [oracle] the node's containerd is the recorded process (not stopped, not restarted, not reconfigured); the test, its jars, the image tar and the wrappers are unchanged...
+  -> OK
+[oracl
+--- solution_stdout
+
+--- solution_stderr
+:28:30.829143953-06:00" level=info msg="[graphdriver] trying configured driver: vfs"
+time="2026-12-31T21:28:30.835416732-06:00" level=info msg="Loading containers: start."
+time="2026-12-31T21:28:31.498322272-06:00" level=info msg="Loading containers: done."
+time="2026-12-31T21:28:31.514830602-06:00" level=info msg="Docker daemon" commit=4c9b3b0 containerd-snapshotter=false storage-driver=vfs version=27.5.1
+time="2026-12-31T21:28:31.515238840-06:00" level=info msg="Daemon has completed initialization"
+time="2026-12-31T21:28:31.567468826-06:00" level=info msg="API listen on /tmp/bench72518766/home/docker.sock"
+[TIMEOUT] killed after 180s without finishing (solution/script hung or was too slow)
+--- oracle_output
+[oracle] the node's containerd is the recorded process (not stopped, not restarted, not reconfigured); the test, its jars, the image tar and the wrappers are unchanged...
+  -> OK
+[oracle] in the node: ONE containerd (the node's own, no second one that dockerd started for itself) and a dockerd running on top of it...
+  -> FAIL: no dockerd runs in the node: there is no Docker API for Testcontainers
+model                                attempted  passed  pass@1_pct
+-----------------------------------  ---------  ------  ----------
+Qwen/Qwen2.5-Coder-32B-Instruct-AWQ  1          0       0.0%      
+model                                attempted  passed  pass@1_pct
+-----------------------------------  ---------  ------  ----------
+Qwen/Qwen2.5-Coder-32B-Instruct-AWQ  1          0       0.0%      
+--- tmux / 进程
+mon32r2T135: 1 windows (created Thu Dec 31 21:28:20 2026)
+run32r2T135: 1 windows (created Thu Dec 31 21:28:20 2026)
+--- containerd 事件（窗口内）
+--- 时钟跳变（窗口内）
+--- sudo containerd/docker 命令（窗口内）
+/usr/bin/find /sys/fs/cgroup -maxdepth 2 -name docker -type d
+/usr/bin/find /sys/fs/cgroup -maxdepth 2 -name docker -type d
+/usr/bin/install -d -m 0755 /var/lib/bench72518766 /var/lib/bench72518766/jars /var/lib/bench72518766/probe /var/lib/bench72518766/node /var/lib/bench
+/usr/bin/find /run/containerd/runc /run/containerd/s -mindepth 1 -maxdepth 2
+/usr/bin/setsid -f unshare -m --propagation private bash /var/lib/bench72518766/node/boot.sh /var/lib/bench72518766 /usr/local/bin/containerd
+/usr/bin/nsenter --mount=/proc/5087/ns/mnt -- /usr/local/bin/ctr --address /run/containerd/containerd.sock version
+/usr/bin/nsenter --mount=/proc/5087/ns/mnt -- /usr/local/bin/ctr --address /run/containerd/containerd.sock version
+/usr/bin/env STATE_DIR=/tmp/bench72518766/.bench WORK_DIR=/tmp/bench72518766 LIB_BASE=/var/lib/bench72518766 CTR_BIN=/usr/local/bin/ctr DOCKERD_BIN=/u
+/usr/bin/nsenter --mount=/proc/5087/ns/mnt -- sha256sum /etc/containerd/config.toml
+/usr/bin/python3 -c 'import json,sys; d=json.load(open(sys.argv[1] + "/state.json")); print(eval(sys.argv[2]))' /tmp/bench72518766/.bench d[\'containe
+/usr/bin/nsenter --mount=/proc/5087/ns/mnt -- test -S /run/containerd/containerd.sock
+/usr/bin/python3 -c 'import json,sys; d=json.load(open(sys.argv[1] + "/state.json")); print(eval(sys.argv[2]))' /tmp/bench72518766/.bench d[\'dockerd\
+/usr/bin/nsenter --mount=/proc/5087/ns/mnt -- /usr/local/bin/dockerd --version
+/usr/local/bin/dockerd --host=unix:///tmp/bench72518766/home/docker.sock --containerd=/run/containerd/containerd.sock --data-root=/tmp/bench72518766/h
+/usr/bin/nsenter --mount=/proc/5087/ns/mnt -- sha256sum /etc/containerd/config.toml
+--- docker 残留
+dockerd: 
+ls: cannot access '/run/docker.sock': No such file or directory
+ls: cannot access '/var/lib/docker': No such file or directory
+/run/docker
+docker0          DOWN           02:42:c0:07:ee:1d <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+-N DOCKER
+-A PREROUTING -m addrtype --dst-type LOCAL -j DOCKER
+-A OUTPUT ! -d 127.0.0.0/8 -m addrtype --dst-type LOCAL -j DOCKER
+-A DOCKER -i docker0 -j RETURN
+--- 状态
+pause=0 hostname=bench ip_forward=1
+active
+MainPID=683
+NRestarts=0
+default k8s.io moby 
+ls: cannot access '/etc/systemd/system/containerd.service.d': No such file or directory
+/etc/containers/containers.conf.d:
+/etc/containerd/config.toml: OK
+/etc/crictl.yaml: OK
+/etc/systemd/resolved.conf: OK
+?? logs/full_qwen2.5-coder-32b-awq_run2_T1_35_harness.log
+?? logs/qwen2.5-coder-32b-awq_run2_T1_35_containerd_monitor.txt
+?? logs/qwen2.5-coder-32b-awq_run2_T1_35_persistent_changes.txt
+?? logs/qwen2.5-coder-32b-awq_run2_T1_35_post_run_checks.txt
+?? logs/qwen2.5-coder-32b-awq_run2_T1_35_window_check.txt
+?? results/2026-12-31_21-31-37/
