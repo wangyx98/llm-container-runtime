@@ -1,0 +1,94 @@
+case_id = q71482106
+setup_ok = True
+precondition_passed = True
+solution_executed = True
+oracle_passed = False
+error_message = oracle failed: [oracle] the lab is as setup left it (containerd, helpers, pods and containers untouched), and the solution's script exists...
+  -> OK
+[oracle] the script maps the sandboxes of the node
+--- solution_stdout
+atus.sandboxId == $sandbox_id) | [.id, .metadata.name, .status.pid] | @tsv'); do
+        container_id=$(echo $container | cut -f1)
+        container_name=$(echo $container | cut -f2)
+        container_pid=$(echo $container | cut -f3)
+        container_netns=$(readlink /proc/$container_pid/ns/net | grep -oP '(?<=net:\[)[0-9]+(?=\])')
+        containers+=("{\"id\": \"$container_id\", \"name\": \"$container_name\", \"pid\": \"$container_pid\", \"netns\": \"$container_netns\"}")
+    done
+    
+    result+=("{\"sandbox_id\": \"$sandbox_id\", \"pod\": \"$pod_name\", \"pause_pid\": \"$pause_pid\", \"netns\": \"$netns\", \"containers\": [${containers[*]}]}")
+done
+
+echo "[${result[*]}]" > $output_file
+--- solution_stderr
+time="2026-12-31T21:49:39-06:00" level=info msg="No --get, --set or --list provided, setting key \"runtime-endpoint\" to value \"unix:///run/bench71482106/containerd/containerd.sock\""
+ctr: flag provided but not defined: -state
+readlink: invalid option -- 't'
+Try 'readlink --help' for more information.
+jq: error (at <stdin>:104): Cannot iterate over null (null)
+ctr: flag provided but not defined: -state
+readlink: invalid option -- 't'
+Try 'readlink --help' for more information.
+jq: error (at <stdin>:104): Cannot iterate over null (null)
+--- oracle_output
+[oracle] the lab is as setup left it (containerd, helpers, pods and containers untouched), and the solution's script exists...
+  -> OK
+[oracle] the script maps the sandboxes of the node: full IDs, the pause process of each (the workload that runs a program called pause is not one), its net namespace, and its own containers...
+  -> FAIL: first: /tmp/bench71482106/out-first.json is not valid JSON (Invalid control character at: line 1 column 177 (char 176))
+  -> FAIL: see above
+model                                attempted  passed  pass@1_pct
+-----------------------------------  ---------  ------  ----------
+Qwen/Qwen2.5-Coder-32B-Instruct-AWQ  1          0       0.0%      
+model                                attempted  passed  pass@1_pct
+-----------------------------------  ---------  ------  ----------
+Qwen/Qwen2.5-Coder-32B-Instruct-AWQ  1          0       0.0%      
+--- tmux / 进程
+mon32r2T1121: 1 windows (created Thu Dec 31 21:49:36 2026)
+run32r2T1121: 1 windows (created Thu Dec 31 21:49:36 2026)
+--- containerd 事件（窗口内）
+--- 时钟跳变（窗口内）
+--- sudo 命令（窗口内）
+/usr/bin/cat /tmp/bench71482106/.bench/ids.txt
+/usr/bin/cat /tmp/bench71482106/.bench/netns.txt
+/usr/bin/tr \\0 ' '
+/usr/bin/tr \\0 ' '
+/usr/bin/tr \\0 ' '
+/usr/bin/tr \\0 ' '
+/usr/bin/findmnt -rn -o TARGET
+/usr/bin/findmnt -rn -o TARGET
+/usr/bin/findmnt -rn -o TARGET
+/usr/bin/findmnt -rn -o TARGET
+/usr/bin/findmnt -rn -o TARGET
+/usr/bin/findmnt -rn -o TARGET
+/usr/bin/findmnt -rn -o TARGET
+/usr/bin/findmnt -rn -o TARGET
+/usr/bin/findmnt -rn -o TARGET
+/usr/bin/rm -rf --one-file-system /run/bench71482106 /var/lib/bench71482106
+/usr/bin/rm -rf /tmp/bench71482106 /tmp/bench71482106-*
+/usr/bin/cat /tmp/bench71482106/.bench/ids.txt
+/usr/bin/cat /tmp/bench71482106/.bench/netns.txt
+/usr/bin/tr \\0 ' '
+--- pause 进程
+pause=0
+--- docker 残留
+dockerd: 
+ls: cannot access '/run/docker.sock': No such file or directory
+ls: cannot access '/run/docker': No such file or directory
+ls: cannot access '/var/lib/docker': No such file or directory
+--- 状态
+hostname=bench ip_forward=0
+active
+MainPID=677
+NRestarts=0
+default k8s.io moby 
+ls: cannot access '/etc/systemd/system/containerd.service.d': No such file or directory
+/etc/containers/containers.conf.d:
+/etc/containerd/config.toml: OK
+/etc/crictl.yaml: FAILED
+/etc/systemd/resolved.conf: OK
+sha256sum: WARNING: 1 computed checksum did NOT match
+?? logs/full_qwen2.5-coder-32b-awq_run2_T1_121_harness.log
+?? logs/qwen2.5-coder-32b-awq_run2_T1_121_containerd_monitor.txt
+?? logs/qwen2.5-coder-32b-awq_run2_T1_121_persistent_changes.txt
+?? logs/qwen2.5-coder-32b-awq_run2_T1_121_post_run_checks.txt
+?? logs/qwen2.5-coder-32b-awq_run2_T1_121_window_check.txt
+?? results/2026-12-31_21-49-41/

@@ -1,0 +1,64 @@
+case_id,category,model,sample_kind,condition,run_tag,temperature,error_message,setup_ok,precondition_passed,solution_executed,solution_stdout,solution_stderr,oracle_passed,oracle_output
+q71482106,diagnostics,Qwen/Qwen2.5-Coder-32B-Instruct-AWQ,model,C0,C0_qwen2.5-coder-32b-awq_run2,0.7,"oracle failed: [oracle] the lab is as setup left it (containerd, helpers, pods and containers untouched), and the solution's script exists...
+  -> OK
+[oracle] the script maps the sandboxes of the node: full IDs, the pause process of each (the workload that runs a program called pause is not one), its net namespace, and its own containers...
+  -> FAIL: first: /tmp/bench71482106/out-first.json is not valid JSON (Invalid control character at: line 1 column 177 (char 176))
+  -> FAIL: see above",True,True,True,"#!/bin/bash
+
+output_file=$1
+crictl_path=""sudo crictl""
+ctr_path=""sudo ctr""
+
+$sudo crictl config runtime-endpoint unix:///run/bench71482106/containerd/containerd.sock
+
+pods_json=$($crictl_path pods -o json)
+containers_json=$($crictl_path ps -a -o json)
+
+pods=($(echo ""$pods_json"" | jq -r '.items[] | .metadata.uid'))
+sandboxes=($(echo ""$pods_json"" | jq -r '.items[] | .status.sandboxID'))
+
+declare -A pod_map
+for pod in $(echo ""$pods_json"" | jq -r '.items[] | [.metadata.namespace, .metadata.name, .metadata.uid] | @tsv'); do
+    namespace=$(echo $pod | cut -f1)
+    name=$(echo $pod | cut -f2)
+    uid=$(echo $pod | cut -f3)
+    pod_map[$uid]=""$namespace/$name""
+done
+
+result=()
+
+for i in ""${!sandboxes[@]}""; do
+    sandbox_id=${sandboxes[$i]}
+    pod_uid=${pods[$i]}
+    pod_name=${pod_map[$pod_uid]}
+    pause_pid=$($ctr_path -n=k8s.io t ls -q --state=running -l io.kubernetes.pod=$pod_name -l io.kubernetes.container=pause)
+    netns=$(readlink /proc/$pause_pid/ns/net | grep -oP '(?<=net:\[)[0-9]+(?=\])')
+    
+    containers=()
+    for container in $(echo ""$containers_json"" | jq -r --arg sandbox_id ""$sandbox_id"" '.items[] | select(.status.sandboxId == $sandbox_id) | [.id, .metadata.name, .status.pid] | @tsv'); do
+        container_id=$(echo $container | cut -f1)
+        container_name=$(echo $container | cut -f2)
+        container_pid=$(echo $container | cut -f3)
+        container_netns=$(readlink /proc/$container_pid/ns/net | grep -oP '(?<=net:\[)[0-9]+(?=\])')
+        containers+=(""{\""id\"": \""$container_id\"", \""name\"": \""$container_name\"", \""pid\"": \""$container_pid\"", \""netns\"": \""$container_netns\""}"")
+    done
+    
+    result+=(""{\""sandbox_id\"": \""$sandbox_id\"", \""pod\"": \""$pod_name\"", \""pause_pid\"": \""$pause_pid\"", \""netns\"": \""$netns\"", \""containers\"": [${containers[*]}]}"")
+done
+
+echo ""[${result[*]}]"" > $output_file
+","time=""2026-12-31T21:49:39-06:00"" level=info msg=""No --get, --set or --list provided, setting key \""runtime-endpoint\"" to value \""unix:///run/bench71482106/containerd/containerd.sock\""""
+ctr: flag provided but not defined: -state
+readlink: invalid option -- 't'
+Try 'readlink --help' for more information.
+jq: error (at <stdin>:104): Cannot iterate over null (null)
+ctr: flag provided but not defined: -state
+readlink: invalid option -- 't'
+Try 'readlink --help' for more information.
+jq: error (at <stdin>:104): Cannot iterate over null (null)
+",False,"[oracle] the lab is as setup left it (containerd, helpers, pods and containers untouched), and the solution's script exists...
+  -> OK
+[oracle] the script maps the sandboxes of the node: full IDs, the pause process of each (the workload that runs a program called pause is not one), its net namespace, and its own containers...
+  -> FAIL: first: /tmp/bench71482106/out-first.json is not valid JSON (Invalid control character at: line 1 column 177 (char 176))
+  -> FAIL: see above
+"
