@@ -1,0 +1,67 @@
+### run window: start=2026-12-31 01:12:53  checked=2026-12-31 19:26:54
+S| window: start=2026-12-31 01:12:53  checked=2026-12-31 19:26:54
+### 1 harness log
+S| harness log: lines=173 result_lines=167 expected=167
+running 167 sample(s) (of 205 loaded) from ['samples/generated/full/C0/qwen2.5-coder-32b-instruct-awq/run2.json']
+
+
+167 sample(s) run: 14 passed the oracle, 153 did not
+
+wrote 167 rows to /home/ubuntu/c0-baseline/llm-container-runtime/results/2026-12-31_02-23-08/results.csv
+### 2 containerd monitor
+S| monitor: status_lines=37 not_healthy=0 last: 02:24:56 done=167/167 containerd=active NRestarts=0
+### 3 results
+S| results: 167 rows, in the order of the samples file: True {'FAIL': 153, 'PASS': 14}
+S| passes: [(2, 'q40403025'), (8, 'q58370120'), (15, 'q63478550'), (16, 'q64513122'), (17, 'q65650082'), (41, 'q74317699'), (47, 'q76466526'), (56, 'q77663923'), (62, 'q58429514'), (134, 'q74804543'), (136, 'q75346313'), (159, 'q70936917'), (189, 'q60208766'), (194, 'q69672550')]
+S| no-verdict rows: 0
+S| driver exceptions: 0 []
+### 4 containerd service
+MainPID=684
+NRestarts=0
+ActiveState=active
+ActiveEnterTimestamp=Thu 2026-12-31 01:12:36 CST
+S| containerd: NRestarts=0 restarts(Stopping)=0 failures=0
+restart times:
+
+S| extra containerd daemons (not the service, main pid 684): 0
+### 5 leftovers
+S| leftovers: processes=1 listeners=0 bench_dirs=0 bench_mounts=0
+S|   proc  795406       1   57389 sudo -u bench72968351 XDG_RUNTIME_DIR=/run/user/1001 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1001/bus /home/bench72968351/bin/ctr-k3s images export /tmp/export.tar bench72968351.tes
+S| ctr namespaces: bench75294704 default k8s.io moby 
+all bench dirs:
+
+all bench mounts:
+
+### 6 clock, sudo CLI use, config state
+S| clock steps since start: 7
+S|   Dec 31 02:30:32 bench systemd-resolved[811699]: Clock change detected. Flushing caches.
+S|   Dec 31 02:48:09 bench systemd-resolved[811699]: Clock change detected. Flushing caches.
+S|   Dec 31 05:43:00 bench systemd-resolved[811699]: Clock change detected. Flushing caches.
+S|   Dec 31 10:59:57 bench systemd-resolved[811699]: Clock change detected. Flushing caches.
+S|   Dec 31 13:50:11 bench systemd-resolved[811699]: Clock change detected. Flushing caches.
+S| sudo containerd CLI uses: 5
+S|   2026-12-31T01:37:01-0600 bench sudo[82930]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/containerd config dump
+S|   2026-12-31T01:48:59-0600 bench sudo[176132]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/containerd config dump
+S|   2026-12-31T02:10:16-0600 bench sudo[388225]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/containerd config dump
+S|   2026-12-31T02:16:35-0600 bench sudo[793100]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/containerd config dump
+S|   2026-12-31T02:20:27-0600 bench sudo[796509]:   ubuntu : TTY=pts/2 ; PWD=/home/ubuntu/c0-baseline/llm-container-runtime ; USER=root ; COMMAND=/usr/local/bin/containerd config dump
+S| baseline hash check: 3 OK, 0 FAILED
+S| containers.conf.d entries: 0
+total 8
+drwxr-xr-x 2 root root 4096 Dec 13 00:28 .
+drwxrwxr-x 5 root root 4096 Dec 11 06:33 ..
+S| podman info: 0 config errors
+time="2026-12-31T19:27:08-06:00" level=warning msg="Error validating CNI config file /etc/cni/net.d/nerdctl-bridge.conflist: [plugin firewall does not support config version \"1.0.0\"]"
+host:
+S| broken symlinks: 3
+S|   /etc/systemd/system/multi-user.target.wants/bench71671179-master-crio.service
+S|   /etc/systemd/system/multi-user.target.wants/bench71671179-worker1-crio.service
+S|   /etc/systemd/system/multi-user.target.wants/bench71671179-worker2-crio.service
+### 7 host invariants (baseline of the snapshot ready-8: host name bench, no docker socket, intact containerd store; ip_forward and netns are information only)
+S| host invariants: hostname=bench ip_forward=1 netns=1 containerd_store=ok blobs=49 docker.sock=no testcontainers_file=no repo_worktree_changes=2 nat_rules=0
+S| host invariants: DIRTY ( repo_worktree )
+S| host invariants (information only, side effects of dockerd/CNI, not a pollution criterion): ip_forward netns
+S|   netns cni-709e1551-0c3d-1d86-800d-6458f65222e2
+S|   repo ?? config.json
+S|   repo ?? main.go
+S| files in the home directory newer than the run start: 0
