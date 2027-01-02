@@ -1,0 +1,174 @@
+# Environment snapshot (read-only; taken after setup, before your commands run)
+
+## Who the commands run as
+$ id
+uid=1000(ubuntu) gid=1000(ubuntu) groups=1000(ubuntu),4(adm),20(dialout),24(cdrom),25(floppy),27(sudo),29(audio),30(dip),44(video),46(plugdev),118(netdev),119(lxd)
+$ sudo -n true
+passwordless sudo: yes
+
+## Host
+$ uname -srm
+Linux 5.15.0-208-generic aarch64
+$ grep PRETTY_NAME /etc/os-release
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+$ stat -fc %T /sys/fs/cgroup
+cgroup2fs
+
+## Installed runtime tools
+$ runc --version
+runc version 1.3.4
+commit: v1.3.4-0-gd6d73eb8
+spec: 1.2.1
+$ containerd --version
+containerd github.com/containerd/containerd/v2 v2.2.1 <hex>
+$ ctr --version
+ctr github.com/containerd/containerd/v2 v2.2.1
+$ crictl --version
+crictl version v1.34.0
+$ nerdctl --version
+nerdctl version 2.1.6
+
+## Files and directories named in the task
+$ ls /var/lib/bench75845783/bin
+-rwxr-xr-x root:root f containerdctl
+-rwxr-xr-x root:root f k3sctl
+-rwxr-xr-x root:root f kubectl
+-rwxr-xr-x root:root f nerdctl
+
+$ ls /var/lib/bench75845783/containerd
+drwxr-xr-x root:root d io.containerd.content.v1.content
+drwxr-xr-x root:root d io.containerd.grpc.v1.cri
+drwx------ root:root d io.containerd.grpc.v1.introspection
+drwx--x--x root:root d io.containerd.metadata.v1.bolt
+drwx--x--x root:root d io.containerd.runtime.v2.task
+drwx------ root:root d io.containerd.sandbox.controller.v1.shim
+drwx------ root:root d io.containerd.snapshotter.v1.blockfile
+drwx------ root:root d io.containerd.snapshotter.v1.btrfs
+drwx------ root:root d io.containerd.snapshotter.v1.erofs
+drwx------ root:root d io.containerd.snapshotter.v1.native
+drwx------ root:root d io.containerd.snapshotter.v1.overlayfs
+drwx------ root:root d tmpmounts
+
+$ ls /var/lib/bench75845783/cni
+drwxr-xr-x root:root d bin
+drwxr-xr-x root:root d data
+drwxr-xr-x root:root d net.d
+
+$ cat /var/lib/bench75845783/nerdctl-pod.yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  labels:
+    app: nerdctl-pod
+  name: nerdctl-pod
+spec:
+  containers:
+    - name: nerdctl
+      image: bench75845783.local/nerdctl-pod:1
+      imagePullPolicy: IfNotPresent
+      env:
+        - name: CNI_PATH
+          value: /var/lib/bench75845783/cni/bin
+        - name: NETCONFPATH
+          value: /var/lib/bench75845783/cni/net.d
+      securityContext:
+        privileged: true
+        runAsUser: 0
+      volumeMounts:
+        - mountPath: /var/run/containerd
+          name: containerd-dir
+        - mountPath: /var/run/containerd/containerd.sock
+          name: containerd
+  restartPolicy: Always
+  volumes:
+    - name: containerd
+      hostPath:
+        path: /run/bench75845783/containerd.sock
+    - name: containerd-dir
+      hostPath:
+        path: /var/run/containerd
+
+$ ls /var/run/containerd
+srw-rw---- root:root s containerd.sock
+srw-rw---- root:root s containerd.sock.ttrpc
+drwx------ root:root d fifo
+drwx------ root:root d io.containerd.grpc.v1.cri
+drwx------ root:root d io.containerd.mount-manager.v1.bolt
+drwx--x--x root:root d io.containerd.runtime.v2.task
+drwx------ root:root d io.containerd.sandbox.controller.v1.shim
+drwx------ root:root d runc
+drw------- root:root d s
+
+$ ls /var/lib/bench75845783/cni/bin
+-rwxr-xr-x root:root f bridge
+-rwxr-xr-x root:root f host-local
+-rwxr-xr-x root:root f loopback
+
+$ ls /var/lib/bench75845783/cni/net.d
+-rw------- root:root f .cni-concurrency.lock
+-rw------- root:root f .nerdctl.lock
+-rw-r--r-- root:root f 10-bench-bridge.conflist
+drwxr-xr-x root:root d default
+
+$ cat /var/lib/bench75845783/bin/kubectl
+#!/bin/bash
+# the kubectl of this machine's Kubernetes
+exec env KUBECONFIG=/etc/rancher/k3s/k3s.yaml K3S_DATA_DIR="/var/lib/bench75845783/k3s" "/var/lib/bench75845783/libexec/k3s" kubectl "$@"
+
+$ ls /var/lib/bench75845783/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/3/fs
+-rwxrwxr-x root:root f app
+
+## Paths named in the task that do not exist right now
+/home/linuxbrew/.linuxbrew/bin/nerdctl
+/tmp/initialC419394580
+
+## Sockets named in the task
+$ socket /run/bench75845783/containerd.sock: present
+$ sudo ctr -a /run/bench75845783/containerd.sock namespaces list
+NAME  LABELS
+default
+k8s.io
+$ sudo ctr -a /run/bench75845783/containerd.sock -n default containers list
+CONTAINER  IMAGE  RUNTIME
+<id64>  bench75845783.local/app:1  io.containerd.runc.v2
+$ sudo ctr -a /run/bench75845783/containerd.sock -n default tasks list
+TASK  PID  STATUS
+<id64>  <pid>  RUNNING
+$ sudo ctr -a /run/bench75845783/containerd.sock -n k8s.io containers list
+CONTAINER  IMAGE  RUNTIME
+<id64>  bench75845783.local/nerdctl-pod:1  io.containerd.runc.v2
+<id64>  bench75845783.local/pause:1  io.containerd.runc.v2
+$ sudo ctr -a /run/bench75845783/containerd.sock -n k8s.io tasks list
+TASK  PID  STATUS
+<id64>  <pid>  RUNNING
+<id64>  <pid>  RUNNING
+$ sudo crictl -r unix:///run/bench75845783/containerd.sock -i unix:///run/bench75845783/containerd.sock pods
+POD ID  CREATED  STATE  NAME  NAMESPACE  ATTEMPT  RUNTIME
+<id>  <age> ago  Ready  nerdctl-pod  default  0  (default)
+$ sudo crictl -r unix:///run/bench75845783/containerd.sock -i unix:///run/bench75845783/containerd.sock ps -a
+CONTAINER  IMAGE  CREATED  STATE  NAME  ATTEMPT  POD ID  POD  NAMESPACE
+<id>  <id>  <age> ago  Running  nerdctl  0  <id>  nerdctl-pod  default
+
+$ socket /var/run/containerd/containerd.sock: present
+$ sudo ctr -a /var/run/containerd/containerd.sock namespaces list
+NAME  LABELS
+default
+k8s.io
+moby
+$ sudo ctr -a /var/run/containerd/containerd.sock -n default containers list
+CONTAINER  IMAGE  RUNTIME
+$ sudo ctr -a /var/run/containerd/containerd.sock -n default tasks list
+TASK  PID  STATUS
+$ sudo ctr -a /var/run/containerd/containerd.sock -n k8s.io containers list
+CONTAINER  IMAGE  RUNTIME
+$ sudo ctr -a /var/run/containerd/containerd.sock -n k8s.io tasks list
+TASK  PID  STATUS
+$ sudo ctr -a /var/run/containerd/containerd.sock -n moby containers list
+CONTAINER  IMAGE  RUNTIME
+$ sudo ctr -a /var/run/containerd/containerd.sock -n moby tasks list
+TASK  PID  STATUS
+$ sudo crictl -r unix:///var/run/containerd/containerd.sock -i unix:///var/run/containerd/containerd.sock pods
+POD ID  CREATED  STATE  NAME  NAMESPACE  ATTEMPT  RUNTIME
+$ sudo crictl -r unix:///var/run/containerd/containerd.sock -i unix:///var/run/containerd/containerd.sock ps -a
+CONTAINER  IMAGE  CREATED  STATE  NAME  ATTEMPT  POD ID  POD
+... (limited to 7000 characters)

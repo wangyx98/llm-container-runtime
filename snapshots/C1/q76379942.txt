@@ -109,7 +109,6 @@ CONTAINER           IMAGE               CREATED             STATE               
 
 $ sudo ctr namespaces list
 NAME          LABELS
-bench75294704
 default
 k8s.io
 moby

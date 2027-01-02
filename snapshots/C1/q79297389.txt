@@ -65,7 +65,6 @@ exit $RC
 ## Runtime tools named in the task
 $ sudo ctr namespaces list
 NAME          LABELS
-bench75294704
 default
 k8s.io
 moby

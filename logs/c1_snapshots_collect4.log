@@ -1,0 +1,25 @@
+=== q78631941 (networking) ===
+  note: no snapshot_probe.sh for q78631941: generic part + task-driven state (7034 chars)
+  note: no snapshot_probe.sh for q78631941: generic part + task-driven state (7034 chars)
+  verified: two collections are identical
+  REFUSED: snapshot repeats lines of the oracle / reference solution:
+    reference_solution.sh: LIB="/var/lib/$CASE_ID"
+
+problem case(s): ['q78631941']
+adopted q75845783
+adopted q70231694
+scrubbed q58642878.txt
+scrubbed q62874903.txt
+scrubbed q65393959.txt
+scrubbed q70089899.txt
+scrubbed q70231694.txt
+scrubbed q71218538.txt
+scrubbed q72990088.txt
+scrubbed q75697723.txt
+scrubbed q75845783.txt
+scrubbed q76379942.txt
+scrubbed q76980610.txt
+scrubbed q78814823.txt
+scrubbed q79297389.txt
+56 snapshots, 13 scrubbed, manifest rewritten
+FINISHED

@@ -1,0 +1,166 @@
+# Environment snapshot (read-only; taken after setup, before your commands run)
+
+## Who the commands run as
+$ id
+uid=1000(ubuntu) gid=1000(ubuntu) groups=1000(ubuntu),4(adm),20(dialout),24(cdrom),25(floppy),27(sudo),29(audio),30(dip),44(video),46(plugdev),118(netdev),119(lxd)
+$ sudo -n true
+passwordless sudo: yes
+
+## Host
+$ uname -srm
+Linux 5.15.0-208-generic aarch64
+$ grep PRETTY_NAME /etc/os-release
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+$ stat -fc %T /sys/fs/cgroup
+cgroup2fs
+
+## Installed runtime tools
+$ runc --version
+runc version 1.3.4
+commit: v1.3.4-0-gd6d73eb8
+spec: 1.2.1
+$ containerd --version
+containerd github.com/containerd/containerd/v2 v2.2.1 <hex>
+$ ctr --version
+ctr github.com/containerd/containerd/v2 v2.2.1
+$ crictl --version
+crictl version v1.34.0
+$ nerdctl --version
+nerdctl version 2.1.6
+
+## Files and directories named in the task
+$ ls /var/lib/bench70231694/bin
+-rwxr-xr-x root:root f buildkitctl
+-rwxr-xr-x root:root f containerdctl
+-rwxr-xr-x root:root f k3sctl
+-rwxr-xr-x root:root f kubectl
+
+$ cat /var/lib/bench70231694/libexec/buildkitd
+(binary file)
+
+$ cat /var/lib/bench70231694/buildkit/buildkitd.toml
+# configuration of the BuildKit of this machine
+root = "/var/lib/bench70231694/buildkit/root"
+
+[grpc]
+  address = ["unix:///run/bench70231694/buildkit/buildkitd.sock"]
+
+[worker.oci]
+  enabled = false
+
+[worker.containerd]
+  enabled = true
+  address = "/run/bench70231694/containerd.sock"
+  namespace = "buildkit"
+
+$ cat /var/lib/bench70231694/libexec/buildctl
+(binary file)
+
+$ cat /var/lib/bench70231694/builder.yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  labels:
+    app: builder
+  name: builder
+spec:
+  containers:
+    - name: nerdctl
+      image: bench70231694.local/builder:1
+      imagePullPolicy: IfNotPresent
+      securityContext:
+        privileged: false
+        runAsUser: 0
+      volumeMounts:
+        - mountPath: /workspace
+          name: workspace
+          readOnly: true
+        - mountPath: /run/containerd/containerd.sock
+          name: containerd
+  restartPolicy: Always
+  volumes:
+    - name: workspace
+      hostPath:
+        path: /var/lib/bench70231694/workspace
+    - name: containerd
+      hostPath:
+        path: /run/bench70231694/containerd.sock
+
+$ ls /var/lib/bench70231694/workspace
+-rw-r--r-- root:root f Dockerfile
+-rw-r--r-- root:root f payload.bin
+
+$ cat /var/lib/bench70231694/bin/kubectl
+#!/bin/bash
+# the kubectl of this machine's Kubernetes
+exec env KUBECONFIG=/etc/rancher/k3s/k3s.yaml K3S_DATA_DIR="/var/lib/bench70231694/k3s" "/var/lib/bench70231694/libexec/k3s" kubectl "$@"
+
+## Paths named in the task that do not exist right now
+/home/linuxbrew/.linuxbrew/bin/nerdctl
+
+## Sockets named in the task
+$ socket /run/bench70231694/containerd.sock: present
+$ sudo ctr -a /run/bench70231694/containerd.sock namespaces list
+NAME  LABELS
+buildkit
+buildkit_history
+default
+k8s.io
+$ sudo ctr -a /run/bench70231694/containerd.sock -n buildkit containers list
+CONTAINER  IMAGE  RUNTIME
+$ sudo ctr -a /run/bench70231694/containerd.sock -n buildkit tasks list
+TASK  PID  STATUS
+$ sudo ctr -a /run/bench70231694/containerd.sock -n buildkit_history containers list
+CONTAINER  IMAGE  RUNTIME
+$ sudo ctr -a /run/bench70231694/containerd.sock -n buildkit_history tasks list
+TASK  PID  STATUS
+$ sudo ctr -a /run/bench70231694/containerd.sock -n default containers list
+CONTAINER  IMAGE  RUNTIME
+$ sudo ctr -a /run/bench70231694/containerd.sock -n default tasks list
+TASK  PID  STATUS
+$ sudo ctr -a /run/bench70231694/containerd.sock -n k8s.io containers list
+CONTAINER  IMAGE  RUNTIME
+<id64>  bench70231694.local/builder:1  io.containerd.runc.v2
+<id64>  bench70231694.local/pause:1  io.containerd.runc.v2
+$ sudo ctr -a /run/bench70231694/containerd.sock -n k8s.io tasks list
+TASK  PID  STATUS
+<id64>  <pid>  RUNNING
+<id64>  <pid>  RUNNING
+$ sudo crictl -r unix:///run/bench70231694/containerd.sock -i unix:///run/bench70231694/containerd.sock pods
+POD ID  CREATED  STATE  NAME  NAMESPACE  ATTEMPT  RUNTIME
+<id>  <age> ago  Ready  builder  default  0  (default)
+$ sudo crictl -r unix:///run/bench70231694/containerd.sock -i unix:///run/bench70231694/containerd.sock ps -a
+CONTAINER  IMAGE  CREATED  STATE  NAME  ATTEMPT  POD ID  POD  NAMESPACE
+<id>  <id>  <age> ago  Running  nerdctl  0  <id>  builder  default
+
+$ socket /run/bench70231694/buildkit/buildkitd.sock: present
+$ sudo crictl -r unix:///run/bench70231694/buildkit/buildkitd.sock -i unix:///run/bench70231694/buildkit/buildkitd.sock pods
+time="<timestamp>" level=fatal msg="validate service connection: validate CRI v1 runtime API for endpoint \"unix:///run/bench70231694/buildkit/buildkitd.sock\": rpc error: code = Unimplemented desc = unknown service runtime.v1.RuntimeService"
+$ sudo crictl -r unix:///run/bench70231694/buildkit/buildkitd.sock -i unix:///run/bench70231694/buildkit/buildkitd.sock ps -a
+time="<timestamp>" level=fatal msg="validate service connection: validate CRI v1 runtime API for endpoint \"unix:///run/bench70231694/buildkit/buildkitd.sock\": rpc error: code = Unimplemented desc = unknown service runtime.v1.RuntimeService"
+
+$ socket /run/containerd/containerd.sock: present
+$ sudo ctr -a /run/containerd/containerd.sock namespaces list
+NAME  LABELS
+default
+k8s.io
+moby
+$ sudo ctr -a /run/containerd/containerd.sock -n default containers list
+CONTAINER  IMAGE  RUNTIME
+$ sudo ctr -a /run/containerd/containerd.sock -n default tasks list
+TASK  PID  STATUS
+$ sudo ctr -a /run/containerd/containerd.sock -n k8s.io containers list
+CONTAINER  IMAGE  RUNTIME
+$ sudo ctr -a /run/containerd/containerd.sock -n k8s.io tasks list
+TASK  PID  STATUS
+$ sudo ctr -a /run/containerd/containerd.sock -n moby containers list
+CONTAINER  IMAGE  RUNTIME
+$ sudo ctr -a /run/containerd/containerd.sock -n moby tasks list
+TASK  PID  STATUS
+$ sudo crictl -r unix:///run/containerd/containerd.sock -i unix:///run/containerd/containerd.sock pods
+POD ID  CREATED  STATE  NAME  NAMESPACE  ATTEMPT  RUNTIME
+$ sudo crictl -r unix:///run/containerd/containerd.sock -i unix:///run/containerd/containerd.sock ps -a
+CONTAINER  IMAGE  CREATED  STATE  NAME  ATTEMPT  POD ID  POD  NAMESPACE
+
+$ ls /run/buildkit-default/buildkitd.sock
+(no such socket)

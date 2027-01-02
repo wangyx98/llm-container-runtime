@@ -58,14 +58,9 @@ $ ls /var/run/docker.sock
 $ socket /run/containerd/containerd.sock: present
 $ sudo ctr -a /run/containerd/containerd.sock namespaces list
 NAME          LABELS
-bench75294704
 default
 k8s.io
 moby
-$ sudo ctr -a /run/containerd/containerd.sock -n bench75294704 containers list
-CONTAINER    IMAGE    RUNTIME
-$ sudo ctr -a /run/containerd/containerd.sock -n bench75294704 tasks list
-TASK    PID    STATUS
 $ sudo ctr -a /run/containerd/containerd.sock -n default containers list
 CONTAINER    IMAGE    RUNTIME
 $ sudo ctr -a /run/containerd/containerd.sock -n default tasks list

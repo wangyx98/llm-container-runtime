@@ -36,6 +36,7 @@ def run(cmd: str) -> str:
             out = f"(exit status {proc.returncode})"
     except subprocess.TimeoutExpired:
         out = f"(timed out after {CMD_TIMEOUT}s)"
+    out = normalize(out).rstrip("\n")        # mask first: a random token of another length must not move the cut
     lines = out.splitlines()
     if len(lines) > MAX_LINES:
         lines = lines[:MAX_LINES] + [f"... ({len(out.splitlines()) - MAX_LINES} more lines)"]

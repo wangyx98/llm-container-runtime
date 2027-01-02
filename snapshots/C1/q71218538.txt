@@ -59,7 +59,6 @@ CONTAINER  IMAGE  CREATED  STATE  NAME  ATTEMPT  POD ID  POD  NAMESPACE
 
 $ sudo ctr namespaces list
 NAME  LABELS
-bench75294704
 default
 k8s.io
 moby
