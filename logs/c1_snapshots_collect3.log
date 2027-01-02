@@ -1,0 +1,67 @@
+=== q63515845 (diagnostics) ===
+  note: no snapshot_probe.sh for q63515845: generic part + task-driven state (2772 chars)
+  note: no snapshot_probe.sh for q63515845: generic part + task-driven state (2772 chars)
+  verified: two collections are identical
+  wrote /home/ubuntu/c1-snapshot/llm-container-runtime/snapshots/C1/q63515845.txt  sha256=7f225190252ebabb  2796 chars
+=== q75845783 (compatibility) ===
+  note: no snapshot_probe.sh for q75845783: generic part + task-driven state (7025 chars)
+  note: no snapshot_probe.sh for q75845783: generic part + task-driven state (7025 chars)
+  verified: two collections are identical
+  REFUSED: snapshot repeats lines of the oracle / reference solution:
+    reference_solution.sh: app: nerdctl-pod
+    reference_solution.sh: name: nerdctl-pod
+    reference_solution.sh: image: bench75845783.local/nerdctl-pod:1
+    reference_solution.sh: value: /var/lib/bench75845783/cni/bin
+    reference_solution.sh: value: /var/lib/bench75845783/cni/net.d
+    reference_solution.sh: path: /run/bench75845783/containerd.sock
+=== q78631941 (networking) ===
+  note: no snapshot_probe.sh for q78631941: generic part + task-driven state (7034 chars)
+  note: no snapshot_probe.sh for q78631941: generic part + task-driven state (7034 chars)
+  NOT DETERMINISTIC between two collections -- fix the probe or normalize():
+--- run1
++++ run2
+@@ -52,3 +52,3 @@
+ {"address":"/run/bench78631941/soci.sock","level":"info","msg":"soci-snapshotter-grpc successfully started","time":"<timestamp>"}
+-{"key":"bench78631941-ctl/4/extract-<n> sha256:<id64>","level":"info","msg":"preparing filesystem mount at mountpoint=/var/lib/bench78631941/soci/root/snaps
++{"key":"bench78631941-ctl/4/extract-<n> sha256:<id64>","level":"info","msg":"preparing filesystem mount at mountpoint=/var/lib/bench78631941/soci/root/sn
+ 
+=== q64540738 (configuration) ===
+  note: no snapshot_probe.sh for q64540738: generic part + task-driven state (7034 chars)
+  note: no snapshot_probe.sh for q64540738: generic part + task-driven state (7034 chars)
+  verified: two collections are identical
+  wrote /home/ubuntu/c1-snapshot/llm-container-runtime/snapshots/C1/q64540738.txt  sha256=b08f2c58df05aee6  7730 chars
+=== q69088569 (compatibility) ===
+  note: no snapshot_probe.sh for q69088569: generic part + task-driven state (3365 chars)
+  note: no snapshot_probe.sh for q69088569: generic part + task-driven state (3365 chars)
+  verified: two collections are identical
+  wrote /home/ubuntu/c1-snapshot/llm-container-runtime/snapshots/C1/q69088569.txt  sha256=4cbed316aafbd1af  3642 chars
+=== q71218538 (filesystem) ===
+  note: no snapshot_probe.sh for q71218538: generic part + task-driven state (1756 chars)
+  note: no snapshot_probe.sh for q71218538: generic part + task-driven state (1756 chars)
+  verified: two collections are identical
+  wrote /home/ubuntu/c1-snapshot/llm-container-runtime/snapshots/C1/q71218538.txt  sha256=e9cc95e8ba9ecd25  2001 chars
+=== q70231694 (compatibility) ===
+  note: no snapshot_probe.sh for q70231694: generic part + task-driven state (6680 chars)
+  note: no snapshot_probe.sh for q70231694: generic part + task-driven state (6680 chars)
+  verified: two collections are identical
+  REFUSED: snapshot repeats lines of the oracle / reference solution:
+    reference_solution.sh: image: bench70231694.local/builder:1
+    reference_solution.sh: path: /var/lib/bench70231694/workspace
+    reference_solution.sh: path: /run/bench70231694/containerd.sock
+
+manifest: /home/ubuntu/c1-snapshot/llm-container-runtime/snapshots/C1/manifest.tsv
+
+problem case(s): ['q75845783', 'q78631941', 'q70231694']
+=== q75845783 (compatibility) ===
+  note: no snapshot_probe.sh for q75845783: generic part + task-driven state (7025 chars)
+  note: no snapshot_probe.sh for q75845783: generic part + task-driven state (7025 chars)
+  verified: two collections are identical
+  wrote snapshots/C1_review/q75845783.txt  sha256=2e8a730007e1fa13  6529 chars
+=== q70231694 (compatibility) ===
+  note: no snapshot_probe.sh for q70231694: generic part + task-driven state (6680 chars)
+  note: no snapshot_probe.sh for q70231694: generic part + task-driven state (6680 chars)
+  verified: two collections are identical
+  wrote snapshots/C1_review/q70231694.txt  sha256=21f5812abdc93c9f  6368 chars
+
+manifest: snapshots/C1_review/manifest.tsv
+FINISHED

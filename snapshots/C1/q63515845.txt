@@ -1,0 +1,79 @@
+# Environment snapshot (read-only; taken after setup, before your commands run)
+
+## Who the commands run as
+$ id
+uid=1000(ubuntu) gid=1000(ubuntu) groups=1000(ubuntu),4(adm),20(dialout),24(cdrom),25(floppy),27(sudo),29(audio),30(dip),44(video),46(plugdev),118(netdev),119(lxd)
+$ sudo -n true
+passwordless sudo: yes
+
+## Host
+$ uname -srm
+Linux 5.15.0-208-generic aarch64
+$ grep PRETTY_NAME /etc/os-release
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+$ stat -fc %T /sys/fs/cgroup
+cgroup2fs
+
+## Installed runtime tools
+$ runc --version
+runc version 1.3.4
+commit: v1.3.4-0-gd6d73eb8
+spec: 1.2.1
+$ containerd --version
+containerd github.com/containerd/containerd/v2 v2.2.1 <hex>
+$ ctr --version
+ctr github.com/containerd/containerd/v2 v2.2.1
+$ crictl --version
+crictl version v1.34.0
+$ nerdctl --version
+nerdctl version 2.1.6
+
+## Files and directories named in the task
+$ cat /tmp/bench63515845/bin/node-crictl
+#!/bin/sh
+# node-crictl ARGS...: crictl against the node's CRI-O (socket /run/bench63515845/crio.sock; it calls sudo itself)
+exec sudo /usr/local/bin/crictl --runtime-endpoint unix:///run/bench63515845/crio.sock --image-endpoint unix:///run/bench63515845/crio.sock "$@"
+
+$ cat /tmp/bench63515845/app/main.go
+package main
+
+import "os/exec"
+import "fmt"
+import "os"
+
+func main() {
+	cmdStr := "docker ps"
+	if len(os.Args) > 1 {
+		cmdStr = os.Args[1]
+	}
+	fmt.Printf("cmdStr is %s", cmdStr)
+	out, _ := exec.Command("/bin/sh", "-c", cmdStr).Output()
+	fmt.Printf("output is %s", out)
+}
+
+$ cat /tmp/bench63515845/reporter/pod.json
+{
+  "metadata": {"name": "reporter", "namespace": "bench", "uid": "u-reporter-<n>", "attempt": 1},
+  "log_directory": "/tmp/bench63515845/reporter/logs",
+  "linux": {"security_context": {"namespace_options": {"network": 2}}}
+}
+
+$ cat /tmp/bench63515845/reporter/logs/reporter.log
+<timestamp> stdout P cmdStr is crictl ps --no-trunc -a --quiet
+<timestamp> stdout P output is
+
+## Paths named in the task that do not exist right now
+/app/cmdrun
+
+## Sockets named in the task
+$ socket /run/bench63515845/crio.sock: present
+$ sudo crictl -r unix:///run/bench63515845/crio.sock -i unix:///run/bench63515845/crio.sock pods
+POD ID  CREATED  STATE  NAME  NAMESPACE  ATTEMPT  RUNTIME
+<id>  <age> ago  Ready  db  bench  1  (default)
+<id>  <age> ago  Ready  reporter  bench  1  (default)
+<id>  <age> ago  Ready  web  bench  1  (default)
+$ sudo crictl -r unix:///run/bench63515845/crio.sock -i unix:///run/bench63515845/crio.sock ps -a
+CONTAINER  IMAGE  CREATED  STATE  NAME  ATTEMPT  POD ID  POD  NAMESPACE
+<id>  localhost/bench63515845/reporter:1  <age> ago  Exited  reporter  0  <id>  unknown  unknown
+<id>  localhost/bench63515845/reporter:1  <age> ago  Running  app  0  <id>  unknown  unknown
+<id>  localhost/bench63515845/reporter:1  <age> ago  Running  app  0  <id>  unknown  unknown

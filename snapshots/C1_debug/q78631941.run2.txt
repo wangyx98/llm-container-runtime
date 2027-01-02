@@ -42,15 +42,15 @@ $ cat /var/lib/bench78631941/soci/soci.log
 {"key":"bench78631941/1/extract-<n> sha256:<id64>","level":"info","msg":"preparing filesystem mount at mountpoint=/var/lib/bench78631941/soci/root/snapshotter/snapshots/1/fs","parent":"","time":"<timestamp>"}
 {"error":"unable to fetch SOCI artifacts for image \"10.78.63.2:5000/app:seed\": no valid SOCI index found: could not fetch manifest: Get \"https://10.78.63.2:5000/v2/app/manifests/sha256:<id64>\": unknown \"unknown\": giving up request after 9 attempt(s): Get \"https://10.78.63.2:5000/v2/app/manifests/sha256:<id64>\": http: server gave HTTP response to HTTPS client","key":"bench78631941/1/extract-<n> sha256:<id64>","level":"warning","msg":"failed to prepare remote snapshot","parent":"","remote-snapshot-prepared":"false","time":"<timestamp>"}
 {"defer-snapshot-runtime":"true","error":null,"key":"bench78631941/1/extract-<n> sha256:<id64>","level":"warning","msg":"no valid SOCI index found; deferring to container runtime","parent":"","time":"<timestamp>"}
-{"key":"bench78631941-ctl/1/extract-<n>-FH-s sha256:<id64>","level":"info","msg":"preparing filesystem mount at mountpoint=/var/lib/bench78631941/soci/root/snapshotter/snapshots/3/fs","parent":"","time":"<timestamp>"}
-{"error":"unable to fetch SOCI artifacts for image \"10.78.63.2:5000/app:ctlproblem\": no valid SOCI index found: could not fetch manifest: Get \"https://10.78.63.2:5000/v2/app/manifests/sha256:<id64>\": unknown \"unknown\": giving up request after 9 attempt(s): Get \"https://10.78.63.2:5000/v2/app/manifests/sha256:<id64>\": http: server gave HTTP response to HTTPS client","key":"bench78631941-ctl/1/extract-<n>-FH-s sha256:<id64>","level":"warning","msg":"failed to prepare remote snapshot","parent":"","remote-snapshot-prepared":"false","time":"<timestamp>"}
-{"defer-snapshot-runtime":"true","error":null,"key":"bench78631941-ctl/1/extract-<n>-FH-s sha256:<id64>","level":"warning","msg":"no valid SOCI index found; deferring to container runtime","parent":"","time":"<timestamp>"}
+{"key":"bench78631941-ctl/1/extract-<n> sha256:<id64>","level":"info","msg":"preparing filesystem mount at mountpoint=/var/lib/bench78631941/soci/root/snapshotter/snapshots/3/fs","parent":"","time":"<timestamp>"}
+{"error":"unable to fetch SOCI artifacts for image \"10.78.63.2:5000/app:ctlproblem\": no valid SOCI index found: could not fetch manifest: Get \"https://10.78.63.2:5000/v2/app/manifests/sha256:<id64>\": unknown \"unknown\": giving up request after 9 attempt(s): Get \"https://10.78.63.2:5000/v2/app/manifests/sha256:<id64>\": http: server gave HTTP response to HTTPS client","key":"bench78631941-ctl/1/extract-<n> sha256:<id64>","level":"warning","msg":"failed to prepare remote snapshot","parent":"","remote-snapshot-prepared":"false","time":"<timestamp>"}
+{"defer-snapshot-runtime":"true","error":null,"key":"bench78631941-ctl/1/extract-<n> sha256:<id64>","level":"warning","msg":"no valid SOCI index found; deferring to container runtime","parent":"","time":"<timestamp>"}
 {"level":"info","msg":"Got terminated","time":"<timestamp>"}
 {"level":"info","msg":"Exiting","time":"<timestamp>"}
 {"level":"info","msg":"starting soci-snapshotter-grpc","revision":"<hex>","time":"<timestamp>","version":"v0.16.1"}
 {"level":"info","msg":"background fetch is disabled","time":"<timestamp>"}
 {"address":"/run/bench78631941/soci.sock","level":"info","msg":"soci-snapshotter-grpc successfully started","time":"<timestamp>"}
-{"key":"bench78631941-ctl/4/extract-<n>-Dw_9 sha256:<id64>","level":"info","msg":"preparing filesystem mount at mountpoint=/var/lib/bench78631941/soci/root/sn
+{"key":"bench78631941-ctl/4/extract-<n> sha256:<id64>","level":"info","msg":"preparing filesystem mount at mountpoint=/var/lib/bench78631941/soci/root/sn
 
 $ cat /var/lib/bench78631941/bin/soci-service
 #!/bin/bash
