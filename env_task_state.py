@@ -59,6 +59,8 @@ def task_targets(task_text: str):
             continue
         paths.append(p)
     units = _unique(_UNIT.findall(task_text))
+    if re.search(r"systemctl --user|user service|systemd user|user's systemd", task_text, re.I):
+        units = []      # the task is about a USER service; the system manager would only say "not found"
     return _unique(paths)[:MAX_PATHS * 3], units[:MAX_UNITS], socks[:MAX_SOCKETS]
 
 

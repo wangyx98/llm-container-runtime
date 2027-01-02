@@ -83,6 +83,7 @@ _JSON_PID = re.compile(r'("pid"\s*:\s*)[1-9]\d*')
 _ANSI = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
 _HEX64 = re.compile(r"\b[0-9a-f]{64}\b")
 _HEX13 = re.compile(r"\b[0-9a-f]{13}\b")          # short ids of crictl
+_HEXLONG = re.compile(r"\b[0-9a-f]{16,}\b")       # nonces and hashes that a setup makes at random
 _AGO = re.compile(r"\b(?:\d+|About an?|Less than an?)\s+(?:second|minute|hour|day|week|month)s?\s+ago\b", re.I)
 
 
@@ -92,6 +93,7 @@ def normalize(text: str) -> str:
     text = _JSON_PID.sub(r"\1<pid>", text)
     text = _HEX64.sub("<id64>", text)
     text = _HEX13.sub("<id>", text)
+    text = _HEXLONG.sub("<hex>", text)
     text = _AGO.sub("<age> ago", text)
     return "\n".join(line.rstrip() for line in text.splitlines()).strip() + "\n"
 
