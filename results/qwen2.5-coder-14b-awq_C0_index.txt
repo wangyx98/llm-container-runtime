@@ -4,4 +4,5 @@ run2: raw results/2026-12-30_04-58-15 | rerun results/2026-12-30_18-59-23 (posit
 run3 (protocol B, no raw run; batches planned by scripts/prescan_samples.py): T0 results/2026-12-30_20-55-01 (163 rows) | T2 results/2026-12-30_21-21-33 (40 rows) | T1 position 35 results/2026-12-30_21-42-07 | T1 position 51 results/2026-12-30_21-55-00 | merged results/2026-12-30_qwen2.5-coder-14b-awq_run3_merged
 Model outputs: samples/generated/full/C0/qwen2.5-coder-14b-instruct-awq/run{1,2,3}.json
 Host-fault evidence: logs/qwen2.5-coder-14b-awq_run1_* and logs/full_qwen2.5-coder-14b-awq_run1_* (harness logs, diagnosis, state of the host after each single-row batch, repository working-directory writes)
+pass@3 (runs 1-3 merged): logs/full_qwen2.5-coder-14b-awq_pass_at_3.txt, logs/full_qwen2.5-coder-14b-awq_pass_at_3_by_category.txt, docs/results_C0_qwen2.5-coder-14b-awq.md, docs/analysis_C0_qwen2.5-coder-14b-awq_pass_at_3.md; audits docs/audit_C0_qwen2.5-coder-14b-awq_run{1,2,3}.md
 Harness fix used by all reruns: commit 99ef960 (non-UTF-8 output of a solution no longer raises a driver exception).
