@@ -1,0 +1,110 @@
+# Environment snapshot (read-only; taken after setup, before your commands run)
+
+## Who the commands run as
+$ id
+uid=1000(ubuntu) gid=1000(ubuntu) groups=1000(ubuntu),4(adm),20(dialout),24(cdrom),25(floppy),27(sudo),29(audio),30(dip),44(video),46(plugdev),118(netdev),119(lxd)
+$ sudo -n true
+passwordless sudo: yes
+
+## Host
+$ uname -srm
+Linux 5.15.0-208-generic aarch64
+$ grep PRETTY_NAME /etc/os-release
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+$ stat -fc %T /sys/fs/cgroup
+cgroup2fs
+
+## Installed runtime tools
+$ runc --version
+runc version 1.3.4
+commit: v1.3.4-0-gd6d73eb8
+spec: 1.2.1
+$ containerd --version
+containerd github.com/containerd/containerd/v2 v2.2.1 <hex>
+$ ctr --version
+ctr github.com/containerd/containerd/v2 v2.2.1
+$ crictl --version
+crictl version v1.34.0
+$ nerdctl --version
+nerdctl version 2.1.6
+
+## Files and directories named in the task
+$ ls /tmp/bench78631941/app
+-rw-rw-r-- ubuntu:ubuntu f go.mod
+-rw-rw-r-- ubuntu:ubuntu f go.sum
+-rwxrwxr-x ubuntu:ubuntu f lazyrun
+-rw-rw-r-- ubuntu:ubuntu f main.go
+
+$ cat /var/lib/bench78631941/soci/soci.log
+{"level":"info","msg":"starting soci-snapshotter-grpc","revision":"<hex>","time":"<timestamp>","version":"v0.16.1"}
+{"level":"info","msg":"background fetch is disabled","time":"<timestamp>"}
+{"address":"/run/bench78631941/soci.sock","level":"info","msg":"soci-snapshotter-grpc successfully started","time":"<timestamp>"}
+{"key":"bench78631941/1/extract-<n>-PGN_ sha256:<id64>","level":"info","msg":"preparing filesystem mount at mountpoint=/var/lib/bench78631941/soci/root/snapshotter/snapshots/1/fs","parent":"","time":"<timestamp>"}
+{"error":"unable to fetch SOCI artifacts for image \"10.78.63.2:5000/app:seed\": no valid SOCI index found: could not fetch manifest: Get \"https://10.78.63.2:5000/v2/app/manifests/sha256:<id64>\": unknown \"unknown\": giving up request after 9 attempt(s): Get \"https://10.78.63.2:5000/v2/app/manifests/sha256:<id64>\": http: server gave HTTP response to HTTPS client","key":"bench78631941/1/extract-<n>-PGN_ sha256:<id64>","level":"warning","msg":"failed to prepare remote snapshot","parent":"","remote-snapshot-prepared":"false","time":"<timestamp>"}
+{"defer-snapshot-runtime":"true","error":null,"key":"bench78631941/1/extract-<n>-PGN_ sha256:<id64>","level":"warning","msg":"no valid SOCI index found; deferring to container runtime","parent":"","time":"<timestamp>"}
+{"key":"bench78631941-ctl/1/extract-<n> sha256:<id64>","level":"info","msg":"preparing filesystem mount at mountpoint=/var/lib/bench78631941/soci/root/snapshotter/snapshots/3/fs","parent":"","time":"<timestamp>"}
+{"error":"unable to fetch SOCI artifacts for image \"10.78.63.2:5000/app:ctlproblem\": no valid SOCI index found: could not fetch manifest: Get \"https://10.78.63.2:5000/v2/app/manifests/sha256:<id64>\": unknown \"unknown\": giving up request after 9 attempt(s): Get \"https://10.78.63.2:5000/v2/app/manifests/sha256:<id64>\": http: server gave HTTP response to HTTPS client","key":"bench78631941-ctl/1/extract-<n> sha256:<id64>","level":"warning","msg":"failed to prepare remote snapshot","parent":"","remote-snapshot-prepared":"false","time":"<timestamp>"}
+{"defer-snapshot-runtime":"true","error":null,"key":"bench78631941-ctl/1/extract-<n> sha256:<id64>","level":"warning","msg":"no valid SOCI index found; deferring to container runtime","parent":"","time":"<timestamp>"}
+{"level":"info","msg":"Got terminated","time":"<timestamp>"}
+{"level":"info","msg":"Exiting","time":"<timestamp>"}
+{"level":"info","msg":"starting soci-snapshotter-grpc","revision":"<hex>","time":"<timestamp>","version":"v0.16.1"}
+{"level":"info","msg":"background fetch is disabled","time":"<timestamp>"}
+{"address":"/run/bench78631941/soci.sock","level":"info","msg":"soci-snapshotter-grpc successfully started","time":"<timestamp>"}
+{"key":"bench78631941-ctl/4/extract-<n> sha256:<id64>","level":"info","msg":"preparing filesystem mount at mountpoint=/var/lib/bench78631941/soci/root/sn
+
+$ cat /var/lib/bench78631941/bin/soci-service
+#!/bin/bash
+# soci-service start|stop|restart|status : the SOCI snapshotter of this machine (the service the proxy plugin "soci" of the private containerd talks to). Run it with sudo.
+#
+#   binary   /var/lib/bench78631941/bin/soci-snapshotter-grpc (v0.16.1)
+#   config   /var/lib/bench78631941/soci/config.toml  (read when the snapshotter starts: a change needs a restart)
+#   socket   /run/bench78631941/soci.sock             (the address of the proxy plugin in the containerd config)
+#   root     /var/lib/bench78631941/soci/root         (its snapshots; the FUSE mounts of lazy-loaded layers are below it)
+#   log      /var/lib/bench78631941/soci/soci.log     (appended at every start)
+CASE_ID="bench78631941"
+LIB="/var/lib/$CASE_ID"
+RUN="/run/$CASE_ID"
+BIN="$LIB/bin/soci-snapshotter-grpc"
+CONFIG="$LIB/soci/config.toml"
+SOCK="$RUN/soci.sock"
+ROOT="$LIB/soci/root"
+LOG="$LIB/soci/soci.log"
+PIDF="$RUN/soci.pid"
+
+alive() { [ -f "$PIDF" ] && kill -0 "$(cat "$PIDF")" 2>/dev/null; }
+
+stop() {
+    if alive; then
+        kill "$(cat "$PIDF")" 2>/dev/null
+        for _ in $(seq 1 50); do alive || break; sleep 0.2; done
+        alive && kill -9 "$(cat "$PIDF")" 2>/dev/null
+    fi
+    rm -f "$PIDF" "$SOCK"
+    # a FUSE mount outlives the process that served it ("Transport endpoint is not connected"): unmount what is left below the root, deepest first
+    awk '{print $2}' /proc/mounts | grep -e "^$ROOT/" | sort -r | while read -r m; do umount "$m" 2>/dev/null || umount -l "$m" 2>/dev/null; done
+}
+
+start() {
+    alive && { echo "soci-snapshotter-grpc is running (pid $(cat "$PIDF"))"; return 0; }
+    mkdir -p "$RUN" "$ROOT"
+    setsid -f bash -c 'echo $$ > "$1"; log="$2"; shift 2; exec "$@" >>"$log" 2>&1 </dev/null' _ "$PIDF" "$LOG" "$BIN" --address "$SOCK" --root "$ROOT" --config "$CONFIG" </dev/null >/dev/null 2>&1
+    for _ in $(seq 1 50); do [ -S "$SOCK" ] && alive && break; sleep 0.2; done
+    [ -S "$SOCK" ] && alive || { echo "soci-snapshotter-grpc did not start; the end of $LOG:"; tail -5 "$LOG" | cut -c1-300; return 1; }
+    echo "soci-snapshotter-grpc started (pid $(cat "$PIDF"))"
+}
+
+[ "$(id -u)" = 0 ] || { echo "run it with sudo"; exit 1; }
+case "$1" in
+    start) start ;;
+    stop) stop; echo "soci-snapshotter-grpc stopped" ;;
+    restart) stop; start ;;
+    status) alive && echo "running (pid $(cat "$PIDF"))" || { echo "not running"; exit 3; } ;;
+    *) echo "usage: sudo $0 start|stop|restart|status"; exit 2 ;;
+esac
+
+$ cat /var/lib/bench78631941/soci/config.toml
+# Configuration of the SOCI snapshotter (soci-snapshotter-grpc --config). It is read when the snapshotter starts:
+# after a change, restart it with: sudo /var/lib/bench78631941/bin/soci-service restart
+
+# the r
+... (limited to 7000 characters)

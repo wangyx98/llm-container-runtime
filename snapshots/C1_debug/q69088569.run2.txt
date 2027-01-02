@@ -1,0 +1,117 @@
+# Environment snapshot (read-only; taken after setup, before your commands run)
+
+## Who the commands run as
+$ id
+uid=1000(ubuntu) gid=1000(ubuntu) groups=1000(ubuntu),4(adm),20(dialout),24(cdrom),25(floppy),27(sudo),29(audio),30(dip),44(video),46(plugdev),118(netdev),119(lxd)
+$ sudo -n true
+passwordless sudo: yes
+
+## Host
+$ uname -srm
+Linux 5.15.0-208-generic aarch64
+$ grep PRETTY_NAME /etc/os-release
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+$ stat -fc %T /sys/fs/cgroup
+cgroup2fs
+
+## Installed runtime tools
+$ runc --version
+runc version 1.3.4
+commit: v1.3.4-0-gd6d73eb8
+spec: 1.2.1
+$ containerd --version
+containerd github.com/containerd/containerd/v2 v2.2.1 <hex>
+$ ctr --version
+ctr github.com/containerd/containerd/v2 v2.2.1
+$ crictl --version
+crictl version v1.34.0
+$ nerdctl --version
+nerdctl version 2.1.6
+
+## Files and directories named in the task
+$ ls /var/lib/bench69088569/bin
+-rwxr-xr-x root:root f containerdctl
+-rwxr-xr-x root:root f k3s
+-rwxr-xr-x root:root f k3sctl
+-rwxr-xr-x root:root f mk8s
+
+$ cat /run/bench69088569/config.toml
+version = 3
+root = '/var/lib/bench69088569/containerd'
+state = '/run/bench69088569'
+temp = ''
+disabled_plugins = []
+required_plugins = []
+oom_score = 0
+imports = ['/etc/containerd/conf.d/*.toml']
+
+[grpc]
+  address = '/run/bench69088569/containerd.sock'
+  tcp_address = ''
+  tcp_tls_ca = ''
+  tcp_tls_cert = ''
+  tcp_tls_key = ''
+  uid = 0
+  gid = 0
+  max_recv_message_size = 16777216
+  max_send_message_size = 16777216
+  tcp_tls_common_name = ''
+
+[ttrpc]
+  address = '/run/bench69088569/containerd.sock.ttrpc'
+  uid = 0
+  gid = 0
+
+[debug]
+  address = ''
+  uid = 0
+  gid = 0
+  level = ''
+  format = ''
+
+[metrics]
+  address = ''
+  grpc_histogram = false
+
+[plugins]
+  [plugins.'io.containerd.cri.v1.images']
+    snapshotter = 'overlayfs'
+    disable_snapshot_annotations = true
+    discard_unpacked_layers = false
+    max_concurrent_downloads = 3
+    concurrent_layer_fetch_buffer = 0
+    image_pull_progress_timeout = '5m0s'
+    image_pull_with_sync_fs = false
+    stats_collect_period = 10
+    use_local_image_pull = false
+
+    [plugins.'io.containerd.cri.v1.images'.pinned_images]
+... (273 lines in all)
+
+$ cat /var/lib/bench69088569/bin/mk8s
+#!/bin/bash
+# mk8s kubectl ARGS...   the kubectl of this machine's Kubernetes (as microk8s kubectl)
+# mk8s ctr ARGS...       ctr connected to the containerd of this machine (as microk8s ctr; ctr's own
+#                        default namespace, "default", unless -n is given)
+case "$1" in
+    kubectl) shift; exec env KUBECONFIG=/etc/rancher/k3s/k3s.yaml K3S_DATA_DIR="/var/lib/bench69088569/k3s" "/var/lib/bench69088569/bin/k3s" kubectl "$@" ;;
+    ctr) shift; exec ctr -a "/run/bench69088569/containerd.sock" "$@" ;;
+    *) echo "usage: mk8s kubectl ARGS... | mk8s ctr ARGS..."; exit 2 ;;
+esac
+
+## Sockets named in the task
+$ socket /run/bench69088569/containerd.sock: present
+$ sudo ctr -a /run/bench69088569/containerd.sock namespaces list
+NAME   LABELS
+k8s.io
+$ sudo ctr -a /run/bench69088569/containerd.sock -n k8s.io containers list
+CONTAINER                                                           IMAGE                          RUNTIME
+<id64>    bench69088569.local/pause:1    io.containerd.runc.v2
+$ sudo ctr -a /run/bench69088569/containerd.sock -n k8s.io tasks list
+TASK                                                                PID       STATUS
+<id64>    <pid>    RUNNING
+$ sudo crictl -r unix:///run/bench69088569/containerd.sock -i unix:///run/bench69088569/containerd.sock pods
+POD ID              CREATED             STATE               NAME                    NAMESPACE           ATTEMPT             RUNTIME
+<id>       <age> ago       Ready               argus-75dff88c8-cfsfh   default             0                   (default)
+$ sudo crictl -r unix:///run/bench69088569/containerd.sock -i unix:///run/bench69088569/containerd.sock ps -a
+CONTAINER           IMAGE               CREATED             STATE               NAME                ATTEMPT             POD ID              POD                 NAMESPACE

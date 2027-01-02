@@ -1,0 +1,68 @@
+# Environment snapshot (read-only; taken after setup, before your commands run)
+
+## Who the commands run as
+$ id
+uid=1000(ubuntu) gid=1000(ubuntu) groups=1000(ubuntu),4(adm),20(dialout),24(cdrom),25(floppy),27(sudo),29(audio),30(dip),44(video),46(plugdev),118(netdev),119(lxd)
+$ sudo -n true
+passwordless sudo: yes
+
+## Host
+$ uname -srm
+Linux 5.15.0-208-generic aarch64
+$ grep PRETTY_NAME /etc/os-release
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+$ stat -fc %T /sys/fs/cgroup
+cgroup2fs
+
+## Installed runtime tools
+$ runc --version
+runc version 1.3.4
+commit: v1.3.4-0-gd6d73eb8
+spec: 1.2.1
+$ containerd --version
+containerd github.com/containerd/containerd/v2 v2.2.1 <hex>
+$ ctr --version
+ctr github.com/containerd/containerd/v2 v2.2.1
+$ crictl --version
+crictl version v1.34.0
+$ nerdctl --version
+nerdctl version 2.1.6
+
+## Files and directories named in the task
+$ ls /tmp/bench75052934/volume
+-rw-rw-r-- ubuntu:ubuntu f vol-token
+
+$ ls /var/lib/bench75052934/tools
+drwxr-xr-x root:root d bin
+-rw-r--r-- root:root f probe
+
+$ ls /run/bench75052934/io.containerd.runtime.v2.task/k8s.io
+drwx------ root:root d <id64>
+drwx------ root:root d <id64>
+
+## Paths named in the task that do not exist right now
+/var/lib/bench75052934/containerdctl
+/vol/vol-token
+/tools/probe
+/tools/live
+/tools/bin/diag
+
+## Sockets named in the task
+$ socket /run/bench75052934/containerd.sock: present
+$ sudo ctr -a /run/bench75052934/containerd.sock namespaces list
+NAME   LABELS
+k8s.io
+$ sudo ctr -a /run/bench75052934/containerd.sock -n k8s.io containers list
+CONTAINER                                                           IMAGE                          RUNTIME
+<id64>    bench75052934.local/app:1      io.containerd.runc.v2
+<id64>    bench75052934.local/pause:1    io.containerd.runc.v2
+$ sudo ctr -a /run/bench75052934/containerd.sock -n k8s.io tasks list
+TASK                                                                PID       STATUS
+<id64>    <pid>    RUNNING
+<id64>    <pid>    RUNNING
+$ sudo crictl -r unix:///run/bench75052934/containerd.sock -i unix:///run/bench75052934/containerd.sock pods
+POD ID              CREATED                  STATE               NAME                NAMESPACE           ATTEMPT             RUNTIME
+<id>       <age> ago   Ready               bench75052934-pod   default             1                   (default)
+$ sudo crictl -r unix:///run/bench75052934/containerd.sock -i unix:///run/bench75052934/containerd.sock ps -a
+CONTAINER           IMAGE                       CREATED                  STATE               NAME                ATTEMPT             POD ID              POD                 NAMESPACE
+<id>       bench75052934.local/app:1   <age> ago   Running             bench75052934-app   0                   <id>       unknown             unknown

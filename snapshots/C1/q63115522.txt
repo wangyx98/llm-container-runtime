@@ -1,0 +1,147 @@
+# Environment snapshot (read-only; taken after setup, before your commands run)
+
+## Who the commands run as
+$ id
+uid=1000(ubuntu) gid=1000(ubuntu) groups=1000(ubuntu),4(adm),20(dialout),24(cdrom),25(floppy),27(sudo),29(audio),30(dip),44(video),46(plugdev),118(netdev),119(lxd)
+$ sudo -n true
+passwordless sudo: yes
+
+## Host
+$ uname -srm
+Linux 5.15.0-208-generic aarch64
+$ grep PRETTY_NAME /etc/os-release
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+$ stat -fc %T /sys/fs/cgroup
+cgroup2fs
+
+## Installed runtime tools
+$ runc --version
+runc version 1.3.4
+commit: v1.3.4-0-gd6d73eb8
+spec: 1.2.1
+$ containerd --version
+containerd github.com/containerd/containerd/v2 v2.2.1 <hex>
+$ ctr --version
+ctr github.com/containerd/containerd/v2 v2.2.1
+$ crictl --version
+crictl version v1.34.0
+$ nerdctl --version
+nerdctl version 2.1.6
+
+## Files and directories named in the task
+$ ls /var/lib/bench63115522
+drwxr-xr-x root:root d bin
+drwxr-xr-x root:root d cni
+drwxr-xr-x root:root d containerd
+drwxr-xr-x root:root d etc
+drwxr-xr-x root:root d node
+drwxr-xr-x root:root d pods
+
+$ ls /run/bench63115522
+drwx--x--x root:root d containerd
+-rw-r--r-- root:root f containerd.log
+-rw-r--r-- root:root f containerd.pid
+srw-rw---- root:root s containerd.sock
+srw-rw---- root:root s containerd.sock.ttrpc
+drwxr-xr-x root:root d log
+drwx------ root:root d runc
+
+$ cat /var/lib/bench63115522/bin/nodectl
+#!/bin/bash
+# nodectl start|stop|restart|status : starts and stops the node's containerd (configuration /var/lib/bench63115522/etc/containerd.toml, read at the start; the PATH of the node starts with /var/lib/bench63115522/node/bin). Must run as root.
+PIDF="/run/bench63115522/containerd.pid"
+SOCK="/run/bench63115522/containerd.sock"
+[ "$(id -u)" = 0 ] || { echo "nodectl: must run as root (use sudo)" >&2; exit 1; }
+pid() { [ -s "$PIDF" ] && cat "$PIDF"; }
+running() { local p; p=$(pid) && [ -n "$p" ] && [ "$(cat /proc/$p/comm 2>/dev/null)" = containerd ]; }
+up() { [ -S "$SOCK" ] && timeout 3 /var/lib/bench63115522/node/bin/ctr -a "$SOCK" version >/dev/null 2>&1; }
+case "${1:-}" in
+    start)
+        if running; then echo "nodectl: containerd is already running (pid $(pid))"; exit 0; fi
+        mkdir -p "/run/bench63115522" "/var/lib/bench63115522/containerd"
+        rm -f "$SOCK" "$SOCK.ttrpc"
+        setsid -f bash -c 'echo $$ > "$1"; exec env -i PATH="/var/lib/bench63115522/node/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" containerd --config "$2"' _ "$PIDF" "/var/lib/bench63115522/etc/containerd.toml" >> "/run/bench63115522/containerd.log" 2>&1 < /dev/null
+        for i in $(seq 60); do
+            up && { echo "nodectl: containerd started (pid $(pid))"; exit 0; }
+            if [ "$i" -gt 6 ] && ! running; then echo "nodectl: containerd exited; see /run/bench63115522/containerd.log" >&2; rm -f "$PIDF"; exit 1; fi
+            sleep 0.5
+        done
+        echo "nodectl: containerd did not answer on $SOCK within 30 s; see /run/bench63115522/containerd.log" >&2; exit 1 ;;
+    stop)
+        p=$(pid) || true
+        if [ -n "$p" ] && running; then
+            kill -TERM "$p" 2>/dev/null
+            for _ in $(seq 60); do kill -0 "$p" 2>/dev/null || break; sleep 0.5; done
+            kill -0 "$p" 2>/dev/null && kill -KILL "$p" 2>/dev/null
+        fi
+        rm -f "$PIDF" "$SOCK" "$SOCK.ttrpc"
+        echo "nodectl: containerd stopped" ;;
+    restart) "$0" stop; "$0" start ;;
+    status) if running; then echo "containerd is running (pid $(pid))"; else echo "containerd is not running"; exit 1; fi ;;
+    *) echo "usage: nodectl start|stop|restart|status" >&2; exit 2 ;;
+esac
+
+$ cat /var/lib/bench63115522/bin/crictl
+#!/bin/sh
+# crictl for the node's containerd (the machine's own crictl configuration is not used)
+exec /var/lib/bench63115522/bin/crictl.real -r unix:///run/bench63115522/containerd.sock -i unix:///run/bench63115522/containerd.sock "$@"
+
+$ cat /var/lib/bench63115522/bin/ctr
+#!/bin/sh
+exec /var/lib/bench63115522/node/bin/ctr -a /run/bench63115522/containerd.sock -n k8s.io "$@"
+
+$ ls /var/lib/bench63115522/pods
+-rw-r--r-- root:root f host-ctr.json
+-rw-r--r-- root:root f host.json
+-rw-r--r-- root:root f inj-host-ctr.json
+-rw-r--r-- root:root f inj-host.json
+-rw-r--r-- root:root f inj-hostpriv-ctr.json
+-rw-r--r-- root:root f inj-hostpriv.json
+-rw-r--r-- root:root f inj-iso-ctr.json
+-rw-r--r-- root:root f inj-iso.json
+-rw-r--r-- root:root f inj-priv-ctr.json
+-rw-r--r-- root:root f inj-priv.json
+-rw-r--r-- root:root f iso-ctr.json
+-rw-r--r-- root:root f iso.json
+-rw-r--r-- root:root f priv-ctr.json
+-rw-r--r-- root:root f priv.json
+
+$ ls /run/bench63115522/log
+-rw-r----- root:root f main-host.log
+-rw-r----- root:root f main-iso.log
+-rw-r----- root:root f main-priv.log
+
+## Paths named in the task that do not exist right now
+/var/lib/bench63115522/proctree
+
+## Sockets named in the task
+$ socket /run/bench63115522/containerd.sock: present
+$ sudo ctr -a /run/bench63115522/containerd.sock namespaces list
+NAME   LABELS
+k8s.io
+$ sudo ctr -a /run/bench63115522/containerd.sock -n k8s.io containers list
+CONTAINER                                                           IMAGE                          RUNTIME
+<id64>    bench63115522.local/orph:1     io.containerd.runc.v2
+<id64>    bench63115522.local/orph:1     io.containerd.runc.v2
+<id64>    bench63115522.local/orph:1     io.containerd.runc.v2
+<id64>    bench63115522.local/pause:1    io.containerd.runc.v2
+<id64>    bench63115522.local/pause:1    io.containerd.runc.v2
+<id64>    bench63115522.local/pause:1    io.containerd.runc.v2
+$ sudo ctr -a /run/bench63115522/containerd.sock -n k8s.io tasks list
+TASK                                                                PID       STATUS
+<id64>    <pid>    RUNNING
+<id64>    <pid>    RUNNING
+<id64>    <pid>    RUNNING
+<id64>    <pid>    RUNNING
+<id64>    <pid>    RUNNING
+<id64>    <pid>    RUNNING
+$ sudo crictl -r unix:///run/bench63115522/containerd.sock -i unix:///run/bench63115522/containerd.sock pods
+POD ID              CREATED             STATE               NAME                NAMESPACE           ATTEMPT             RUNTIME
+<id>       <age> ago       Ready               host                default             0                   (default)
+<id>       <age> ago       Ready               iso                 default             0                   (default)
+<id>       <age> ago       Ready               priv                default             0                   (default)
+$ sudo crictl -r unix:///run/bench63115522/containerd.sock -i unix:///run/bench63115522/containerd.sock ps -a
+CONTAINER           IMAGE                        CREATED             STATE               NAME                ATTEMPT             POD ID              POD                 NAMESPACE
+<id>       bench63115522.local/orph:1   <age> ago       Running             main-iso            0
+<id>       bench63115522.local/orph:1   <age> ago       Running             main-priv           0                   <id>       unknown             unknown
+... (limited to 7000 characters)

@@ -1,0 +1,67 @@
+# Environment snapshot (read-only; taken after setup, before your commands run)
+
+## Who the commands run as
+$ id
+uid=1000(ubuntu) gid=1000(ubuntu) groups=1000(ubuntu),4(adm),20(dialout),24(cdrom),25(floppy),27(sudo),29(audio),30(dip),44(video),46(plugdev),118(netdev),119(lxd)
+$ sudo -n true
+passwordless sudo: yes
+
+## Host
+$ uname -srm
+Linux 5.15.0-208-generic aarch64
+$ grep PRETTY_NAME /etc/os-release
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+$ stat -fc %T /sys/fs/cgroup
+cgroup2fs
+
+## Installed runtime tools
+$ runc --version
+runc version 1.3.4
+commit: v1.3.4-0-gd6d73eb8
+spec: 1.2.1
+$ containerd --version
+containerd github.com/containerd/containerd/v2 v2.2.1 <hex>
+$ ctr --version
+ctr github.com/containerd/containerd/v2 v2.2.1
+$ crictl --version
+crictl version v1.34.0
+$ nerdctl --version
+nerdctl version 2.1.6
+
+## Files and directories named in the task
+$ cat /var/lib/bench67607380/bin/containerdctl
+#!/bin/bash
+# how this node's containerd is started and stopped: containerdctl start|stop|restart|status
+PIDF="/run/bench67607380/containerd.pid"
+alive() { [ -s "$PIDF" ] && kill -0 "$(cat "$PIDF")" 2>/dev/null; }
+do_start() {
+    if alive; then echo "containerd is already running"; return 0; fi
+    setsid -f bash -c 'echo $$ > "$1"; exec containerd --config "$2" >"$3" 2>&1 </dev/null' _ "$PIDF" "/run/bench67607380/config.toml" "/run/bench67607380/containerd.log" </dev/null >/dev/null 2>&1
+    echo "containerd started"
+}
+do_stop() {
+    alive || { echo "containerd is not running"; return 0; }
+    kill -TERM "$(cat "$PIDF")"
+    for _ in $(seq 1 40); do alive || break; sleep 0.5; done
+    alive && kill -KILL "$(cat "$PIDF")"
+    echo "containerd stopped"
+}
+case "$1" in
+    start) do_start ;;
+    stop) do_stop ;;
+    restart) do_stop; do_start ;;
+    status) if alive; then echo "active (pid $(cat "$PIDF"))"; else echo "inactive"; exit 3; fi ;;
+    *) echo "usage: containerdctl start|stop|restart|status"; exit 2 ;;
+esac
+
+$ cat /tmp/bench67607380/myimage.tar
+(binary file)
+
+## Sockets named in the task
+$ socket /run/bench67607380/containerd.sock: present
+$ sudo ctr -a /run/bench67607380/containerd.sock namespaces list
+NAME LABELS
+$ sudo crictl -r unix:///run/bench67607380/containerd.sock -i unix:///run/bench67607380/containerd.sock pods
+POD ID              CREATED             STATE               NAME                NAMESPACE           ATTEMPT             RUNTIME
+$ sudo crictl -r unix:///run/bench67607380/containerd.sock -i unix:///run/bench67607380/containerd.sock ps -a
+CONTAINER           IMAGE               CREATED             STATE               NAME                ATTEMPT             POD ID              POD                 NAMESPACE

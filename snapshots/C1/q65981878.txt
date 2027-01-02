@@ -1,0 +1,164 @@
+# Environment snapshot (read-only; taken after setup, before your commands run)
+
+## Who the commands run as
+$ id
+uid=1000(ubuntu) gid=1000(ubuntu) groups=1000(ubuntu),4(adm),20(dialout),24(cdrom),25(floppy),27(sudo),29(audio),30(dip),44(video),46(plugdev),118(netdev),119(lxd)
+$ sudo -n true
+passwordless sudo: yes
+
+## Host
+$ uname -srm
+Linux 5.15.0-208-generic aarch64
+$ grep PRETTY_NAME /etc/os-release
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+$ stat -fc %T /sys/fs/cgroup
+cgroup2fs
+
+## Installed runtime tools
+$ runc --version
+runc version 1.3.4
+commit: v1.3.4-0-gd6d73eb8
+spec: 1.2.1
+$ containerd --version
+containerd github.com/containerd/containerd/v2 v2.2.1 <hex>
+$ ctr --version
+ctr github.com/containerd/containerd/v2 v2.2.1
+$ crictl --version
+crictl version v1.34.0
+$ nerdctl --version
+nerdctl version 2.1.6
+
+## Files and directories named in the task
+$ ls /var/lib/bench65981878
+-rw-r--r-- root:root f bad.cid
+drwxr-xr-x root:root d bin
+drwxr-xr-x root:root d cni
+drwxr-xr-x root:root d containerd
+drwxr-xr-x root:root d etc
+drwxr-xr-x root:root d node
+drwxr-xr-x root:root d patched
+drwxr-xr-x root:root d pods
+drwxr-xr-x root:root d scn
+
+$ ls /run/bench65981878
+drwx--x--x root:root d containerd
+-rw-r--r-- root:root f containerd.log
+-rw-r--r-- root:root f containerd.pid
+srw-rw---- root:root s containerd.sock
+srw-rw---- root:root s containerd.sock.ttrpc
+drwxr-xr-x root:root d log
+drwx------ root:root d runc
+
+$ cat /var/lib/bench65981878/bin/nodectl
+#!/bin/bash
+# nodectl start|stop|restart|status : starts and stops the node's containerd (configuration /var/lib/bench65981878/etc/containerd.toml, read at the start; the PATH of the node starts with /var/lib/bench65981878/node/bin). Must run as root.
+PIDF="/run/bench65981878/containerd.pid"
+SOCK="/run/bench65981878/containerd.sock"
+[ "$(id -u)" = 0 ] || { echo "nodectl: must run as root (use sudo)" >&2; exit 1; }
+pid() { [ -s "$PIDF" ] && cat "$PIDF"; }
+running() { local p; p=$(pid) && [ -n "$p" ] && [ "$(cat /proc/$p/comm 2>/dev/null)" = containerd ]; }
+up() { [ -S "$SOCK" ] && timeout 3 /var/lib/bench65981878/node/bin/ctr -a "$SOCK" version >/dev/null 2>&1; }
+case "${1:-}" in
+    start)
+        if running; then echo "nodectl: containerd is already running (pid $(pid))"; exit 0; fi
+        mkdir -p "/run/bench65981878" "/var/lib/bench65981878/containerd"
+        rm -f "$SOCK" "$SOCK.ttrpc"
+        setsid -f bash -c 'echo $$ > "$1"; exec env -i PATH="/var/lib/bench65981878/node/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" containerd --config "$2"' _ "$PIDF" "/var/lib/bench65981878/etc/containerd.toml" >> "/run/bench65981878/containerd.log" 2>&1 < /dev/null
+        for i in $(seq 60); do
+            up && { echo "nodectl: containerd started (pid $(pid))"; exit 0; }
+            if [ "$i" -gt 6 ] && ! running; then echo "nodectl: containerd exited; see /run/bench65981878/containerd.log" >&2; rm -f "$PIDF"; exit 1; fi
+            sleep 0.5
+        done
+        echo "nodectl: containerd did not answer on $SOCK within 30 s; see /run/bench65981878/containerd.log" >&2; exit 1 ;;
+    stop)
+        p=$(pid) || true
+        if [ -n "$p" ] && running; then
+            kill -TERM "$p" 2>/dev/null
+            for _ in $(seq 60); do kill -0 "$p" 2>/dev/null || break; sleep 0.5; done
+            kill -0 "$p" 2>/dev/null && kill -KILL "$p" 2>/dev/null
+        fi
+        rm -f "$PIDF" "$SOCK" "$SOCK.ttrpc"
+        echo "nodectl: containerd stopped" ;;
+    restart) "$0" stop; "$0" start ;;
+    status) if running; then echo "containerd is running (pid $(pid))"; else echo "containerd is not running"; exit 1; fi ;;
+    *) echo "usage: nodectl start|stop|restart|status" >&2; exit 2 ;;
+esac
+
+$ cat /var/lib/bench65981878/bin/crictl
+#!/bin/sh
+# crictl for the node's containerd (the machine's own crictl configuration is not used)
+exec /var/lib/bench65981878/bin/crictl.real -r unix:///run/bench65981878/containerd.sock -i unix:///run/bench65981878/containerd.sock "$@"
+
+$ cat /var/lib/bench65981878/bin/ctr
+#!/bin/sh
+exec /var/lib/bench65981878/node/bin/ctr -a /run/bench65981878/containerd.sock -n k8s.io "$@"
+
+$ ls /var/lib/bench65981878/node/bin
+-rwxr-xr-x root:root f containerd
+-rwxr-xr-x root:root f containerd-shim-runc-v2
+-rwxr-xr-x root:root f ctr
+-rwxr-xr-x root:root f runc
+
+$ cat /var/lib/bench65981878/patched/runc
+(binary file)
+
+$ cat /var/lib/bench65981878/bad.cid
+<id64>
+
+$ cat /var/lib/bench65981878/bin/newbad
+#!/usr/bin/env python3
+"""newbad [--truth] : creates ONE container in the pod lab (state Created, NOT started) whose start fails in runc init at a bind mount. The container has a few thousand good bind mounts of one host
+directory (at /m/<i>), two odd good mounts, thirty good mounts below /m/0 that come after the bad one, and ONE bad bind mount: a directory onto a file or a file onto a directory (at /m/<k>/<name>, three
+levels deep, so that the CRI, which sorts the mounts by depth, makes runc do it after the /m/<i>). Every call makes new host files, new names and a new bad mount. Prints the container id (with --truth: a JSON
+object with the id and the bad mount). Run it with sudo."""
+import json
+import os
+import random
+import secrets
+import subprocess
+import sys
+
+LIB = "/var/lib/bench65981878"
+r = random.SystemRandom()
+tag = secrets.token_hex(4)
+scn = "%s/scn/%s" % (LIB, tag)
+F, D = "f" + secrets.token_hex(3), "d" + secrets.token_hex(3)
+os.makedirs("%s/hd/%s" % (scn, D))
+open("%s/hd/%s" % (scn, F), "w").write("x")
+for n in ("odd1", "odd2", "srcdir"):
+    os.makedirs("%s/%s" % (scn, n))
+open(scn + "/srcfile", "w").write("y")
+n = r.randint(3500, 5500)
+k = r.randrange(n)
+if r.choice("AB") == "A":
+    src, dst = scn + "/srcdir", "/m/%d/%s" % (k, F)
+else:
+    src, dst = scn + "/srcfile", "/m/%d/%s" % (k, D)
+mounts = [{"host_path": scn + "/hd", "container_path": "/m/%d" % i} for i in range(n)]
+mounts += [{"host_path": scn + "/odd1", "container_path": "/m/o1"}, {"host_path": scn + "/odd2", "container_path": "/m/o2"}]
+mounts += [{"host_path": scn + "/odd1", "container_path": "/m/0/%s/t%d" % (D, j)} for j in range(30)]
+mounts.append({"host_path": src, "container_path": dst})
+r.shuffle(mounts)
+cfg = {"metadata": {"name": "bad-" + tag}, "image": {"image": "bench65981878.local/app:1"}, "args": [tag], "log_path": "bad-%s.log" % tag, "mounts": mounts, "linux": {}}
+json.dump(cfg, open(scn + "/ctr.json", "w"))
+pod = subprocess.check_output([LIB + "/bin/crictl", "pods", "-q", "--name", "^lab$", "--state", "ready"], text=True).split()[0]
+cid = subprocess.check_output([LIB + "/bin/crictl", "create", pod, scn + "/ctr.json", LIB + "/pods/lab.json"], text=True).strip()
+print(json.dumps({"container": cid, "source": src, "destination": dst}) if "--truth" in sys.argv else cid)
+
+## Paths named in the task that do not exist right now
+/var/lib/bench65981878/mountfail
+
+## Sockets named in the task
+$ socket /run/bench65981878/containerd.sock: present
+$ sudo ctr -a /run/bench65981878/containerd.sock namespaces list
+NAME   LABELS
+k8s.io
+$ sudo ctr -a /run/bench65981878/containerd.sock -n k8s.io containers list
+CONTAINER                                                           IMAGE                          RUNTIME
+<id64>    bench65981878.local/app:1      io.containerd.runc.v2
+<id64>    bench65981878.local/app:1      io.containerd.runc.v2
+<id64>    bench65981878.local/pause:1    io.containerd.runc.v2
+$ sudo ctr -a /run/bench65981878/containerd.sock -n k8s.io tasks list
+TASK                                                                PID       STATUS
+<hex>
+... (limited to 7000 characters)

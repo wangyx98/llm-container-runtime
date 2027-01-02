@@ -1,0 +1,77 @@
+# Environment snapshot (read-only; taken after setup, before your commands run)
+
+## Who the commands run as
+$ id
+uid=1000(ubuntu) gid=1000(ubuntu) groups=1000(ubuntu),4(adm),20(dialout),24(cdrom),25(floppy),27(sudo),29(audio),30(dip),44(video),46(plugdev),118(netdev),119(lxd)
+$ sudo -n true
+passwordless sudo: yes
+
+## Host
+$ uname -srm
+Linux 5.15.0-208-generic aarch64
+$ grep PRETTY_NAME /etc/os-release
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+$ stat -fc %T /sys/fs/cgroup
+cgroup2fs
+
+## Installed runtime tools
+$ runc --version
+runc version 1.3.4
+commit: v1.3.4-0-gd6d73eb8
+spec: 1.2.1
+$ containerd --version
+containerd github.com/containerd/containerd/v2 v2.2.1 <hex>
+$ ctr --version
+ctr github.com/containerd/containerd/v2 v2.2.1
+$ crictl --version
+crictl version v1.34.0
+$ nerdctl --version
+nerdctl version 2.1.6
+
+## Files and directories named in the task
+$ ls /var/lib/bench49877639/plugin
+-rw-r--r-- root:root f config.json
+drwxr-xr-x root:root d rootfs
+
+$ ls /run/docker/plugins
+
+
+$ ls /var/lib/bench49877639
+drwx------ root:root d containerd
+drwx--x--- root:root d docker
+drwxr-xr-x root:root d etc
+drwxr-xr-x root:root d plugin
+
+$ ls /run/bench49877639
+-rw-r--r-- root:root f containerd.log
+-rw-r--r-- root:root f containerd.pid
+srw-rw---- root:root s containerd.sock
+srw-rw---- root:root s containerd.sock.ttrpc
+drwx--x--x root:root d ctd
+-rw-r--r-- root:root f docker.pid
+srw-rw---- root:root s docker.sock
+-rw-r--r-- root:root f dockerd.log
+-rw-r--r-- root:root f dockerd.pid
+drwxr-xr-x root:root d exec
+
+## Paths named in the task that do not exist right now
+/etc/docker/plugins
+
+## Services named in the task
+$ systemctl is-active / is-enabled / cat plugin.service
+active: inactive
+enabled: Failed to get unit file state for plugin.service: No such file or directory
+No files found for plugin.service.
+
+## Sockets named in the task
+$ socket /run/bench49877639/docker.sock: present
+$ sudo crictl -r unix:///run/bench49877639/docker.sock -i unix:///run/bench49877639/docker.sock pods
+time="<timestamp>" level=fatal msg="validate service connection: validate CRI v1 runtime API for endpoint \"unix:///run/bench49877639/docker.sock\": rpc error: code = Unavailable desc = connection error: desc = \"error reading server preface: http2: failed reading the frame payload: http2: frame too large, note that the frame header looked like an HTTP/1.1 header\""
+$ sudo crictl -r unix:///run/bench49877639/docker.sock -i unix:///run/bench49877639/docker.sock ps -a
+time="<timestamp>" level=fatal msg="validate service connection: validate CRI v1 runtime API for endpoint \"unix:///run/bench49877639/docker.sock\": rpc error: code = Unavailable desc = connection error: desc = \"error reading server preface: http2: failed reading the frame payload: http2: frame too large, note that the frame header looked like an HTTP/1.1 header\""
+
+$ ls /run/docker/plugins/sysd.sock
+(no such socket)
+
+$ ls /sysd.sock
+(no such socket)

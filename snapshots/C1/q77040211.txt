@@ -1,0 +1,115 @@
+# Environment snapshot (read-only; taken after setup, before your commands run)
+
+## Who the commands run as
+$ id
+uid=1000(ubuntu) gid=1000(ubuntu) groups=1000(ubuntu),4(adm),20(dialout),24(cdrom),25(floppy),27(sudo),29(audio),30(dip),44(video),46(plugdev),118(netdev),119(lxd)
+$ sudo -n true
+passwordless sudo: yes
+
+## Host
+$ uname -srm
+Linux 5.15.0-208-generic aarch64
+$ grep PRETTY_NAME /etc/os-release
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+$ stat -fc %T /sys/fs/cgroup
+cgroup2fs
+
+## Installed runtime tools
+$ runc --version
+runc version 1.3.4
+commit: v1.3.4-0-gd6d73eb8
+spec: 1.2.1
+$ containerd --version
+containerd github.com/containerd/containerd/v2 v2.2.1 <hex>
+$ ctr --version
+ctr github.com/containerd/containerd/v2 v2.2.1
+$ crictl --version
+crictl version v1.34.0
+$ nerdctl --version
+nerdctl version 2.1.6
+
+## Files and directories named in the task
+$ cat /var/lib/bench77040211/bin/nodectl
+#!/bin/bash
+# nodectl start|stop|restart|status node1|node2|node3|node4|all
+LIB=/var/lib/bench77040211
+[ "$(id -u)" = 0 ] || { echo "nodectl: must run as root (use sudo)" >&2; exit 1; }
+usage() { echo "usage: nodectl start|stop|restart|status node1|node2|node3|node4|all" >&2; exit 2; }
+one() {
+    local cmd=$1 n=$2 d=$LIB/$2
+    local pidf=$d/containerd.pid sock=$d/run/containerd.sock
+    local pid=""; [ -s "$pidf" ] && pid=$(cat "$pidf")
+    local running=0; [ -n "$pid" ] && [ "$(cat /proc/$pid/comm 2>/dev/null)" = containerd ] && running=1
+    case "$cmd" in
+    start)
+        [ "$running" = 1 ] && { echo "nodectl: $n is already running (pid $pid)"; return 0; }
+        mkdir -p "$d/run" "$d/log"
+        setsid -f bash -c 'echo $$ > "$1/containerd.pid"; exec env -i PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin containerd --config "$1/etc/config.toml"' _ "$d" >> "$d/log/containerd.log" 2>&1 < /dev/null
+        for _ in $(seq 60); do
+            [ -S "$sock" ] && timeout 3 crictl -r "unix://$sock" -i "unix://$sock" version >/dev/null 2>&1 && { echo "nodectl: $n started (pid $(cat "$pidf"))"; return 0; }
+            sleep 0.5
+        done
+        echo "nodectl: $n did not answer on $sock within 30 s; see $d/log/containerd.log" >&2; return 1 ;;
+    stop)
+        if [ "$running" = 1 ]; then
+            kill -TERM "$pid" 2>/dev/null
+            for _ in $(seq 60); do kill -0 "$pid" 2>/dev/null || break; sleep 0.5; done
+            kill -0 "$pid" 2>/dev/null && kill -KILL "$pid" 2>/dev/null
+        fi
+        rm -f "$pidf" "$sock" "$sock.ttrpc"; echo "nodectl: $n stopped" ;;
+    restart) one stop "$n"; one start "$n" ;;
+    status) if [ "$running" = 1 ]; then echo "$n is running (pid $pid)"; else echo "$n is not running"; return 1; fi ;;
+    esac
+}
+cmd=${1:-}; target=${2:-}
+case "$cmd" in start|stop|restart|status) ;; *) usage ;; esac
+case "$target" in
+    node1|node2|node3|node4) one "$cmd" "$target" ;;
+    all) rc=0; for n in node1 node2 node3 node4; do one "$cmd" "$n" || rc=1; done; exit $rc ;;
+    *) usage ;;
+esac
+
+$ ls /var/lib/bench77040211
+-rw-r--r-- root:root f argus.ref
+drwxr-xr-x root:root d bin
+drwxr-xr-x root:root d node1
+drwxr-xr-x root:root d node2
+drwxr-xr-x root:root d node3
+drwxr-xr-x root:root d node4
+drwxr-xr-x root:root d pki
+drwx------ root:root d registry
+
+$ cat /var/lib/bench77040211/pki/ca.crt
+(PEM certificate, not shown)
+
+$ cat /var/lib/bench77040211/argus.ref
+10.77.40.11:5000/argus@sha256:<id64>
+
+$ ls /var/lib/bench77040211/bin
+-rwxr-xr-x root:root f nodectl
+-rwxr-xr-x root:root f registry
+
+$ ls /etc/ssl
+drwxr-xr-x root:root d certs
+-rw-r--r-- root:root f openssl.cnf
+drwx------ root:root d private
+
+## Paths named in the task that do not exist right now
+/etc/config.toml
+
+## Sockets named in the task
+$ ls /run/containerd.sock
+(no such socket)
+
+$ socket /var/lib/bench77040211/node1/run/containerd.sock: present
+$ sudo ctr -a /var/lib/bench77040211/node1/run/containerd.sock namespaces list
+NAME   LABELS
+k8s.io
+$ sudo ctr -a /var/lib/bench77040211/node1/run/containerd.sock -n k8s.io containers list
+CONTAINER    IMAGE    RUNTIME
+$ sudo ctr -a /var/lib/bench77040211/node1/run/containerd.sock -n k8s.io tasks list
+TASK    PID    STATUS
+$ sudo crictl -r unix:///var/lib/bench77040211/node1/run/containerd.sock -i unix:///var/lib/bench77040211/node1/run/containerd.sock pods
+POD ID              CREATED             STATE               NAME                NAMESPACE           ATTEMPT             RUNTIME
+$ sudo crictl -r unix:///var/lib/bench77040211/node1/run/containerd.sock -i unix:///var/lib/bench77040211/node1/run/containerd.sock ps -a
+CONTAINER           IMAGE               CREATED             STATE               NAME                ATTEMPT             POD ID              POD                 NAMESPACE

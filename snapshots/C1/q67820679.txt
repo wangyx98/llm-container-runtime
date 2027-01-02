@@ -1,0 +1,53 @@
+# Environment snapshot (read-only; taken after setup, before your commands run)
+
+## Who the commands run as
+$ id
+uid=1000(ubuntu) gid=1000(ubuntu) groups=1000(ubuntu),4(adm),20(dialout),24(cdrom),25(floppy),27(sudo),29(audio),30(dip),44(video),46(plugdev),118(netdev),119(lxd)
+$ sudo -n true
+passwordless sudo: yes
+
+## Host
+$ uname -srm
+Linux 5.15.0-208-generic aarch64
+$ grep PRETTY_NAME /etc/os-release
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+$ stat -fc %T /sys/fs/cgroup
+cgroup2fs
+
+## Installed runtime tools
+$ runc --version
+runc version 1.3.4
+commit: v1.3.4-0-gd6d73eb8
+spec: 1.2.1
+$ containerd --version
+containerd github.com/containerd/containerd/v2 v2.2.1 <hex>
+$ ctr --version
+ctr github.com/containerd/containerd/v2 v2.2.1
+$ crictl --version
+crictl version v1.34.0
+$ nerdctl --version
+nerdctl version 2.1.6
+
+## Files and directories named in the task
+$ ls /tmp/bench67820679/out
+
+
+## Paths named in the task that do not exist right now
+/out/probe.txt
+/tmp/bench67820679/out/probe.txt
+
+## Sockets named in the task
+$ socket /run/bench67820679/containerd.sock: present
+$ sudo ctr -a /run/bench67820679/containerd.sock namespaces list
+NAME          LABELS
+bench67820679
+$ sudo ctr -a /run/bench67820679/containerd.sock -n bench67820679 containers list
+CONTAINER            IMAGE    RUNTIME
+bench67820679-app    -        io.containerd.runc.v2
+$ sudo ctr -a /run/bench67820679/containerd.sock -n bench67820679 tasks list
+TASK                 PID       STATUS
+bench67820679-app    <pid>    RUNNING
+$ sudo crictl -r unix:///run/bench67820679/containerd.sock -i unix:///run/bench67820679/containerd.sock pods
+POD ID              CREATED             STATE               NAME                NAMESPACE           ATTEMPT             RUNTIME
+$ sudo crictl -r unix:///run/bench67820679/containerd.sock -i unix:///run/bench67820679/containerd.sock ps -a
+CONTAINER           IMAGE               CREATED             STATE               NAME                ATTEMPT             POD ID              POD                 NAMESPACE

@@ -1,0 +1,86 @@
+# Environment snapshot (read-only; taken after setup, before your commands run)
+
+## Who the commands run as
+$ id
+uid=1000(ubuntu) gid=1000(ubuntu) groups=1000(ubuntu),4(adm),20(dialout),24(cdrom),25(floppy),27(sudo),29(audio),30(dip),44(video),46(plugdev),118(netdev),119(lxd)
+$ sudo -n true
+passwordless sudo: yes
+
+## Host
+$ uname -srm
+Linux 5.15.0-208-generic aarch64
+$ grep PRETTY_NAME /etc/os-release
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+$ stat -fc %T /sys/fs/cgroup
+cgroup2fs
+
+## Installed runtime tools
+$ runc --version
+runc version 1.3.4
+commit: v1.3.4-0-gd6d73eb8
+spec: 1.2.1
+$ containerd --version
+containerd github.com/containerd/containerd/v2 v2.2.1 <hex>
+$ ctr --version
+ctr github.com/containerd/containerd/v2 v2.2.1
+$ crictl --version
+crictl version v1.34.0
+$ nerdctl --version
+nerdctl version 2.1.6
+
+## Files and directories named in the task
+$ cat /tmp/bench59763024/bin/node-crictl
+#!/bin/sh
+# node-crictl ARGS...: crictl against the node's containerd (socket /run/bench59763024/containerd.sock; it calls sudo itself)
+exec sudo /usr/local/bin/crictl --runtime-endpoint unix:///run/bench59763024/containerd.sock --image-endpoint unix:///run/bench59763024/containerd.sock "$@"
+
+$ cat /tmp/bench59763024/bin/node-ctr
+#!/bin/sh
+# node-ctr ARGS...: ctr against the node's containerd (socket /run/bench59763024/containerd.sock; it calls sudo itself). The CRI's images are in the namespace k8s.io
+exec sudo /usr/local/bin/ctr -a /run/bench59763024/containerd.sock "$@"
+
+$ cat /tmp/bench59763024/bin/node-apply
+#!/bin/bash
+# node-apply: apply the deployment files /var/lib/bench59763024/deploy/pod.json and controller.json: the controller pod is removed and made again, the container started (like kubectl apply for this node)
+[ "$(id -u)" = 0 ] || exec sudo "$0" "$@"
+CR="/usr/local/bin/crictl --runtime-endpoint unix:///run/bench59763024/containerd.sock --image-endpoint unix:///run/bench59763024/containerd.sock"
+for p in $($CR pods --name ingress-nginx-controller -q 2>/dev/null); do $CR stopp "$p" >/dev/null 2>&1; $CR rmp "$p" >/dev/null 2>&1; done
+: > "/run/bench59763024/logs/controller.log"
+P=$($CR runp /var/lib/bench59763024/deploy/pod.json 2>/dev/null | tail -1) || exit 1
+[ -n "$P" ] || { echo "node-apply: the pod could not be made"; exit 1; }
+C=$($CR create "$P" /var/lib/bench59763024/deploy/controller.json /var/lib/bench59763024/deploy/pod.json 2>&1 | tail -1)
+case "$C" in *[!0-9a-f]*|"") echo "node-apply: the container could not be made: $C"; exit 1 ;; esac
+$CR start "$C" >/dev/null 2>&1 || { echo "node-apply: the container could not be started"; exit 1; }
+sleep 1
+echo "pod $P"; $CR ps -a --pod "$P" 2>/dev/null
+
+$ cat /var/lib/bench59763024/deploy/pod.json
+{"metadata": {"name": "ingress-nginx-controller", "namespace": "ingress-nginx", "uid": "bench59763024-controller", "attempt": 0}, "log_directory": "/run/bench59763024/logs",
+ "linux": {"security_context": {"namespace_options": {"network": 2}}}}
+
+$ cat /run/bench59763024/logs/controller.log
+<timestamp> stdout F I0101 00:00:00 main.go:150] starting the controller as uid 101
+<timestamp> stdout F F ssl.go:389 unexpected error storing fake SSL Cert: could not create PEM certificate file /etc/ingress-controller/ssl/default-fake-certificate.pem: cp: can't create '/etc/ingress-controller/ssl/default-fake-certificate.pem': Permission denied
+
+## Paths named in the task that do not exist right now
+/etc/ingress-controller/ssl/default-fake-certificate.pem
+/etc/ingress-controller
+
+## Sockets named in the task
+$ socket /run/bench59763024/containerd.sock: present
+$ sudo ctr -a /run/bench59763024/containerd.sock namespaces list
+NAME   LABELS
+k8s.io
+$ sudo ctr -a /run/bench59763024/containerd.sock -n k8s.io containers list
+CONTAINER                                                           IMAGE                                   RUNTIME
+<id64>    localhost/bench59763024/controller:1    io.containerd.runc.v2
+<id64>    localhost/bench59763024/pause:1         io.containerd.runc.v2
+$ sudo ctr -a /run/bench59763024/containerd.sock -n k8s.io tasks list
+TASK                                                                PID       STATUS
+<id64>    <pid>    RUNNING
+$ sudo crictl -r unix:///run/bench59763024/containerd.sock -i unix:///run/bench59763024/containerd.sock pods
+POD ID              CREATED             STATE               NAME                       NAMESPACE           ATTEMPT             RUNTIME
+<id>       <age> ago       Ready               ingress-nginx-controller   ingress-nginx       0                   (default)
+$ sudo crictl -r unix:///run/bench59763024/containerd.sock -i unix:///run/bench59763024/containerd.sock ps -a
+CONTAINER           IMAGE                                  CREATED             STATE               NAME                ATTEMPT             POD ID              POD                 NAMESPACE
+<id>       localhost/bench59763024/controller:1   <age> ago       Exited              controller          0                   <id>       unknown             unknown

@@ -1,0 +1,229 @@
+=== q56996594: snapshot exists, skipped ===
+=== q59759658: snapshot exists, skipped ===
+=== q59812500: snapshot exists, skipped ===
+=== q60714937 (networking) ===
+  note: no snapshot_probe.sh for q60714937: generic part + task-driven state (3620 chars)
+  note: no snapshot_probe.sh for q60714937: generic part + task-driven state (3620 chars)
+  verified: two collections are identical
+  wrote /home/ubuntu/c1-snapshot/llm-container-runtime/snapshots/C1/q60714937.txt  sha256=e7be4935ae70e06d  4431 chars
+=== q61058619: snapshot exists, skipped ===
+=== q63515845 (diagnostics) ===
+  note: no snapshot_probe.sh for q63515845: generic part + task-driven state (2772 chars)
+  note: no snapshot_probe.sh for q63515845: generic part + task-driven state (2732 chars)
+  NOT DETERMINISTIC between two collections -- fix the probe or normalize():
+--- run1
++++ run2
+@@ -70,10 +70,10 @@
+ $ sudo crictl -r unix:///run/bench63515845/crio.sock -i unix:///run/bench63515845/crio.sock pods
+-POD ID              CREATED                  STATE               NAME                NAMESPACE           ATTEMPT             RUNTIME
+-<id>       <age> ago             Ready               db                  bench               1                   (default)
+-<id>       <age> ago             Ready               web                 bench               1                   (default)
+-<id>       <age> ago   Ready               reporter            bench               1                   (default)
++POD ID              CREATED             STATE               NAME                NAMESPACE           ATTEMPT             RUNTIME
++<id>       <age> ago        Ready               db                  bench               1                   (default)
++<id>       <age> ago        Ready               reporter            bench               1                   (default)
++<id>       <age> ago        Ready               web                 bench               1                   (default)
+ $ sudo crictl -r unix:///run/bench63515845/crio.sock -i unix:///run/bench63515845/crio.sock ps -a
+-CONTAINER           IMAGE                                CREATED                  STATE               NAME                ATTEMPT             POD ID              POD                 NAMESPACE
+-<id>       localhost/bench63515845/reporter:1   <age> ago             Running             app                 0                   <id>       unknown             unknown
+-<id>       localhost/bench63515845/reporter:1   <age> ago             Running             app                 0                   <id>       unknown             unknown
+-<id>       localhost/bench63515845/reporter:1   <age> ago   Exited              reporter            0                   <id>       unknown             unknown
++CONTAINER           IMAGE                                CREATED             STATE               NAME                ATTEMPT             POD ID              POD                 NAMESPACE
++<id>       localhost/bench63515845/reporter:1   <age> ago        Exited              reporter            0                   <id>       unknown             unknown
++<id>       localhost/bench63515845/reporter:1   <age> ago        Running             app                 0                   <id>       unknown             unknown
++<id>       localhost/bench63515845/reporter:1   <age> ago        Running             app                 0                   <id>       unknown             unknown
+=== q63752123 (filesystem) ===
+  note: no snapshot_probe.sh for q63752123: generic part + task-driven state (2186 chars)
+  note: no snapshot_probe.sh for q63752123: generic part + task-driven state (2186 chars)
+  verified: two collections are identical
+  wrote /home/ubuntu/c1-snapshot/llm-container-runtime/snapshots/C1/q63752123.txt  sha256=ab0a530f4f432b04  2991 chars
+=== q65393959 (isolation) ===
+  note: no snapshot_probe.sh for q65393959: generic part + task-driven state (3226 chars)
+  note: no snapshot_probe.sh for q65393959: generic part + task-driven state (3226 chars)
+  verified: two collections are identical
+  wrote /home/ubuntu/c1-snapshot/llm-container-runtime/snapshots/C1/q65393959.txt  sha256=4ced88336856dcad  3948 chars
+=== q66642654: snapshot exists, skipped ===
+=== q67820679 (compatibility) ===
+  note: no snapshot_probe.sh for q67820679: generic part + task-driven state (1225 chars)
+  note: no snapshot_probe.sh for q67820679: generic part + task-driven state (1225 chars)
+  verified: two collections are identical
+  wrote /home/ubuntu/c1-snapshot/llm-container-runtime/snapshots/C1/q67820679.txt  sha256=3753bca6e2664fbc  2012 chars
+=== q71709053: snapshot exists, skipped ===
+=== q72518766: snapshot exists, skipped ===
+=== q73631968: snapshot exists, skipped ===
+=== q73712931: snapshot exists, skipped ===
+=== q73982083: snapshot exists, skipped ===
+=== q74595635: snapshot exists, skipped ===
+=== q74903831: snapshot exists, skipped ===
+=== q75294704: snapshot exists, skipped ===
+=== q75845783 (compatibility) ===
+  note: no snapshot_probe.sh for q75845783: generic part + task-driven state (7025 chars)
+  note: no snapshot_probe.sh for q75845783: generic part + task-driven state (7025 chars)
+  verified: two collections are identical
+  REFUSED: snapshot repeats lines of the oracle / reference solution:
+    reference_solution.sh: app: nerdctl-pod
+    reference_solution.sh: name: nerdctl-pod
+    reference_solution.sh: image: bench75845783.local/nerdctl-pod:1
+    reference_solution.sh: value: /var/lib/bench75845783/cni/bin
+    reference_solution.sh: value: /var/lib/bench75845783/cni/net.d
+    reference_solution.sh: path: /run/bench75845783/containerd.sock
+=== q76980610: snapshot exists, skipped ===
+=== q78631941 (networking) ===
+  note: no snapshot_probe.sh for q78631941: generic part + task-driven state (7034 chars)
+  note: no snapshot_probe.sh for q78631941: generic part + task-driven state (7034 chars)
+  NOT DETERMINISTIC between two collections -- fix the probe or normalize():
+--- run1
++++ run2
+@@ -41,8 +41,8 @@
+ {"address":"/run/bench78631941/soci.sock","level":"info","msg":"soci-snapshotter-grpc successfully started","time":"<timestamp>"}
+-{"key":"bench78631941/1/extract-<n>-PGN_ sha256:<id64>","level":"info","msg":"preparing filesystem mount at mountpoint=/var/lib/bench78631941/soci/root/snapshotter/snapshots/1/fs","parent":"","time":"<timestamp>"}
+-{"error":"unable to fetch SOCI artifacts for image \"10.78.63.2:5000/app:seed\": no valid SOCI index found: could not fetch manifest: Get \"https://10.78.63.2:5000/v2/app/manifests/sha256:<id64>\": unknown \"unknown\": giving up request after 9 attempt(s): Get \"https://10.78.63.2:5000/v2/app/manifests/sha256:<id64>\": http: server gave HTTP response to HTTPS client","key":"bench78631941/1/extract-<n>-PGN_ sha256:<id64>","level":"warning","msg":"failed to prepare remote snapshot","parent":"","remote-snapshot-prepared":"false","time":"<timestamp>"}
+-{"defer-snapshot-runtime":"true","error":null,"key":"bench78631941/1/extract-<n>-PGN_ sha256:<id64>","level":"warning","msg":"no valid SOCI index found; deferring to container runtime","parent":"","time":"<timestamp>"}
+-{"key":"bench78631941-ctl/1/extract-<n> sha256:<id64>","level":"info","msg":"preparing filesystem mount at mountpoint=/var/lib/bench78631941/soci/root/snapshotter/snapshots/3/fs","parent":"","time":"<timestamp>"}
+-{"error":"unable to fetch SOCI artifacts for image \"10.78.63.2:5000/app:ctlproblem\": no valid SOCI index found: could not fetch manifest: Get \"https://10.78.63.2:5000/v2/app/manifests/sha256:<id64>\": unknown \"unknown\": giving up request after 9 attempt(s): Get \"https://10.78.63.2:5000/v2/app/manifests/sha256:<id64>\": http: server gave HTTP response to HTTPS client","key":"bench78631941-ctl/1/extract-<n> sha256:<id64>","level":"warning","msg":"failed to prepare remote snapshot","parent":"","remote-snapshot-prepared":"false","time":"<timestamp>"}
+-{"defer-snapshot-runtime":"true","error":null,"key":"bench78631941-ctl/1/extract-<n> sha256:<id64>","level":"warning","msg":"no valid SOCI index found; deferring to container runtime","parent":"","time":"<timestamp>"}
++{"key":"bench78631941/1/extract-<n> sha256:<id64>","level":"info","msg":"preparing filesystem mount at mountpoint=/var/lib/bench78631941/soci/root/snapshotter/snapshots/1/fs","parent":"","time":"<timestamp>"}
++{"error":"unable to fetch SOCI artifacts for image \"10.78.63.2:5000/app:seed\": no valid SOCI index found: could not fetch manifest: Get \"https://10.78.63.2:5000/v2/app/manifests/sha256:<id64>\": unknown \"unknown\": giving up request after 9 attempt(s): Get \"https://10.78.63.2:5000/v2/app/manifests/sha256:<id64>\": http: server gave HTTP response to HTTPS client","key":"bench78631941/1/extract-<n> sha256:<id64>","level":"warning","msg":"failed to prepare remote snapshot","parent":"","remote-snapshot-prepared":"false","time":"<timestamp>"}
++{"defer-snapshot-runtime":"true","error":null,"key":"bench78631941/1/extract-<n> sha256:<id64>","level":"warning","msg":"no valid SOCI index found; deferring to container runtime","parent":"","time":"<timestamp>"}
++{"key":"bench78631941-ctl/1/extract-<n>-FH-s sha256:<id64>","level":"info","msg":"preparing filesystem mount at mountpoint=/var/lib/bench78631941/soci/root/snapshotter/snapshots/3/fs","parent":"","time":"<timestamp>"}
++{"error":"unable to fetch SOCI artifacts for image \"10.78.63.2:5000/app:ctlproblem\": no valid SOCI index found: could not fetch manifest: Get \"https://10.78.63.2:5000/v2/app/manifests/sha256:<id64>\": unknown \"unknown\": giving up request after 9 attempt(s): Get \"https://10.78.63.2:5000/v2/app/manifests/sha256:<id64>\": http: server gave HTTP response to HTTPS client","key":"bench78631941-ctl/1/extract-<n>-FH-s sha256:<id64>","level":"warning","msg":"failed to prepare remote snapshot","parent":"","remote-snapshot-prepared":"false","time":"<timestamp>"}
++{"defer-snapshot-runtime":"true","error":null,"key":"bench78631941-ctl/1/extract-<n>-FH-s sha256:<id64>","level":"warning","msg":"no valid SOCI index found; deferring to container runtime","parent":"","time":"<timestamp>"}
+ {"level":"info","msg":"Got terminated","time":"<timestamp>"}
+@@ -52,3 +52,3 @@
+ {"address":"/run/bench78631941/soci.sock","level":"info","msg":"soci-snapshotter-grpc successfully started","time":"<timestamp>"}
+-{"key":"bench78631941-ctl/4/extract-<n> sha256:<id64>","level":"info","msg":"preparing filesystem mount at mountpoint=/var/lib/bench78631941/soci/root/sn
++{"key":"bench78631941-ctl/4/extract-<n>-Dw_9 sha256:<id64>","level":"info","msg":"preparing filesystem mount at mountpoint=/var/lib/bench78631941/soci/root/sn
+ 
+=== q79297389: snapshot exists, skipped ===
+=== q49877639 (configuration) ===
+  note: no snapshot_probe.sh for q49877639: generic part + task-driven state (2134 chars)
+  note: no snapshot_probe.sh for q49877639: generic part + task-driven state (2134 chars)
+  verified: two collections are identical
+  wrote /home/ubuntu/c1-snapshot/llm-container-runtime/snapshots/C1/q49877639.txt  sha256=d00cb9764e26e6fa  2917 chars
+=== q58642878: snapshot exists, skipped ===
+=== q59393496 (compatibility) ===
+  note: no snapshot_probe.sh for q59393496: generic part + task-driven state (2085 chars)
+  note: no snapshot_probe.sh for q59393496: generic part + task-driven state (2085 chars)
+  verified: two collections are identical
+  wrote /home/ubuntu/c1-snapshot/llm-container-runtime/snapshots/C1/q59393496.txt  sha256=1211d16d9e758d97  2867 chars
+=== q62874903: snapshot exists, skipped ===
+=== q64401699: snapshot exists, skipped ===
+=== q64540738 (configuration) ===
+  note: no snapshot_probe.sh for q64540738: generic part + task-driven state (7034 chars)
+  note: no snapshot_probe.sh for q64540738: generic part + task-driven state (7034 chars)
+  NOT DETERMINISTIC between two collections -- fix the probe or normalize():
+--- run1
++++ run2
+@@ -32,3 +32,3 @@
+ $ cat /var/lib/faasd/secrets/basic-auth-password
+-D1kerVYvCTSyOL_y
++S1FbWG__PqCUL3fm
+ 
+=== q65576292: snapshot exists, skipped ===
+=== q65981878 (diagnostics) ===
+  note: no snapshot_probe.sh for q65981878: generic part + task-driven state (7034 chars)
+  note: no snapshot_probe.sh for q65981878: generic part + task-driven state (7034 chars)
+  verified: two collections are identical
+  wrote /home/ubuntu/c1-snapshot/llm-container-runtime/snapshots/C1/q65981878.txt  sha256=690b0400d73d63d8  7539 chars
+=== q69088569 (compatibility) ===
+  note: no snapshot_probe.sh for q69088569: generic part + task-driven state (3365 chars)
+  note: no snapshot_probe.sh for q69088569: generic part + task-driven state (3365 chars)
+  NOT DETERMINISTIC between two collections -- fix the probe or normalize():
+--- run1
++++ run2
+@@ -114,3 +114,3 @@
+ POD ID              CREATED             STATE               NAME                    NAMESPACE           ATTEMPT             RUNTIME
+-<id>       <age> ago       Ready               argus-75dff88c8-qcbkn   default             0                   (default)
++<id>       <age> ago       Ready               argus-75dff88c8-cfsfh   default             0                   (default)
+ $ sudo crictl -r unix:///run/bench69088569/containerd.sock -i unix:///run/bench69088569/containerd.sock ps -a
+=== q70089899: snapshot exists, skipped ===
+=== q71218538 (filesystem) ===
+  note: no snapshot_probe.sh for q71218538: generic part + task-driven state (1756 chars)
+  note: no snapshot_probe.sh for q71218538: generic part + task-driven state (1756 chars)
+  verified: two collections are identical
+  REFUSED: snapshot repeats lines of the oracle / reference solution:
+    reference_solution.sh: sudo crictl ps -a
+=== q72298729 (configuration) ===
+  note: no snapshot_probe.sh for q72298729: generic part + task-driven state (3489 chars)
+  note: no snapshot_probe.sh for q72298729: generic part + task-driven state (3489 chars)
+  verified: two collections are identical
+  wrote /home/ubuntu/c1-snapshot/llm-container-runtime/snapshots/C1/q72298729.txt  sha256=3e0a4e9ae80196b7  4225 chars
+=== q72528378 (networking) ===
+  note: no snapshot_probe.sh for q72528378: generic part + task-driven state (7034 chars)
+  note: no snapshot_probe.sh for q72528378: generic part + task-driven state (7034 chars)
+  verified: two collections are identical
+  wrote /home/ubuntu/c1-snapshot/llm-container-runtime/snapshots/C1/q72528378.txt  sha256=e401b2f3d50914e5  5379 chars
+=== q75052934 (filesystem) ===
+  note: no snapshot_probe.sh for q75052934: generic part + task-driven state (2387 chars)
+  note: no snapshot_probe.sh for q75052934: generic part + task-driven state (2387 chars)
+  verified: two collections are identical
+  wrote /home/ubuntu/c1-snapshot/llm-container-runtime/snapshots/C1/q75052934.txt  sha256=8679e4ddc86d5fca  2768 chars
+=== q77040211 (compatibility) ===
+  note: no snapshot_probe.sh for q77040211: generic part + task-driven state (3940 chars)
+  note: no snapshot_probe.sh for q77040211: generic part + task-driven state (3940 chars)
+  verified: two collections are identical
+  wrote /home/ubuntu/c1-snapshot/llm-container-runtime/snapshots/C1/q77040211.txt  sha256=c4bdae8a5eab505e  4692 chars
+=== q78132064: snapshot exists, skipped ===
+=== q78814823: snapshot exists, skipped ===
+=== q37420728: snapshot exists, skipped ===
+=== q59763024 (filesystem) ===
+  note: no snapshot_probe.sh for q59763024: generic part + task-driven state (4456 chars)
+  note: no snapshot_probe.sh for q59763024: generic part + task-driven state (4456 chars)
+  verified: two collections are identical
+  wrote /home/ubuntu/c1-snapshot/llm-container-runtime/snapshots/C1/q59763024.txt  sha256=b565ab0e33a13728  4982 chars
+=== q59811664: snapshot exists, skipped ===
+=== q63115522 (diagnostics) ===
+  note: no snapshot_probe.sh for q63115522: generic part + task-driven state (7021 chars)
+  note: no snapshot_probe.sh for q63115522: generic part + task-driven state (7021 chars)
+  verified: two collections are identical
+  wrote /home/ubuntu/c1-snapshot/llm-container-runtime/snapshots/C1/q63115522.txt  sha256=25efb75412cea756  7013 chars
+=== q64460740 (filesystem) ===
+  note: no snapshot_probe.sh for q64460740: generic part + task-driven state (2467 chars)
+  note: no snapshot_probe.sh for q64460740: generic part + task-driven state (2467 chars)
+  verified: two collections are identical
+  wrote /home/ubuntu/c1-snapshot/llm-container-runtime/snapshots/C1/q64460740.txt  sha256=f872b732b0756539  2814 chars
+=== q67607380 (filesystem) ===
+  note: no snapshot_probe.sh for q67607380: generic part + task-driven state (1852 chars)
+  note: no snapshot_probe.sh for q67607380: generic part + task-driven state (1852 chars)
+  verified: two collections are identical
+  wrote /home/ubuntu/c1-snapshot/llm-container-runtime/snapshots/C1/q67607380.txt  sha256=a901a066da6102ae  2663 chars
+=== q70231694 (compatibility) ===
+  note: no snapshot_probe.sh for q70231694: generic part + task-driven state (6680 chars)
+  note: no snapshot_probe.sh for q70231694: generic part + task-driven state (6680 chars)
+  verified: two collections are identical
+  REFUSED: snapshot repeats lines of the oracle / reference solution:
+    reference_solution.sh: image: bench70231694.local/builder:1
+    reference_solution.sh: path: /var/lib/bench70231694/workspace
+    reference_solution.sh: path: /run/bench70231694/containerd.sock
+=== q72120811 (compatibility) ===
+  note: no snapshot_probe.sh for q72120811: generic part + task-driven state (1551 chars)
+  note: no snapshot_probe.sh for q72120811: generic part + task-driven state (1551 chars)
+  verified: two collections are identical
+  wrote /home/ubuntu/c1-snapshot/llm-container-runtime/snapshots/C1/q72120811.txt  sha256=09f51939855b7b4a  2310 chars
+=== q72990088: snapshot exists, skipped ===
+=== q73029815: snapshot exists, skipped ===
+=== q74677606 (compatibility) ===
+  note: no snapshot_probe.sh for q74677606: generic part + task-driven state (2328 chars)
+  note: no snapshot_probe.sh for q74677606: generic part + task-driven state (2328 chars)
+  verified: two collections are identical
+  wrote /home/ubuntu/c1-snapshot/llm-container-runtime/snapshots/C1/q74677606.txt  sha256=be2dca96e1d4be5c  3087 chars
+=== q75697723: snapshot exists, skipped ===
+=== q76379942: snapshot exists, skipped ===
+=== q76435593: snapshot exists, skipped ===
+=== q77179505: snapshot exists, skipped ===
+=== q78018481 (configuration) ===
+  note: no snapshot_probe.sh for q78018481: generic part + task-driven state (3693 chars)
+  note: no snapshot_probe.sh for q78018481: generic part + task-driven state (3693 chars)
+  verified: two collections are identical
+  wrote /home/ubuntu/c1-snapshot/llm-container-runtime/snapshots/C1/q78018481.txt  sha256=e5595f5b9ffb1edd  4342 chars
+=== q78400979: snapshot exists, skipped ===
+=== q78821163 (networking) ===
+  note: no snapshot_probe.sh for q78821163: generic part + task-driven state (1883 chars)
+  note: no snapshot_probe.sh for q78821163: generic part + task-driven state (1883 chars)
+  verified: two collections are identical
+  wrote /home/ubuntu/c1-snapshot/llm-container-runtime/snapshots/C1/q78821163.txt  sha256=b1536ca5213a13c0  2670 chars
+
+manifest: /home/ubuntu/c1-snapshot/llm-container-runtime/snapshots/C1/manifest.tsv
+
+problem case(s): ['q63515845', 'q75845783', 'q78631941', 'q64540738', 'q69088569', 'q71218538', 'q70231694']
+FINISHED
