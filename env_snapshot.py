@@ -92,16 +92,31 @@ _PIDEQ = re.compile(r"\bpid=\d+\b")
 _CTDIR = re.compile(r"\bct[0-9a-f]{8}\b")
 _UIDGID = re.compile(r"(?<![\w.:/-])(\d{4,}):(\d{4,})(?![\w.:/-])")
 _UIDGID_KEEP = {"1000:1000", "65534:65534", "65532:65532"}
-_EXTRACT = re.compile(r"\bextract-\d+-[A-Za-z0-9]{4}\b")
+_EXTRACT = re.compile(r"\bextract-\d+(?:-[A-Za-z0-9_-]{4})?(?=[\s\"])")
+_PODSUF = re.compile(r"(-[0-9a-f]{8,10})-[bcdfghjklmnpqrstvwxz2456789]{5}\b")
+_TABLE_HEAD = re.compile(r"^(?:POD ID|CONTAINER|IMAGE|TASK|NAME|NAMESPACE|IMAGE ID)\s{2,}\S")
 _DASHNUM = re.compile(r"(?<=[-_])\d{5,}\b")
 _AUTH = re.compile(r'("auth"\s*:\s*")[A-Za-z0-9+/=_-]{12,}')
-_BARE_TOKEN = re.compile(r"^(?=[A-Za-z0-9]*\d)(?=[A-Za-z0-9]*[A-Za-z])[A-Za-z0-9]{16,}$", re.M)
+_BARE_TOKEN = re.compile(r"^(?=[A-Za-z0-9_-]*\d)(?=[A-Za-z0-9_-]*[A-Za-z])[A-Za-z0-9_-]{16,}$", re.M)
 _DEPRECATION = re.compile(r'^.*level=warning msg="DEPRECATION.*\n?', re.M)
 _ROWLIKE = re.compile(r"^(?:<id64>|<id>)\s|^\S+\s+<pid>\s+[A-Z]+$")
 
 
 def _uidgid(m):
     return m.group(0) if m.group(0) in _UIDGID_KEEP else "<uid>:<gid>"
+
+
+def _squeeze_tables(lines):
+    """crictl pads its columns to the widest value (and an age like "2 minutes ago" changes the
+    width): inside such a table a run of spaces becomes two spaces."""
+    out, intable = [], False
+    for ln in lines:
+        if ln.startswith("$ ") or not ln.strip():
+            intable = False
+        if _TABLE_HEAD.match(ln):
+            intable = True
+        out.append(re.sub(r"\s{2,}", "  ", ln) if intable else ln)
+    return out
 
 
 def _sort_rows(lines):
@@ -136,7 +151,8 @@ def normalize(text: str) -> str:
     text = _DASHNUM.sub("<n>", text)
     text = _AUTH.sub(r"\1<b64>", text)
     text = _BARE_TOKEN.sub("<random>", text)
-    lines = [line.rstrip() for line in text.splitlines()]
+    text = _PODSUF.sub(r"\1-<pod>", text)
+    lines = _squeeze_tables([line.rstrip() for line in text.splitlines()])
     return "\n".join(_sort_rows(lines)).strip() + "\n"
 
 
@@ -145,7 +161,8 @@ def normalize(text: str) -> str:
 def leak_check(snapshot: str, case_dir: Path, min_len: int = 15) -> list[str]:
     """Lines of reference_solution.sh / oracle.sh (code lines only) that appear verbatim in
     the snapshot. An empty list is necessary, not sufficient: still read the snapshot."""
-    snap_lines = {ln.strip() for ln in snapshot.splitlines()}
+    # the "$ command" header lines are printed by the probe itself, they are not file content
+    snap_lines = {ln.strip() for ln in snapshot.splitlines() if not ln.lstrip().startswith("$ ")}
     # what setup.sh / precondition.sh itself writes is state of the machine, not the solution
     setup_text = ""
     for name in ("setup.sh", "precondition.sh"):
