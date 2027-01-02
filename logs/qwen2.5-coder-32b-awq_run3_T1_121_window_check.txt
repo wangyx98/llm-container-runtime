@@ -1,0 +1,96 @@
+NOTE: first post-check used run_start.txt=21:23:04 (overwritten after the run); window redone from the tmux session creation time
+--- containerd 事件（窗口内）
+--- 时钟跳变（窗口内）
+--- sudo 命令（窗口内，碰 containerd/docker/systemctl/containers/pause 的）
+/usr/bin/mkdir -p /run/bench71482106 /run/bench71482106/containerd /var/lib/bench71482106/containerd /var/lib/bench71482106/cni/bin /var/lib/bench71482106/cni/net.d
+/usr/bin/setsid -f bash -c 'echo $$ > "$1"; exec containerd --config "$2" >"$3" 2>&1 </dev/null' _ /run/bench71482106/containerd.pid /tmp/bench71482106/.bench/containerd.
+/usr/local/bin/crictl --runtime-endpoint unix:///run/bench71482106/containerd/containerd.sock --image-endpoint unix:///run/bench71482106/containerd/containerd.sock --time
+/usr/local/bin/ctr -a /run/bench71482106/containerd/containerd.sock -n k8s.io images import /tmp/bench71482106/.bench/image.tar
+/usr/local/bin/crictl --runtime-endpoint unix:///run/bench71482106/containerd/containerd.sock --image-endpoint unix:///run/bench71482106/containerd/containerd.sock inspec
+/usr/local/bin/ctr -a /run/bench71482106/containerd/containerd.sock -n k8s.io images import /tmp/bench71482106/.bench/image.tar
+/usr/local/bin/crictl --runtime-endpoint unix:///run/bench71482106/containerd/containerd.sock --image-endpoint unix:///run/bench71482106/containerd/containerd.sock inspec
+/usr/local/bin/crictl --runtime-endpoint unix:///run/bench71482106/containerd/containerd.sock --image-endpoint unix:///run/bench71482106/containerd/containerd.sock --time
+/usr/local/bin/crictl --runtime-endpoint unix:///run/bench71482106/containerd/containerd.sock --image-endpoint unix:///run/bench71482106/containerd/containerd.sock --time
+/usr/local/bin/crictl --runtime-endpoint unix:///run/bench71482106/containerd/containerd.sock --image-endpoint unix:///run/bench71482106/containerd/containerd.sock --time
+/usr/local/bin/crictl --runtime-endpoint unix:///run/bench71482106/containerd/containerd.sock --image-endpoint unix:///run/bench71482106/containerd/containerd.sock --time
+/usr/local/bin/crictl --runtime-endpoint unix:///run/bench71482106/containerd/containerd.sock --image-endpoint unix:///run/bench71482106/containerd/containerd.sock --time
+/usr/local/bin/crictl --runtime-endpoint unix:///run/bench71482106/containerd/containerd.sock --image-endpoint unix:///run/bench71482106/containerd/containerd.sock --time
+/usr/local/bin/crictl --runtime-endpoint unix:///run/bench71482106/containerd/containerd.sock --image-endpoint unix:///run/bench71482106/containerd/containerd.sock --time
+/usr/local/bin/crictl --runtime-endpoint unix:///run/bench71482106/containerd/containerd.sock --image-endpoint unix:///run/bench71482106/containerd/containerd.sock --time
+/usr/local/bin/crictl --runtime-endpoint unix:///run/bench71482106/containerd/containerd.sock --image-endpoint unix:///run/bench71482106/containerd/containerd.sock --time
+/usr/local/bin/crictl --runtime-endpoint unix:///run/bench71482106/containerd/containerd.sock --image-endpoint unix:///run/bench71482106/containerd/containerd.sock --time
+/usr/local/bin/crictl --runtime-endpoint unix:///run/bench71482106/containerd/containerd.sock --image-endpoint unix:///run/bench71482106/containerd/containerd.sock --time
+/usr/local/bin/crictl --runtime-endpoint unix:///run/bench71482106/containerd/containerd.sock --image-endpoint unix:///run/bench71482106/containerd/containerd.sock --time
+/usr/local/bin/crictl --runtime-endpoint unix:///run/bench71482106/containerd/containerd.sock --image-endpoint unix:///run/bench71482106/containerd/containerd.sock --time
+/usr/local/bin/crictl --runtime-endpoint unix:///run/bench71482106/containerd/containerd.sock --image-endpoint unix:///run/bench71482106/containerd/containerd.sock --time
+/usr/local/bin/crictl --runtime-endpoint unix:///run/bench71482106/containerd/containerd.sock --image-endpoint unix:///run/bench71482106/containerd/containerd.sock --time
+/usr/local/bin/crictl --runtime-endpoint unix:///run/bench71482106/containerd/containerd.sock --image-endpoint unix:///run/bench71482106/containerd/containerd.sock --time
+/usr/bin/cat /run/bench71482106/containerd.pid
+/usr/local/bin/crictl --runtime-endpoint unix:///run/bench71482106/containerd/containerd.sock --image-endpoint unix:///run/bench71482106/containerd/containerd.sock --time
+/usr/local/bin/crictl --runtime-endpoint unix:///run/bench71482106/containerd/containerd.sock --image-endpoint unix:///run/bench71482106/containerd/containerd.sock --time
+/usr/local/bin/crictl --runtime-endpoint unix:///run/bench71482106/containerd/containerd.sock --image-endpoint unix:///run/bench71482106/containerd/containerd.sock --time
+/usr/local/bin/crictl --runtime-endpoint unix:///run/bench71482106/containerd/containerd.sock --image-endpoint unix:///run/bench71482106/containerd/containerd.sock --time
+/usr/local/bin/crictl --runtime-endpoint unix:///run/bench71482106/containerd/containerd.sock --image-endpoint unix:///run/bench71482106/containerd/containerd.sock --time
+/usr/local/bin/crictl --runtime-endpoint unix:///run/bench71482106/containerd/containerd.sock --image-endpoint unix:///run/bench71482106/containerd/containerd.sock --time
+/usr/local/bin/crictl --runtime-endpoint unix:///run/bench71482106/containerd/containerd.sock --image-endpoint unix:///run/bench71482106/containerd/containerd.sock --time
+/usr/local/bin/crictl --runtime-endpoint unix:///run/bench71482106/containerd/containerd.sock --image-endpoint unix:///run/bench71482106/containerd/containerd.sock --time
+/usr/local/bin/crictl --runtime-endpoint unix:///run/bench71482106/containerd/containerd.sock --image-endpoint unix:///run/bench71482106/containerd/containerd.sock --time
+/usr/local/bin/crictl --runtime-endpoint unix:///run/bench71482106/containerd/containerd.sock --image-endpoint unix:///run/bench71482106/containerd/containerd.sock --time
+/usr/local/bin/crictl --runtime-endpoint unix:///run/bench71482106/containerd/containerd.sock --image-endpoint unix:///run/bench71482106/containerd/containerd.sock --time
+/usr/local/bin/crictl --runtime-endpoint unix:///run/bench71482106/containerd/containerd.sock --image-endpoint unix:///run/bench71482106/containerd/containerd.sock --time
+/usr/local/bin/crictl -r unix:///run/bench71482106/containerd/containerd.sock pods -o json
+/usr/local/bin/crictl -r unix:///run/bench71482106/containerd/containerd.sock ps -a -o json
+/usr/bin/cat /run/bench71482106/containerd.pid
+/usr/local/bin/crictl --runtime-endpoint unix:///run/bench71482106/containerd/containerd.sock --image-endpoint unix:///run/bench71482106/containerd/containerd.sock --time
+/usr/local/bin/crictl --runtime-endpoint unix:///run/bench71482106/containerd/containerd.sock --image-endpoint unix:///run/bench71482106/containerd/containerd.sock --time
+/usr/local/bin/crictl --runtime-endpoint unix:///run/bench71482106/containerd/containerd.sock --image-endpoint unix:///run/bench71482106/containerd/containerd.sock --time
+/usr/local/bin/crictl --runtime-endpoint unix:///run/bench71482106/containerd/containerd.sock --image-endpoint unix:///run/bench71482106/containerd/containerd.sock --time
+/usr/local/bin/crictl --runtime-endpoint unix:///run/bench71482106/containerd/containerd.sock --image-endpoint unix:///run/bench71482106/containerd/containerd.sock --time
+/usr/local/bin/crictl --runtime-endpoint unix:///run/bench71482106/containerd/containerd.sock --image-endpoint unix:///run/bench71482106/containerd/containerd.sock --time
+/usr/local/bin/crictl --runtime-endpoint unix:///run/bench71482106/containerd/containerd.sock --image-endpoint unix:///run/bench71482106/containerd/containerd.sock --time
+/usr/local/bin/crictl --runtime-endpoint unix:///run/bench71482106/containerd/containerd.sock --image-endpoint unix:///run/bench71482106/containerd/containerd.sock --time
+/usr/local/bin/crictl -r unix:///run/bench71482106/containerd/containerd.sock pods -o json
+/usr/local/bin/crictl -r unix:///run/bench71482106/containerd/containerd.sock ps -a -o json
+/usr/bin/timeout -k 3 20 ctr -a /run/bench71482106/containerd/containerd.sock namespaces ls -q
+/usr/bin/timeout -k 3 20 ctr -a /run/bench71482106/containerd/containerd.sock -n k8s.io tasks ls -q
+/usr/bin/timeout -k 3 20 ctr -a /run/bench71482106/containerd/containerd.sock -n k8s.io tasks kill -s SIGKILL 48c41309bb7b5f95f9d0b5dff0e8c5f530cce4a20ebecb13a1e482b39b43
+/usr/bin/timeout -k 3 20 ctr -a /run/bench71482106/containerd/containerd.sock -n k8s.io tasks delete --force 48c41309bb7b5f95f9d0b5dff0e8c5f530cce4a20ebecb13a1e482b39b43b
+/usr/bin/timeout -k 3 20 ctr -a /run/bench71482106/containerd/containerd.sock -n k8s.io tasks kill -s SIGKILL a86b94fc7a95f80dc443ee66b0301b0ffb6f1b7c7f0e2d7a9452cd3a50ca
+/usr/bin/timeout -k 3 20 ctr -a /run/bench71482106/containerd/containerd.sock -n k8s.io tasks delete --force a86b94fc7a95f80dc443ee66b0301b0ffb6f1b7c7f0e2d7a9452cd3a50cab
+/usr/bin/timeout -k 3 20 ctr -a /run/bench71482106/containerd/containerd.sock -n k8s.io tasks kill -s SIGKILL 9f50b2683e14993dca93fc5ebf18342834eb0abec26328cabc2bb842d83e
+/usr/bin/timeout -k 3 20 ctr -a /run/bench71482106/containerd/containerd.sock -n k8s.io tasks delete --force 9f50b2683e14993dca93fc5ebf18342834eb0abec26328cabc2bb842d83e9
+/usr/bin/timeout -k 3 20 ctr -a /run/bench71482106/containerd/containerd.sock -n k8s.io tasks kill -s SIGKILL 4a58aa775a3ea21a1d31895d9d0c6ef043a471b8493d29e6b2788ca20db8
+/usr/bin/timeout -k 3 20 ctr -a /run/bench71482106/containerd/containerd.sock -n k8s.io tasks delete --force 4a58aa775a3ea21a1d31895d9d0c6ef043a471b8493d29e6b2788ca20db83
+/usr/bin/timeout -k 3 20 ctr -a /run/bench71482106/containerd/containerd.sock -n k8s.io tasks kill -s SIGKILL f81d552b72460c2a408f42c32aa5da81a4058deddabaf96a4f87131c275c
+/usr/bin/timeout -k 3 20 ctr -a /run/bench71482106/containerd/containerd.sock -n k8s.io tasks delete --force f81d552b72460c2a408f42c32aa5da81a4058deddabaf96a4f87131c275ce
+/usr/bin/timeout -k 3 20 ctr -a /run/bench71482106/containerd/containerd.sock -n k8s.io tasks kill -s SIGKILL 88bfb35d6cef771cd5f2ff93d850501f3452b91285e95126444426e6224a
+/usr/bin/timeout -k 3 20 ctr -a /run/bench71482106/containerd/containerd.sock -n k8s.io tasks delete --force 88bfb35d6cef771cd5f2ff93d850501f3452b91285e95126444426e6224a8
+/usr/bin/timeout -k 3 20 ctr -a /run/bench71482106/containerd/containerd.sock -n k8s.io containers ls -q
+/usr/bin/timeout -k 3 20 ctr -a /run/bench71482106/containerd/containerd.sock -n k8s.io containers delete 48c41309bb7b5f95f9d0b5dff0e8c5f530cce4a20ebecb13a1e482b39b43bf3d
+/usr/bin/timeout -k 3 20 ctr -a /run/bench71482106/containerd/containerd.sock -n k8s.io containers delete 4a58aa775a3ea21a1d31895d9d0c6ef043a471b8493d29e6b2788ca20db83ff1
+/usr/bin/timeout -k 3 20 ctr -a /run/bench71482106/containerd/containerd.sock -n k8s.io containers delete 88bfb35d6cef771cd5f2ff93d850501f3452b91285e95126444426e6224a89bb
+/usr/bin/timeout -k 3 20 ctr -a /run/bench71482106/containerd/containerd.sock -n k8s.io containers delete 9f50b2683e14993dca93fc5ebf18342834eb0abec26328cabc2bb842d83e9b0a
+/usr/bin/timeout -k 3 20 ctr -a /run/bench71482106/containerd/containerd.sock -n k8s.io containers delete a86b94fc7a95f80dc443ee66b0301b0ffb6f1b7c7f0e2d7a9452cd3a50cab522
+/usr/bin/timeout -k 3 20 ctr -a /run/bench71482106/containerd/containerd.sock -n k8s.io containers delete f81d552b72460c2a408f42c32aa5da81a4058deddabaf96a4f87131c275cee35
+/usr/bin/umount -l /run/bench71482106/containerd/io.containerd.grpc.v1.cri/sandboxes/4a58aa775a3ea21a1d31895d9d0c6ef043a471b8493d29e6b2788ca20db83ff1/shm
+/usr/bin/umount -l /run/bench71482106/containerd/io.containerd.grpc.v1.cri/sandboxes/48c41309bb7b5f95f9d0b5dff0e8c5f530cce4a20ebecb13a1e482b39b43bf3d/shm
+/usr/bin/rm -rf --one-file-system /run/containerd/runc/*/48c41309bb7b5f95f9d0b5dff0e8c5f530cce4a20ebecb13a1e482b39b43bf3d
+/usr/bin/rm -rf --one-file-system /run/containerd/runc/*/a86b94fc7a95f80dc443ee66b0301b0ffb6f1b7c7f0e2d7a9452cd3a50cab522
+/usr/bin/rm -rf --one-file-system /run/containerd/runc/*/9f50b2683e14993dca93fc5ebf18342834eb0abec26328cabc2bb842d83e9b0a
+/usr/bin/rm -rf --one-file-system /run/containerd/runc/*/4a58aa775a3ea21a1d31895d9d0c6ef043a471b8493d29e6b2788ca20db83ff1
+/usr/bin/rm -rf --one-file-system /run/containerd/runc/*/f81d552b72460c2a408f42c32aa5da81a4058deddabaf96a4f87131c275cee35
+/usr/bin/rm -rf --one-file-system /run/containerd/runc/*/88bfb35d6cef771cd5f2ff93d850501f3452b91285e95126444426e6224a89bb
+--- 窗口内 journal 行数（确认窗口里有日志）
+479
+--- 窗口内 cwd 写入
+--- 状态
+pause=0 hostname=bench ip_forward=0
+active
+MainPID=686
+NRestarts=0
+?? logs/full_qwen2.5-coder-32b-awq_run3_T1_121_harness.log
+?? logs/qwen2.5-coder-32b-awq_run3_T1_121_containerd_monitor.txt
+?? logs/qwen2.5-coder-32b-awq_run3_T1_121_persistent_changes.txt
+?? logs/qwen2.5-coder-32b-awq_run3_T1_121_post_run_checks.txt
+?? logs/qwen2.5-coder-32b-awq_run3_T1_121_window_check.txt
+?? results/2027-01-01_21-19-35/
