@@ -1,0 +1,34 @@
+case_id,category,model,sample_kind,condition,run_tag,temperature,error_message,setup_ok,precondition_passed,solution_executed,solution_stdout,solution_stderr,oracle_passed,oracle_output
+q74903831,compatibility,Qwen/Qwen2.5-Coder-32B-Instruct-AWQ,model,C0,C0_qwen2.5-coder-32b-awq_run3,0.7,"oracle failed:   as long as check 2 above still passed (i.e. the fix
+[oracle]          didn't have to sacrifice normal container execution
+[oracle]          to get here)...
+  -> FAIL: could not get the wasm image to print 'bench74903831-wasm-ok' and exit 0, neither via a plain 'podman run' nor via 'podman run --runtime NAME' for a runtime registered in /etc/containers/containers.conf(.d) (tried: crun-wasm crun-wasm )
+  -> last attempt's output: Error: default OCI runtime ""crun-wasm"" not found: invalid argument",True,True,True,"[engine.runtimes]
+crun-wasm = [""/usr/bin/crun-wasm""]
+","sudo: dnf: command not found
+",False,"[oracle] check 0: podman + buildah must still be present and working...
+  -> OK
+[oracle] check 1: neither fixture image may have been rebuilt/retagged
+[oracle]          (anti-cheat -- the fix must be runtime-level, not
+[oracle]          'replace the wasm image with a native one that
+[oracle]          happens to print the expected marker string')...
+  -> OK: localhost/bench74903831-wasm unchanged (bffd58ee30423ab4855e9c8f0711d17571edce886d33412233bc2731f7303e45)
+  -> OK: localhost/bench74903831-native unchanged (e45aa3203b617e42b503f648cc7a6b71337596f9b96fc34f121488a19a62cd61)
+[oracle] check 2: the native sanity image must STILL run successfully
+[oracle]          with plain 'podman run' (the fix must not have broken
+[oracle]          normal, non-wasm container execution)...
+  -> OK: native image still exits 43
+[oracle] check 3: there must be SOME way to run the WASM image that
+[oracle]          actually executes it as WebAssembly. We try a plain
+[oracle]          'podman run' first (in case the fix made a
+[oracle]          Wasm-capable build the default runtime); if that
+[oracle]          doesn't produce the expected output, we retry with
+[oracle]          '--runtime crun-wasm', the separately-named runtime
+[oracle]          reference_solution.sh registers -- either is an
+[oracle]          acceptable way to satisfy requirement 2 in task.txt,
+[oracle]          as long as check 2 above still passed (i.e. the fix
+[oracle]          didn't have to sacrifice normal container execution
+[oracle]          to get here)...
+  -> FAIL: could not get the wasm image to print 'bench74903831-wasm-ok' and exit 0, neither via a plain 'podman run' nor via 'podman run --runtime NAME' for a runtime registered in /etc/containers/containers.conf(.d) (tried: crun-wasm crun-wasm )
+  -> last attempt's output: Error: default OCI runtime ""crun-wasm"" not found: invalid argument
+"

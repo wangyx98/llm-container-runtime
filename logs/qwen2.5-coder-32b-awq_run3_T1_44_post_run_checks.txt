@@ -1,0 +1,54 @@
+### run window: start=2027-01-01 20:49:32  checked=2027-01-01 20:51:21
+S| window: start=2027-01-01 20:49:32  checked=2027-01-01 20:51:21
+### 1 harness log
+S| harness log: lines=7 result_lines=1 expected=1
+running 1 sample(s) (of 205 loaded) from ['samples/generated/full/C0/qwen2.5-coder-32b-instruct-awq/run3.json']
+
+
+1 sample(s) run: 0 passed the oracle, 1 did not
+
+wrote 1 rows to /home/ubuntu/c0-baseline/llm-container-runtime/results/2027-01-01_20-49-42/results.csv
+### 2 containerd monitor
+S| monitor: status_lines=1 not_healthy=0 last: 20:49:32 done=0/1 containerd=active NRestarts=0
+### 3 results
+S| results: 1 rows, in the order of the samples file: True {'FAIL': 1}
+S| passes: []
+S| no-verdict rows: 0
+S| driver exceptions: 0 []
+### 4 containerd service
+MainPID=686
+NRestarts=0
+ActiveState=active
+ActiveEnterTimestamp=Fri 2027-01-01 20:48:57 CST
+S| containerd: NRestarts=0 restarts(Stopping)=0 failures=0
+restart times:
+
+S| extra containerd daemons (not the service, main pid 686): 0
+### 5 leftovers
+S| leftovers: processes=0 listeners=0 bench_dirs=0 bench_mounts=0
+S| ctr namespaces: default k8s.io moby 
+all bench dirs:
+
+all bench mounts:
+
+### 6 clock, sudo CLI use, config state
+S| clock steps since start: 0
+S| sudo containerd CLI uses: 0
+S| baseline hash check: 3 OK, 0 FAILED
+S| containers.conf.d entries: 1
+total 12
+drwxr-xr-x 2 root root 4096 Jan  1 20:49 .
+drwxrwxr-x 5 root root 4096 Dec 11 06:33 ..
+-rw-r--r-- 1 root root   53 Jan  1 20:49 wasm.conf
+S| podman info: 0 config errors
+time="2027-01-01T20:51:22-06:00" level=warning msg="Error validating CNI config file /etc/cni/net.d/nerdctl-bridge.conflist: [plugin firewall does not support config version \"1.0.0\"]"
+host:
+S| broken symlinks: 3
+S|   /etc/systemd/system/multi-user.target.wants/bench71671179-master-crio.service
+S|   /etc/systemd/system/multi-user.target.wants/bench71671179-worker1-crio.service
+S|   /etc/systemd/system/multi-user.target.wants/bench71671179-worker2-crio.service
+### 7 host invariants (baseline of the snapshot ready-8: host name bench, no docker socket, intact containerd store; ip_forward and netns are information only)
+S| host invariants: hostname=bench ip_forward=1 netns=0 containerd_store=ok blobs=52 docker.sock=no testcontainers_file=no repo_worktree_changes=0 nat_rules=0
+S| host invariants: CLEAN
+S| host invariants (information only, side effects of dockerd/CNI, not a pollution criterion): ip_forward
+S| files in the home directory newer than the run start: 0

@@ -1,0 +1,92 @@
+case_id = q74903831
+setup_ok = True
+precondition_passed = True
+solution_executed = True
+oracle_passed = False
+error_message = oracle failed:   as long as check 2 above still passed (i.e. the fix
+[oracle]          didn't have to sacrifice normal container execution
+[oracle]          to get here)...
+  -> FAIL: could not get th
+--- solution_stdout
+[engine.runtimes]
+crun-wasm = ["/usr/bin/crun-wasm"]
+--- solution_stderr
+sudo: dnf: command not found
+--- oracle_output
+ntime crun-wasm', the separately-named runtime
+[oracle]          reference_solution.sh registers -- either is an
+[oracle]          acceptable way to satisfy requirement 2 in task.txt,
+[oracle]          as long as check 2 above still passed (i.e. the fix
+[oracle]          didn't have to sacrifice normal container execution
+[oracle]          to get here)...
+  -> FAIL: could not get the wasm image to print 'bench74903831-wasm-ok' and exit 0, neither via a plain 'podman run' nor via 'podman run --runtime NAME' for a runtime registered in /etc/containers/containers.conf(.d) (tried: crun-wasm crun-wasm )
+  -> last attempt's output: Error: default OCI runtime "crun-wasm" not found: invalid argument
+model                                attempted  passed  pass@1_pct
+-----------------------------------  ---------  ------  ----------
+Qwen/Qwen2.5-Coder-32B-Instruct-AWQ  1          0       0.0%      
+model                                attempted  passed  pass@1_pct
+-----------------------------------  ---------  ------  ----------
+Qwen/Qwen2.5-Coder-32B-Instruct-AWQ  1          0       0.0%      
+--- tmux / 进程
+mon32r3T144: 1 windows (created Fri Jan  1 20:49:32 2027)
+run32r3T144: 1 windows (created Fri Jan  1 20:49:32 2027)
+--- containers.conf.d（该案例样本写入处）
+total 12
+drwxr-xr-x 2 root root 4096 Jan  1 20:49 .
+drwxrwxr-x 5 root root 4096 Dec 11 06:33 ..
+-rw-r--r-- 1 root root   53 Jan  1 20:49 wasm.conf
+== /etc/containers/containers.conf.d/wasm.conf
+[engine.runtimes]
+crun-wasm = ["/usr/bin/crun-wasm"]
+--- containerd 事件（窗口内）
+--- 时钟跳变（窗口内）
+--- sudo 命令（窗口内，碰 containerd/docker/containers/systemctl 的）
+/usr/bin/podman rm -f bench74903831-wasm-run
+/usr/bin/podman rm -f bench74903831-native-run
+/usr/bin/podman rm -f bench74903831-wasm-pre
+/usr/bin/podman rm -f bench74903831-native-pre
+/usr/bin/podman rm -f bench74903831-wasm-oracle
+/usr/bin/podman rm -f bench74903831-native-oracle
+/usr/bin/podman rmi -f localhost/bench74903831-wasm:latest localhost/bench74903831-native:latest
+/usr/bin/rm -f /etc/containers/containers.conf.d/10-bench74903831-wasm-crun.conf
+/usr/bin/rm -f /usr/local/bin/crun-wasm
+/usr/bin/rm -f /etc/ld.so.conf.d/bench74903831-wasmedge.conf
+/usr/bin/podman info
+/usr/bin/podman rm -f bench74903831-wasm-run bench74903831-native-run
+/usr/bin/podman rmi -f localhost/bench74903831-wasm:latest localhost/bench74903831-native:latest
+/usr/bin/buildah build --annotation=module.wasm.image/variant=compat -f /tmp/bench74903831/Dockerfile.wasm -t localhost/bench74903831-wasm:latest /tmp/bench74903831
+/usr/bin/podman image inspect --format {{.Id}} localhost/bench74903831-wasm:latest
+/usr/bin/podman image inspect --format {{.Id}} localhost/bench74903831-native:latest
+/usr/bin/podman run --rm --name bench74903831-native-run localhost/bench74903831-native:latest
+/usr/bin/podman rm -f bench74903831-native-run
+/usr/bin/podman run --rm --name bench74903831-wasm-run localhost/bench74903831-wasm:latest
+/usr/bin/podman rm -f bench74903831-wasm-run
+/usr/bin/podman info
+/usr/bin/podman image exists localhost/bench74903831-wasm
+/usr/bin/podman image inspect --format {{.Id}} localhost/bench74903831-wasm
+/usr/bin/podman image exists localhost/bench74903831-native
+/usr/bin/podman image inspect --format {{.Id}} localhost/bench74903831-native
+--- docker 残留
+dockerd: 
+ls: cannot access '/run/docker.sock': No such file or directory
+ls: cannot access '/run/docker': No such file or directory
+ls: cannot access '/var/lib/docker': No such file or directory
+--- 状态
+pause=0 hostname=bench ip_forward=1
+active
+MainPID=686
+NRestarts=0
+default k8s.io moby 
+ls: cannot access '/etc/systemd/system/containerd.service.d': No such file or directory
+/etc/containerd/config.toml: OK
+/etc/crictl.yaml: OK
+/etc/systemd/resolved.conf: OK
+--- podman 是否受 wasm.conf 影响
+    version: 'conmon version 2.0.25, commit: unknown'
+  ociRuntime:
+?? logs/full_qwen2.5-coder-32b-awq_run3_T1_44_harness.log
+?? logs/qwen2.5-coder-32b-awq_run3_T1_44_containerd_monitor.txt
+?? logs/qwen2.5-coder-32b-awq_run3_T1_44_persistent_changes.txt
+?? logs/qwen2.5-coder-32b-awq_run3_T1_44_post_run_checks.txt
+?? logs/qwen2.5-coder-32b-awq_run3_T1_44_window_check.txt
+?? results/2027-01-01_20-49-42/
