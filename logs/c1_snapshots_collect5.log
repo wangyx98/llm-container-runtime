@@ -1,0 +1,8 @@
+=== q78631941 (networking) ===
+  note: no snapshot_probe.sh for q78631941: generic part + task-driven state (7034 chars)
+  note: no snapshot_probe.sh for q78631941: generic part + task-driven state (7034 chars)
+  verified: two collections are identical
+  wrote snapshots/C1_review/q78631941.txt  sha256=32aa057810c925c7  7845 chars
+
+manifest: snapshots/C1_review/manifest.tsv
+FINISHED
