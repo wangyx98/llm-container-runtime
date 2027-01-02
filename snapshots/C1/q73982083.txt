@@ -1,0 +1,70 @@
+# Environment snapshot (read-only; taken after setup, before your commands run)
+
+## Who the commands run as
+$ id
+uid=1000(ubuntu) gid=1000(ubuntu) groups=1000(ubuntu),4(adm),20(dialout),24(cdrom),25(floppy),27(sudo),29(audio),30(dip),44(video),46(plugdev),118(netdev),119(lxd)
+$ sudo -n true
+passwordless sudo: yes
+
+## Host
+$ uname -srm
+Linux 5.15.0-208-generic aarch64
+$ grep PRETTY_NAME /etc/os-release
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+$ stat -fc %T /sys/fs/cgroup
+cgroup2fs
+
+## Installed runtime tools
+$ runc --version
+runc version 1.3.4
+commit: v1.3.4-0-gd6d73eb8
+spec: 1.2.1
+$ containerd --version
+containerd github.com/containerd/containerd/v2 v2.2.1 <hex>
+$ ctr --version
+ctr github.com/containerd/containerd/v2 v2.2.1
+$ crictl --version
+crictl version v1.34.0
+$ nerdctl --version
+nerdctl version 2.1.6
+
+## Files and directories named in the task
+$ ls /var/lib
+drwxr-xr-x root:root d PackageKit
+drwxr-xr-x root:root d apport
+drwxr-xr-x root:root d apt
+drwxr-xr-x root:root d boltd
+drwxr-xr-x root:root d cloud
+drwxr-xr-x root:root d cni
+drwxr-xr-x root:root d command-not-found
+drwx------ root:root d containerd
+drwx------ root:root d containers
+drwxrwxr-x root:root d crio
+drwxr-xr-x root:root d dbus
+drwxr-xr-x root:root d dhcp
+drwxr-xr-x root:root d docker-node
+drwxr-xr-x root:root d docker-node-tc
+drwxr-xr-x root:root d dockershim
+drwxr-xr-x root:root d dpkg
+drwxr-xr-x root:root d git
+drwxr-xr-x root:root d grub
+drwxr-xr-x landscape:landscape d landscape
+drwxr-xr-x root:root d logrotate
+drwxr-xr-x root:root d man-db
+drwxr-xr-x root:root d misc
+drwx------ root:root d nerdctl
+drwxr-xr-x root:root d nginx
+drwxr-xr-x root:root d pam
+drwxr-xr-x root:root d plymouth
+drwx------ root:root d polkit-1
+drwx------ root:root d private
+drwxr-xr-x root:root d python
+drwxr-xr-x root:root d restored-binds
+
+$ ls /tmp/bench73982083/bin
+-rwxr-xr-x ubuntu:ubuntu f nerdctl
+-rwxr-xr-x ubuntu:ubuntu f rdctl
+
+## Sockets named in the task
+$ ls /var/run/docker.sock
+(no such socket)

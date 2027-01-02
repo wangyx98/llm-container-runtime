@@ -115,8 +115,15 @@ def main():
                 import difflib
                 print("  NOT DETERMINISTIC between two collections -- fix the probe or normalize():")
                 if again is not None:
-                    sys.stdout.writelines(difflib.unified_diff(text.splitlines(True), again.splitlines(True),
-                                                               "run1", "run2", n=0))
+                    dbg = out_dir.parent / "C1_debug"
+                    dbg.mkdir(parents=True, exist_ok=True)
+                    (dbg / f"{case_id}.run1.txt").write_text(text, encoding="utf-8")
+                    (dbg / f"{case_id}.run2.txt").write_text(again, encoding="utf-8")
+                    diff = list(difflib.unified_diff(text.splitlines(True), again.splitlines(True),
+                                                     "run1", "run2", n=1))
+                    sys.stdout.writelines(diff[:50])
+                    if len(diff) > 50:
+                        print(f"  ... ({len(diff) - 50} more diff lines; both texts are in {dbg})")
                 bad.append(case_id)
                 continue
             print("  verified: two collections are identical")

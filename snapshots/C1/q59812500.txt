@@ -1,0 +1,62 @@
+# Environment snapshot (read-only; taken after setup, before your commands run)
+
+## Who the commands run as
+$ id
+uid=1000(ubuntu) gid=1000(ubuntu) groups=1000(ubuntu),4(adm),20(dialout),24(cdrom),25(floppy),27(sudo),29(audio),30(dip),44(video),46(plugdev),118(netdev),119(lxd)
+$ sudo -n true
+passwordless sudo: yes
+
+## Host
+$ uname -srm
+Linux 5.15.0-208-generic aarch64
+$ grep PRETTY_NAME /etc/os-release
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+$ stat -fc %T /sys/fs/cgroup
+cgroup2fs
+
+## Installed runtime tools
+$ runc --version
+runc version 1.3.4
+commit: v1.3.4-0-gd6d73eb8
+spec: 1.2.1
+$ containerd --version
+containerd github.com/containerd/containerd/v2 v2.2.1 <hex>
+$ ctr --version
+ctr github.com/containerd/containerd/v2 v2.2.1
+$ crictl --version
+crictl version v1.34.0
+$ nerdctl --version
+nerdctl version 2.1.6
+
+## Files and directories named in the task
+$ ls /var/lib/bench59812500/rootfs
+drwxr-xr-x root:root d bin
+drwxr-xr-x root:root d lib
+-rw-r--r-- root:root f marker
+
+$ ls /var/lib/bench59812500
+drwxr-xr-x ubuntu:ubuntu d daemon
+lrwxrwxrwx root:root l go
+-rw-r--r-- root:root f host-marker
+drwxr-xr-x root:root d rootfs
+
+$ ls /var/lib/bench59812500/daemon
+-rwxrwxr-x ubuntu:ubuntu f daemon
+-rw-rw-r-- ubuntu:ubuntu f go.mod
+-rw-rw-r-- ubuntu:ubuntu f main.go
+
+$ cat /var/lib/bench59812500/go/bin/go
+(binary file)
+
+$ cat /var/lib/bench59812500/daemon/daemon
+(binary file)
+
+$ cat /var/lib/bench59812500/host-marker
+<hex>
+
+## Paths named in the task that do not exist right now
+/home/utsav
+
+## Runtime tools named in the task
+$ sudo runc list
+time="<timestamp>" level=error msg="open /run/runc: no such file or directory"

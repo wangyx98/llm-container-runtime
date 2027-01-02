@@ -1,0 +1,154 @@
+# Environment snapshot (read-only; taken after setup, before your commands run)
+
+## Who the commands run as
+$ id
+uid=1000(ubuntu) gid=1000(ubuntu) groups=1000(ubuntu),4(adm),20(dialout),24(cdrom),25(floppy),27(sudo),29(audio),30(dip),44(video),46(plugdev),118(netdev),119(lxd)
+$ sudo -n true
+passwordless sudo: yes
+
+## Host
+$ uname -srm
+Linux 5.15.0-208-generic aarch64
+$ grep PRETTY_NAME /etc/os-release
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+$ stat -fc %T /sys/fs/cgroup
+cgroup2fs
+
+## Installed runtime tools
+$ runc --version
+runc version 1.3.4
+commit: v1.3.4-0-gd6d73eb8
+spec: 1.2.1
+$ containerd --version
+containerd github.com/containerd/containerd/v2 v2.2.1 <hex>
+$ ctr --version
+ctr github.com/containerd/containerd/v2 v2.2.1
+$ crictl --version
+crictl version v1.34.0
+$ nerdctl --version
+nerdctl version 2.1.6
+
+## Files and directories named in the task
+$ cat /var/lib/bench66642654/bin/mk8sctl
+#!/bin/bash
+# mk8sctl start|stop|restart|status : starts and stops the node's containerd (like `microk8s start` and `microk8s stop` do for the services of the snap). Must run as root.
+SNAP_COMMON=/var/lib/bench66642654/common
+BIN=/var/lib/bench66642654/bin
+PIDF="$SNAP_COMMON/run/containerd.pid"
+SOCK="$SNAP_COMMON/run/containerd.sock"
+LOG="$SNAP_COMMON/var/log/containerd.log"
+
+[ "$(id -u)" = 0 ] || { echo "mk8sctl: must run as root (use sudo)" >&2; exit 1; }
+
+pid() { [ -s "$PIDF" ] && cat "$PIDF"; }
+running() { local p; p=$(pid) && [ -n "$p" ] && [ "$(cat /proc/$p/comm 2>/dev/null)" = containerd ]; }
+up() { [ -S "$SOCK" ] && timeout 3 crictl -r "unix://$SOCK" -i "unix://$SOCK" version >/dev/null 2>&1; }
+
+start() {
+    if running; then echo "mk8sctl: containerd is already running (pid $(pid))"; return 0; fi
+    mkdir -p "$(dirname "$LOG")" "$SNAP_COMMON/run"
+    setsid -f "$BIN/mk8s-run-containerd" >> "$LOG" 2>&1 < /dev/null
+    for _ in $(seq 60); do up && { echo "mk8sctl: containerd started (pid $(pid))"; return 0; }; sleep 0.5; done
+    echo "mk8sctl: containerd did not answer on $SOCK within 30 s; see $LOG" >&2
+    return 1
+}
+
+stop() {
+    local p
+    p=$(pid) || true
+    if [ -n "$p" ] && running; then
+        kill -TERM "$p" 2>/dev/null
+        for _ in $(seq 60); do kill -0 "$p" 2>/dev/null || break; sleep 0.5; done
+        kill -0 "$p" 2>/dev/null && kill -KILL "$p" 2>/dev/null
+    fi
+    rm -f "$PIDF" "$SOCK" "$SOCK.ttrpc"
+    echo "mk8sctl: containerd stopped"
+}
+
+case "${1:-}" in
+    start) start ;;
+    stop) stop ;;
+    restart) stop; start ;;
+    status) if running; then echo "containerd is running (pid $(pid))"; else echo "containerd is not running"; exit 1; fi ;;
+    *) echo "usage: mk8sctl start|stop|restart|status" >&2; exit 2 ;;
+esac
+
+$ ls /var/lib/bench66642654
+drwxr-xr-x root:root d bin
+drwxr-xr-x root:root d common
+drwxr-xr-x root:root d current
+
+$ ls /var/lib/bench66642654/current/args
+-rw-r--r-- root:root f containerd-template.toml
+-rw-r--r-- root:root f containerd.toml
+
+$ cat /var/lib/bench66642654/current/args/containerd.toml
+version = 3
+root = '/var/lib/bench66642654/common/var/lib/containerd'
+state = '/var/lib/bench66642654/common/run/containerd'
+temp = ''
+disabled_plugins = []
+required_plugins = []
+oom_score = 0
+imports = ['/etc/containerd/conf.d/*.toml']
+
+[grpc]
+  address = '/var/lib/bench66642654/common/run/containerd.sock'
+  tcp_address = ''
+  tcp_tls_ca = ''
+  tcp_tls_cert = ''
+  tcp_tls_key = ''
+  uid = 0
+  gid = 0
+  max_recv_message_size = 16777216
+  max_send_message_size = 16777216
+  tcp_tls_common_name = ''
+
+[ttrpc]
+  address = '/var/lib/bench66642654/common/run/containerd.sock.ttrpc'
+  uid = 0
+  gid = 0
+
+[debug]
+  address = ''
+  uid = 0
+  gid = 0
+  level = ''
+  format = ''
+
+[metrics]
+  address = ''
+  grpc_histogram = false
+
+[plugins]
+  [plugins.'io.containerd.cri.v1.images']
+    snapshotter = 'overlayfs'
+    disable_snapshot_annotations = true
+    discard_unpacked_layers = false
+    max_concurrent_downloads = 3
+    concurrent_layer_fetch_buffer = 0
+    image_pull_progress_timeout = '5m0s'
+    image_pull_with_sync_fs = false
+    stats_collect_period = 10
+    use_local_image_pull = false
+
+    [plugins.'io.containerd.cri.v1.images'.pinned_images]
+... (273 lines in all)
+
+$ ls /var/lib/bench66642654/bin
+-rwxr-xr-x root:root f mk8s-run-containerd
+-rwxr-xr-x root:root f mk8sctl
+
+## Sockets named in the task
+$ socket /var/lib/bench66642654/common/run/containerd.sock: present
+$ sudo ctr -a /var/lib/bench66642654/common/run/containerd.sock namespaces list
+NAME   LABELS
+k8s.io
+$ sudo ctr -a /var/lib/bench66642654/common/run/containerd.sock -n k8s.io containers list
+CONTAINER    IMAGE    RUNTIME
+$ sudo ctr -a /var/lib/bench66642654/common/run/containerd.sock -n k8s.io tasks list
+TASK    PID    STATUS
+$ sudo crictl -r unix:///var/lib/bench66642654/common/run/containerd.sock -i unix:///var/lib/bench66642654/common/run/containerd.sock pods
+POD ID              CREATED             STATE               NAME                NAMESPACE           ATTEMPT             RUNTIME
+$ sudo crictl -r unix:///var/lib/bench66642654/common/run/containerd.sock -i unix:///var/lib/bench66642654/common/run/containerd.sock ps -a
+CONTAINER           IMAGE               CREATED             STATE               NAME                ATTEMPT             POD ID              POD                 NAMESPACE

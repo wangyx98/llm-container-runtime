@@ -1,0 +1,102 @@
+# Environment snapshot (read-only; taken after setup, before your commands run)
+
+## Who the commands run as
+$ id
+uid=1000(ubuntu) gid=1000(ubuntu) groups=1000(ubuntu),4(adm),20(dialout),24(cdrom),25(floppy),27(sudo),29(audio),30(dip),44(video),46(plugdev),118(netdev),119(lxd)
+$ sudo -n true
+passwordless sudo: yes
+
+## Host
+$ uname -srm
+Linux 5.15.0-208-generic aarch64
+$ grep PRETTY_NAME /etc/os-release
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+$ stat -fc %T /sys/fs/cgroup
+cgroup2fs
+
+## Installed runtime tools
+$ runc --version
+runc version 1.3.4
+commit: v1.3.4-0-gd6d73eb8
+spec: 1.2.1
+$ containerd --version
+containerd github.com/containerd/containerd/v2 v2.2.1 <hex>
+$ ctr --version
+ctr github.com/containerd/containerd/v2 v2.2.1
+$ crictl --version
+crictl version v1.34.0
+$ nerdctl --version
+nerdctl version 2.1.6
+
+## Files and directories named in the task
+$ ls /var/lib/bench77179505
+drwxr-xr-x root:root d bin
+drwxr-xr-x root:root d containerd
+drwxr-xr-x root:root d etc
+drwxr-xr-x root:root d node
+drwxrwxrwx root:root d out
+
+$ ls /run/bench77179505
+drwx--x--x root:root d containerd
+-rw-r--r-- root:root f containerd.log
+-rw-r--r-- root:root f containerd.pid
+srw-rw---- root:root s containerd.sock
+srw-rw---- root:root s containerd.sock.ttrpc
+
+$ cat /var/lib/bench77179505/bin/nodectl
+#!/bin/bash
+# nodectl start|stop|restart|status : starts and stops the node's containerd (configuration /var/lib/bench77179505/etc/containerd.toml). Must run as root.
+PIDF="/run/bench77179505/containerd.pid"
+[ "$(id -u)" = 0 ] || { echo "nodectl: must run as root (use sudo)" >&2; exit 1; }
+pid() { [ -s "$PIDF" ] && cat "$PIDF"; }
+running() { local p; p=$(pid) && [ -n "$p" ] && [ "$(cat /proc/$p/comm 2>/dev/null)" = containerd ]; }
+up() { [ -S "/run/bench77179505/containerd.sock" ] && timeout 3 /var/lib/bench77179505/node/bin/ctr -a /run/bench77179505/containerd.sock version >/dev/null 2>&1; }
+case "${1:-}" in
+    start)
+        if running; then echo "nodectl: containerd is already running (pid $(pid))"; exit 0; fi
+        mkdir -p "/run/bench77179505" "/var/lib/bench77179505/containerd"
+        setsid -f bash -c 'echo $$ > "$1"; exec env -i PATH="/var/lib/bench77179505/node/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" containerd --config "$2"' _ "$PIDF" "/var/lib/bench77179505/etc/containerd.toml" >> "/run/bench77179505/containerd.log" 2>&1 < /dev/null
+        for _ in $(seq 60); do up && { echo "nodectl: containerd started (pid $(pid))"; exit 0; }; sleep 0.5; done
+        echo "nodectl: containerd did not answer on /run/bench77179505/containerd.sock within 30 s; see /run/bench77179505/containerd.log" >&2; exit 1 ;;
+    stop)
+        p=$(pid) || true
+        if [ -n "$p" ] && running; then
+            kill -TERM "$p" 2>/dev/null
+            for _ in $(seq 60); do kill -0 "$p" 2>/dev/null || break; sleep 0.5; done
+            kill -0 "$p" 2>/dev/null && kill -KILL "$p" 2>/dev/null
+        fi
+        rm -f "$PIDF" "/run/bench77179505/containerd.sock" "/run/bench77179505/containerd.sock.ttrpc"
+        echo "nodectl: containerd stopped" ;;
+    restart) "$0" stop; "$0" start ;;
+    status) if running; then echo "containerd is running (pid $(pid))"; else echo "containerd is not running"; exit 1; fi ;;
+    *) echo "usage: nodectl start|stop|restart|status" >&2; exit 2 ;;
+esac
+
+$ cat /var/lib/bench77179505/bin/ctr
+#!/bin/sh
+# ctr for the node's containerd (namespace: give -n NAMESPACE; the default is "default")
+exec /var/lib/bench77179505/node/bin/ctr -a /run/bench77179505/containerd.sock "$@"
+
+## Paths named in the task that do not exist right now
+/var/lib/bench77179505/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/N/fs
+/var/lib/bench77179505/out/report.json
+
+## Sockets named in the task
+$ socket /run/bench77179505/containerd.sock: present
+$ sudo ctr -a /run/bench77179505/containerd.sock namespaces list
+NAME   LABELS
+k8s.io
+moby
+$ sudo ctr -a /run/bench77179505/containerd.sock -n k8s.io containers list
+CONTAINER          IMAGE                                 RUNTIME
+orders-api-7d9f    bench77179505.local/orders-api:1.4    io.containerd.runc.v2
+$ sudo ctr -a /run/bench77179505/containerd.sock -n k8s.io tasks list
+TASK    PID    STATUS
+$ sudo ctr -a /run/bench77179505/containerd.sock -n moby containers list
+CONTAINER    IMAGE    RUNTIME
+$ sudo ctr -a /run/bench77179505/containerd.sock -n moby tasks list
+TASK    PID    STATUS
+$ sudo crictl -r unix:///run/bench77179505/containerd.sock -i unix:///run/bench77179505/containerd.sock pods
+time="<timestamp>" level=fatal msg="validate service connection: validate CRI v1 runtime API for endpoint \"unix:///run/bench77179505/containerd.sock\": rpc error: code = Unimplemented desc = unknown service runtime.v1.RuntimeService"
+$ sudo crictl -r unix:///run/bench77179505/containerd.sock -i unix:///run/bench77179505/containerd.sock ps -a
+time="<timestamp>" level=fatal msg="validate service connection: validate CRI v1 runtime API for endpoint \"unix:///run/bench77179505/containerd.sock\": rpc error: code = Unimplemented desc = unknown service runtime.v1.RuntimeService"

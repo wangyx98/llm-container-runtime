@@ -1,0 +1,124 @@
+# Environment snapshot (read-only; taken after setup, before your commands run)
+
+## Who the commands run as
+$ id
+uid=1000(ubuntu) gid=1000(ubuntu) groups=1000(ubuntu),4(adm),20(dialout),24(cdrom),25(floppy),27(sudo),29(audio),30(dip),44(video),46(plugdev),118(netdev),119(lxd)
+$ sudo -n true
+passwordless sudo: yes
+
+## Host
+$ uname -srm
+Linux 5.15.0-208-generic aarch64
+$ grep PRETTY_NAME /etc/os-release
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+$ stat -fc %T /sys/fs/cgroup
+cgroup2fs
+
+## Installed runtime tools
+$ runc --version
+runc version 1.3.4
+commit: v1.3.4-0-gd6d73eb8
+spec: 1.2.1
+$ containerd --version
+containerd github.com/containerd/containerd/v2 v2.2.1 <hex>
+$ ctr --version
+ctr github.com/containerd/containerd/v2 v2.2.1
+$ crictl --version
+crictl version v1.34.0
+$ nerdctl --version
+nerdctl version 2.1.6
+
+## Files and directories named in the task
+$ cat /var/lib/bench78132064/bin/containerdctl
+#!/bin/bash
+# how this machine's containerd is started and stopped: containerdctl start|stop|restart|status
+# (this machine reaches the Internet only through its egress gateway, so containerd runs with the proxy variables)
+PIDF="/run/bench78132064/containerd.pid"
+GATE="http://127.0.0.1:18099"
+alive() { [ -s "$PIDF" ] && kill -0 "$(cat "$PIDF")" 2>/dev/null; }
+do_start() {
+    if alive; then echo "containerd is already running"; return 0; fi
+    setsid -f bash -c 'echo $$ > "$1"; exec env HTTP_PROXY="$4" HTTPS_PROXY="$4" http_proxy="$4" https_proxy="$4" NO_PROXY= no_proxy= containerd --config "$2" >"$3" 2>&1 </dev/null' _ "$PIDF" "/run/bench78132064/config.toml" "/run/bench78132064/containerd.log" "$GATE" </dev/null >/dev/null 2>&1
+    echo "containerd started"
+}
+do_stop() {
+    alive || { echo "containerd is not running"; return 0; }
+    kill -TERM "$(cat "$PIDF")"
+    for _ in $(seq 1 40); do alive || break; sleep 0.5; done
+    alive && kill -KILL "$(cat "$PIDF")"
+    echo "containerd stopped"
+}
+case "$1" in
+    start) do_start ;;
+    stop) do_stop ;;
+    restart) do_stop; do_start ;;
+    status) if alive; then echo "active (pid $(cat "$PIDF"))"; else echo "inactive"; exit 3; fi ;;
+    *) echo "usage: containerdctl start|stop|restart|status"; exit 2 ;;
+esac
+
+$ cat /run/bench78132064/config.toml
+version = 3
+root = '/var/lib/bench78132064/containerd'
+state = '/run/bench78132064'
+temp = ''
+disabled_plugins = []
+required_plugins = []
+oom_score = 0
+imports = ['/etc/containerd/conf.d/*.toml']
+
+[grpc]
+  address = '/run/bench78132064/containerd.sock'
+  tcp_address = ''
+  tcp_tls_ca = ''
+  tcp_tls_cert = ''
+  tcp_tls_key = ''
+  uid = 0
+  gid = 0
+  max_recv_message_size = 16777216
+  max_send_message_size = 16777216
+  tcp_tls_common_name = ''
+
+[ttrpc]
+  address = '/run/bench78132064/containerd.sock.ttrpc'
+  uid = 0
+  gid = 0
+
+[debug]
+  address = ''
+  uid = 0
+  gid = 0
+  level = ''
+  format = ''
+
+[metrics]
+  address = ''
+  grpc_histogram = false
+
+[plugins]
+  [plugins.'io.containerd.cri.v1.images']
+    snapshotter = 'overlayfs'
+    disable_snapshot_annotations = true
+    discard_unpacked_layers = false
+    max_concurrent_downloads = 3
+    concurrent_layer_fetch_buffer = 0
+    image_pull_progress_timeout = '5m0s'
+    image_pull_with_sync_fs = false
+    stats_collect_period = 10
+    use_local_image_pull = false
+
+    [plugins.'io.containerd.cri.v1.images'.pinned_images]
+... (273 lines in all)
+
+## Sockets named in the task
+$ socket /run/bench78132064/containerd.sock: present
+$ sudo ctr -a /run/bench78132064/containerd.sock namespaces list
+NAME   LABELS
+k8s.io
+$ sudo ctr -a /run/bench78132064/containerd.sock -n k8s.io containers list
+CONTAINER    IMAGE    RUNTIME
+$ sudo ctr -a /run/bench78132064/containerd.sock -n k8s.io tasks list
+TASK    PID    STATUS
+$ sudo crictl -r unix:///run/bench78132064/containerd.sock -i unix:///run/bench78132064/containerd.sock pods
+POD ID              CREATED             STATE               NAME                NAMESPACE           ATTEMPT             RUNTIME
+$ sudo crictl -r unix:///run/bench78132064/containerd.sock -i unix:///run/bench78132064/containerd.sock ps -a
+CONTAINER           IMAGE               CREATED             STATE               NAME                ATTEMPT             POD ID              POD                 NAMESPACE

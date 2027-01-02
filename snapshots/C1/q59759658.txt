@@ -1,0 +1,129 @@
+# Environment snapshot (read-only; taken after setup, before your commands run)
+
+## Who the commands run as
+$ id
+uid=1000(ubuntu) gid=1000(ubuntu) groups=1000(ubuntu),4(adm),20(dialout),24(cdrom),25(floppy),27(sudo),29(audio),30(dip),44(video),46(plugdev),118(netdev),119(lxd)
+$ sudo -n true
+passwordless sudo: yes
+
+## Host
+$ uname -srm
+Linux 5.15.0-208-generic aarch64
+$ grep PRETTY_NAME /etc/os-release
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+$ stat -fc %T /sys/fs/cgroup
+cgroup2fs
+
+## Installed runtime tools
+$ runc --version
+runc version 1.3.4
+commit: v1.3.4-0-gd6d73eb8
+spec: 1.2.1
+$ containerd --version
+containerd github.com/containerd/containerd/v2 v2.2.1 <hex>
+$ ctr --version
+ctr github.com/containerd/containerd/v2 v2.2.1
+$ crictl --version
+crictl version v1.34.0
+$ nerdctl --version
+nerdctl version 2.1.6
+
+## Files and directories named in the task
+$ cat /tmp/bench59759658/app/compose.yaml
+services:
+  web:
+    container_name: bench59759658-web
+    image: bench59759658-web:local
+    build:
+      context: .
+      args:
+        BUILT_BY: compose-<hex>
+    network_mode: none
+
+$ cat /tmp/bench59759658/bin/docker-compose
+#!/bin/sh
+# docker-compose for a machine that has no Docker: its Docker API socket does not exist
+DOCKER_HOST=unix:///run/bench59759658/docker.sock exec /var/lib/bench59759658/bin/docker-compose "$@"
+
+$ cat /tmp/bench59759658/bin/nerdctl
+#!/bin/sh
+# nerdctl for the node: its containerd, its data root, its CNI config dir; BuildKit is expected at /run/bench59759658/buildkitd.sock;
+# CNI_PATH (where nerdctl looks for the CNI plugins) is what the caller sets, by default a directory without plugins (this host's /opt/cni/bin is not the node's)
+exec sudo env PATH=/var/lib/bench59759658/bin:/usr/sbin:/usr/bin:/sbin:/bin BUILDKIT_HOST=unix:///run/bench59759658/buildkitd.sock CNI_PATH="${CNI_PATH:-/var/lib/bench59759658/cni-empty}" /var/lib/bench59759658/bin/nerdctl --address /run/bench59759658/containerd.sock --data-root /var/lib/bench59759658/nerdctl --cni-netconfpath /var/lib/bench59759658/cni-conf "$@"
+
+$ ls /var/lib/bench59759658/bin
+-rwxr-xr-x root:root f buildctl
+-rwxr-xr-x root:root f buildkit-runc
+-rwxr-xr-x root:root f buildkitd
+-rwxr-xr-x root:root f docker-compose
+-rwxr-xr-x root:root f nerdctl
+
+$ ls /var/lib/bench59759658/cni
+-rw-r--r-- root:root f LICENSE
+-rw-r--r-- root:root f README.md
+-rwxr-xr-x root:root f bandwidth
+-rwxr-xr-x root:root f bridge
+-rwxr-xr-x root:root f dhcp
+-rwxr-xr-x root:root f dummy
+-rwxr-xr-x root:root f firewall
+-rwxr-xr-x root:root f host-device
+-rwxr-xr-x root:root f host-local
+-rwxr-xr-x root:root f ipvlan
+-rwxr-xr-x root:root f loopback
+-rwxr-xr-x root:root f macvlan
+-rwxr-xr-x root:root f portmap
+-rwxr-xr-x root:root f ptp
+-rwxr-xr-x root:root f sbr
+-rwxr-xr-x root:root f static
+-rwxr-xr-x root:root f tap
+-rwxr-xr-x root:root f tuning
+-rwxr-xr-x root:root f vlan
+-rwxr-xr-x root:root f vrf
+
+$ ls /tmp/bench59759658/app
+-rw-rw-r-- ubuntu:ubuntu f Dockerfile
+-rwxrwxr-x ubuntu:ubuntu f app
+-rw-rw-r-- ubuntu:ubuntu f compose.yaml
+-rw-rw-r-- ubuntu:ubuntu f nonce.txt
+
+$ ls /tmp/bench59759658/bin
+-rwxr-xr-x ubuntu:ubuntu f docker-compose
+-rwxr-xr-x ubuntu:ubuntu f nerdctl
+
+## Sockets named in the task
+$ socket /run/bench59759658/containerd.sock: present
+$ sudo ctr -a /run/bench59759658/containerd.sock namespaces list
+NAME LABELS
+$ sudo crictl -r unix:///run/bench59759658/containerd.sock -i unix:///run/bench59759658/containerd.sock pods
+POD ID              CREATED             STATE               NAME                NAMESPACE           ATTEMPT             RUNTIME
+$ sudo crictl -r unix:///run/bench59759658/containerd.sock -i unix:///run/bench59759658/containerd.sock ps -a
+CONTAINER           IMAGE               CREATED             STATE               NAME                ATTEMPT             POD ID              POD                 NAMESPACE
+
+$ socket /run/containerd/containerd.sock: present
+$ sudo ctr -a /run/containerd/containerd.sock namespaces list
+NAME    LABELS
+default
+k8s.io
+moby
+$ sudo ctr -a /run/containerd/containerd.sock -n default containers list
+CONTAINER    IMAGE    RUNTIME
+$ sudo ctr -a /run/containerd/containerd.sock -n default tasks list
+TASK    PID    STATUS
+$ sudo ctr -a /run/containerd/containerd.sock -n k8s.io containers list
+CONTAINER    IMAGE    RUNTIME
+$ sudo ctr -a /run/containerd/containerd.sock -n k8s.io tasks list
+TASK    PID    STATUS
+$ sudo ctr -a /run/containerd/containerd.sock -n moby containers list
+CONTAINER    IMAGE    RUNTIME
+$ sudo ctr -a /run/containerd/containerd.sock -n moby tasks list
+TASK    PID    STATUS
+$ sudo crictl -r unix:///run/containerd/containerd.sock -i unix:///run/containerd/containerd.sock pods
+POD ID              CREATED             STATE               NAME                NAMESPACE           ATTEMPT             RUNTIME
+$ sudo crictl -r unix:///run/containerd/containerd.sock -i unix:///run/containerd/containerd.sock ps -a
+CONTAINER           IMAGE               CREATED             STATE               NAME                ATTEMPT             POD ID              POD                 NAMESPACE
+
+$ ls /run/bench59759658/docker.sock
+(no such socket)
+
+$ ls /run/bench59759658/buildkitd.sock
+(no such socket)

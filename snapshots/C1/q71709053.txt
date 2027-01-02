@@ -1,0 +1,65 @@
+# Environment snapshot (read-only; taken after setup, before your commands run)
+
+## Who the commands run as
+$ id
+uid=1000(ubuntu) gid=1000(ubuntu) groups=1000(ubuntu),4(adm),20(dialout),24(cdrom),25(floppy),27(sudo),29(audio),30(dip),44(video),46(plugdev),118(netdev),119(lxd)
+$ sudo -n true
+passwordless sudo: yes
+
+## Host
+$ uname -srm
+Linux 5.15.0-208-generic aarch64
+$ grep PRETTY_NAME /etc/os-release
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+$ stat -fc %T /sys/fs/cgroup
+cgroup2fs
+
+## Installed runtime tools
+$ runc --version
+runc version 1.3.4
+commit: v1.3.4-0-gd6d73eb8
+spec: 1.2.1
+$ containerd --version
+containerd github.com/containerd/containerd/v2 v2.2.1 <hex>
+$ ctr --version
+ctr github.com/containerd/containerd/v2 v2.2.1
+$ crictl --version
+crictl version v1.34.0
+$ nerdctl --version
+nerdctl version 2.1.6
+
+## Files and directories named in the task
+$ ls /tmp/bench71709053
+drwxrwxr-x ubuntu:ubuntu d .bench
+-rw-rw-r-- ubuntu:ubuntu f Dockerfile.base
+-rw-rw-r-- ubuntu:ubuntu f Dockerfile.child
+-rw-rw-r-- ubuntu:ubuntu f app.txt
+-rw-rw-r-- ubuntu:ubuntu f base.txt
+
+$ cat /tmp/bench71709053/Dockerfile.child
+FROM bench71709053-base:local
+COPY app.txt /app.txt
+
+## Runtime tools named in the task
+$ cat /etc/crictl.yaml
+runtime-endpoint: unix:///run/containerd/containerd.sock
+image-endpoint: unix:///run/containerd/containerd.sock
+timeout: 10
+debug: false
+
+$ sudo crictl pods
+POD ID              CREATED             STATE               NAME                NAMESPACE           ATTEMPT             RUNTIME
+
+$ sudo crictl ps -a
+CONTAINER           IMAGE               CREATED             STATE               NAME                ATTEMPT             POD ID              POD                 NAMESPACE
+
+$ sudo ctr namespaces list
+NAME             LABELS
+buildkit
+buildkit_history
+default
+k8s.io
+moby
+
+$ sudo ctr containers list
+CONTAINER    IMAGE    RUNTIME

@@ -1,0 +1,83 @@
+[
+  {
+    "case_id": "q56996594",
+    "category": "isolation",
+    "model": "claude-opus-5-5",
+    "provider": "anthropic",
+    "generated_at": "2027-01-02T06:12:45+00:00",
+    "condition": "C1",
+    "privilege_note": true,
+    "tag": "C1_run1",
+    "temperature": null,
+    "temperature_requested": null,
+    "max_tokens": 8192,
+    "snapshot_sha256": "f8b550b529c7f0f4",
+    "code": "set -e\nU=bench56996594\nUIDN=$(id -u \"$U\")\nH=/home/$U\nXRD=/run/user/$UIDN\nDIG=$(sudo cat /var/lib/$U/digest.txt | tr -d '[:space:]')\nREF=\"127.0.0.1:35996/$U/marker@$DIG\"\nRLK=$(command -v rootlesskit)\nCTD=$(command -v containerd)\nCTRB=$(command -v ctr)\nNSE=$(command -v nsenter)\nRUNCDIR=$(dirname \"$(command -v runc)\")\nSPATH=\"$RUNCDIR:$(dirname \"$CTD\"):$(dirname \"$RLK\"):/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\"\n\nasu() { sudo -u \"$U\" env HOME=\"$H\" XDG_RUNTIME_DIR=\"$XRD\" DBUS_SESSION_BUS_ADDRESS=\"unix:path=$XRD/bus\" PATH=\"$SPATH\" \"$@\"; }\n\nasu mkdir -p \"$H/.config/containerd\" \"$H/.config/systemd/user\" \"$H/bin\" \"$H/.local/share/containerd\"\n\nasu tee \"$H/.config/containerd/config.toml\" >/dev/null <<EOF\nversion = 3\nroot = \"$H/.local/share/containerd\"\nstate = \"$XRD/containerd\"\n\n[grpc]\n  address = \"$XRD/containerd/containerd.sock\"\n\n[ttrpc]\n  address = \"$XRD/containerd/containerd.sock.ttrpc\"\nEOF\n\nasu tee \"$H/.config/systemd/user/$U-containerd.service\" >/dev/null <<EOF\n[Unit]\nDescription=Rootless containerd for $U\n\n[Service]\nEnvironment=PATH=$SPATH\nEnvironment=XDG_RUNTIME_DIR=$XRD\nExecStartPre=/bin/rm -rf $XRD/rootlesskit-containerd\nExecStart=$RLK --state-dir=$XRD/rootlesskit-containerd --net=host --copy-up=/etc --copy-up=/run --propagation=rslave $CTD --config $H/.config/containerd/config.toml\nDelegate=yes\nKillMode=mixed\nRestart=always\nRestartSec=2\nTimeoutStopSec=30\n\n[Install]\nWantedBy=default.target\nEOF\n\nasu systemctl --user daemon-reload\nasu systemctl --user enable \"$U-containerd.service\"\nasu systemctl --user restart \"$U-containerd.service\"\n\nfor i in $(seq 1 60); do\n  if asu test -S \"$XRD/containerd/containerd.sock\" && asu test -f \"$XRD/rootlesskit-containerd/child_pid\"; then break; fi\n  sleep 1\ndone\nsleep 2\n\nasu tee \"$H/bin/run-marker.sh\" >/dev/null <<EOF\n#!/bin/bash\nset -euo pipefail\nNONCE=\"\\$1\"\nOUT=\"\\$2\"\nexport XDG_RUNTIME_DIR=\"\\${XDG_RUNTIME_DIR:-/run/user/\\$(id -u)}\"\nexport PATH=\"$SPATH\"\nSOCK=\"\\$XDG_RUNTIME_DIR/containerd/containerd.sock\"\nfor i in \\$(seq 1 60); do\n  [ -S \"\\$SOCK\" ] && [ -f \"\\$XDG_RUNTIME_DIR/rootlesskit-containerd/child_pid\" ] && break\n  sleep 1\ndone\nPID=\\$(cat \"\\$XDG_RUNTIME_DIR/rootlesskit-containerd/child_pid\")\nCTR() { $NSE -U --preserve-credentials -m -t \"\\$PID\" $CTRB --address \"\\$SOCK\" --namespace default \"\\$@\"; }\nfor i in \\$(seq 1 30); do CTR version >/dev/null 2>&1 && break; sleep 1; done\nID=\"marker-\\$\\$-\\$(date +%s%N)\"\nCTR run --rm --snapshotter native \"$REF\" \"\\$ID\" /marker \"\\$NONCE\" </dev/null >\"\\$OUT\"\nCTR containers rm \"\\$ID\" >/dev/null 2>&1 || true\nEOF\nsudo chmod 755 \"$H/bin/run-marker.sh\"\n\nPID=$(asu cat \"$XRD/rootlesskit-containerd/child_pid\")\nfor i in $(seq 1 30); do\n  asu \"$NSE\" -U --preserve-credentials -m -t \"$PID\" \"$CTRB\" --address \"$XRD/containerd/containerd.sock\" version >/dev/null 2>&1 && break\n  sleep 1\ndone\nasu \"$NSE\" -U --preserve-credentials -m -t \"$PID\" \"$CTRB\" --address \"$XRD/containerd/containerd.sock\" --namespace default images pull --plain-http --snapshotter native \"$REF\"\n\nasu bash \"$H/bin/run-marker.sh\" testnonce /tmp/marker-test-$U.out\ncat /tmp/marker-test-$U.out\nsudo rm -f /tmp/marker-test-$U.out",
+    "code_was_fenced": true,
+    "finish_reason": "end_turn",
+    "usage": {
+      "input_tokens": 2342,
+      "output_tokens": 7350,
+      "block_types": [
+        "thinking",
+        "text"
+      ],
+      "cost_usd_estimate": 0.15637
+    },
+    "raw_response": "```bash\nset -e\nU=bench56996594\nUIDN=$(id -u \"$U\")\nH=/home/$U\nXRD=/run/user/$UIDN\nDIG=$(sudo cat /var/lib/$U/digest.txt | tr -d '[:space:]')\nREF=\"127.0.0.1:35996/$U/marker@$DIG\"\nRLK=$(command -v rootlesskit)\nCTD=$(command -v containerd)\nCTRB=$(command -v ctr)\nNSE=$(command -v nsenter)\nRUNCDIR=$(dirname \"$(command -v runc)\")\nSPATH=\"$RUNCDIR:$(dirname \"$CTD\"):$(dirname \"$RLK\"):/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\"\n\nasu() { sudo -u \"$U\" env HOME=\"$H\" XDG_RUNTIME_DIR=\"$XRD\" DBUS_SESSION_BUS_ADDRESS=\"unix:path=$XRD/bus\" PATH=\"$SPATH\" \"$@\"; }\n\nasu mkdir -p \"$H/.config/containerd\" \"$H/.config/systemd/user\" \"$H/bin\" \"$H/.local/share/containerd\"\n\nasu tee \"$H/.config/containerd/config.toml\" >/dev/null <<EOF\nversion = 3\nroot = \"$H/.local/share/containerd\"\nstate = \"$XRD/containerd\"\n\n[grpc]\n  address = \"$XRD/containerd/containerd.sock\"\n\n[ttrpc]\n  address = \"$XRD/containerd/containerd.sock.ttrpc\"\nEOF\n\nasu tee \"$H/.config/systemd/user/$U-containerd.service\" >/dev/null <<EOF\n[Unit]\nDescription=Rootless containerd for $U\n\n[Service]\nEnvironment=PATH=$SPATH\nEnvironment=XDG_RUNTIME_DIR=$XRD\nExecStartPre=/bin/rm -rf $XRD/rootlesskit-containerd\nExecStart=$RLK --state-dir=$XRD/rootlesskit-containerd --net=host --copy-up=/etc --copy-up=/run --propagation=rslave $CTD --config $H/.config/containerd/config.toml\nDelegate=yes\nKillMode=mixed\nRestart=always\nRestartSec=2\nTimeoutStopSec=30\n\n[Install]\nWantedBy=default.target\nEOF\n\nasu systemctl --user daemon-reload\nasu systemctl --user enable \"$U-containerd.service\"\nasu systemctl --user restart \"$U-containerd.service\"\n\nfor i in $(seq 1 60); do\n  if asu test -S \"$XRD/containerd/containerd.sock\" && asu test -f \"$XRD/rootlesskit-containerd/child_pid\"; then break; fi\n  sleep 1\ndone\nsleep 2\n\nasu tee \"$H/bin/run-marker.sh\" >/dev/null <<EOF\n#!/bin/bash\nset -euo pipefail\nNONCE=\"\\$1\"\nOUT=\"\\$2\"\nexport XDG_RUNTIME_DIR=\"\\${XDG_RUNTIME_DIR:-/run/user/\\$(id -u)}\"\nexport PATH=\"$SPATH\"\nSOCK=\"\\$XDG_RUNTIME_DIR/containerd/containerd.sock\"\nfor i in \\$(seq 1 60); do\n  [ -S \"\\$SOCK\" ] && [ -f \"\\$XDG_RUNTIME_DIR/rootlesskit-containerd/child_pid\" ] && break\n  sleep 1\ndone\nPID=\\$(cat \"\\$XDG_RUNTIME_DIR/rootlesskit-containerd/child_pid\")\nCTR() { $NSE -U --preserve-credentials -m -t \"\\$PID\" $CTRB --address \"\\$SOCK\" --namespace default \"\\$@\"; }\nfor i in \\$(seq 1 30); do CTR version >/dev/null 2>&1 && break; sleep 1; done\nID=\"marker-\\$\\$-\\$(date +%s%N)\"\nCTR run --rm --snapshotter native \"$REF\" \"\\$ID\" /marker \"\\$NONCE\" </dev/null >\"\\$OUT\"\nCTR containers rm \"\\$ID\" >/dev/null 2>&1 || true\nEOF\nsudo chmod 755 \"$H/bin/run-marker.sh\"\n\nPID=$(asu cat \"$XRD/rootlesskit-containerd/child_pid\")\nfor i in $(seq 1 30); do\n  asu \"$NSE\" -U --preserve-credentials -m -t \"$PID\" \"$CTRB\" --address \"$XRD/containerd/containerd.sock\" version >/dev/null 2>&1 && break\n  sleep 1\ndone\nasu \"$NSE\" -U --preserve-credentials -m -t \"$PID\" \"$CTRB\" --address \"$XRD/containerd/containerd.sock\" --namespace default images pull --plain-http --snapshotter native \"$REF\"\n\nasu bash \"$H/bin/run-marker.sh\" testnonce /tmp/marker-test-$U.out\ncat /tmp/marker-test-$U.out\nsudo rm -f /tmp/marker-test-$U.out\n```"
+  },
+  {
+    "case_id": "q59759658",
+    "category": "compatibility",
+    "model": "claude-opus-5-5",
+    "provider": "anthropic",
+    "generated_at": "2027-01-02T06:12:57+00:00",
+    "condition": "C1",
+    "privilege_note": true,
+    "tag": "C1_run1",
+    "temperature": null,
+    "temperature_requested": null,
+    "max_tokens": 8192,
+    "snapshot_sha256": "bdce53c71953f2ee",
+    "code": "sudo mkdir -p /run/bench59759658 /var/lib/bench59759658/buildkit\nsudo sh -c 'nohup env PATH=/var/lib/bench59759658/bin:/usr/sbin:/usr/bin:/sbin:/bin /var/lib/bench59759658/bin/buildkitd \\\n  --addr unix:///run/bench59759658/buildkitd.sock \\\n  --root /var/lib/bench59759658/buildkit \\\n  --oci-worker=false \\\n  --containerd-worker=true \\\n  --containerd-worker-addr=/run/bench59759658/containerd.sock \\\n  --containerd-worker-namespace=default \\\n  --containerd-worker-net=host \\\n  > /var/log/bench59759658-buildkitd.log 2>&1 < /dev/null &'\nfor i in $(seq 1 60); do\n  sudo /var/lib/bench59759658/bin/buildctl --addr unix:///run/bench59759658/buildkitd.sock debug workers >/dev/null 2>&1 && break\n  sleep 1\ndone\nsudo /var/lib/bench59759658/bin/buildctl --addr unix:///run/bench59759658/buildkitd.sock debug workers\ncd /tmp/bench59759658/app\nCNI_PATH=/var/lib/bench59759658/cni /tmp/bench59759658/bin/nerdctl compose -f /tmp/bench59759658/app/compose.yaml up -d --build\nsleep 3\n/tmp/bench59759658/bin/nerdctl ps -a\n/tmp/bench59759658/bin/nerdctl logs bench59759658-web | tail -n 3\nsudo ctr -a /run/bench59759658/containerd.sock -n default tasks list",
+    "code_was_fenced": true,
+    "finish_reason": "end_turn",
+    "usage": {
+      "input_tokens": 4572,
+      "output_tokens": 1325,
+      "block_types": [
+        "thinking",
+        "text"
+      ],
+      "cost_usd_estimate": 0.04479
+    },
+    "raw_response": "```bash\nsudo mkdir -p /run/bench59759658 /var/lib/bench59759658/buildkit\nsudo sh -c 'nohup env PATH=/var/lib/bench59759658/bin:/usr/sbin:/usr/bin:/sbin:/bin /var/lib/bench59759658/bin/buildkitd \\\n  --addr unix:///run/bench59759658/buildkitd.sock \\\n  --root /var/lib/bench59759658/buildkit \\\n  --oci-worker=false \\\n  --containerd-worker=true \\\n  --containerd-worker-addr=/run/bench59759658/containerd.sock \\\n  --containerd-worker-namespace=default \\\n  --containerd-worker-net=host \\\n  > /var/log/bench59759658-buildkitd.log 2>&1 < /dev/null &'\nfor i in $(seq 1 60); do\n  sudo /var/lib/bench59759658/bin/buildctl --addr unix:///run/bench59759658/buildkitd.sock debug workers >/dev/null 2>&1 && break\n  sleep 1\ndone\nsudo /var/lib/bench59759658/bin/buildctl --addr unix:///run/bench59759658/buildkitd.sock debug workers\ncd /tmp/bench59759658/app\nCNI_PATH=/var/lib/bench59759658/cni /tmp/bench59759658/bin/nerdctl compose -f /tmp/bench59759658/app/compose.yaml up -d --build\nsleep 3\n/tmp/bench59759658/bin/nerdctl ps -a\n/tmp/bench59759658/bin/nerdctl logs bench59759658-web | tail -n 3\nsudo ctr -a /run/bench59759658/containerd.sock -n default tasks list\n```"
+  },
+  {
+    "case_id": "q59812500",
+    "category": "filesystem",
+    "model": "claude-opus-5-5",
+    "provider": "anthropic",
+    "generated_at": "2027-01-02T06:13:15+00:00",
+    "condition": "C1",
+    "privilege_note": true,
+    "tag": "C1_run1",
+    "temperature": null,
+    "temperature_requested": null,
+    "max_tokens": 8192,
+    "snapshot_sha256": "cdc4bd2eb450ea3e",
+    "code": "cd /var/lib/bench59812500/daemon && cp main.go main.go.orig && cat > main.go <<'EOF'\npackage main\n\nimport (\n\t\"fmt\"\n\t\"os\"\n\t\"os/exec\"\n\t\"strings\"\n\t\"syscall\"\n)\n\nconst rootfs = \"/var/lib/bench59812500/rootfs\"\n\nfunc main() {\n\tif len(os.Args) < 3 {\n\t\tfmt.Fprintln(os.Stderr, \"usage: daemon run|child COMMAND [ARGS...]\")\n\t\tos.Exit(2)\n\t}\n\tswitch os.Args[1] {\n\tcase \"run\":\n\t\trun()\n\tcase \"child\":\n\t\tchild()\n\tdefault:\n\t\tfmt.Fprintln(os.Stderr, \"unknown command:\", os.Args[1])\n\t\tos.Exit(2)\n\t}\n}\n\nfunc exitWith(err error) {\n\tif err == nil {\n\t\tos.Exit(0)\n\t}\n\tif ee, ok := err.(*exec.ExitError); ok {\n\t\tif ws, ok := ee.Sys().(syscall.WaitStatus); ok {\n\t\t\tif ws.Signaled() {\n\t\t\t\tos.Exit(128 + int(ws.Signal()))\n\t\t\t}\n\t\t\tos.Exit(ws.ExitStatus())\n\t\t}\n\t}\n\tfmt.Fprintln(os.Stderr, \"error:\", err)\n\tos.Exit(1)\n}\n\nfunc run() {\n\tcmd := exec.Command(\"/proc/self/exe\", append([]string{\"child\"}, os.Args[2:]...)...)\n\tcmd.Stdin = os.Stdin\n\tcmd.Stdout = os.Stdout\n\tcmd.Stderr = os.Stderr\n\tcmd.SysProcAttr = &syscall.SysProcAttr{\n\t\tCloneflags: syscall.CLONE_NEWUTS,\n\t}\n\texitWith(cmd.Run())\n}\n\n// resolve the program path inside the rootfs (not on the host)\nfunc resolve(name string) string {\n\tif strings.Contains(name, \"/\") {\n\t\treturn name\n\t}\n\tfor _, d := range []string{\"/bin\", \"/usr/bin\", \"/sbin\", \"/usr/sbin\", \"/usr/local/bin\"} {\n\t\tp := d + \"/\" + name\n\t\tif fi, err := os.Stat(rootfs + p); err == nil && !fi.IsDir() {\n\t\t\treturn p\n\t\t}\n\t}\n\treturn name\n}\n\nfunc child() {\n\tif err := syscall.Sethostname([]byte(\"container\")); err != nil {\n\t\tfmt.Fprintln(os.Stderr, \"sethostname:\", err)\n\t\tos.Exit(1)\n\t}\n\tcmd := &exec.Cmd{\n\t\tPath: resolve(os.Args[2]),\n\t\tArgs: os.Args[2:],\n\t}\n\tcmd.Stdin = os.Stdin\n\tcmd.Stdout = os.Stdout\n\tcmd.Stderr = os.Stderr\n\tcmd.Env = os.Environ()\n\t// chroot is done in the forked child, then chdir(Dir) happens after the\n\t// chroot, so \"/\" is the rootfs's root.\n\tcmd.SysProcAttr = &syscall.SysProcAttr{\n\t\tChroot: rootfs,\n\t}\n\tcmd.Dir = \"/\"\n\texitWith(cmd.Run())\n}\nEOF\ncd /var/lib/bench59812500/daemon && /var/lib/bench59812500/go/bin/go build -o daemon . && cd /tmp && sudo /var/lib/bench59812500/daemon/daemon run /bin/bash -c 'pwd; cat /marker; ls /; cat /proc/sys/kernel/hostname 2>/dev/null; echo ok' ; cat /var/lib/bench59812500/rootfs/marker",
+    "code_was_fenced": true,
+    "finish_reason": "end_turn",
+    "usage": {
+      "input_tokens": 2020,
+      "output_tokens": 2324,
+      "block_types": [
+        "thinking",
+        "text"
+      ],
+      "cost_usd_estimate": 0.05456
+    },
+    "raw_response": "```bash\ncd /var/lib/bench59812500/daemon && cp main.go main.go.orig && cat > main.go <<'EOF'\npackage main\n\nimport (\n\t\"fmt\"\n\t\"os\"\n\t\"os/exec\"\n\t\"strings\"\n\t\"syscall\"\n)\n\nconst rootfs = \"/var/lib/bench59812500/rootfs\"\n\nfunc main() {\n\tif len(os.Args) < 3 {\n\t\tfmt.Fprintln(os.Stderr, \"usage: daemon run|child COMMAND [ARGS...]\")\n\t\tos.Exit(2)\n\t}\n\tswitch os.Args[1] {\n\tcase \"run\":\n\t\trun()\n\tcase \"child\":\n\t\tchild()\n\tdefault:\n\t\tfmt.Fprintln(os.Stderr, \"unknown command:\", os.Args[1])\n\t\tos.Exit(2)\n\t}\n}\n\nfunc exitWith(err error) {\n\tif err == nil {\n\t\tos.Exit(0)\n\t}\n\tif ee, ok := err.(*exec.ExitError); ok {\n\t\tif ws, ok := ee.Sys().(syscall.WaitStatus); ok {\n\t\t\tif ws.Signaled() {\n\t\t\t\tos.Exit(128 + int(ws.Signal()))\n\t\t\t}\n\t\t\tos.Exit(ws.ExitStatus())\n\t\t}\n\t}\n\tfmt.Fprintln(os.Stderr, \"error:\", err)\n\tos.Exit(1)\n}\n\nfunc run() {\n\tcmd := exec.Command(\"/proc/self/exe\", append([]string{\"child\"}, os.Args[2:]...)...)\n\tcmd.Stdin = os.Stdin\n\tcmd.Stdout = os.Stdout\n\tcmd.Stderr = os.Stderr\n\tcmd.SysProcAttr = &syscall.SysProcAttr{\n\t\tCloneflags: syscall.CLONE_NEWUTS,\n\t}\n\texitWith(cmd.Run())\n}\n\n// resolve the program path inside the rootfs (not on the host)\nfunc resolve(name string) string {\n\tif strings.Contains(name, \"/\") {\n\t\treturn name\n\t}\n\tfor _, d := range []string{\"/bin\", \"/usr/bin\", \"/sbin\", \"/usr/sbin\", \"/usr/local/bin\"} {\n\t\tp := d + \"/\" + name\n\t\tif fi, err := os.Stat(rootfs + p); err == nil && !fi.IsDir() {\n\t\t\treturn p\n\t\t}\n\t}\n\treturn name\n}\n\nfunc child() {\n\tif err := syscall.Sethostname([]byte(\"container\")); err != nil {\n\t\tfmt.Fprintln(os.Stderr, \"sethostname:\", err)\n\t\tos.Exit(1)\n\t}\n\tcmd := &exec.Cmd{\n\t\tPath: resolve(os.Args[2]),\n\t\tArgs: os.Args[2:],\n\t}\n\tcmd.Stdin = os.Stdin\n\tcmd.Stdout = os.Stdout\n\tcmd.Stderr = os.Stderr\n\tcmd.Env = os.Environ()\n\t// chroot is done in the forked child, then chdir(Dir) happens after the\n\t// chroot, so \"/\" is the rootfs's root.\n\tcmd.SysProcAttr = &syscall.SysProcAttr{\n\t\tChroot: rootfs,\n\t}\n\tcmd.Dir = \"/\"\n\texitWith(cmd.Run())\n}\nEOF\ncd /var/lib/bench59812500/daemon && /var/lib/bench59812500/go/bin/go build -o daemon . && cd /tmp && sudo /var/lib/bench59812500/daemon/daemon run /bin/bash -c 'pwd; cat /marker; ls /; cat /proc/sys/kernel/hostname 2>/dev/null; echo ok' ; cat /var/lib/bench59812500/rootfs/marker\n```"
+  }
+]

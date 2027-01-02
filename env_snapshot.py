@@ -87,15 +87,57 @@ _HEXLONG = re.compile(r"\b[0-9a-f]{16,}\b")       # nonces and hashes that a set
 _AGO = re.compile(r"\b(?:\d+|About an?|Less than an?)\s+(?:second|minute|hour|day|week|month)s?\s+ago\b", re.I)
 
 
+_TASKROW = re.compile(r"(\s)\d+(\s+(?:RUNNING|STOPPED|PAUSED|PAUSING|CREATED|UNKNOWN))[ \t]*$", re.M)
+_PIDEQ = re.compile(r"\bpid=\d+\b")
+_CTDIR = re.compile(r"\bct[0-9a-f]{8}\b")
+_UIDGID = re.compile(r"(?<![\w.:/-])(\d{4,}):(\d{4,})(?![\w.:/-])")
+_UIDGID_KEEP = {"1000:1000", "65534:65534", "65532:65532"}
+_EXTRACT = re.compile(r"\bextract-\d+-[A-Za-z0-9]{4}\b")
+_DASHNUM = re.compile(r"(?<=[-_])\d{5,}\b")
+_AUTH = re.compile(r'("auth"\s*:\s*")[A-Za-z0-9+/=_-]{12,}')
+_BARE_TOKEN = re.compile(r"^(?=[A-Za-z0-9]*\d)(?=[A-Za-z0-9]*[A-Za-z])[A-Za-z0-9]{16,}$", re.M)
+_DEPRECATION = re.compile(r'^.*level=warning msg="DEPRECATION.*\n?', re.M)
+_ROWLIKE = re.compile(r"^(?:<id64>|<id>)\s|^\S+\s+<pid>\s+[A-Z]+$")
+
+
+def _uidgid(m):
+    return m.group(0) if m.group(0) in _UIDGID_KEEP else "<uid>:<gid>"
+
+
+def _sort_rows(lines):
+    """ctr / crictl print their rows in a random order and the ids are masked: sort each run
+    of such rows so that the same state always gives the same text."""
+    out, run = [], []
+    for ln in lines + [None]:
+        if ln is not None and _ROWLIKE.match(ln):
+            run.append(ln)
+            continue
+        out.extend(sorted(run))
+        run = []
+        if ln is not None:
+            out.append(ln)
+    return out
+
+
 def normalize(text: str) -> str:
     text = _ANSI.sub("", text)
+    text = _DEPRECATION.sub("", text)
     text = _TIMESTAMP.sub("<timestamp>", text)
     text = _JSON_PID.sub(r"\1<pid>", text)
     text = _HEX64.sub("<id64>", text)
     text = _HEX13.sub("<id>", text)
     text = _HEXLONG.sub("<hex>", text)
     text = _AGO.sub("<age> ago", text)
-    return "\n".join(line.rstrip() for line in text.splitlines()).strip() + "\n"
+    text = _TASKROW.sub(r"\1<pid>\2", text)
+    text = _PIDEQ.sub("pid=<pid>", text)
+    text = _CTDIR.sub("ct<hex8>", text)
+    text = _UIDGID.sub(_uidgid, text)
+    text = _EXTRACT.sub("extract-<n>", text)
+    text = _DASHNUM.sub("<n>", text)
+    text = _AUTH.sub(r"\1<b64>", text)
+    text = _BARE_TOKEN.sub("<random>", text)
+    lines = [line.rstrip() for line in text.splitlines()]
+    return "\n".join(_sort_rows(lines)).strip() + "\n"
 
 
 # --- oracle leakage guard --------------------------------------------------------------
@@ -104,6 +146,11 @@ def leak_check(snapshot: str, case_dir: Path, min_len: int = 15) -> list[str]:
     """Lines of reference_solution.sh / oracle.sh (code lines only) that appear verbatim in
     the snapshot. An empty list is necessary, not sufficient: still read the snapshot."""
     snap_lines = {ln.strip() for ln in snapshot.splitlines()}
+    # what setup.sh / precondition.sh itself writes is state of the machine, not the solution
+    setup_text = ""
+    for name in ("setup.sh", "precondition.sh"):
+        if (case_dir / name).exists():
+            setup_text += (case_dir / name).read_text(encoding="utf-8", errors="replace") + "\n"
     offenders = []
     for name in ("reference_solution.sh", "oracle.sh"):
         path = case_dir / name
@@ -112,6 +159,8 @@ def leak_check(snapshot: str, case_dir: Path, min_len: int = 15) -> list[str]:
         for raw in path.read_text(encoding="utf-8", errors="replace").splitlines():
             line = raw.strip()
             if len(line) < min_len or line.startswith("#") or line.startswith("echo "):
+                continue
+            if re.fullmatch(r"/\S+", line) or line in setup_text:      # a bare path, or a line of setup
                 continue
             if line in snap_lines or any(line in s for s in snap_lines):
                 offenders.append(f"{name}: {line}")

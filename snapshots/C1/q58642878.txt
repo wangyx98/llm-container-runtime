@@ -1,0 +1,114 @@
+# Environment snapshot (read-only; taken after setup, before your commands run)
+
+## Who the commands run as
+$ id
+uid=1000(ubuntu) gid=1000(ubuntu) groups=1000(ubuntu),4(adm),20(dialout),24(cdrom),25(floppy),27(sudo),29(audio),30(dip),44(video),46(plugdev),118(netdev),119(lxd)
+$ sudo -n true
+passwordless sudo: yes
+
+## Host
+$ uname -srm
+Linux 5.15.0-208-generic aarch64
+$ grep PRETTY_NAME /etc/os-release
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+$ stat -fc %T /sys/fs/cgroup
+cgroup2fs
+
+## Installed runtime tools
+$ runc --version
+runc version 1.3.4
+commit: v1.3.4-0-gd6d73eb8
+spec: 1.2.1
+$ containerd --version
+containerd github.com/containerd/containerd/v2 v2.2.1 <hex>
+$ ctr --version
+ctr github.com/containerd/containerd/v2 v2.2.1
+$ crictl --version
+crictl version v1.34.0
+$ nerdctl --version
+nerdctl version 2.1.6
+
+## Files and directories named in the task
+$ ls /var/lib/bench58642878
+drwxr-xr-x root:root d bin
+-rw-r--r-- root:root f disk.img
+drwxr-xr-x root:root d etc
+drwxr-xr-x root:root d k3s
+drwxr-x--- root:root d kubelet
+drwxr-xr-x root:root d log
+
+$ cat /var/lib/bench58642878/bin/k3s
+#!/bin/sh
+export KUBECONFIG=/var/lib/bench58642878/etc/kubeconfig
+exec /var/lib/bench58642878/bin/k3s.bin "$@"
+
+$ cat /var/lib/bench58642878/bin/k3sctl
+#!/bin/bash
+# k3sctl start|stop|restart|status : this node's "systemd unit". `start` runs the real k3s with the fixed arguments below and the node's configuration file /var/lib/bench58642878/etc/config.yaml (the
+# data-dir is set there); `stop` is what k3s-killall.sh does: k3s, its containerd, the shims and the containers' programs end, and what they mounted (overlay, tmpfs) is unmounted.
+LIB=/var/lib/bench58642878
+DISK=/mnt/bench58642878-disk
+K3S="$LIB/bin/k3s.bin"
+alive() { pgrep -f -- "^$K3S server" 2>/dev/null | head -1 | grep .; }
+containerd_pids() {   # the containerd of k3s runs the program k3s unpacked: .../k3s/data/<hash>/bin/k3s
+    for p in $(pgrep -x containerd 2>/dev/null); do case "$(readlink "/proc/$p/exe" 2>/dev/null)" in */k3s/data/*/bin/*) echo "$p" ;; esac; done
+}
+node_ready() {   # the kubelet answers through the API server (a node's Ready can be stale after a restart), the node is Ready and takes Pods
+    [ "$("$LIB/bin/k3s" kubectl get --raw /api/v1/nodes/bench58642878/proxy/healthz 2>/dev/null)" = ok ] &&
+    [ "$("$LIB/bin/k3s" kubectl get node bench58642878 -o jsonpath='{.status.conditions[?(@.type=="Ready")].status}' 2>/dev/null)" = True ] &&
+    ! "$LIB/bin/k3s" kubectl get node bench58642878 -o jsonpath='{.spec.taints}' 2>/dev/null | grep -q NoSchedule
+}
+case "$1" in
+start)
+    alive >/dev/null && { echo "k3sctl: already running"; exit 0; }
+    mkdir -p "$LIB/log"
+    setsid nohup "$K3S" server --config "$LIB/etc/config.yaml" --write-kubeconfig "$LIB/etc/kubeconfig" --write-kubeconfig-mode 0644 --node-name bench58642878 \
+        --pause-image bench.local/pause:1 \
+        --disable=coredns,servicelb,traefik,metrics-server,local-storage --disable-network-policy --disable-kube-proxy --flannel-backend=none --disable-helm-controller \
+        --kubelet-arg=root-dir="$LIB/kubelet" --kubelet-arg=image-gc-high-threshold=100 --kubelet-arg=image-gc-low-threshold=99 \
+        '--kubelet-arg=eviction-hard=nodefs.available<50Mi,imagefs.available<50Mi,nodefs.inodesFree<1%,imagefs.inodesFree<1%' \
+        >> "$LIB/log/k3s.log" 2>&1 < /dev/null &
+    gone=0
+    for _ in $(seq 1 120); do
+        sleep 2
+        if alive >/dev/null; then gone=0; else gone=$((gone + 1)); fi    # k3s starts itself again from the tools it unpacks: a poll may fall between the two
+        [ "$gone" -ge 3 ] && { echo "k3sctl: k3s ended, see $LIB/log/k3s.log"; tail -5 "$LIB/log/k3s.log"; exit 1; }
+        node_ready && { echo "k3sctl: node ready"; exit 0; }
+    done
+    echo "k3sctl: the node did not become ready"; tail -5 "$LIB/log/k3s.log"; exit 1 ;;
+stop)
+    kids=""
+    if pid=$(alive); then
+        kids="$(pgrep -P "$pid") $(containerd_pids)"
+        kill -TERM "$pid"
+        for _ in $(seq 1 60); do kill -0 "$pid" 2>/dev/null || break; sleep 1; done
+        kill -KILL "$pid" 2>/dev/null
+    else
+        kids="$(containerd_pids)"
+    fi
+    for sig in TERM KILL; do
+        for p in $(pgrep -f -- "-address /run/k3s/containerd/containerd.sock" 2>/dev/null); do
+            for c in $(pgrep -P "$p"); do kill -KILL "$c" 2>/dev/null; done
+            kill "-$sig" "$p" 2>/dev/null
+        done
+        for p in $kids $(containerd_pids); do kill "-$sig" "$p" 2>/dev/null; done
+        sleep 1
+... (60 lines in all)
+
+$ cat /var/lib/bench58642878/etc/config.yaml
+# the node's configuration file (the unit reads it with --config; the other arguments are fixed in k3sctl)
+data-dir: /var/lib/bench58642878/k3s
+
+$ ls /mnt/bench58642878-disk
+drwx------ root:root d lost+found
+
+## Runtime tools named in the task
+$ sudo ctr namespaces list
+NAME          LABELS
+bench75294704
+default
+k8s.io
+moby
+
+$ sudo ctr containers list
+CONTAINER    IMAGE    RUNTIME

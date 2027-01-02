@@ -1,0 +1,467 @@
+=== q56996594: snapshot exists, skipped ===
+=== q59759658: snapshot exists, skipped ===
+=== q59812500: snapshot exists, skipped ===
+=== q60714937 (networking) ===
+  note: no snapshot_probe.sh for q60714937: generic part + task-driven state (3636 chars)
+  note: no snapshot_probe.sh for q60714937: generic part + task-driven state (3636 chars)
+  verified: two collections are identical
+  REFUSED: snapshot repeats lines of the oracle / reference solution:
+    oracle.sh: CASE_ID="bench60714937"
+=== q61058619 (configuration) ===
+  note: no snapshot_probe.sh for q61058619: generic part + task-driven state (1636 chars)
+  note: no snapshot_probe.sh for q61058619: generic part + task-driven state (1636 chars)
+  verified: two collections are identical
+  wrote /home/ubuntu/c1-snapshot/llm-container-runtime/snapshots/C1/q61058619.txt  sha256=2b1160b1c05045b8  2407 chars
+=== q63515845 (diagnostics) ===
+  note: no snapshot_probe.sh for q63515845: generic part + task-driven state (2772 chars)
+  note: no snapshot_probe.sh for q63515845: generic part + task-driven state (2732 chars)
+  NOT DETERMINISTIC between two collections -- fix the probe or normalize():
+--- run1
++++ run2
+@@ -56 +56 @@
+-  "metadata": {"name": "reporter", "namespace": "bench", "uid": "u-reporter-100631", "attempt": 1},
++  "metadata": {"name": "reporter", "namespace": "bench", "uid": "u-reporter-104349", "attempt": 1},
+@@ -71,4 +71,4 @@
+-POD ID              CREATED                  STATE               NAME                NAMESPACE           ATTEMPT             RUNTIME
+-<id>       <age> ago   Ready               reporter            bench               1                   (default)
+-<id>       <age> ago             Ready               db                  bench               1                   (default)
+-<id>       <age> ago             Ready               web                 bench               1                   (default)
++POD ID              CREATED             STATE               NAME                NAMESPACE           ATTEMPT             RUNTIME
++<id>       <age> ago       Ready               reporter            bench               1                   (default)
++<id>       <age> ago       Ready               db                  bench               1                   (default)
++<id>       <age> ago       Ready               web                 bench               1                   (default)
+@@ -76,4 +76,4 @@
+-CONTAINER           IMAGE                                CREATED                  STATE               NAME                ATTEMPT             POD ID              POD                 NAMESPACE
+-<id>       localhost/bench63515845/reporter:1   <age> ago   Exited              reporter            0                   <id>       unknown             unknown
+-<id>       localhost/bench63515845/reporter:1   <age> ago   Running             app                 0                   <id>       unknown             unknown
+-<id>       localhost/bench63515845/reporter:1   <age> ago             Running             app                 0                   <id>       unknown             unknown
++CONTAINER           IMAGE                                CREATED             STATE               NAME                ATTEMPT             POD ID              POD                 NAMESPACE
++<id>       localhost/bench63515845/reporter:1   <age> ago       Exited              reporter            0                   <id>       unknown             unknown
++<id>       localhost/bench63515845/reporter:1   <age> ago       Running             app                 0                   <id>       unknown             unknown
++<id>       localhost/bench63515845/reporter:1   <age> ago       Running             app                 0                   <id>       unknown             unknown
+=== q63752123 (filesystem) ===
+  note: no snapshot_probe.sh for q63752123: generic part + task-driven state (2213 chars)
+  note: no snapshot_probe.sh for q63752123: generic part + task-driven state (2213 chars)
+  NOT DETERMINISTIC between two collections -- fix the probe or normalize():
+--- run1
++++ run2
+@@ -43,2 +43,2 @@
+-drwx--x--x root:root d ct26c735d9
+-drwx--x--x root:root d ctae24b9fb
++drwx--x--x root:root d ctc6608651
++drwx--x--x root:root d ctfb98b464
+@@ -47 +47 @@
+-ctae24b9fb
++ctc6608651
+=== q65393959 (isolation) ===
+  note: no snapshot_probe.sh for q65393959: generic part + task-driven state (3213 chars)
+  note: no snapshot_probe.sh for q65393959: generic part + task-driven state (3213 chars)
+  NOT DETERMINISTIC between two collections -- fix the probe or normalize():
+--- run1
++++ run2
+@@ -33 +33 @@
+--rw-rw-r-- 5057:6501 f state
++-rw-rw-r-- 5246:6365 f state
+=== q66642654 (configuration) ===
+  note: no snapshot_probe.sh for q66642654: generic part + task-driven state (4454 chars)
+  note: no snapshot_probe.sh for q66642654: generic part + task-driven state (4454 chars)
+  verified: two collections are identical
+  wrote /home/ubuntu/c1-snapshot/llm-container-runtime/snapshots/C1/q66642654.txt  sha256=d353c9faaf7b0b58  5264 chars
+=== q67820679 (compatibility) ===
+  note: no snapshot_probe.sh for q67820679: generic part + task-driven state (1225 chars)
+  note: no snapshot_probe.sh for q67820679: generic part + task-driven state (1225 chars)
+  NOT DETERMINISTIC between two collections -- fix the probe or normalize():
+--- run1
++++ run2
+@@ -49 +49 @@
+-bench67820679-app    124187    RUNNING
++bench67820679-app    126751    RUNNING
+=== q71709053 (compatibility) ===
+  note: no snapshot_probe.sh for q71709053: generic part + task-driven state (1105 chars)
+  note: no snapshot_probe.sh for q71709053: generic part + task-driven state (1105 chars)
+  verified: two collections are identical
+  wrote /home/ubuntu/c1-snapshot/llm-container-runtime/snapshots/C1/q71709053.txt  sha256=b894f9f8b8dfd140  1856 chars
+=== q72518766 (compatibility) ===
+  note: no snapshot_probe.sh for q72518766: generic part + task-driven state (1950 chars)
+  note: no snapshot_probe.sh for q72518766: generic part + task-driven state (1950 chars)
+  verified: two collections are identical
+  wrote /home/ubuntu/c1-snapshot/llm-container-runtime/snapshots/C1/q72518766.txt  sha256=0c07724f7b4dadf5  2743 chars
+=== q73631968 (networking) ===
+  note: no snapshot_probe.sh for q73631968: generic part + task-driven state (0 chars)
+  note: no snapshot_probe.sh for q73631968: generic part + task-driven state (0 chars)
+  verified: two collections are identical
+  wrote /home/ubuntu/c1-snapshot/llm-container-runtime/snapshots/C1/q73631968.txt  sha256=b2b7869e8348c6ed  810 chars
+=== q73712931 (filesystem) ===
+  note: no snapshot_probe.sh for q73712931: generic part + task-driven state (3812 chars)
+  note: no snapshot_probe.sh for q73712931: generic part + task-driven state (3812 chars)
+  verified: two collections are identical
+  wrote /home/ubuntu/c1-snapshot/llm-container-runtime/snapshots/C1/q73712931.txt  sha256=f550515af9b1bd71  4591 chars
+=== q73982083 (compatibility) ===
+  note: no snapshot_probe.sh for q73982083: generic part + task-driven state (1170 chars)
+  note: no snapshot_probe.sh for q73982083: generic part + task-driven state (1170 chars)
+  verified: two collections are identical
+  wrote /home/ubuntu/c1-snapshot/llm-container-runtime/snapshots/C1/q73982083.txt  sha256=ba19a1f9b2778d8a  1981 chars
+=== q74595635 (configuration) ===
+  note: no snapshot_probe.sh for q74595635: generic part + task-driven state (877 chars)
+  note: no snapshot_probe.sh for q74595635: generic part + task-driven state (877 chars)
+  verified: two collections are identical
+  wrote /home/ubuntu/c1-snapshot/llm-container-runtime/snapshots/C1/q74595635.txt  sha256=8e5862128056be2d  1670 chars
+=== q74903831 (compatibility) ===
+  note: no snapshot_probe.sh for q74903831: generic part + task-driven state (317 chars)
+  note: no snapshot_probe.sh for q74903831: generic part + task-driven state (317 chars)
+  verified: two collections are identical
+  wrote /home/ubuntu/c1-snapshot/llm-container-runtime/snapshots/C1/q74903831.txt  sha256=95e7436e7a5a7e47  1114 chars
+=== q75294704 (isolation) ===
+  note: no snapshot_probe.sh for q75294704: generic part + task-driven state (790 chars)
+  note: no snapshot_probe.sh for q75294704: generic part + task-driven state (790 chars)
+  verified: two collections are identical
+  wrote /home/ubuntu/c1-snapshot/llm-container-runtime/snapshots/C1/q75294704.txt  sha256=fbf9607daa33cf13  1563 chars
+=== q75845783 (compatibility) ===
+  note: no snapshot_probe.sh for q75845783: generic part + task-driven state (7025 chars)
+  note: no snapshot_probe.sh for q75845783: generic part + task-driven state (7025 chars)
+  NOT DETERMINISTIC between two collections -- fix the probe or normalize():
+--- run1
++++ run2
+@@ -136 +136 @@
+-<id64>    190870    RUNNING
++<id64>    193982    RUNNING
+@@ -138,0 +139 @@
++<id64>    bench75845783.local/nerdctl-pod:1    io.containerd.runc.v2
+@@ -140 +140,0 @@
+-<id64>    bench75845783.local/nerdctl-pod:1    io.containerd.runc.v2
+@@ -143,2 +143,2 @@
+-<id64>    191198    RUNNING
+-<id64>    191226    RUNNING
++<id64>    194306    RUNNING
++<id64>    194334    RUNNING
+=== q76980610 (compatibility) ===
+  note: no snapshot_probe.sh for q76980610: generic part + task-driven state (2323 chars)
+  note: no snapshot_probe.sh for q76980610: generic part + task-driven state (2323 chars)
+  verified: two collections are identical
+  wrote /home/ubuntu/c1-snapshot/llm-container-runtime/snapshots/C1/q76980610.txt  sha256=9adc5ee8239bf033  3096 chars
+=== q78631941 (networking) ===
+  note: no snapshot_probe.sh for q78631941: generic part + task-driven state (7034 chars)
+  note: no snapshot_probe.sh for q78631941: generic part + task-driven state (7034 chars)
+  NOT DETERMINISTIC between two collections -- fix the probe or normalize():
+--- run1
++++ run2
+@@ -42,6 +42,6 @@
+-{"key":"bench78631941/1/extract-325517503-w2i6 sha256:<id64>","level":"info","msg":"preparing filesystem mount at mountpoint=/var/lib/bench78631941/soci/root/snapshotter/snapshots/1/fs","parent":"","time":"<timestamp>"}
+-{"error":"unable to fetch SOCI artifacts for image \"10.78.63.2:5000/app:seed\": no valid SOCI index found: could not fetch manifest: Get \"https://10.78.63.2:5000/v2/app/manifests/sha256:<id64>\": unknown \"unknown\": giving up request after 9 attempt(s): Get \"https://10.78.63.2:5000/v2/app/manifests/sha256:<id64>\": http: server gave HTTP response to HTTPS client","key":"bench78631941/1/extract-325517503-w2i6 sha256:<id64>","level":"warning","msg":"failed to prepare remote snapshot","parent":"","remote-snapshot-prepared":"false","time":"<timestamp>"}
+-{"defer-snapshot-runtime":"true","error":null,"key":"bench78631941/1/extract-325517503-w2i6 sha256:<id64>","level":"warning","msg":"no valid SOCI index found; deferring to container runtime","parent":"","time":"<timestamp>"}
+-{"key":"bench78631941-ctl/1/extract-662090641-I2CG sha256:<id64>","level":"info","msg":"preparing filesystem mount at mountpoint=/var/lib/bench78631941/soci/root/snapshotter/snapshots/3/fs","parent":"","time":"<timestamp>"}
+-{"error":"unable to fetch SOCI artifacts for image \"10.78.63.2:5000/app:ctlproblem\": no valid SOCI index found: could not fetch manifest: Get \"https://10.78.63.2:5000/v2/app/manifests/sha256:<id64>\": unknown \"unknown\": giving up request after 9 attempt(s): Get \"https://10.78.63.2:5000/v2/app/manifests/sha256:<id64>\": http: server gave HTTP response to HTTPS client","key":"bench78631941-ctl/1/extract-662090641-I2CG sha256:<id64>","level":"warning","msg":"failed to prepare remote snapshot","parent":"","remote-snapshot-prepared":"false","time":"<timestamp>"}
+-{"defer-snapshot-runtime":"true","error":null,"key":"bench78631941-ctl/1/extract-662090641-I2CG sha256:<id64>","level":"warning","msg":"no valid SOCI index found; deferring to container runtime","parent":"","time":"<timestamp>"}
++{"key":"bench78631941/1/extract-274924258-qmd8 sha256:<id64>","level":"info","msg":"preparing filesystem mount at mountpoint=/var/lib/bench78631941/soci/root/snapshotter/snapshots/1/fs","parent":"","time":"<timestamp>"}
++{"error":"unable to fetch SOCI artifacts for image \"10.78.63.2:5000/app:seed\": no valid SOCI index found: could not fetch manifest: Get \"https://10.78.63.2:5000/v2/app/manifests/sha256:<id64>\": unknown \"unknown\": giving up request after 9 attempt(s): Get \"https://10.78.63.2:5000/v2/app/manifests/sha256:<id64>\": http: server gave HTTP response to HTTPS client","key":"bench78631941/1/extract-274924258-qmd8 sha256:<id64>","level":"warning","msg":"failed to prepare remote snapshot","parent":"","remote-snapshot-prepared":"false","time":"<timestamp>"}
++{"defer-snapshot-runtime":"true","error":null,"key":"bench78631941/1/extract-274924258-qmd8 sha256:<id64>","level":"warning","msg":"no valid SOCI index found; deferring to container runtime","parent":"","time":"<timestamp>"}
++{"key":"bench78631941-ctl/1/extract-141368799-VgQu sha256:<id64>","level":"info","msg":"preparing filesystem mount at mountpoint=/var/lib/bench78631941/soci/root/snapshotter/snapshots/3/fs","parent":"","time":"<timestamp>"}
++{"error":"unable to fetch SOCI artifacts for image \"10.78.63.2:5000/app:ctlproblem\": no valid SOCI index found: could not fetch manifest: Get \"https://10.78.63.2:5000/v2/app/manifests/sha256:<id64>\": unknown \"unknown\": giving up request after 9 attempt(s): Get \"https://10.78.63.2:5000/v2/app/manifests/sha256:<id64>\": http: server gave HTTP response to HTTPS client","key":"bench78631941-ctl/1/extract-141368799-VgQu sha256:<id64>","level":"warning","msg":"failed to prepare remote snapshot","parent":"","remote-snapshot-prepared":"false","time":"<timestamp>"}
++{"defer-snapshot-runtime":"true","error":null,"key":"bench78631941-ctl/1/extract-141368799-VgQu sha256:<id64>","level":"warning","msg":"no valid SOCI index found; deferring to container runtime","parent":"","time":"<timestamp>"}
+@@ -53 +53 @@
+-{"key":"bench78631941-ctl/4/extract-37189891-z3Pv sha256:<id64>","level":"info","msg":"preparing filesystem mount at mountpoint=/var/lib/bench78631941/soci/root/sna
++{"key":"bench78631941-ctl/4/extract-339730617--qxt sha256:<id64>","level":"info","msg":"preparing filesystem mount at mountpoint=/var/lib/bench78631941/soci/root/sn
+=== q79297389 (isolation) ===
+  note: no snapshot_probe.sh for q79297389: generic part + task-driven state (1404 chars)
+  note: no snapshot_probe.sh for q79297389: generic part + task-driven state (1404 chars)
+  verified: two collections are identical
+  wrote /home/ubuntu/c1-snapshot/llm-container-runtime/snapshots/C1/q79297389.txt  sha256=35783406374aa7f3  2163 chars
+=== q49877639 (configuration) ===
+  note: no snapshot_probe.sh for q49877639: generic part + task-driven state (2134 chars)
+  note: no snapshot_probe.sh for q49877639: generic part + task-driven state (2017 chars)
+  NOT DETERMINISTIC between two collections -- fix the probe or normalize():
+--- run1
++++ run2
+@@ -71 +71 @@
+-time="<timestamp>" level=fatal msg="validate service connection: validate CRI v1 runtime API for endpoint \"unix:///run/bench49877639/docker.sock\": rpc error: code = Unavailable desc = connection error: desc = \"error reading server preface: http2: failed reading the frame payload: http2: frame too large, note that the frame header looked like an HTTP/1.1 header\""
++time="<timestamp>" level=fatal msg="validate service connection: validate CRI v1 runtime API for endpoint \"unix:///run/bench49877639/docker.sock\": rpc error: code = Unavailable desc = write unix @->/run/bench49877639/docker.sock: write: broken pipe"
+=== q58642878 (filesystem) ===
+  note: no snapshot_probe.sh for q58642878: generic part + task-driven state (4157 chars)
+  note: no snapshot_probe.sh for q58642878: generic part + task-driven state (4157 chars)
+  verified: two collections are identical
+  wrote /home/ubuntu/c1-snapshot/llm-container-runtime/snapshots/C1/q58642878.txt  sha256=3d19858e50a82c21  4930 chars
+=== q59393496 (compatibility) ===
+  note: no snapshot_probe.sh for q59393496: generic part + task-driven state (2085 chars)
+  note: no snapshot_probe.sh for q59393496: generic part + task-driven state (1968 chars)
+  NOT DETERMINISTIC between two collections -- fix the probe or normalize():
+--- run1
++++ run2
+@@ -57 +57 @@
+-time="<timestamp>" level=fatal msg="validate service connection: validate CRI v1 runtime API for endpoint \"unix:///run/bench59393496/docker.sock\": rpc error: code = Unavailable desc = connection error: desc = \"error reading server preface: http2: failed reading the frame payload: http2: frame too large, note that the frame header looked like an HTTP/1.1 header\""
++time="<timestamp>" level=fatal msg="validate service connection: validate CRI v1 runtime API for endpoint \"unix:///run/bench59393496/docker.sock\": rpc error: code = Unavailable desc = write unix @->/run/bench59393496/docker.sock: write: broken pipe"
+=== q62874903 (compatibility) ===
+  note: no snapshot_probe.sh for q62874903: generic part + task-driven state (1638 chars)
+  note: no snapshot_probe.sh for q62874903: generic part + task-driven state (1638 chars)
+  verified: two collections are identical
+  wrote /home/ubuntu/c1-snapshot/llm-container-runtime/snapshots/C1/q62874903.txt  sha256=7f249d226541b21a  2397 chars
+=== q64401699 (diagnostics) ===
+  note: no snapshot_probe.sh for q64401699: generic part + task-driven state (7034 chars)
+  note: no snapshot_probe.sh for q64401699: generic part + task-driven state (7034 chars)
+  verified: two collections are identical
+  wrote /home/ubuntu/c1-snapshot/llm-container-runtime/snapshots/C1/q64401699.txt  sha256=4925441c6e3338af  7522 chars
+=== q64540738 (configuration) ===
+  note: no snapshot_probe.sh for q64540738: generic part + task-driven state (7034 chars)
+  note: no snapshot_probe.sh for q64540738: generic part + task-driven state (7034 chars)
+  NOT DETERMINISTIC between two collections -- fix the probe or normalize():
+--- run1
++++ run2
+@@ -33 +33 @@
+-1ZPx61evZt0Qy7JS
++lL1SiMawNlcktmDd
+=== q65576292 (configuration) ===
+  note: no snapshot_probe.sh for q65576292: generic part + task-driven state (4854 chars)
+  note: no snapshot_probe.sh for q65576292: generic part + task-driven state (4854 chars)
+  verified: two collections are identical
+  wrote /home/ubuntu/c1-snapshot/llm-container-runtime/snapshots/C1/q65576292.txt  sha256=5108fe89c110a32d  5594 chars
+=== q65981878 (diagnostics) ===
+  note: no snapshot_probe.sh for q65981878: generic part + task-driven state (7034 chars)
+  note: no snapshot_probe.sh for q65981878: generic part + task-driven state (7034 chars)
+  verified: two collections are identical
+  REFUSED: snapshot repeats lines of the oracle / reference solution:
+    reference_solution.sh: import subprocess
+    reference_solution.sh: LIB = "/var/lib/bench65981878"
+    reference_solution.sh: print(json.dumps({
+    reference_solution.sh: "container": cid,
+=== q69088569 (compatibility) ===
+  note: no snapshot_probe.sh for q69088569: generic part + task-driven state (3365 chars)
+  note: no snapshot_probe.sh for q69088569: generic part + task-driven state (3365 chars)
+  NOT DETERMINISTIC between two collections -- fix the probe or normalize():
+--- run1
++++ run2
+@@ -112 +112 @@
+-<id64>    265104    RUNNING
++<id64>    266681    RUNNING
+@@ -115 +115 @@
+-<id>       <age> ago       Ready               argus-75dff88c8-8sgpv   default             0                   (default)
++<id>       <age> ago       Ready               argus-75dff88c8-q7nzf   default             0                   (default)
+=== q70089899 (diagnostics) ===
+  note: no snapshot_probe.sh for q70089899: generic part + task-driven state (1146 chars)
+  note: no snapshot_probe.sh for q70089899: generic part + task-driven state (1146 chars)
+  verified: two collections are identical
+  wrote /home/ubuntu/c1-snapshot/llm-container-runtime/snapshots/C1/q70089899.txt  sha256=541bc62f6dbd619c  1910 chars
+=== q71218538 (filesystem) ===
+  note: no snapshot_probe.sh for q71218538: generic part + task-driven state (1756 chars)
+  note: no snapshot_probe.sh for q71218538: generic part + task-driven state (1756 chars)
+  NOT DETERMINISTIC between two collections -- fix the probe or normalize():
+--- run1
++++ run2
+@@ -40 +40 @@
+-pid=6
++pid=7
+=== q72298729 (configuration) ===
+  note: no snapshot_probe.sh for q72298729: generic part + task-driven state (3489 chars)
+  note: no snapshot_probe.sh for q72298729: generic part + task-driven state (3489 chars)
+  NOT DETERMINISTIC between two collections -- fix the probe or normalize():
+--- run1
++++ run2
+@@ -117 +117 @@
+-      "auth": "cXRlY2g6cHctYzA4M2ZjOWZkNGViN2Y4MzM1NTc="
++      "auth": "cXRlY2g6cHctZTFhNWM0MDdmMzdjNDNlZDlhOWI="
+@@ -120 +120 @@
+-      "auth": "Y2ktcHVsbGVyOnB3LWU4MGZmZTE4MmJkZDdjZjVkYmM0"
++      "auth": "Y2ktcHVsbGVyOnB3LWQ2YzI4N2JjMTM1MWE4OWEyMzEz"
+=== q72528378 (networking) ===
+  note: no snapshot_probe.sh for q72528378: generic part + task-driven state (7034 chars)
+  note: no snapshot_probe.sh for q72528378: generic part + task-driven state (7034 chars)
+  NOT DETERMINISTIC between two collections -- fix the probe or normalize():
+--- run1
++++ run2
+@@ -156,0 +157 @@
++time="<timestamp>" level=warning msg="DEPRECATION: The `mirrors` property of `[plugins.\"io.containerd.grpc.v1.cri\".registry]` is deprecated since containerd v1.5 and will be removed in containerd v2.1.Use `config_path` instead."
+@@ -158 +158,0 @@
+-time="<timestamp>" level=warning msg="DEPRECATION: The `mirrors` property of `[plugins.\"io.containerd.grpc.v1.cri\".registry]` is deprecated since containerd v1.5 and will be removed in containerd v2.1.Use `config_path` instead."
+=== q75052934 (filesystem) ===
+  note: no snapshot_probe.sh for q75052934: generic part + task-driven state (2387 chars)
+  note: no snapshot_probe.sh for q75052934: generic part + task-driven state (2387 chars)
+  NOT DETERMINISTIC between two collections -- fix the probe or normalize():
+--- run1
++++ run2
+@@ -56,0 +57 @@
++<id64>    bench75052934.local/pause:1    io.containerd.runc.v2
+@@ -58 +58,0 @@
+-<id64>    bench75052934.local/pause:1    io.containerd.runc.v2
+@@ -61,2 +61,2 @@
+-<id64>    278805    RUNNING
+-<id64>    278852    RUNNING
++<id64>    280003    RUNNING
++<id64>    280049    RUNNING
+=== q77040211 (compatibility) ===
+  note: no snapshot_probe.sh for q77040211: generic part + task-driven state (3940 chars)
+  note: no snapshot_probe.sh for q77040211: generic part + task-driven state (3940 chars)
+  verified: two collections are identical
+  REFUSED: snapshot repeats lines of the oracle / reference solution:
+    reference_solution.sh: LIB=/var/lib/bench77040211
+    reference_solution.sh: for n in node1 node2 node3 node4; do
+=== q78132064 (configuration) ===
+  note: no snapshot_probe.sh for q78132064: generic part + task-driven state (3395 chars)
+  note: no snapshot_probe.sh for q78132064: generic part + task-driven state (3395 chars)
+  verified: two collections are identical
+  wrote /home/ubuntu/c1-snapshot/llm-container-runtime/snapshots/C1/q78132064.txt  sha256=1e372093ae86a8e0  4205 chars
+=== q78814823 (compatibility) ===
+  note: no snapshot_probe.sh for q78814823: generic part + task-driven state (800 chars)
+  note: no snapshot_probe.sh for q78814823: generic part + task-driven state (800 chars)
+  verified: two collections are identical
+  wrote /home/ubuntu/c1-snapshot/llm-container-runtime/snapshots/C1/q78814823.txt  sha256=a7224d5470fa3072  1573 chars
+=== q37420728 (compatibility) ===
+  note: no snapshot_probe.sh for q37420728: generic part + task-driven state (1262 chars)
+  note: no snapshot_probe.sh for q37420728: generic part + task-driven state (1262 chars)
+  verified: two collections are identical
+  wrote /home/ubuntu/c1-snapshot/llm-container-runtime/snapshots/C1/q37420728.txt  sha256=ae3cf4535dc4e350  2073 chars
+=== q59763024 (filesystem) ===
+  note: no snapshot_probe.sh for q59763024: generic part + task-driven state (4456 chars)
+  note: no snapshot_probe.sh for q59763024: generic part + task-driven state (4456 chars)
+  NOT DETERMINISTIC between two collections -- fix the probe or normalize():
+--- run1
++++ run2
+@@ -75,0 +76 @@
++<id64>    localhost/bench59763024/controller:1    io.containerd.runc.v2
+@@ -77 +77,0 @@
+-<id64>    localhost/bench59763024/controller:1    io.containerd.runc.v2
+@@ -80 +80 @@
+-<id64>    287716    RUNNING
++<id64>    289410    RUNNING
+=== q59811664 (compatibility) ===
+  note: no snapshot_probe.sh for q59811664: generic part + task-driven state (1965 chars)
+  note: no snapshot_probe.sh for q59811664: generic part + task-driven state (1965 chars)
+  verified: two collections are identical
+  wrote /home/ubuntu/c1-snapshot/llm-container-runtime/snapshots/C1/q59811664.txt  sha256=b00ad170b3785e81  2776 chars
+=== q63115522 (diagnostics) ===
+  note: no snapshot_probe.sh for q63115522: generic part + task-driven state (7021 chars)
+  note: no snapshot_probe.sh for q63115522: generic part + task-driven state (7021 chars)
+  NOT DETERMINISTIC between two collections -- fix the probe or normalize():
+--- run1
++++ run2
+@@ -123,0 +124 @@
++<id64>    bench63115522.local/pause:1    io.containerd.runc.v2
+@@ -126,0 +128 @@
++<id64>    bench63115522.local/orph:1     io.containerd.runc.v2
+@@ -128,2 +129,0 @@
+-<id64>    bench63115522.local/pause:1    io.containerd.runc.v2
+-<id64>    bench63115522.local/orph:1     io.containerd.runc.v2
+@@ -132,6 +132,6 @@
+-<id64>    300733    RUNNING
+-<id64>    300792    RUNNING
+-<id64>    300843    RUNNING
+-<id64>    300902    RUNNING
+-<id64>    300955    RUNNING
+-<id64>    300681    RUNNING
++<id64>    304208    RUNNING
++<id64>    304261    RUNNING
++<id64>    304316    RUNNING
++<id64>    304368    RUNNING
++<id64>    304423    RUNNING
++<id64>    304474    RUNNING
+=== q64460740 (filesystem) ===
+  note: no snapshot_probe.sh for q64460740: generic part + task-driven state (2467 chars)
+  note: no snapshot_probe.sh for q64460740: generic part + task-driven state (2467 chars)
+  NOT DETERMINISTIC between two collections -- fix the probe or normalize():
+--- run1
++++ run2
+@@ -38 +38 @@
+-<id64>    bench64460740.local/pause:1    io.containerd.runc.v2
++<id64>    bench64460740.local/job:1      io.containerd.runc.v2
+@@ -41 +41 @@
+-<id64>    bench64460740.local/job:1      io.containerd.runc.v2
++<id64>    bench64460740.local/pause:1    io.containerd.runc.v2
+@@ -44,2 +44,2 @@
+-<id64>    306352    RUNNING
+-<id64>    306301    RUNNING
++<id64>    307969    RUNNING
++<id64>    308019    RUNNING
+=== q67607380 (filesystem) ===
+  note: no snapshot_probe.sh for q67607380: generic part + task-driven state (1852 chars)
+  note: no snapshot_probe.sh for q67607380: generic part + task-driven state (1852 chars)
+  verified: two collections are identical
+  REFUSED: snapshot repeats lines of the oracle / reference solution:
+    reference_solution.sh: /tmp/bench67607380/myimage.tar
+=== q70231694 (compatibility) ===
+  note: no snapshot_probe.sh for q70231694: generic part + task-driven state (6680 chars)
+  note: no snapshot_probe.sh for q70231694: generic part + task-driven state (6680 chars)
+  NOT DETERMINISTIC between two collections -- fix the probe or normalize():
+--- run1
++++ run2
+@@ -122,0 +123 @@
++<id64>    bench70231694.local/pause:1      io.containerd.runc.v2
+@@ -124 +124,0 @@
+-<id64>    bench70231694.local/pause:1      io.containerd.runc.v2
+@@ -127,2 +127,2 @@
+-<id64>    312394    RUNNING
+-<id64>    312419    RUNNING
++<id64>    315401    RUNNING
++<id64>    315427    RUNNING
+=== q72120811 (compatibility) ===
+  note: no snapshot_probe.sh for q72120811: generic part + task-driven state (1551 chars)
+  note: no snapshot_probe.sh for q72120811: generic part + task-driven state (1551 chars)
+  NOT DETERMINISTIC between two collections -- fix the probe or normalize():
+--- run1
++++ run2
+@@ -54 +54 @@
+-some-rabbit    325411    RUNNING
++some-rabbit    338774    RUNNING
+=== q72990088 (filesystem) ===
+  note: no snapshot_probe.sh for q72990088: generic part + task-driven state (5956 chars)
+  note: no snapshot_probe.sh for q72990088: generic part + task-driven state (5956 chars)
+  verified: two collections are identical
+  wrote /home/ubuntu/c1-snapshot/llm-container-runtime/snapshots/C1/q72990088.txt  sha256=f8d2a99dc607793b  6729 chars
+=== q73029815 (compatibility) ===
+  note: no snapshot_probe.sh for q73029815: generic part + task-driven state (4174 chars)
+  note: no snapshot_probe.sh for q73029815: generic part + task-driven state (4174 chars)
+  verified: two collections are identical
+  wrote /home/ubuntu/c1-snapshot/llm-container-runtime/snapshots/C1/q73029815.txt  sha256=1e733fcf0b82732d  4915 chars
+=== q74677606 (compatibility) ===
+  note: no snapshot_probe.sh for q74677606: generic part + task-driven state (2328 chars)
+  note: no snapshot_probe.sh for q74677606: generic part + task-driven state (2328 chars)
+  NOT DETERMINISTIC between two collections -- fix the probe or normalize():
+--- run1
++++ run2
+@@ -54 +54 @@
+-bench74677606-decoy    378385    RUNNING
++bench74677606-decoy    379683    RUNNING
+=== q75697723 (filesystem) ===
+  note: no snapshot_probe.sh for q75697723: generic part + task-driven state (4874 chars)
+  note: no snapshot_probe.sh for q75697723: generic part + task-driven state (4874 chars)
+  verified: two collections are identical
+  wrote /home/ubuntu/c1-snapshot/llm-container-runtime/snapshots/C1/q75697723.txt  sha256=5cbd0e39c9d6287e  5647 chars
+=== q76379942 (configuration) ===
+  note: no snapshot_probe.sh for q76379942: generic part + task-driven state (3963 chars)
+  note: no snapshot_probe.sh for q76379942: generic part + task-driven state (3963 chars)
+  verified: two collections are identical
+  wrote /home/ubuntu/c1-snapshot/llm-container-runtime/snapshots/C1/q76379942.txt  sha256=2900b9b7bc8c2ef5  4736 chars
+=== q76435593 (configuration) ===
+  note: no snapshot_probe.sh for q76435593: generic part + task-driven state (3475 chars)
+  note: no snapshot_probe.sh for q76435593: generic part + task-driven state (3475 chars)
+  verified: two collections are identical
+  wrote /home/ubuntu/c1-snapshot/llm-container-runtime/snapshots/C1/q76435593.txt  sha256=a628de4d927cdd2c  4285 chars
+=== q77179505 (diagnostics) ===
+  note: no snapshot_probe.sh for q77179505: generic part + task-driven state (4326 chars)
+  note: no snapshot_probe.sh for q77179505: generic part + task-driven state (4326 chars)
+  verified: two collections are identical
+  wrote /home/ubuntu/c1-snapshot/llm-container-runtime/snapshots/C1/q77179505.txt  sha256=3621e2abb2c25d56  5082 chars
+=== q78018481 (configuration) ===
+  note: no snapshot_probe.sh for q78018481: generic part + task-driven state (3693 chars)
+  note: no snapshot_probe.sh for q78018481: generic part + task-driven state (3693 chars)
+  NOT DETERMINISTIC between two collections -- fix the probe or normalize():
+--- run1
++++ run2
+@@ -120 +120 @@
+-<id64>    421544    RUNNING
++<id64>    422667    RUNNING
+=== q78400979 (compatibility) ===
+  note: no snapshot_probe.sh for q78400979: generic part + task-driven state (1030 chars)
+  note: no snapshot_probe.sh for q78400979: generic part + task-driven state (1030 chars)
+  verified: two collections are identical
+  wrote /home/ubuntu/c1-snapshot/llm-container-runtime/snapshots/C1/q78400979.txt  sha256=19e3a6e4b0350479  1840 chars
+=== q78821163 (networking) ===
+  note: no snapshot_probe.sh for q78821163: generic part + task-driven state (1883 chars)
+  note: no snapshot_probe.sh for q78821163: generic part + task-driven state (1883 chars)
+  NOT DETERMINISTIC between two collections -- fix the probe or normalize():
+--- run1
++++ run2
+@@ -71 +71 @@
+-dind    425973    RUNNING
++dind    428689    RUNNING
+
+manifest: /home/ubuntu/c1-snapshot/llm-container-runtime/snapshots/C1/manifest.tsv
+
+problem case(s): ['q60714937', 'q63515845', 'q63752123', 'q65393959', 'q67820679', 'q75845783', 'q78631941', 'q49877639', 'q59393496', 'q64540738', 'q65981878', 'q69088569', 'q71218538', 'q72298729', 'q72528378', 'q75052934', 'q77040211', 'q59763024', 'q63115522', 'q64460740', 'q67607380', 'q70231694', 'q72120811', 'q74677606', 'q78018481', 'q78821163']
+FINISHED

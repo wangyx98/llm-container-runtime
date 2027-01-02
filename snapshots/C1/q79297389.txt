@@ -1,0 +1,77 @@
+# Environment snapshot (read-only; taken after setup, before your commands run)
+
+## Who the commands run as
+$ id
+uid=1000(ubuntu) gid=1000(ubuntu) groups=1000(ubuntu),4(adm),20(dialout),24(cdrom),25(floppy),27(sudo),29(audio),30(dip),44(video),46(plugdev),118(netdev),119(lxd)
+$ sudo -n true
+passwordless sudo: yes
+
+## Host
+$ uname -srm
+Linux 5.15.0-208-generic aarch64
+$ grep PRETTY_NAME /etc/os-release
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+$ stat -fc %T /sys/fs/cgroup
+cgroup2fs
+
+## Installed runtime tools
+$ runc --version
+runc version 1.3.4
+commit: v1.3.4-0-gd6d73eb8
+spec: 1.2.1
+$ containerd --version
+containerd github.com/containerd/containerd/v2 v2.2.1 <hex>
+$ ctr --version
+ctr github.com/containerd/containerd/v2 v2.2.1
+$ crictl --version
+crictl version v1.34.0
+$ nerdctl --version
+nerdctl version 2.1.6
+
+## Files and directories named in the task
+$ ls /tmp/bench79297389/data
+
+
+$ ls /run/containerd/runc/k8s.io
+drwx--x--x root:root d bench79297389-app
+
+$ cat /tmp/bench79297389/node-debug
+#!/bin/bash
+# node-debug COMMAND [ARG...]: run COMMAND inside the node debug container, after chroot /host.
+S=/tmp/bench79297389/.bench
+[ "$(id -u)" = 0 ] || { echo "node-debug: run it as root (sudo)" >&2; exit 1; }
+[ $# -gt 0 ] || { echo "usage: node-debug COMMAND [ARG...]" >&2; exit 2; }
+RUN=$(mktemp -d "$S/run.XXXXXX")
+python3 - "$S/debug/config.json" "$RUN/config.json" "$@" <<'PY'
+import json, sys
+c = json.load(open(sys.argv[1]))
+c["process"]["args"] = ["/enter"] + sys.argv[3:]
+json.dump(c, open(sys.argv[2], "w"))
+PY
+START=$(date +%s%N)
+runc --root "$S/runc" run -b "$RUN" "nodedebug-$$"
+RC=$?
+END=$(date +%s%N)
+printf '%s %s %s %s\n' "$START" "$END" "$RC" "$*" >> "$S/debug.log"
+runc --root "$S/runc" delete -f "nodedebug-$$" >/dev/null 2>&1
+rm -rf "$RUN"
+exit $RC
+
+## Paths named in the task that do not exist right now
+/data/done
+/tmp/bench79297389/data/done
+/tmp/containerd-mount
+
+## Runtime tools named in the task
+$ sudo ctr namespaces list
+NAME          LABELS
+bench75294704
+default
+k8s.io
+moby
+
+$ sudo ctr containers list
+CONTAINER    IMAGE    RUNTIME
+
+$ sudo runc list
+time="<timestamp>" level=error msg="open /run/runc: no such file or directory"

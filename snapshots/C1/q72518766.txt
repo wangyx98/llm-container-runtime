@@ -1,0 +1,76 @@
+# Environment snapshot (read-only; taken after setup, before your commands run)
+
+## Who the commands run as
+$ id
+uid=1000(ubuntu) gid=1000(ubuntu) groups=1000(ubuntu),4(adm),20(dialout),24(cdrom),25(floppy),27(sudo),29(audio),30(dip),44(video),46(plugdev),118(netdev),119(lxd)
+$ sudo -n true
+passwordless sudo: yes
+
+## Host
+$ uname -srm
+Linux 5.15.0-208-generic aarch64
+$ grep PRETTY_NAME /etc/os-release
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+$ stat -fc %T /sys/fs/cgroup
+cgroup2fs
+
+## Installed runtime tools
+$ runc --version
+runc version 1.3.4
+commit: v1.3.4-0-gd6d73eb8
+spec: 1.2.1
+$ containerd --version
+containerd github.com/containerd/containerd/v2 v2.2.1 <hex>
+$ ctr --version
+ctr github.com/containerd/containerd/v2 v2.2.1
+$ crictl --version
+crictl version v1.34.0
+$ nerdctl --version
+nerdctl version 2.1.6
+
+## Files and directories named in the task
+$ ls /etc/docker
+-rw------- root:root f key.json
+
+$ ls /etc/containerd
+-rw-r--r-- root:root f config.toml
+-rw-r--r-- root:root f config.toml.bak
+-rw-r--r-- root:root f config.toml.bak.1797232041
+-rw-r--r-- root:root f config.toml.bak.1797233649
+-rw-r--r-- root:root f config.toml.bak.1797292014
+-rw-r--r-- root:root f config.toml.bak.1797292016
+-rw-r--r-- root:root f config.toml.bak.1797297286
+
+$ ls /tmp/bench72518766/bin
+-rwxr-xr-x ubuntu:ubuntu f node-run
+-rwxr-xr-x ubuntu:ubuntu f run-test
+
+$ ls /tmp/bench72518766/home
+drwxr-xr-x root:root d .cache
+
+## Paths named in the task that do not exist right now
+/etc/docker/daemon.json
+
+## Sockets named in the task
+$ socket /run/containerd/containerd.sock: present
+$ sudo ctr -a /run/containerd/containerd.sock namespaces list
+NAME    LABELS
+default
+k8s.io
+moby
+$ sudo ctr -a /run/containerd/containerd.sock -n default containers list
+CONTAINER    IMAGE    RUNTIME
+$ sudo ctr -a /run/containerd/containerd.sock -n default tasks list
+TASK    PID    STATUS
+$ sudo ctr -a /run/containerd/containerd.sock -n k8s.io containers list
+CONTAINER    IMAGE    RUNTIME
+$ sudo ctr -a /run/containerd/containerd.sock -n k8s.io tasks list
+TASK    PID    STATUS
+$ sudo ctr -a /run/containerd/containerd.sock -n moby containers list
+CONTAINER    IMAGE    RUNTIME
+$ sudo ctr -a /run/containerd/containerd.sock -n moby tasks list
+TASK    PID    STATUS
+$ sudo crictl -r unix:///run/containerd/containerd.sock -i unix:///run/containerd/containerd.sock pods
+POD ID              CREATED             STATE               NAME                NAMESPACE           ATTEMPT             RUNTIME
+$ sudo crictl -r unix:///run/containerd/containerd.sock -i unix:///run/containerd/containerd.sock ps -a
+CONTAINER           IMAGE               CREATED             STATE               NAME                ATTEMPT             POD ID              POD                 NAMESPACE

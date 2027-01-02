@@ -115,10 +115,10 @@ def probe_socket(s: str) -> str:
         for ns in namespaces:
             for what in ("containers list", "tasks list"):
                 lines += [f"$ sudo ctr -a {s} -n {ns} {what}",
-                          run(f"timeout 10 sudo -n ctr -a {_q(s)} -n {_q(ns)} {what} 2>&1 | head -20")]
+                          run(f"timeout 10 sudo -n ctr -a {_q(s)} -n {_q(ns)} {what} 2>&1 | head -60")]
     for what in ("pods", "ps -a"):
         lines += [f"$ sudo crictl -r {e} -i {e} {what}",
-                  run(f"timeout 15 sudo -n crictl -r {_q(e)} -i {_q(e)} {what} 2>&1 | head -20")]
+                  run(f"timeout 15 sudo -n crictl -r {_q(e)} -i {_q(e)} {what} 2>&1 | head -60")]
     return "\n".join(lines)
 
 
@@ -126,14 +126,14 @@ def probe_default_tools(task_text: str, have_socket: bool) -> str:
     low = task_text.lower()
     parts = []
     if re.search(r"\bcrictl\b", low) and not have_socket:
-        parts.append("$ cat /etc/crictl.yaml\n" + run("sudo -n cat /etc/crictl.yaml 2>&1 | head -20"))
+        parts.append("$ cat /etc/crictl.yaml\n" + run("sudo -n cat /etc/crictl.yaml 2>&1 | head -60"))
         for what in ("pods", "ps -a"):
-            parts.append(f"$ sudo crictl {what}\n" + run(f"timeout 15 sudo -n crictl {what} 2>&1 | head -20"))
+            parts.append(f"$ sudo crictl {what}\n" + run(f"timeout 15 sudo -n crictl {what} 2>&1 | head -60"))
     if re.search(r"\bctr\b", low) and not have_socket:
-        parts.append("$ sudo ctr namespaces list\n" + run("timeout 10 sudo -n ctr namespaces list 2>&1 | head -20"))
-        parts.append("$ sudo ctr containers list\n" + run("timeout 10 sudo -n ctr containers list 2>&1 | head -20"))
+        parts.append("$ sudo ctr namespaces list\n" + run("timeout 10 sudo -n ctr namespaces list 2>&1 | head -60"))
+        parts.append("$ sudo ctr containers list\n" + run("timeout 10 sudo -n ctr containers list 2>&1 | head -60"))
     if re.search(r"\brunc\b", low):
-        parts.append("$ sudo runc list\n" + run("timeout 10 sudo -n runc list 2>&1 | head -20"))
+        parts.append("$ sudo runc list\n" + run("timeout 10 sudo -n runc list 2>&1 | head -60"))
     return "\n\n".join(parts)
 
 

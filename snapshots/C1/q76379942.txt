@@ -1,0 +1,118 @@
+# Environment snapshot (read-only; taken after setup, before your commands run)
+
+## Who the commands run as
+$ id
+uid=1000(ubuntu) gid=1000(ubuntu) groups=1000(ubuntu),4(adm),20(dialout),24(cdrom),25(floppy),27(sudo),29(audio),30(dip),44(video),46(plugdev),118(netdev),119(lxd)
+$ sudo -n true
+passwordless sudo: yes
+
+## Host
+$ uname -srm
+Linux 5.15.0-208-generic aarch64
+$ grep PRETTY_NAME /etc/os-release
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+$ stat -fc %T /sys/fs/cgroup
+cgroup2fs
+
+## Installed runtime tools
+$ runc --version
+runc version 1.3.4
+commit: v1.3.4-0-gd6d73eb8
+spec: 1.2.1
+$ containerd --version
+containerd github.com/containerd/containerd/v2 v2.2.1 <hex>
+$ ctr --version
+ctr github.com/containerd/containerd/v2 v2.2.1
+$ crictl --version
+crictl version v1.34.0
+$ nerdctl --version
+nerdctl version 2.1.6
+
+## Files and directories named in the task
+$ cat /var/lib/bench76379942/etc/containerd.toml
+version = 3
+root = "/var/lib/bench76379942/containerd"
+state = "/run/bench76379942/state"
+[grpc]
+  address = "/run/bench76379942/containerd.sock"
+[ttrpc]
+  address = "/run/bench76379942/containerd.sock.ttrpc"
+[plugins."io.containerd.nri.v1.nri"]
+  disable = true
+[plugins."io.containerd.cri.v1.runtime"]
+  restrict_oom_score_adj = true
+[plugins."io.containerd.cri.v1.images".pinned_images]
+  sandbox = "localhost/bench76379942/pause:1"
+[plugins."io.containerd.cri.v1.images".registry]
+  config_path = ""
+[plugins."io.containerd.cri.v1.images".registry.mirrors]
+  [plugins."io.containerd.cri.v1.images".registry.mirrors."docker.io"]
+    endpoint = ["http://10.66.79.42:8082"]
+
+$ cat /var/lib/bench76379942/bin/containerdctl
+#!/bin/bash
+# containerdctl start|stop|restart|status: this machine's containerd, like `systemctl start|stop|restart containerd` (run it with sudo).
+# containerd reads /var/lib/bench76379942/etc/containerd.toml only when it starts.
+PIDF="/run/bench76379942/containerd.pid"
+alive() { local p; [ -s "$PIDF" ] && p=$(cat "$PIDF") && [ "$(cat "/proc/$p/comm" 2>/dev/null)" = "containerd" ]; }
+do_start() {
+    alive && { echo "containerd is already running"; return 0; }
+    setsid -f bash -c 'echo $$ > "$1"; exec "$2" --config "$3" >>"$4" 2>&1 </dev/null' _ "$PIDF" "/usr/local/bin/containerd" "/var/lib/bench76379942/etc/containerd.toml" "/run/bench76379942/containerd.log" </dev/null >/dev/null 2>&1
+    for _ in $(seq 1 60); do "/usr/local/bin/ctr" -a "/run/bench76379942/containerd.sock" version >/dev/null 2>&1 && break; sleep 0.5; done
+    "/usr/local/bin/ctr" -a "/run/bench76379942/containerd.sock" version >/dev/null 2>&1 && echo "containerd started" || { echo "containerd did not come up"; tail -5 "/run/bench76379942/containerd.log"; return 1; }
+}
+do_stop() {
+    alive || { echo "containerd is not running"; return 0; }
+    p=$(cat "$PIDF"); kill -TERM "$p"
+    for _ in $(seq 1 60); do kill -0 "$p" 2>/dev/null || break; sleep 0.5; done
+    kill -0 "$p" 2>/dev/null && kill -KILL "$p"
+    echo "containerd stopped"
+}
+case "$1" in
+    start) do_start ;;
+    stop) do_stop ;;
+    restart) do_stop; do_start ;;
+    status) if alive; then echo "active (pid $(cat "$PIDF"))"; else echo "inactive"; exit 3; fi ;;
+    *) echo "usage: containerdctl start|stop|restart|status"; exit 2 ;;
+esac
+
+$ cat /tmp/bench76379942/bin/node-crictl
+#!/bin/sh
+# node-crictl ARGS...: crictl against this machine's containerd, the runtime of the kubelet (it calls sudo itself)
+exec sudo /usr/local/bin/crictl --runtime-endpoint unix:///run/bench76379942/containerd.sock --image-endpoint unix:///run/bench76379942/containerd.sock "$@"
+
+$ cat /tmp/bench76379942/bin/ctr
+#!/bin/sh
+# ctr ARGS...: ctr against this machine's containerd (it calls sudo itself)
+exec sudo /usr/local/bin/ctr -a /run/bench76379942/containerd.sock "$@"
+
+$ cat /var/lib/bench76379942/nexus/etc/nexus.properties
+# configuration of this Nexus (the web application and the Docker connector of the repository docker-all)
+application-host=10.66.79.42
+application-port=8081
+nexus.docker.docker-all.http.host=10.66.79.42
+nexus.docker.docker-all.http.port=18083
+nexus.docker.docker-all.http.tls=false
+
+## Runtime tools named in the task
+$ cat /etc/crictl.yaml
+runtime-endpoint: unix:///var/run/crio/crio.sock
+image-endpoint: unix:///var/run/crio/crio.sock
+timeout: 10
+debug: false
+
+$ sudo crictl pods
+POD ID              CREATED             STATE               NAME                NAMESPACE           ATTEMPT             RUNTIME
+
+$ sudo crictl ps -a
+CONTAINER           IMAGE               CREATED             STATE               NAME                ATTEMPT             POD ID              POD                 NAMESPACE
+
+$ sudo ctr namespaces list
+NAME          LABELS
+bench75294704
+default
+k8s.io
+moby
+
+$ sudo ctr containers list
+CONTAINER    IMAGE    RUNTIME

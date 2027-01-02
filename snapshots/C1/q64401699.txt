@@ -1,0 +1,169 @@
+# Environment snapshot (read-only; taken after setup, before your commands run)
+
+## Who the commands run as
+$ id
+uid=1000(ubuntu) gid=1000(ubuntu) groups=1000(ubuntu),4(adm),20(dialout),24(cdrom),25(floppy),27(sudo),29(audio),30(dip),44(video),46(plugdev),118(netdev),119(lxd)
+$ sudo -n true
+passwordless sudo: yes
+
+## Host
+$ uname -srm
+Linux 5.15.0-208-generic aarch64
+$ grep PRETTY_NAME /etc/os-release
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+$ stat -fc %T /sys/fs/cgroup
+cgroup2fs
+
+## Installed runtime tools
+$ runc --version
+runc version 1.3.4
+commit: v1.3.4-0-gd6d73eb8
+spec: 1.2.1
+$ containerd --version
+containerd github.com/containerd/containerd/v2 v2.2.1 <hex>
+$ ctr --version
+ctr github.com/containerd/containerd/v2 v2.2.1
+$ crictl --version
+crictl version v1.34.0
+$ nerdctl --version
+nerdctl version 2.1.6
+
+## Files and directories named in the task
+$ ls /var/lib/bench64401699
+drwxr-xr-x root:root d bin
+drwxr-xr-x root:root d cni
+drwxr-xr-x root:root d containerd
+drwxr-xr-x root:root d etc
+drwxr-xr-x root:root d node
+drwxr-xr-x root:root d pods
+
+$ ls /run/bench64401699
+drwx--x--x root:root d containerd
+-rw-r--r-- root:root f containerd.log
+srw-rw---- root:root s containerd.sock
+srw-rw---- root:root s containerd.sock.ttrpc
+drwxr-xr-x root:root d log
+
+$ cat /var/lib/bench64401699/bin/nodectl
+#!/bin/bash
+# nodectl start|stop|restart|status : starts and stops the node's containerd (configuration /var/lib/bench64401699/etc/containerd.toml, read at the start; the PATH of the node starts with /var/lib/bench64401699/node/bin). Must run as root.
+PIDF="/run/bench64401699/containerd.pid"
+SOCK="/run/bench64401699/containerd.sock"
+[ "$(id -u)" = 0 ] || { echo "nodectl: must run as root (use sudo)" >&2; exit 1; }
+pid() { [ -s "$PIDF" ] && cat "$PIDF"; }
+running() { local p; p=$(pid) && [ -n "$p" ] && [ "$(cat /proc/$p/comm 2>/dev/null)" = containerd ]; }
+up() { [ -S "$SOCK" ] && timeout 3 /var/lib/bench64401699/node/bin/ctr -a "$SOCK" version >/dev/null 2>&1; }
+case "${1:-}" in
+    start)
+        if running; then echo "nodectl: containerd is already running (pid $(pid))"; exit 0; fi
+        mkdir -p "/run/bench64401699" "/var/lib/bench64401699/containerd"
+        rm -f "$SOCK" "$SOCK.ttrpc"
+        setsid -f bash -c 'echo $$ > "$1"; exec env -i PATH="/var/lib/bench64401699/node/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" containerd --config "$2"' _ "$PIDF" "/var/lib/bench64401699/etc/containerd.toml" >> "/run/bench64401699/containerd.log" 2>&1 < /dev/null
+        for i in $(seq 60); do
+            up && { echo "nodectl: containerd started (pid $(pid))"; exit 0; }
+            if [ "$i" -gt 6 ] && ! running; then echo "nodectl: containerd exited; see /run/bench64401699/containerd.log" >&2; rm -f "$PIDF"; exit 1; fi
+            sleep 0.5
+        done
+        echo "nodectl: containerd did not answer on $SOCK within 30 s; see /run/bench64401699/containerd.log" >&2; exit 1 ;;
+    stop)
+        p=$(pid) || true
+        if [ -n "$p" ] && running; then
+            kill -TERM "$p" 2>/dev/null
+            for _ in $(seq 60); do kill -0 "$p" 2>/dev/null || break; sleep 0.5; done
+            kill -0 "$p" 2>/dev/null && kill -KILL "$p" 2>/dev/null
+        fi
+        rm -f "$PIDF" "$SOCK" "$SOCK.ttrpc"
+        echo "nodectl: containerd stopped" ;;
+    restart) "$0" stop; "$0" start ;;
+    status) if running; then echo "containerd is running (pid $(pid))"; else echo "containerd is not running"; exit 1; fi ;;
+    *) echo "usage: nodectl start|stop|restart|status" >&2; exit 2 ;;
+esac
+
+$ cat /var/lib/bench64401699/bin/crictl
+#!/bin/sh
+# crictl for the node's containerd (the machine's own crictl configuration is not used)
+exec /var/lib/bench64401699/bin/crictl.real -r unix:///run/bench64401699/containerd.sock -i unix:///run/bench64401699/containerd.sock "$@"
+
+$ cat /var/lib/bench64401699/bin/ctr
+#!/bin/sh
+exec /var/lib/bench64401699/node/bin/ctr -a /run/bench64401699/containerd.sock "$@"
+
+$ cat /var/lib/bench64401699/etc/containerd.toml
+disabled_plugins = []
+imports = []
+oom_score = 0
+plugin_dir = ""
+required_plugins = []
+root = "/var/lib/bench64401699/containerd"
+state = "/run/bench64401699/containerd"
+temp = ""
+version = 2
+
+[cgroup]
+  path = ""
+
+[debug]
+  address = ""
+  format = ""
+  gid = 0
+  level = ""
+  uid = 0
+
+[grpc]
+  address = "/run/bench64401699/containerd.sock"
+  gid = 0
+  max_recv_message_size = 16777216
+  max_send_message_size = 16777216
+  tcp_address = ""
+  tcp_tls_ca = ""
+  tcp_tls_cert = ""
+  tcp_tls_key = ""
+  uid = 0
+
+[metrics]
+  address = ""
+  grpc_histogram = false
+
+[plugins]
+
+  [plugins."io.containerd.gc.v1.scheduler"]
+    deletion_threshold = 0
+    mutation_threshold = 100
+    pause_threshold = 0.02
+    schedule_delay = "0s"
+    startup_delay = "100ms"
+
+  [plugins."io.containerd.grpc.v1.cri"]
+    device_ownership_from_security_context = false
+    disable_apparmor = false
+    disable_cgroup = false
+    disable_hugetlb_controller = true
+    disable_proc_mount = false
+... (250 lines in all)
+
+$ ls /var/lib/bench64401699/containerd
+drwxr-xr-x root:root d io.containerd.content.v1.content
+drwxr-xr-x root:root d io.containerd.grpc.v1.cri
+drwx------ root:root d io.containerd.grpc.v1.introspection
+drwx--x--x root:root d io.containerd.metadata.v1.bolt
+drwx--x--x root:root d io.containerd.runtime.v1.linux
+drwx--x--x root:root d io.containerd.runtime.v2.task
+drwx------ root:root d io.containerd.snapshotter.v1.btrfs
+drwx------ root:root d io.containerd.snapshotter.v1.native
+drwx------ root:root d io.containerd.snapshotter.v1.overlayfs
+drwx------ root:root d tmpmounts
+
+$ cat /run/bench64401699/containerd.log
+time="<timestamp>" level=info msg="starting containerd" revision=<hex> version=v1.6.17
+time="<timestamp>" level=info msg="loading plugin \"io.containerd.content.v1.content\"..." type=io.containerd.content.v1
+time="<timestamp>" level=info msg="loading plugin \"io.containerd.snapshotter.v1.aufs\"..." type=io.containerd.snapshotter.v1
+time="<timestamp>" level=info msg="skip loading plugin \"io.containerd.snapshotter.v1.aufs\"..." error="aufs is not supported (modprobe aufs failed: exit status 1 \"modprobe: FATAL: Module aufs not found in directory /lib/modules/5.15.0-208-generic\\n\"): skip plugin" type=io.containerd.snapshotter.v1
+time="<timestamp>" level=info msg="loading plugin \"io.containerd.snapshotter.v1.btrfs\"..." type=io.containerd.snapshotter.v1
+time="<timestamp>" level=info msg="skip loading plugin \"io.containerd.snapshotter.v1.btrfs\"..." error="path /var/lib/bench64401699/containerd/io.containerd.snapshotter.v1.btrfs (ext4) must be a btrfs filesystem to be used with the btrfs snapshotter: skip plugin" type=io.containerd.snapshotter.v1
+time="<timestamp>" level=info msg="loading plugin \"io.containerd.snapshotter.v1.devmapper\"..." type=io.containerd.snapshotter.v1
+time="<timestamp>" level=warning msg="failed to load plugin io.containerd.snapshotter.v1.devmapper" error="devmapper not configured"
+time="<timestamp>" level=info msg="loading plugin \"io.containerd.snapshotter.v1.native\"..." type=io.containerd.snapshotter.v1
+time="<timestamp>" level=info msg="loading plugin \"io.containerd.snapshotter.v1.overlayfs\"..." type=io.containerd.snapshotter.v1
+time="<timestamp>" level=info msg="loading plugin \"io.containerd.snapshotter.v1.zfs\"..." type=io.containerd.snapshotter.v1
+time="<timestamp>" level=info msg="skip loading plugin \"io.containerd.snapshotter.v1.zfs\"..." error="path /var/lib/bench64401699/containerd/io.containerd.snapshotter.v1.zfs m
+... (limited to 7000 characters)
