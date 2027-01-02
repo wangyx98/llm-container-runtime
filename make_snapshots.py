@@ -35,6 +35,7 @@ from src.cfg_reader import primary  # noqa: E402
 from src.utils.shell import run_script  # noqa: E402
 
 import env_snapshot  # noqa: E402
+import env_task_state  # noqa: E402
 
 
 def find_case_dir(case_id: str) -> Path:
@@ -62,7 +63,10 @@ def collect_once(case_dir: Path, timeout: int) -> tuple[str | None, str | None]:
             res = run_script(probe, timeout=timeout)
             text += "\n" + (res.stdout + res.stderr)
         else:
-            print(f"  note: no snapshot_probe.sh for {case_dir.name}: generic part only")
+            task_file = case_dir / "task.txt"
+            state = env_task_state.collect_task_state(task_file.read_text(encoding="utf-8")) if task_file.exists() else ""
+            print(f"  note: no snapshot_probe.sh for {case_dir.name}: generic part + task-driven state ({len(state)} chars)")
+            text += "\n" + state
         return env_snapshot.normalize(text), None
     finally:
         run_script(case_dir / "cleanup.sh", timeout=timeout)
@@ -70,7 +74,9 @@ def collect_once(case_dir: Path, timeout: int) -> tuple[str | None, str | None]:
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--cases", required=True, help="comma-separated case_id(s)")
+    ap.add_argument("--cases", default=None, help="comma-separated case_id(s)")
+    ap.add_argument("--cases-file", default=None, help="file with one case_id per line (order kept)")
+    ap.add_argument("--skip-existing", action="store_true", help="skip cases that already have a snapshot file")
     ap.add_argument("--out-dir", default=str(REPO_ROOT / "snapshots" / "C1"))
     ap.add_argument("--config", default=str(REPO_ROOT / "conf" / "config.yaml"))
     ap.add_argument("--verify", action="store_true",
@@ -80,12 +86,21 @@ def main():
                     help="write the snapshot even if the leak check fires (not for experiments)")
     args = ap.parse_args()
 
+    if bool(args.cases) == bool(args.cases_file):
+        ap.error("give exactly one of --cases and --cases-file")
+    if args.cases_file:
+        case_ids = [l.strip() for l in Path(args.cases_file).read_text().splitlines() if l.strip() and not l.startswith("#")]
+    else:
+        case_ids = [c.strip() for c in args.cases.split(",") if c.strip()]
     timeout = primary.load(args.config).get("timeout", 120)
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     rows, bad = [], []
 
-    for case_id in [c.strip() for c in args.cases.split(",") if c.strip()]:
+    for case_id in case_ids:
+        if args.skip_existing and (out_dir / f"{case_id}.txt").exists():
+            print(f"=== {case_id}: snapshot exists, skipped ===")
+            continue
         case_dir = find_case_dir(case_id)
         print(f"=== {case_id} ({case_dir.parent.name}) ===")
         text, err = collect_once(case_dir, timeout)
@@ -114,6 +129,8 @@ def main():
             bad.append(case_id)
             continue
 
+        if len(text) > 9000:
+            print(f"  WARNING: {len(text)} chars, longer than planned (about 2000-2500 tokens)")
         (out_dir / f"{case_id}.txt").write_text(text, encoding="utf-8")
         sha = hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
         rows.append((case_id, sha, len(text.encode("utf-8"))))

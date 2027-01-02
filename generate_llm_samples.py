@@ -228,6 +228,10 @@ def call_anthropic(model: str, prompt: str, args) -> tuple[str, str | None]:
         messages=[{"role": "user", "content": prompt}],
     ), args)
     text = "".join(block.text for block in resp.content if block.type == "text")
+    u = getattr(resp, "usage", None)
+    args.last_usage = {"input_tokens": getattr(u, "input_tokens", None),
+                       "output_tokens": getattr(u, "output_tokens", None),
+                       "block_types": [b.type for b in resp.content]}
     # Anthropic's own stop_reason is already "end_turn" / "max_tokens" / etc.
     finish_reason = "length" if resp.stop_reason == "max_tokens" else resp.stop_reason
     return text, finish_reason
@@ -380,10 +384,25 @@ def main():
                          help="condition C1: directory holding <case_id>.txt environment "
                               "snapshots (made by make_snapshots.py). The snapshot is appended "
                               "to the prompt. Without it the prompt is plain C0.")
+    parser.add_argument("--cases-file", default=None,
+                         help="file with one case_id per line; the order of the file is the order of generation\n")
+    parser.add_argument("--skip-existing", action="store_true",
+                         help="do not ask again for a case that already has a sample of this model in --out (resume after a stop)")
+    parser.add_argument("--price-in", type=float, default=None, help="USD per million input tokens (for the cost printout)")
+    parser.add_argument("--price-out", type=float, default=None, help="USD per million output tokens (for the cost printout)")
+    parser.add_argument("--stop-after-usd", type=float, default=None,
+                         help="stop before the next call once the printed running cost reaches this amount (needs --price-in and --price-out)")
     parser.add_argument("--sleep", type=float, default=0.0,
                          help="seconds to sleep between calls, to stay under provider rate limits")
     args = parser.parse_args()
 
+    if args.cases_file:
+        if args.cases:
+            parser.error("use --cases or --cases-file, not both")
+        args.cases = ",".join(l.strip() for l in Path(args.cases_file).read_text().splitlines()
+                              if l.strip() and not l.startswith("#"))
+    if args.stop_after_usd is not None and (args.price_in is None or args.price_out is None):
+        parser.error("--stop-after-usd needs --price-in and --price-out")
     if not args.case and not args.cases and not args.all:
         parser.error("pass --case <id>, --cases <id,id,...> or --all")
 
@@ -397,7 +416,8 @@ def main():
         unknown = [c for c in wanted if c not in {cid for _, cid in all_cases}]
         if unknown:
             parser.error(f"case_id(s) not found under {CASES_DIR}: {unknown}")
-        targets = [(cat, cid) for cat, cid in all_cases if cid in set(wanted)]
+        by_id = {cid: (cat, cid) for cat, cid in all_cases}
+        targets = [by_id[c] for c in dict.fromkeys(wanted)] if args.cases_file else [(cat, cid) for cat, cid in all_cases if cid in set(wanted)]
     else:
         targets = all_cases
 
@@ -424,7 +444,14 @@ def main():
     condition = "C1" if snapshot_dir else "C0"
     print(f"condition: {condition}   temperature requested: {args.temperature}   tag: {args.tag or '-'}\n")
 
+    running_usd = 0.0
     for i, (category, case_id) in enumerate(targets):
+        if args.skip_existing and any(s["case_id"] == case_id and s.get("model") == args.model for s in samples):
+            print(f"=== {case_id}: already in {out_path.name}, skipped ===")
+            continue
+        if args.stop_after_usd is not None and running_usd >= args.stop_after_usd:
+            print(f"!!! stopping before {case_id}: running cost ${running_usd:.3f} reached --stop-after-usd {args.stop_after_usd}", file=sys.stderr)
+            break
         task_path = CASES_DIR / category / case_id / "task.txt"
         task_text = task_path.read_text(encoding="utf-8")
         try:
@@ -436,8 +463,17 @@ def main():
         prompt = build_prompt(task_text, snapshot_text, args.privilege_note)
 
         print(f"=== [{args.provider}:{args.model}] asking for a solution to {case_id} ({category}) ===")
+        args.last_usage = None
         try:
             response_text, finish_reason = call_fn(args.model, prompt, args)
+            usage = args.last_usage
+            if usage and usage.get("input_tokens") is not None and args.price_in is not None and args.price_out is not None:
+                cost = (usage["input_tokens"] * args.price_in + (usage["output_tokens"] or 0) * args.price_out) / 1e6
+                running_usd += cost
+                usage["cost_usd_estimate"] = round(cost, 5)
+                print(f"usage: in {usage['input_tokens']} out {usage['output_tokens']} = ${cost:.4f}; running total ${running_usd:.3f}")
+            elif usage:
+                print(f"usage: {usage}")
             code, was_fenced = extract_code(response_text)
             print(f"--- extracted code (fenced={was_fenced}, finish_reason={finish_reason}) ---\n"
                   f"{code}\n----------------------\n")
@@ -480,6 +516,7 @@ def main():
             "code": code,
             "code_was_fenced": was_fenced,
             "finish_reason": finish_reason,
+            "usage": usage,
             "raw_response": response_text,
         })
 
